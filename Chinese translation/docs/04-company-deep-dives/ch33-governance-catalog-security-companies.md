@@ -170,7 +170,7 @@ xychart-beta
 | Tenable–Eureka | 2024-06 | $29.2M 现金[^dspm-tuckins] | 无法计算 | 补强收购 | GAAP（10-Q） |
 | 作为参照的上市可比公司 | 2026-12-02 | Rubrik 12.1 倍、Everpure 7.0 倍、Commvault 5.1 倍、Dynatrace 5.8 倍 EV/未来 12 个月收入[^comps] | — | 未来 12 个月代理值依据 `data/public_comps.csv` | 估算 |
 
-*图 33.6 — 先例交易倍数。规模化、增长较慢的资产以 5–9 倍收入成交（Informatica、Varonis）。稀缺的高增长 DSPM 按期权价值定价（Cyera）。被安全平台收购的 AI 模型类资产则以数十倍的年化运行率成交（Applied Compute 约 45 倍）。大多数补强收购不披露收入，因此其"倍数"实际上是为团队和技术支付的价格。2026 年 10 月至 12 月间上市公司估值倍数下降（Rubrik 从 16.0 倍降至 12.1 倍；Everpure 从 8.5 倍降至 7.0 倍），因此与交易中的可比公司相比，先例交易如今显得更贵。*
+*图 33.6 — 先例交易倍数。规模化、增长较慢的资产以 5–9 倍收入成交（Informatica、Varonis）。稀缺的高增长 DSPM 按期权价值定价（Cyera）。被安全平台收购的 AI 模型类资产则以数十倍的年化运行率成交（Applied Compute 约 45 倍）。大多数补强收购不披露收入，因此其"倍数"实际上是为团队和技术支付的价格。2026 年 10 月至 12 月间上市公司估值倍数下降（Rubrik 从 16.0 倍降至 12.1 倍；Everpure 从 8.5 倍降至 7.0 倍），因此相对于上市可比公司的交易倍数，先例交易如今显得更贵。*
 
 > **类比：金融。** 把 Varonis 和 Cyera 看作同一条曲线的两端。Varonis 约 8.5 倍的价格来自一位现金流型买家（Thoma Bravo 旗下平台），它为一个已完成转换、公司披露 SaaS 续约率超过 90% 的 SaaS 客户群付费。[^varonis-q2] Cyera 据报道约 80 倍的价格，则是成长型股权投资对最后一家大型独立厂商的定价，更接近于一份看涨期权，押注它会成为每个安全平台最终都需要的资产。战略买家应以 Varonis 而非 Cyera 作为校准基准。
 
@@ -200,6 +200,7 @@ flowchart LR
     subgraph BAK["备份与数据保护"]
         VEEAM["Veeam"]
         RBRK["Rubrik"]
+        CVLT["Commvault"]
     end
     subgraph STO["存储"]
         EP["Everpure"]
@@ -216,9 +217,11 @@ flowchart LR
     PFPT -->|"2024"| NORM["Normalyze"]
     PFPT -->|"2026 尚待完成"| VRNS["Varonis"]
     CRWD -->|"2024"| FLOW["Flow Security"]
+    CRWD -->|"2026 尚待完成"| ZS["Zscaler"]
     TENB -->|"2024"| EUR["Eureka"]
     VEEAM -->|"2025"| SECU["Securiti"]
     RBRK -->|"2023"| LAM["Laminar"]
+    CVLT -->|"2025"| SAT["Satori Cyber"]
     EP -->|"2026"| ONE["1touch"]
     DBX -->|"2023"| OKE["Okera"]
     DBX -->|"2024"| TAB["Tabular"]
@@ -228,17 +231,17 @@ flowchart LR
     NOW -->|"2025"| DW["data.world"]
 ```
 
-*图 33.7 — 整合版图。安全买家收购 DSPM，备份与存储买家收购数据发现与分类能力，平台收购目录与策略技术，应用软件厂商则收购整家数据目录公司。日期为宣布年份；Proofpoint–Varonis 尚待完成。*
+*图 33.7 — 整合版图。安全买家收购 DSPM，备份与存储买家收购数据发现与分类能力，平台收购目录与策略技术，应用软件厂商则收购整家数据目录公司。日期为宣布年份；Proofpoint–Varonis 和 CrowdStrike–Zscaler 尚待完成。曾经可能收购 DSPM 的 Zscaler，如今自己成了收购标的。*
 
-**安全平台（Palo Alto、Proofpoint、CrowdStrike、Tenable、Zscaler）。** 这些买家想要风险的*数据*维度。当系统知道某个用户能够接触到比如数万份患者档案时，一次防火墙告警或一名被钓鱼的用户就显得更加重要。它们的交易大多是小型补强收购（Dig、Flow、Eureka、Normalyze），直到 Proofpoint–Varonis 出现，这是一笔规模化押注，赌的是以人为中心的安全（电子邮件、内部人员风险）与数据访问治理应当合二为一。[^normalyze][^varonis-8k][^dspm-tuckins] Zscaler 把数据保护内建于其零信任云，但我们在数据集中未发现类似的 DSPM 收购。[VERIFY: Zscaler 的 DSPM 收购]
+**安全平台（Palo Alto、Proofpoint、CrowdStrike、Tenable）。** 这些买家想要风险的*数据*维度。当系统知道某个用户能够接触到比如数万份患者档案时，一次防火墙告警或一名被钓鱼的用户就显得更加重要。它们的交易大多是小型补强收购（Dig、Flow、Eureka、Normalyze），直到 Proofpoint–Varonis 出现，这是一笔规模化押注，赌的是以人为中心的安全（电子邮件、内部人员风险）与数据访问治理应当合二为一。[^normalyze][^varonis-8k][^dspm-tuckins] Zscaler 把数据保护内建于其零信任云，我们的数据集中没有 Zscaler 收购 DSPM 的记录。如今它站到了谈判桌的另一侧：CrowdStrike 尚待完成的全股票收购将把 Zscaler 的数据保护业务纳入 CrowdStrike 的平台（见下文）。[^crwd-zs]
 
-**备份与数据保护（Veeam、Rubrik、Cohesity、Commvault）。** 备份系统本就持有一切数据的副本，并且已建立索引、带有版本。对这些副本进行分类，可以让厂商在不触碰生产系统的情况下销售"了解你的备份里有什么"、更精准的勒索软件分诊以及面向 AI 的数据整理。Veeam 以 $1.725B 收购 Securiti 是此类押注中规模最大的，Rubrik–Laminar（2023 年）则是第一笔。[^securiti][^dspm-tuckins] Cohesity 把资金花在了 Veritas 的数据保护业务上，这是一笔规模型交易而非功能型交易。[^cohesity] 公开报道也把 Commvault 与 2025 年的一笔数据安全补强收购联系在一起。[VERIFY: Commvault 收购 Satori Cyber 及其日期]
+**备份与数据保护（Veeam、Rubrik、Cohesity、Commvault）。** 备份系统本就持有一切数据的副本，并且已建立索引、带有版本。对这些副本进行分类，可以让厂商在不触碰生产系统的情况下销售"了解你的备份里有什么"、更精准的勒索软件分诊以及面向 AI 的数据整理。Veeam 以 $1.725B 收购 Securiti 是此类押注中规模最大的，Rubrik–Laminar（2023 年）则是第一笔。[^securiti][^dspm-tuckins] Cohesity 把资金花在了 Veritas 的数据保护业务上，这是一笔规模型交易而非功能型交易。[^cohesity] Commvault 于 2025-07-24 宣布将收购 **Satori Cyber**——一家数据与 AI 安全公司，覆盖数据库、数据仓库和 AI 系统的数据发现、分类与访问控制（条款未披露），后来报告该交易已完成。[^commvault-satori] 私人资本也在押注同一逻辑。Eon 是一家云备份初创公司，主打把备份副本作为 AI 就绪的数据源；据报道，它于 2026 年 12 月以 $7B 估值融资 $250M。只有二手媒体刊登了这一报道 [VERIFY: Eon E 轮]。[^eon]
 
 **存储（Everpure）。** 这是把备份的逻辑提前一层，应用到主数据上。详见下文。
 
 **数据平台（Databricks、Snowflake）。** 平台收购技术以深化自己的目录：Okera 用于策略，Tabular 用于格式控制权，Select Star 用于数据发现与血缘，Natoma 用于智能体和 MCP 治理。它们不会大规模收购独立数据目录厂商，因为它们的战略就是让这一层免费。[^okera][^tabular][^select-star][^natoma]
 
-**应用软件厂商（Salesforce、ServiceNow）。** 这些买家希望受治理的企业数据为*它们自己的*智能体供数，从而在上下文上不必依赖 Snowflake 或 Databricks。Salesforce 买下了整个 Informatica 套件，包括其目录（CDGC）、集成和主数据管理。ServiceNow 为获得 data.world 的知识图谱目录而同意收购它（2025 年 5 月，条款未披露），此时距其同意收购 Moveworks 仅两个月；我们未找到明确的完成公告，但后来的行业报道将其视为已完成的收购。[^infa-close][^dataworld] data.world 接入 **Workflow Data Fabric**，后者由 ServiceNow 于 2024 年 10 月推出，运行在其自有的高性能数据库 **RaptorDB Pro** 之上（这是独立于 data.world 的另一项资产）；2025 年 5 月又推出了拥有 100 多家数据合作伙伴的"Workflow Data Network"。[^now-wdf] 可观测性交易就在隔壁：Datadog–Metaplane 和 Boomi–Elementary 表明，数据质量工具正以同样方式被吸收（[第 13 章](../02-pipelines-and-governance/ch13-data-quality-observability-lineage.md)）。[^metaplane][^boomi]
+**应用软件厂商（Salesforce、ServiceNow）。** 这些买家希望受治理的企业数据为*它们自己的*智能体供数，从而在上下文上不必依赖 Snowflake 或 Databricks。Salesforce 买下了整个 Informatica 套件，包括其目录（CDGC）、集成和主数据管理。ServiceNow 为获得 data.world 的知识图谱目录而同意收购它（2025 年 5 月，条款未披露），此时距其同意收购 Moveworks 仅两个月。ServiceNow 新闻中心的一个页面称该交易已于 2025 年第三季度完成；2026 年 3 月，ServiceNow 又在同一数据架构上加入了 Pyramid Analytics 作为分析层。[^infa-close][^dataworld][^now-dw-close] data.world 接入 **Workflow Data Fabric**，后者由 ServiceNow 于 2024 年 10 月推出，运行在其自有的高性能数据库 **RaptorDB Pro** 之上（这是独立于 data.world 的另一项资产）；2025 年 5 月又推出了拥有 100 多家数据合作伙伴的"Workflow Data Network"。[^now-wdf] 可观测性交易就在隔壁：Datadog–Metaplane 和 Boomi–Elementary 表明，数据质量工具正以同样方式被吸收（[第 13 章](../02-pipelines-and-governance/ch13-data-quality-observability-lineage.md)）。[^metaplane][^boomi]
 
 > **类比：半导体。** DSPM 之于数据，就像在线检测与量测之于晶圆厂。两者都不制造产品，但都能在缺陷演变成良率损失（或数据泄露）之前告诉你缺陷在哪里。设备厂商把检测功能并入自己的平台，因为量测放在工艺设备旁边比作为独立机台更有价值。安全平台收购 DSPM 也是同样的道理：当平台还能执行修复时，检测的价值更高。
 
@@ -247,7 +250,26 @@ flowchart LR
 <a id="integration-outcomes-so-far"></a>
 ### 迄今为止的整合结果
 
-Dig 成为 Prisma Cloud DSPM 的一部分。Okera 团队被并入 Unity Catalog 的数据治理团队。Metaplane 成为 Datadog 的数据可观测性产品。Securiti 的创始人出任 Veeam 安全与 AI 总裁，这表明它是一条产品线而非一项功能。1touch 在交割后六周内以 Everpure Data Intelligence 的名义重新发布。[^dig][^okera][^metaplane][^securiti][^ep-cw] 这一群体中尚无任何交易公开减值。整合风险反而体现为交易后独立产品路线图的放缓，而这一点从外部很难看清。
+Dig 成为 Prisma Cloud DSPM 的一部分。Okera 团队被并入 Unity Catalog 的数据治理团队。Metaplane 成为 Datadog 的数据可观测性产品。Securiti 的创始人出任 Veeam 安全与 AI 总裁，这表明它是一条产品线而非一项功能。1touch 在交割后六周内以 Everpure Data Intelligence 的名义重新发布，到 2026 年 10 月已具备原生 MCP 接口。[^dig][^okera][^metaplane][^securiti][^ep-cw][^ep-dm] 这一群体中尚无任何交易公开减值。整合风险反而体现为交易后独立产品路线图的放缓，而这一点从外部很难看清。
+
+### 2026 年秋季的整合浪潮：平台收购平台，AI 工具成为安全功能
+
+2026 年 7 月至 11 月间，整合的规模发生了变化。有三项动向对本章至关重要。
+
+```mermaid
+timeline
+    title 安全与 AI 数据领域的整合，2026 年 7 月至 11 月
+    2026年7月 : Cyera 同意以约 10 亿美元收购 Oasis Security
+    2026年8月 : Dynatrace 同意以 9.15 亿美元收购 Arize，10 月 1 日完成
+    2026年10月 : Proofpoint 同意以约 63 亿美元收购 Varonis : Collibra 收购 trail ML
+    2026年11月 : CrowdStrike 同意以 4 亿美元收购 Fiddler 并收购 Dreadnode : Palo Alto 同意以 45 亿美元收购 Applied Compute : CrowdStrike 同意以约 439 亿美元收购 Zscaler
+```
+
+*图 33.8 — 五个月内，已宣布交易的价值合计约 $57B（我们对图中已披露或经公司确认的数字的加总，其中 Zscaler 占绝大部分）。数据安全、AI 智能体可观测性和模型工具正被安全与可观测性平台收购，而不是保持独立。资料来源：`data/ma_deals.csv`。[^cyera-oasis][^dt-arize][^varonis-8k][^collibra-trail][^crwd-ai][^panw-ac][^crwd-zs]*
+
+- **CrowdStrike–Zscaler：买家自身在整合。** 2026-11-23，CrowdStrike 同意收购 Zscaler。每股 Zscaler 股票将转换为 1.135 股 CrowdStrike 股票，约合每股 $260.41，较 2026-11-20 收盘价溢价约 34%，对应企业价值约 **$43.9B**（已披露）。CrowdStrike 股东将持有合并后公司约 84.1% 的股份，Zscaler 股东约 15.9%。持有 Zscaler 约 34% 股份的创始人 Jay Chaudhry 签署了投票协议。交易预计于 CrowdStrike FY2028 下半年（2027 年 8 月–2028 年 1 月）完成。[^crwd-zs] 对数据安全而言，重点在于买家数量，而不是终端加网络的逻辑。如果交易完成，可能收购规模化 DSPM 厂商的两家大型安全平台将合二为一。合并后的公司将拥有终端遥测、Flow Security 的 DSPM 以及 Zscaler 的在线数据保护。Cyera 可能的战略退出对象名单将变短，剩下的买家则将获得更大的定价权。我们判断，这些买家是 Palo Alto、Microsoft、Proofpoint 以及合并后的 CrowdStrike。
+- **AI 工具如今作为安全功能被收购。** CrowdStrike 同意以 $400.0M 基础对价（已披露）收购智能体可观测性厂商 Fiddler AI，并于 2026-11-20 以 $77.2M（已披露）完成了对 AI 红队测试初创公司 Dreadnode 的收购。Palo Alto Networks 同意以 $4.5B 股票收购 **Applied Compute**——一个面向开放权重模型的后训练与推理平台。这约为 Applied Compute 两周前所称 $100M 年化运行率的 45 倍（公司披露；我们的计算）。[^crwd-ai][^panw-ac] 同一时期，可观测性厂商 Dynatrace 完成了对 AI 评估公司 Arize 的 $915M 收购。[^dt-arize] [第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)中的治理问题正从"哪些数据是敏感的"转向"这个智能体正在用这些数据做什么"，而安全平台希望两个问题都能回答。
+- **独立厂商也在收购。** Cyera 以约 $1B 收购 Oasis（非人类与智能体身份），Collibra 收购 trail ML（针对 EU AI Act、ISO 42001 和 NIST AI RMF 的自动化检查，以及在智能体运行之处执行运行时策略），这表明剩下的独立厂商正在抢在平台之前，向智能体治理领域扩展。[^cyera-oasis][^collibra-trail]
 
 <a id="competitive-position"></a>
 ## 竞争地位
@@ -278,19 +300,19 @@ quadrantChart
   "Everpure Data Intelligence": [0.32, 0.42]
 ```
 
-*图 33.8 — 按数据目录深度和安全深度划分的定位（作者判断，非实测数据）。Microsoft Purview 是唯一一个可信地在规模上位于右上象限的厂商。这正是两半业务共同面临的竞争难题：数据目录必须补上安全，DSPM 厂商必须补上治理，而 Microsoft 把两者捆绑在一起。*
+*图 33.9 — 按数据目录深度和安全深度划分的定位（作者判断，非实测数据）。Microsoft Purview 是唯一一个可信地在规模上位于右上象限的厂商。这正是两半业务共同面临的竞争难题：数据目录必须补上安全，DSPM 厂商必须补上治理，而 Microsoft 把两者捆绑在一起。*
 
-**数据目录对平台。** Unity Catalog 和 Horizon 已经掌握了独立数据目录要去爬取的权限、血缘和使用数据。两者在 2025–26 年都增加了数据发现功能：Snowflake 通过 Select Star，Databricks 通过 Domains 和指标视图（metric views）。[^select-star][^uc-2026] 独立厂商以覆盖广度来实现差异化。一个客户可能同时运行 Snowflake 和 Databricks，外加 SAP、Salesforce 和 Power BI，而只有中立的数据目录才能横跨所有这些系统。Atlan 一直是独立厂商中的增长亮点，主打"主动元数据（active metadata）"，即能触发动作（告警、策略变更、智能体上下文）而非只是躺在门户里的元数据。它在 2024 年以 $750M 完成的 C 轮，恰逢 Collibra 2021 年的估值标记日渐过时。[^atlan] 我们未找到 Collibra 自 2021 年以来的任何定价融资，也无法核实有关独立数据目录厂商裁员的媒体报道。[VERIFY: Collibra 与 Alation 在 2023–2026 年的裁员情况]
+**数据目录对平台。** Unity Catalog 和 Horizon 已经掌握了独立数据目录要去爬取的权限、血缘和使用数据。两者在 2025–26 年都增加了数据发现功能：Snowflake 通过 Select Star，Databricks 通过 Domains 和指标视图（metric views）。[^select-star][^uc-2026] 2026 年 11 月，三大平台都进一步向业务上下文推进，而这恰恰是独立厂商自己的卖点。Snowflake 在 Horizon 中推出了 **Business Ontology**（私有预览版），用于治理官方业务定义，并只向其智能体提供经批准的定义。Databricks 正式发布了 Genie Ontology。Google 的 Knowledge Catalog 正式支持语义模型，并与 Atlan 和 Collibra 实现元数据联邦。[^snow-ontology][^dbx-genie][^gcp-adc26] 最后一项对独立厂商最为重要。Google 把它们视为需要联邦的数据源，而不是要取而代之的对手，这对中立的数据目录来说是最好的情形。独立厂商以覆盖广度来实现差异化。一个客户可能同时运行 Snowflake 和 Databricks，外加 SAP、Salesforce 和 Power BI，而只有中立的数据目录才能横跨所有这些系统。Atlan 一直是独立厂商中的增长亮点，主打"主动元数据（active metadata）"，即能触发动作（告警、策略变更、智能体上下文）而非只是躺在门户里的元数据。它在 2024 年以 $750M 完成的 C 轮，恰逢 Collibra 2021 年的估值标记日渐过时。[^atlan] 我们未找到 Collibra 自 2021 年以来的任何定价融资，也无法核实有关独立数据目录厂商裁员的媒体报道 [VERIFY: Collibra 与 Alation 在 2023–2026 年的裁员情况]。两家公司反而一直在收购 AI 能力：Alation 收购了 Numbers Station（2025 年 5 月），这是一支打造数据智能体的 18 人团队；Collibra 则收购了 trail ML（2026 年 10 月）。[^alation-ns][^collibra-trail]
 
-**DSPM 对安全平台。** Cyera 与 Palo Alto、CrowdStrike、Proofpoint 和 Microsoft 捆绑的产品竞争。它的防线是深度和速度：广泛覆盖云、SaaS 和本地部署，并通过 Trail 提供 DLP。BigID 在隐私工作流的广度和自托管部署上竞争，这对受监管的买家很重要。Varonis 的优势一直在于本地部署和 Microsoft 365 中的非结构化文件权限，这是最难清理的数据。
+**DSPM 对安全平台。** Cyera 与 Palo Alto、CrowdStrike、Proofpoint 和 Microsoft 捆绑的产品竞争；合并后的 CrowdStrike–Zscaler 还会把在线数据保护加入这一捆绑。Cyera 的防线是深度和速度：广泛覆盖云、SaaS 和本地部署，通过 Trail 提供 DLP，并通过 Oasis 提供智能体身份管理。[^crwd-zs][^cyera-oasis]BigID 在隐私工作流的广度和自托管部署上竞争，这对受监管的买家很重要。Varonis 的优势一直在于本地部署和 Microsoft 365 中的非结构化文件权限，这是最难清理的数据。
 
-**超大规模云厂商。** Microsoft 是本章所有公司最危险的竞争对手。它拥有身份系统（Entra）、内容（Microsoft 365）、AI 助手（Copilot）和 Purview，因此能在一份许可内完成分类、执行和审计。Google 的 Knowledge Catalog 和 AWS 的 Macie 与 Glue 范围更窄，且绑定在各自的云上。[^gcp-kc][^macie]
+**超大规模云厂商。** Microsoft 是本章所有公司最危险的竞争对手。它拥有身份系统（Entra）、内容（Microsoft 365）、AI 助手（Copilot）和 Purview，因此能在一份许可内完成分类、执行和审计。在 2026 年 11 月的 Ignite 大会上，它预览了 Copilot 数据防泄漏功能——即使敏感文件未加标签也能将其拦截，以及面向 Windows 终端上 AI 智能体的数据安全功能。[^ignite26] Google 的 Knowledge Catalog 和 AWS 的 Macie 与 Glue 范围更窄，且绑定在各自的云上。[^gcp-kc][^macie]
 
 <a id="why-its-winning--bull-case"></a>
 ## 制胜原因 / 看多逻辑
 
 1. **AI 让数据分类成了一道关卡，而不再是一件杂务。** 每一次检索索引和智能体的上线都会引出同一个问题：这些数据是什么，谁有权看到？如今董事会也在问这个问题，于是预算从"有朝一日做数据治理"转向了"在 Copilot 上线之前完成"。
-2. **价格证明了战略价值。** 四类买家在 24 个月内争夺资产，而 Varonis 约 8.5 倍的倍数（标题金额口径；按股权价值约 7.7 倍）来自一位由财务投资者持有的买家，而非一位处于炒作周期中的战略买家。
+2. **价格证明了战略价值。** 四类买家在 24 个月内争夺资产，而 Varonis 约 8.5 倍的倍数（标题金额口径；按股权价值约 7.7 倍）来自一位由财务投资者持有的买家，而非一位处于炒作周期中的战略买家。有记录以来规模最大的安全交易 CrowdStrike–Zscaler（企业价值约 $43.9B）表明，即使在周期后段，平台型买家仍愿为覆盖广度付费。[^crwd-zs]
 3. **非结构化数据是尚未开发的前沿。** 平台目录对表的治理做得很好，对文档则做得很差。能够对文件、电子邮件和 SaaS 内容进行分类的厂商，覆盖的正是 AI 消耗最多的数据。
 4. **中立性确有真实需求。** 多平台企业不希望自己的数据治理被数据仓库厂商掌控，这为至少一到两家独立数据目录厂商留下了空间。
 
@@ -298,27 +320,29 @@ quadrantChart
 ## 风险 / 看空逻辑与待解问题
 
 1. **捆绑。** Unity Catalog、Horizon 和 Purview 以零边际价格到来。独立数据目录市场可能萎缩到只剩最大型的、受监管的多平台企业。
-2. **估值包袱。** 2021–22 年的数据目录估值标记（$5.25B、$1.7B）很可能高于今天的出清价格，折价融资（down round）或结构化退出都有可能发生。Cyera 的 $12B 估值已经计入了近乎完美的执行。
+2. **估值包袱。** 2021–22 年的数据目录估值标记（$5.25B、$1.7B）很可能高于今天的出清价格，折价融资（down round）或结构化退出都有可能发生。Cyera 的 $12B 估值已经计入了近乎完美的执行。其 2026 年 9 月估值持平的扩展融资表明，估值上调已经暂停。2026 年 10 月至 12 月间，上市安全与数据保护公司的估值倍数也有所下降（Rubrik 的 EV/未来 12 个月收入从 16.0 倍降至 12.1 倍），因此私募估值与上市可比公司之间的差距进一步拉大。[^cyera-gext][^comps]
 3. **是功能，而不是公司。** 大多数 DSPM 交易都是价格未披露的补强收购，这表明买家把 DSPM 视为一项功能。Varonis 是例外，因为它是一家拥有已转换 SaaS 客户群的规模化企业。
 4. **扫描成本与准确性。** 在 PB 级规模上做内容扫描代价高昂，而误报会侵蚀信任。激进抽样的厂商会漏掉东西，不抽样的厂商则成本过高。
-5. **待解问题。** ServiceNow 会把 data.world 保留为独立的数据目录吗？Salesforce 会让 Informatica 的目录对 Snowflake 和 Databricks 保持中立吗？Cyera 会 IPO，还是出售给某个安全平台？
+5. **买家集中。** 如果 CrowdStrike–Zscaler 交易完成，竞购规模化数据安全资产的安全平台将会减少，从而削弱独立厂商的退出定价。[^crwd-zs]
+6. **待解问题。** Varonis 股东会在 2026-12-22 批准交易吗？英国、欧盟成员国和澳大利亚的审批能否按 2027 年上半年的时间表到位？ServiceNow 会把 data.world 保留为独立的数据目录吗？Salesforce 会让 Informatica 的目录对 Snowflake 和 Databricks 保持中立吗？Cyera 会 IPO，还是出售给某个安全平台？[^varonis-proxy]
 
 <a id="relevance-to-everpure"></a>
 ## 与 Everpure 的相关性
 
-**Everpure 公开说了什么。** 2026-02-23，也就是更名当天，Pure Storage 宣布有意收购 1touch。它把 1touch 描述为能够发现、分类数据并为数据添加语义上下文的数据智能软件，并将目标定位为帮助客户从控制数据走向理解数据，使数据变得"AI-ready"（为 AI 做好准备）。[^ep-wwt] 该交易于 2026-05-07 以 $125.0M 现金完成（GAAP，依据 10-Q）。[^ep-10q] 在 2026 年 6 月的 Accelerate 大会上，这项技术以 **Data Intelligence** 的名义重新发布。行业报道称，它能在不复制数据的情况下，发现并分类分布在 Everpure 阵列、第三方存储、公有云和 SaaS 中的结构化与非结构化数据。[^ep-cw] 2026 年 10 月的更新增加了仅基于元数据的 File Edition 和一个 MCP 接口。[^ep-oct]
+**Everpure 公开说了什么。** 2026-02-23，也就是更名当天，Pure Storage 宣布有意收购 1touch。它把 1touch 描述为能够发现、分类数据并为数据添加语义上下文的数据智能软件，并将目标定位为帮助客户从控制数据走向理解数据，使数据变得"AI-ready"（为 AI 做好准备）。[^ep-wwt] 该交易于 2026-05-07 以 $125.0M 现金完成（GAAP，依据 10-Q）。[^ep-10q] 在 2026 年 6 月的 Accelerate 大会上，这项技术以 **Data Intelligence** 的名义重新发布。行业报道称，它能在不复制数据的情况下，发现并分类分布在 Everpure 阵列、第三方存储、公有云和 SaaS 中的结构化与非结构化数据。[^ep-cw] 2026-09-30 发布的一份新闻稿（称于 2026 年 10 月上市）增加了原生 MCP 集成，使 AI 智能体和安全工具能够用自然语言查询实时数据目录，并查看每个数据集的敏感度分类。它还增加了"隐私优先"的文件智能功能，可在不读取文件内容的情况下报告谁能访问每个文件共享及其陈旧程度，并可通过 Pure1 实现一键部署。行业报道将后者称为仅基于元数据的 File Edition。[^ep-dm][^ep-oct] Q3 FY2027 业绩（2026-11-18）将 Data Intelligence 列在"Advancing Data Primacy"标题下，但未单独披露其收入。唯一专门与 1touch 相关的数字，是九个月现金流量表中 $125.3M 的净收购现金支出；商誉从 $365.1M 增至 $462.3M。[^ep-q3]
 
-**衡量这笔押注的规模。** $125.0M 约占 Everpure $43.79B 市值（2026-10-01）的 0.3%，约占其 FY2026 自由现金流（FCF）$616M 的 20%（非 GAAP；FY2026 ≈ 2025 年 2 月至 2026 年 1 月）。[^ep-comps][^ep-q4] 它约为 Veeam 收购 Securiti 价格的十四分之一，约为 Proofpoint 收购 Varonis 价格的 2%。Everpure 买下的是数据发现与分类的核心能力及其连接器，而不是一支安全销售团队或一套隐私运营套件。
+**衡量这笔押注的规模。** $125.0M 约占 Everpure $37.19B 市值（2026-12-02）的 0.3%，约占其 FY2026 自由现金流（FCF）$616M 的 20%（非 GAAP；FY2026 ≈ 2025 年 2 月至 2026 年 1 月）。与本财年相比，它的占比更小：Everpure 对 FY2027 非 GAAP 营业利润的指引为 $1.08–1.09B。[^ep-comps][^ep-q4][^ep-q3] 它约为 Veeam 收购 Securiti 价格的十四分之一，约为 Cyera 收购 Oasis 价格的八分之一，约为 Proofpoint 收购 Varonis 价格的 2%。Everpure 买下的是数据发现与分类的核心能力及其连接器，而不是一支安全销售团队或一套隐私运营套件。
 
 | 交易对手 | 当前关系（公开信息） | 战略团队可能评估的选项 |
 |---|---|---|
 | Cyera、BigID、Sentra | 在数据发现与分类上存在重叠 | 合作：把存储侧的标签输入它们的态势引擎；避免由 CISO 主导的正面竞争 |
-| Varonis（Proofpoint） | 在非结构化文件数据上存在重叠 | 关注 Proofpoint 的整合进展；Varonis 的本地文件基因与 Everpure 的存量客户群最为接近 |
+| Varonis（Proofpoint） | 在非结构化文件数据上存在重叠 | 关注 2026-12-22 的投票及 Proofpoint 的整合进展；Varonis 的本地文件基因与 Everpure 的存量客户群最为接近 |
+| CrowdStrike（与 Zscaler，尚待完成）、Palo Alto | 正在增加数据保护和 AI 智能体工具的安全平台 | 合作：通过标准接口（MCP、API），将存储侧的敏感度标签和文件访问信号作为平台 DLP 和智能体控制的输入 |
 | Veeam–Securiti、Rubrik、Commvault、Cohesity | 在 Everpure 阵列上是备份合作伙伴，在数据智能上是竞争对手 | 共存：主数据分类对备份副本分类；约定以谁的标签为准 |
 | Unity Catalog、Horizon、Purview、Knowledge Catalog | 策略执行点；Databricks Storage Ecosystem 合作关系（[第 25 章](ch25-databricks.md)） | 集成：把 Data Intelligence 标签发布到执行策略的地方 |
 | Collibra、Alation、Atlan | 位于存储之上的业务上下文层 | 集成：提供元数据爬虫无法产生的内容级分类 |
 
-*图 33.9 — Everpure Data Intelligence 的竞争与合作版图。这些仅是基于公开信息的选项，并非对 Everpure 计划的陈述。*
+*图 33.10 — Everpure Data Intelligence 的竞争与合作版图。这些仅是基于公开信息的选项，并非对 Everpure 计划的陈述。*
 
 > **类比：EDA。** 业务数据目录之于数据资产，就像设计数据管理工具之于芯片团队：它们追踪哪个模块的哪个版本进入了哪次流片、谁负责它以及它依赖什么。这些工具之所以在 EDA 套件内部变得有价值，是因为它们紧挨着设计流程。存储驻留式分类下的是同样的赌注：上下文放在字节旁边，比放在一个独立门户里更有价值。
 
@@ -348,6 +372,9 @@ quadrantChart
 - "Proofpoint 为 Varonis 支付 $5.7B。" *约 $6.3B 是交易价值（标题金额），约 $5.71B 是股权价值；要说清你指的是哪个口径。*
 - "Everpure 收购了一家 DSPM 公司来和 Cyera 竞争。" *公开表述把 1touch 定位为面向 AI-ready 数据的数据发现、分类和语义上下文，而不是一款安全产品。*
 - "Unity Catalog 让业务数据目录过时了。" *它挤压了业务数据目录；多平台企业仍会购买中立的数据目录。*
+- "Proofpoint 拥有 Varonis。" *还没有：股东将于 2026-12-22 投票，且仍需获得反垄断及外国投资审批，预计于 2027 年上半年完成。*
+- "Zscaler 很可能会收购一家 DSPM 厂商。" *它是 CrowdStrike 尚待完成的全股票交易（企业价值约 $43.9B）的收购标的，该交易于 2026-11-23 宣布。*
+- "Cyera 每六个月就上调一次估值。" *2026 年 9 月那笔 $400M 的扩展融资估值持平，为"超过 $12B"。*
 
 <a id="key-terms"></a>
 ## 关键术语

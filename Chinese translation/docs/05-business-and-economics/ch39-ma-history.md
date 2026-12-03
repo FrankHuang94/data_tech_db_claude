@@ -95,36 +95,38 @@ timeline
 
 *图 39.6 — 模式表。"下一个是谁"一栏是基于公开交易模式对标的**类型**的推测，并非对任何具名公司的预测。*
 
-**1. 格式与目录控制权。** Tabular 交易是为控制权而非收入付费的最清晰案例。Tabular 几乎没有收入，但其创始人主导着 Apache Iceberg 的路线图，而 Databricks 需要让 Iceberg 不再成为 Snowflake 手中的武器。一旦 Databricks 的 Delta Lake 与 Iceberg 趋于融合，争夺的层次就上移到了目录（见[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)和[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。这就是为什么后续交易都是目录和数据治理（Select Star、data.world、Informatica），以及 2026 年的智能体访问治理（Natoma 的 MCP 网关）。
+**1. 格式与目录控制权。** Tabular 交易是为控制权而非收入付费的最清晰案例。Tabular 几乎没有收入，但其创始人主导着 Apache Iceberg 的路线图，而 Databricks 需要让 Iceberg 不再成为 Snowflake 手中的武器。一旦 Databricks 的 Delta Lake 与 Iceberg 趋于融合，争夺的层次就上移到了目录（见[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)和[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。这就是为什么后续交易都是目录和数据治理（Select Star、data.world、Informatica），以及 2026 年的智能体访问治理（Natoma 的 MCP 网关，Snowflake 于 2026 年 6 月完成收购，据其 10-Q 初步对价为 $128.3M）和 AI 治理自动化（Collibra–trail ML）。[^natoma]
 
 > **类比：拥有一项标准。** Qualcomm 的授权部门在 FY2025（财年截至 2025 年 9 月，据其 10-K 分部表报告）凭借蜂窝标准必要专利获得 $5.58B 收入，EBT 利润率为 72%。[^qcom] 标准必要专利让标准本身成为一条版税收入流。Iceberg 则不同：它由 Apache 软件基金会治理，无法收取版税。因此收购 Tabular 买到的是*对路线图的影响力*和一个席位，而钱是在上一层赚的，也就是每个 Iceberg 引擎提交写入时都必须调用的目录。这个类比在战略本能（拥有标准）上成立，在变现方式上则不成立（收费关卡是目录，而不是规范本身）。
 
-**2. Postgres 圈地运动。** 2025 年 5 月至 2026 年 10 月间，每个主要数据平台都收购或自建了一项 Postgres 服务（见[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)和[第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）。其论点是：智能体以机器速度创建和丢弃数据库，因此智能体默认调用谁家的 serverless Postgres，谁就能抓住下一代应用以及流入分析的运营数据。Databricks 表示，基于 Neon 构建的 Lakebase 到 2026 年年中年化运行率已超过 $100M（公司披露）。[^db-7b] 看空逻辑是：Postgres 是开源的，替代性很强，所以支付的价格买到的是一支团队和一项托管服务，而不是护城河。
+**2. Postgres 圈地运动。** 2025 年 5 月至 2026 年 11 月间，每个主要数据平台都收购或自建了一项 Postgres 服务（见[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)和[第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）。其论点是：智能体以机器速度创建和丢弃数据库，因此智能体默认调用谁家的 serverless Postgres，谁就能抓住下一代应用以及流入分析的运营数据。Databricks 表示，基于 Neon 构建的 Lakebase 到 2026 年年中年化运行率已超过 $100M（公司披露）。[^db-7b] ClickHouse 于 2026 年 11 月加入，收购 Xata，并在同一天让其 Managed Postgres 正式发布（GA）。[^ch-xata] 同月，MongoDB 反向操作这笔交易，收购 Firebolt 分析引擎，使运营数据无需客户自建数据管道即可被分析。[^mdb-firebolt] 两项举措服务于同一个论点：同一家厂商应同时持有运营副本和分析副本。看空逻辑是：Postgres 是开源的，替代性很强，所以支付的价格买到的是一支团队和一项托管服务，而不是护城河。
 
-**3. AI 人才、人才收购与许可加聘用。** 人才收购和数据集一样古老（Apple–Turi、Teradata–Hadapt），但 AI 改变了其规模和结构。Meta 在 2025 年 6 月与 Scale AI 的交易是一笔约 $14.3B（媒体报道）的投资，换取 **49% 无投票权**股份，同时 Scale 的 CEO Alexandr Wang 加入 Meta。[^scale] 由于持股低于控制权门槛，它避开了同等规模的控制权收购会自动触发的合并申报，不过监管机构仍可审查，倡导团体也曾要求 FTC 进行审查。[^scale-axios] Google 在 2025 年 7 月与 Windsurf 的安排沿用了许可加聘用模板：一份非独家技术许可，加上以约 $2.4B（媒体报道，WSJ 经 Reuters）聘用 CEO 和核心研究人员，未购买任何股权。[^windsurf] 对买方而言，这些结构速度快且能避开并购审查。其代价是，剩下的公司、其客户和员工所得更少，这会损害声誉并招致审查。
+**3. AI 人才、人才收购与许可加聘用。** 人才收购和数据集一样古老（Apple–Turi、Teradata–Hadapt），但 AI 改变了其规模和结构。Meta 在 2025 年 6 月与 Scale AI 的交易是一笔约 $14.3B（媒体报道）的投资，换取 **49% 无投票权**股份，同时 Scale 的 CEO Alexandr Wang 加入 Meta。[^scale] 由于持股低于控制权门槛，它避开了同等规模的控制权收购会自动触发的合并申报，不过监管机构仍可审查，倡导团体也曾要求 FTC 进行审查。[^scale-axios] Google 在 2025 年 7 月与 Windsurf 的安排沿用了许可加聘用模板：一份非独家技术许可，加上以约 $2.4B（媒体报道，WSJ 经 Reuters）聘用 CEO 和核心研究人员，未购买任何股权。[^windsurf] 对买方而言，这些结构速度快且能避开并购审查。其代价是，剩下的公司、其客户和员工所得更少，这会损害声誉并招致审查。Apple 在 2026 年 10 月与数据管道自动化厂商 Ascend.io 达成的交易展示了客户一方的情形：Apple 取得了聘用权和一份非独家许可，未公布价格，而 Ascend.io 表示将逐步关停业务，因此其客户必须迁移。[^apple-ascend] Replit 与 Chroma 的协议让这一开源数据库继续以 Apache 2.0 许可存续，但关闭了托管服务：写入于 11 月 22 日停止，读取于 2026 年 12 月 22 日停止。[^replit-chroma]
 
 > **类比：为工艺节点转换收购一支设计团队。** 在半导体行业，面临新工艺节点或接口标准的公司常常收购一支已经在该节点上完成流片的小团队，因为十二个月的进度比收购价格更值钱。MosaicML 就是这样一笔交易：Databricks 买下了一支已经高效训练过大型模型的团队，避免了拿客户的时间来学习。这个类比也预示了风险：设计团队会在留任激励归属后离开，这就是为什么 MosaicML 的 $1.3B 包含留任激励，也是为什么许可加聘用交易直接向人付钱。
 
-**4. 现代数据栈整合。** 2020–2021 年的"[现代数据栈（modern data stack）](../glossary.md#modern-data-stack)"（见[第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）由十几款同类最佳工具组成，每一款都按照会成为平台的预期获得融资。整合是分步进行的。Fivetran 收购了 CDC（HVR），同意收购反向 ETL（Census；完成情况未单独确认），并收购了一个竞争性的数据转换框架（Tobiko 的 SQLMesh），然后与 dbt Labs 合并。dbt 此前已收购了一个语义层（Transform）和一个编译器（SDF）。编排领域随后出现了 Prefect–Dagster。这些交易几乎都没有披露价格，这本身就是一个信号：私有公司之间的全股票合并很少公布价格，尤其是低于上一轮估值时。
+**4. 现代数据栈整合。** 2020–2021 年的"[现代数据栈（modern data stack）](../glossary.md#modern-data-stack)"（见[第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）由十几款同类最佳工具组成，每一款都按照会成为平台的预期获得融资。整合是分步进行的。Fivetran 收购了 CDC（HVR），同意收购反向 ETL（Census；完成情况未单独确认），并收购了一个竞争性的数据转换框架（Tobiko 的 SQLMesh），然后与 dbt Labs 合并。dbt 此前已收购了一个语义层（Transform）和一个编译器（SDF）。编排领域随后出现了 Prefect–Dagster，并于 2026 年末前完成。这些交易几乎都没有披露价格，这本身就是一个信号：私有公司之间的全股票合并很少公布价格，尤其是低于上一轮估值时。
 
 **5. 私募私有化与再度 IPO。** Informatica 一家公司就走完了整个周期。Permira 和 CPPIB 于 2015 年以 $5.3B 将其私有化。[^infa-2015] 它于 2021 年 10 月重返公开市场，发行约 $841M，定价每股 $28，低于 $29–32 的推介区间，申报时公司估值约 $10B（媒体报道）。[^infa-ipo] Salesforce 随后在 2025 年以每股 $25 将其收购。[^infa-2025] 发起人从 2015 年的入场中获得了回报，而在 IPO 时买入的投资者没有。Cloudera 以缩小版重复了这一形态：与 Hortonworks 合并、股价下跌，然后以每股 $16、$5.3B 被私有化。[^cloudera-tp] 对战略买方而言，私募股权持有的资产往往是一个类别中最干净的标的，因为所有者想要退出，成本基础也已经削减过。
 
-**6. 应用厂商和超大规模云厂商为智能体收购上下文。** Salesforce、ServiceNow、SAP 和 IBM 都得出结论：智能体的好坏取决于其背后受治理的、最新的数据，而从 Snowflake 或 Databricks 租用这些上下文等于让出经济利益（见[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）。Informatica 为 Salesforce 提供跨系统主数据和目录。Confluent 为 IBM 提供实时事件流（见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)）。Dremio 为 SAP 提供一个自己掌控的 Iceberg 引擎。AWS 的 DuckLabs 交易是超大规模云厂商的变体：它将一个进程内分析引擎嵌入各项服务，而不是收购一个平台。DuckDB 驱动的分析在数周内就出现在 Aurora PostgreSQL 中，不过交易完成尚未得到一手来源确认 [VERIFY: AWS–DuckLabs 交易完成情况]。[^ducklabs]
+**6. 应用厂商和超大规模云厂商为智能体收购上下文。** Salesforce、ServiceNow、SAP 和 IBM 都得出结论：智能体的好坏取决于其背后受治理的、最新的数据，而从 Snowflake 或 Databricks 租用这些上下文等于让出经济利益（见[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）。Informatica 为 Salesforce 提供跨系统主数据和目录。Confluent 为 IBM 提供实时事件流（见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)）。Dremio 为 SAP 提供一个自己掌控的 Iceberg 引擎。AWS 的 DuckLabs 交易是超大规模云厂商的变体：它将一个进程内分析引擎嵌入各项服务，而不是收购一个平台。AWS 自己的 News Blog 于 2026 年 8 月 31 日欢迎 DuckLabs 团队加入，因此本书将该交易视为已完成（未找到正式的完成公告）。DuckDB 驱动的分析在数周内就出现在 Aurora PostgreSQL 中；2026 年 12 月 1 日，AWS 又将基于 DuckDB 重建的 Athena 引擎推出公开预览，并承诺在 2027 年将 DuckDB 引入 EMR 和 Redshift。[^ducklabs][^ducklabs-close][^athena-duckdb]
 
 **7. 存储与数据保护收购数据智能。** 这是与 Everpure 最接近的模式，将在下文单独一节讨论。
+
+> **一种正在形成的模式：安全平台收购 AI 智能体技术栈。** 安全厂商过去收购的是数据安全单点工具（Dig、Laminar、Normalyze）。2025–26 年，它们开始收购用于构建、观测和约束 AI 智能体的工具：Palo Alto Networks 收购了 Protect AI（$634.5M）、Chronosphere（$3.35B）和 Portkey（一个 AI 网关），随后同意收购 Applied Compute（$4.5B 股票）；CrowdStrike 同意收购 Fiddler（$400.0M），并收购了 Dreadnode（$77.2M）。[^panw-ac][^crwd-fd][^ma-csv] Applied Compute 在几周前披露的年化运行率约为 $100M（公司披露），因此价格约为其所述年化运行率的 45 倍（估算），只有把它打包进更大平台的买方才能为这样的溢价找到合理性。可观测性厂商也在竞购同类资产（Dynatrace–Arize，$915M；Elastic–HoneyHive；Cisco–Galileo）。[^dt-arize] CrowdStrike–Zscaler 随后把平台逻辑应用到了安全行业本身。对存储公司而言，这在两方面很重要。安全平台如今是任何能对数据进行分类或治理的资产中出价最雄厚的买方。它们还在构建智能体治理层，由它决定哪些智能体可以读取哪些数据；存储端的分类必须为这一层供数，而不是与之竞争。
 
 > **类比：半导体整合浪潮。** 2015 年的半导体浪潮由两股力量驱动，而它们如今也在驱动数据并购。第一股是**研发规模**：每个新节点成本更高，因此规模不足的设计公司走向合并。NXP–Freescale（2015 年）以约 $11.8B 股权价值收购 Freescale，组建了价值约 $40B 的合并公司；Avago 以 $37B 收购 Broadcom（2015 年），目标成本协同效应为 $750M。[^nxp][^avago] 第二股是**平台控制权**。AMD–Xilinx 于 2020 年以 $35B 全股票宣布，由于 AMD 股价上涨，2022 年 2 月完成时估值为 $48.8B，它买下了可与 CPU 和 GPU 并列于数据中心的自适应计算。[^amd] 数据行业 2025–26 年的浪潮有同样的两个驱动力。AI 将研发账单（模型、智能体、评估）抬高到中型数据厂商无力承担的程度，而各平台正在收购相邻的控制点（目录、OLTP、流处理），以拥有整个"插槽"。差别在于支付货币。半导体滚动并购使用债务和成本协同效应。Databricks 这类数据平台使用价值持续上涨的私有股票，因此补强收购的"价格"部分是由未来的稀释而非现金支付的。
 
 ```mermaid
 flowchart LR
     subgraph ACQ["收购方原型"]
-        A1["数据平台<br/>Databricks、Snowflake、ClickHouse"]
+        A1["数据平台<br/>Databricks、Snowflake、ClickHouse、MongoDB"]
         A2["应用厂商<br/>Salesforce、ServiceNow、SAP"]
         A3["基础设施老牌厂商<br/>IBM、Cisco、HPE"]
         A4["超大规模云厂商与 AI 公司<br/>AWS、Google、Meta、OpenAI、Nvidia"]
         A5["私募股权<br/>Thoma Bravo、Vista、Permira、KKR、Haveli"]
         A6["存储与数据保护<br/>Everpure、NetApp、Cohesity、Veeam、Rubrik"]
-        A7["安全平台<br/>Palo Alto Networks、CrowdStrike、Proofpoint"]
+        A7["安全平台<br/>Palo Alto Networks、CrowdStrike、Proofpoint、Cyera"]
     end
     subgraph TGT["标的类型"]
         T1["格式与目录"]
@@ -149,9 +151,10 @@ flowchart LR
     A6 --> T4
     A7 --> T6
     A7 --> T7
+    A7 --> T3
 ```
 
-*图 39.7 — 收购方原型及其收购对象。数据发现、分类与 DSPM 是唯一同时被三类原型争夺的标的类型（存储与数据保护、安全平台，以及通过目录参与的数据平台），这也是这类资产重新定价最快的原因。*
+*图 39.7 — 收购方原型及其收购对象。数据发现、分类与 DSPM 是唯一同时被三类原型争夺的标的类型（存储与数据保护、安全平台，以及通过目录参与的数据平台），这也是这类资产重新定价最快的原因。最新的一条箭头从安全平台指向 AI 团队与模型工具（Applied Compute、Fiddler、Dreadnode）。*
 
 <a id="design-choices-and-trade-offs"></a>
 ## 设计选择与权衡
@@ -161,9 +164,9 @@ flowchart LR
 | 结构 | 示例（CSV） | 买方得到什么 | 放弃什么 / 风险 |
 |---|---|---|---|
 | 全资收购，保留品牌 | Salesforce–Tableau；Pure–Portworx；Google–Kaggle；Datadog–Eppo | 客户信任和产品连续性；更容易留住人才 | 平台整合较慢；品牌可能漂移（Tableau 在 Salesforce 内部失去势头） |
-| 全资收购，吸收整合 | Snowflake–Neeva；Databricks–Tabular、Okera、Arcion；MongoDB–mLab | 快速整合进单一平台和目录 | 标的客户常常流失或被迁移；价值难以衡量 |
+| 全资收购，吸收整合 | Snowflake–Neeva；Databricks–Tabular、Okera、Arcion；MongoDB–mLab；Replit–Chroma（托管服务关停） | 快速整合进单一平台和目录 | 标的客户常常流失或被迁移；价值难以衡量 |
 | 人才收购 | Databricks–Einblick、SiftD；Apple–Turi；Teradata–Hadapt | 以低成本获得团队和速度 | 产品通常关停；激励归属时出现留任断崖 |
-| 许可加聘用或少数股权 | Meta–Scale AI（49%）；Google–Windsurf（许可） | 无需控制权交易审查即可获得人才和技术 | 声誉和监管风险；剩下的公司可能被削弱 |
+| 许可加聘用或少数股权 | Meta–Scale AI（49%）；Google–Windsurf（许可）；Apple–Ascend.io（许可和聘用权） | 无需控制权交易审查即可获得人才和技术 | 声誉和监管风险；剩下的公司可能被削弱 |
 | 对等合并（全股票） | Cloudera–Hortonworks；Fivetran–dbt Labs；Cohesity–Veritas | 无需现金即可获得规模并结束价格战 | 两种文化和重叠产品；很少带来估值重估 |
 | 私募私有化 | Informatica、Qlik、Cloudera、Couchbase | 耐心资本、成本重置、滚动并购平台 | 杠杆限制研发；退出倍数风险（Informatica 以低于 IPO 价出售） |
 
@@ -176,19 +179,20 @@ flowchart LR
 <a id="whos-who"></a>
 ## 主要参与者
 
-- **连续收购的平台。** Databricks 是文件中最活跃的买方（**16 笔交易**，其中 5 笔在 2026 年），其次是 Snowflake（**12 笔**）。几乎都是未披露金额的补强收购，每笔填补一个缺口：AI（MosaicML、Lilac、Fennel、Tecton）、格式（Tabular）、OLTP（Neon、Mooncake、Electric）、安全（Antimatter、Panther）以及用户界面（Row Zero）。ClickHouse 是同一模式的较小版本（PeerDB、HyperDX、Langfuse）。见[第 25 章](../04-company-deep-dives/ch25-databricks.md)和[第 26 章](../04-company-deep-dives/ch26-snowflake.md)。
-- **应用巨头。** 自 2018 年以来，Salesforce 在数据层资产上的支出超过 $32B（MuleSoft、Datorama、Tableau、Own、Informatica；为我们对公司披露和媒体报道金额的加总）。[^ma-csv] ServiceNow（Moveworks、data.world）和 SAP（Dremio）在 2025–26 年跟进。
-- **基础设施老牌厂商。** IBM 是文件中最稳定的数据基础设施买方：Netezza、Cloudant、Red Hat、StreamSets 与 webMethods、HashiCorp、DataStax 和 Confluent。Cisco（Splunk、Galileo）和 HPE（MapR）是偶尔出手的买方。
-- **超大规模云厂商与 AI 公司。** 历史上这类买方只做小型补强收购，AI 改变了这一点。Meta（Scale AI）、Nvidia（Run:ai、Gretel）、OpenAI（Rockset、Statsig、Neptune）、CoreWeave（Weights & Biases）和 Nscale（Anyscale）如今都在收购数据和机器学习软件层。
+- **连续收购的平台。** Databricks 是文件中最活跃的买方（**16 笔交易**，其中 5 笔在 2026 年），其次是 Snowflake（**14 笔**，包括在 2026 年 12 月更新中新增的 TensorStax 和 Datometry 的迁移技术）。几乎都是未披露金额的补强收购，每笔填补一个缺口：AI（MosaicML、Lilac、Fennel、Tecton）、格式（Tabular）、OLTP（Neon、Mooncake、Electric）、安全（Antimatter、Panther）以及用户界面（Row Zero）。ClickHouse 是同一模式的较小版本（PeerDB、HyperDX、Langfuse、Xata），MongoDB 则在 2026 年 11 月凭借 Firebolt 加入。见[第 25 章](../04-company-deep-dives/ch25-databricks.md)和[第 26 章](../04-company-deep-dives/ch26-snowflake.md)。
+- **应用巨头。** 自 2018 年以来，Salesforce 在数据层资产上的支出超过 $32B（MuleSoft、Datorama、Tableau、Own、Informatica；为我们对公司披露和媒体报道金额的加总）。[^ma-csv] ServiceNow（Moveworks；data.world，2025 年第三季度完成；Pyramid Analytics，2026 年 3 月完成）和 SAP（Reltio、Dremio 和 Prior Labs，2026 年公司披露的对价合计约 €2B，为我们的加总）在 2025–26 年跟进。[^sap-h1][^ma-csv]
+- **基础设施老牌厂商。** IBM 是文件中最稳定的数据基础设施买方（8 笔交易）：Cognos、Netezza、Cloudant、Red Hat、StreamSets 与 webMethods、HashiCorp、DataStax 和 Confluent。Cisco（Splunk、Galileo）和 HPE（MapR）是偶尔出手的买方。
+- **超大规模云厂商与 AI 公司。** 历史上这类买方只做小型补强收购，AI 改变了这一点。Meta（Scale AI）、Nvidia（Run:ai、Gretel，以及约 $400M 的 Kumo AI，媒体报道）、OpenAI（Rockset、Statsig、Neptune）、Apple（Kuzu、Ascend.io）、CoreWeave（Weights & Biases）、Nscale（Anyscale）和 Replit（Chroma）如今都在收购数据和机器学习软件层。
 - **私募股权。** Thoma Bravo（Qlik、经由 Qlik 收购的 Talend、Proofpoint–Normalyze 和 –Varonis）、Vista（TIBCO）、Permira（Informatica）、KKR 与 CD&R（Cloudera）、Francisco Partners 与 TPG（New Relic、Boomi）、Clearlake 与 Insight（Alteryx）以及 Haveli（Couchbase，并且是 Cohesity–Veritas 的主要出资方）。
-- **安全平台。** Palo Alto Networks（Dig、Protect AI、Chronosphere、Portkey）、CrowdStrike（Flow、Onum）、Check Point（Lakera）和 Proofpoint 如今都在收购数据安全和遥测资产。它们是 DSPM 标的的主要竞争买方。
-- **存储与数据保护。** Everpure（Portworx、1touch）、NetApp（Instaclustr、DataPelago）、Cohesity（Veritas）、Veeam（Securiti）和 Rubrik（Laminar）。这些交易中标的一方的情况见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
+- **安全平台。** Palo Alto Networks（Dig、Protect AI、Chronosphere、Portkey、Applied Compute）、CrowdStrike（Flow、Onum、Fiddler、Dreadnode、Zscaler）、Cyera（Trail、Oasis）、Check Point（Lakera）和 Proofpoint 如今都在收购数据安全、遥测和 AI 智能体资产。它们是 DSPM 标的的主要竞争买方，并在 2026 年成为文件中按金额计最大的买方。
+- **可观测性厂商。** Dynatrace（Arize，2026 年 10 月以 $915M 完成）、Elastic（Jina AI、HoneyHive）、Datadog（Metaplane、Eppo、Adaptive ML）和 Cribl（Tero）收购 AI 与数据遥测能力，也就是安全平台想要的同类资产。[^dt-arize]
+- **存储与数据保护。** Everpure（Portworx、1touch）、NetApp（Instaclustr、DataPelago、PEAK:AIO）、Cohesity（Veritas）、Veeam（Securiti）和 Rubrik（Laminar）。这些交易中标的一方的情况见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
 
 <a id="the-30-deals-that-mattered-most"></a>
-### 最重要的 30 笔交易
+### 最重要的 33 笔交易
 
 | 日期 | 收购方 | 标的 | 类别 | 金额（口径） | 逻辑 | 结果 |
 |---|---|---|---|---|---|---|

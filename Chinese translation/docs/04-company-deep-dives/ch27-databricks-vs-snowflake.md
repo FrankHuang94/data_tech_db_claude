@@ -123,9 +123,9 @@ flowchart LR
 
 **存储与格式。** Databricks 写入 Delta 表，而 **UniForm** 在同一次提交中生成 Iceberg 元数据，因此同一张物理表可同时服务两个生态系统。[^cidr] Snowflake 的原生表使用其自有的微分区格式，并对其进行端到端控制。这正是其优化器、缓存和数据治理功能一直如此紧密集成的原因之一。Snowflake **Iceberg 表**将 Parquet 数据和 Iceberg 元数据保存在客户自己的存储中（一个"外部卷"）。Snowflake 可以作为目录来管理这些表，也可以从外部目录读取它们。[^iceberg-v3] 这种趋同是真实的，但并不对称。对 Databricks 而言，开放是默认设置；对 Snowflake 而言，开放只是一个选项。Snowflake 的大部分存量客户数据仍在托管存储中。
 
-**目录：真正的主战场。** Unity Catalog 治理表、文件、机器学习模型、函数，并自 2026 年起通过 Unity AI Gateway 治理模型和智能体流量。其开源版本支持 Iceberg REST 协议。[^uc-dais26] Snowflake 分两层应对。**Horizon Catalog** 是 Snowflake 内部的数据治理层。**Apache Polaris** 是 Snowflake 于 2024 年捐赠的开放 Iceberg REST 目录；它于 2026 年初成为 Apache 顶级项目（ASF 于 2026-03-05 宣布）。[^polaris] 战术上的区别在于：Databricks 把其*主*目录开源了，而 Snowflake 开源的是*第二个*目录，并保留 Horizon 为专有 [VERIFY: Horizon 目前与 Iceberg REST 的互操作程度]。
+**目录：真正的主战场。** Unity Catalog 治理表、文件、机器学习模型、函数，并自 2026 年起通过 Unity AI Gateway 治理模型和智能体流量。其开源版本支持 Iceberg REST 协议。[^uc-dais26] Snowflake 分两层应对。**Horizon Catalog** 是 Snowflake 内部的数据治理层。**Apache Polaris** 是 Snowflake 于 2024 年捐赠的开放 Iceberg REST 目录；它于 2026 年初成为 Apache 顶级项目（ASF 于 2026-03-05 宣布）。[^polaris] 战术上的区别在于：Databricks 把其*主*目录开源了，而 Snowflake 开源的是*第二个*目录，并保留 Horizon 为专有 [VERIFY: Horizon 目前与 Iceberg REST 的互操作程度]。两个目录如今也都被联邦*接入*超大规模云厂商的目录。2026 年 11 月，Databricks 与 Google 推出了 Unity Catalog 与 Google 湖仓目录之间的双向联邦。Snowflake 的 Snowpark Connect 开始读写在 Horizon、AWS Glue 或 Unity Catalog 中编目的 Iceberg 表。[^uc-gcp][^sf-de26] 目录之战正在演变为一套目录"条约体系"：无论记录表存放在哪里，数据治理都在那里执行。
 
-**AI 战略。** 两家公司讲的是同一个故事：智能体需要受治理的数据、语义和权限，而已经掌握这些的平台应当承载智能体。Databricks 以构建者为先。它提供用于模型服务和微调（fine-tuning）的 Mosaic AI、用于构建和评估智能体的 **Agent Bricks**、面向业务用户的 **Genie One**，以及作为智能体写入目标的事务型存储 **Lakebase**。截至 2026 年 1 月，其 AI 产品的年化运行率已超过 $1.4B（公司披露）。[^db-54][^dais26] Snowflake 以业务用户和 SQL 为先。它提供 SQL 内的 **Cortex** AI 函数、**Cortex Agents**、**Snowflake CoWork**（2026 年 6 月由 Snowflake Intelligence 更名）、面向开发者的 **CoCo**（原 Cortex Code）、用于微调开放权重模型的 **Cortex Training**，以及 **Snowflake Postgres**（2026 年 6 月正式发布）。[^summit26] Snowflake 将 FY2027 非 GAAP 产品毛利率指引下调至 74%，理由是 AI 工作负载占比的变化。AI 需求在两家公司的损益表上都带来了 GPU 成本。[^sf-fin]
+**AI 战略。** 两家公司讲的是同一个故事：智能体需要受治理的数据、语义和权限，而已经掌握这些的平台应当承载智能体。Databricks 以构建者为先。它提供用于模型服务和微调（fine-tuning）的 Mosaic AI、用于构建和评估智能体的 **Agent Bricks**、面向业务用户的 **Genie One**，以及作为智能体写入目标的事务型存储 **Lakebase**。截至 2026 年 1 月，其 AI 产品的年化运行率已超过 $1.4B（公司披露）。[^db-54][^dais26] Snowflake 以业务用户和 SQL 为先。它提供 SQL 内的 **Cortex** AI 函数、**Cortex Agents**、**Snowflake CoWork**（2026 年 6 月由 Snowflake Intelligence 更名）、面向开发者的 **CoCo**（原 Cortex Code）、用于微调开放权重模型的 **Cortex Training**，以及 **Snowflake Postgres**（2026 年 6 月正式发布）。[^summit26] Snowflake 在 9 月将 FY2027 非 GAAP 产品毛利率指引下调至 74%，12 月又下调至 73.5%，理由是 AI 工作负载占比的变化。AI 需求在两家公司的损益表上都带来了 GPU 成本。[^sf-fin][^sf-q3] 2026 年 11 月，两家公司补上了同一个缺失的层：一个受治理的业务本体（ontology），告诉智能体某个术语的官方含义是什么。Databricks 于 2026-11-11 宣布 Genie Ontology 正式发布。Snowflake 于 2026-11-03 在 Expedition 上将 Business Ontology 推出私有预览。[^db-genie][^ontology-sf] Databricks 率先实现了正式发布。两者如今与 Palantir 的本体主张之间的竞争，不亚于彼此之间的竞争。
 
 <a id="how-it-makes-money"></a>
 ## 盈利模式
@@ -134,15 +134,15 @@ flowchart LR
 
 | 特征 | Databricks DBU | Snowflake credit |
 |---|---|---|
-| 计量对象 | 每小时处理能力，按实例类型或仓库规格缩放 | 仓库规格 × 时间（XS = 1 credit/小时，每升一级翻倍） [VERIFY] |
+| 计量对象 | 每小时处理能力，按实例类型或仓库规格缩放 | 仓库规格 × 时间（Gen1 标准仓库：XS = 1 credit/小时，每升一级翻倍，直至 512；Gen2 费率不同） |
 | 决定单位价格的因素 | 工作负载 SKU：Jobs（最便宜）、All-Purpose、SQL、各类无服务器变体；再加上云平台和层级 | 版本：Standard、Enterprise、Business Critical；再加上云平台和区域 |
-| 代表性美国标价 | Jobs（经典）约 $0.15/DBU；All-Purpose 约 $0.55；Serverless SQL 约 $0.70（AWS，2026 年第三方汇编） | Standard / Enterprise / Business Critical 每 credit $2 / $3 / $4，AWS US East 按需 [VERIFY: 2025 年前的标价] |
+| 代表性美国标价 | Jobs（经典）约 $0.15/DBU；All-Purpose 约 $0.55；Serverless SQL 约 $0.70（AWS，2026 年第三方汇编） | Standard / Enterprise / Business Critical 每 credit $2 / $3 / $4，AWS US East 按需（Snowflake 定价指南，2026-12-03 核对） |
 | 是否包含云基础设施？ | 经典模式：**不包含**（客户单独支付虚拟机账单）。无服务器：包含 | **始终包含** |
 | 存储 | 客户直接向云服务商支付对象存储费用 | 由 Snowflake 按 TB-月计费（类似转付），或客户直接为 Iceberg 存储付费 |
 | 折扣 | 承诺消费额度合同；超大规模云市场额度抵扣 | 容量合同；云市场额度抵扣 |
 | 效率杠杆 | Photon（DBU 费率更高、小时数更少）、无服务器预热池 | Gen2 和 Adaptive 仓库、自动挂起、查询加速 |
 
-*图 27.5 — 计价单位对比。来源：Databricks 定价汇编（第 25 章）；Snowflake 定价页面和 credit 消耗表 [VERIFY: 本次未重新打开标价来源]。[^pricing][^sf-pricing][^dbsql-sizes]*
+*图 27.5 — 计价单位对比。来源：Databricks 定价汇编（第 25 章）及 Databricks 无服务器 DBU 消耗表；Snowflake 定价指南及仓库文档（均于 2026-12-03 核对）。[^pricing][^sf-pricing][^dbsql-sizes]*
 
 > **类比：以不同单位计费的两套特许权使用费表。** 设想两家 IP 授权商。一家按裸片（die）收费，另一家按晶圆收费，并且各自既设定单位价格，*又*决定一颗给定芯片会消耗多少单位。拿"每 DBU $0.70"与"每 credit $3"作比较，就像在不知道裸片尺寸的情况下，比较每裸片 $0.70 的使用费和每晶圆 $3 的使用费。唯一有意义的数字是**每个完成的工作负载的成本**，它只能通过基准测试或在你自己的查询上做概念验证来获得。供应商还同时掌控这两个杠杆。当它推出更快的引擎时，可以保持单价不变，让客户账单下降（它希望由需求弹性抵消这种通缩），也可以对更快的层级按每小时收取更多单位。
 
@@ -159,12 +159,12 @@ flowchart LR
 **工作负载 B：营业时间内使用的 BI 仪表盘，每天 10 小时，每月 22 天。**
 
 - *Snowflake：* 一个 Small 仓库每小时 2 credit × $3 = 每小时 $6。10 小时 = **每天 $60**，约**每月 $1,320**，尚未计入高峰时段的多集群横向扩展。
-- *Databricks Serverless SQL：* 一个 Small 仓库每小时消耗 12 DBU [VERIFY] × $0.70 = 每小时 $8.40。10 小时 = **每天 $84**，约**每月 $1,848**，含基础设施。[^dbsql-sizes]
+- *Databricks Serverless SQL：* 一个 Small 仓库每小时消耗 12 DBU × $0.70 = 每小时 $8.40。10 小时 = **每天 $84**，约**每月 $1,848**，含基础设施。[^dbsql-sizes]
 
 | 最小无服务器 SQL 单元（标价） | 每小时单位数 | 单位价格 | 每小时成本 |
 |---|---|---|---|
 | Snowflake X-Small，Enterprise 版 | 1 credit | $3.00 | **$3.00** |
-| Databricks Serverless SQL 2X-Small | 4 DBU [VERIFY] | 约 $0.70 | **约 $2.80** |
+| Databricks Serverless SQL 2X-Small | 4 DBU | 约 $0.70 | **约 $2.80** |
 
 *图 27.6 — 入门级无服务器 SQL 在两个平台上的每小时标价大致相同。一个规格阶梯上的"Small"与另一个阶梯上的"Small"所代表的计算量并不相同，因此工作负载 B 比较的是标签，而非实际工作量。*
 
@@ -173,48 +173,48 @@ flowchart LR
 <a id="financials"></a>
 ## 财务数据
 
-![折线图：Databricks 公司披露的年化收入运行率从 2021 年约 $0.6B 升至 2026 年 7 月超过 $7B；Snowflake 财年 GAAP 产品收入从 $0.55B 升至 $4.47B，截至 2026 年 7 月的三个季度的季度产品收入乘以四分别为 $4.92B、$5.34B 和 $5.96B；已标注口径不同](../../../docs/assets/charts/ch27_growth_compare.png)
+![折线图：Databricks 公司披露的年化收入运行率从 2021 年约 $0.6B 升至 2026 年 7 月超过 $7B；Snowflake 财年 GAAP 产品收入从 $0.55B 升至 $4.47B，截至 2026 年 10 月的五个季度的季度产品收入乘以四分别为 $4.63B、$4.92B、$5.34B、$5.96B 和 $6.73B；已标注口径不同](../../../docs/assets/charts/ch27_growth_compare.png)
 
-*图 27.7 — Databricks 披露的年化运行率在 2025 年前后超过了 Snowflake 的年化产品收入，但两条线的口径不同，不应解读为市场份额。来源：`data/ch25_databricks_runrate.csv`；`data/company_financials.csv`。[^db-7b][^sf-fin]*
+*图 27.7 — Databricks 披露的年化运行率在 2025 年前后超过了 Snowflake 的年化产品收入。Snowflake 在 Q3 FY2027 跃升至年化约 $6.73B，缩小了可见的差距，但 Databricks 的最新数据点是 7 月，且两条线的口径不同，不应解读为市场份额。来源：`data/ch25_databricks_runrate.csv`；`data/company_financials.csv`。[^db-7b][^sf-fin][^sf-q3]*
 
 <a id="why-80-and-37-are-not-comparable"></a>
 ### 为什么">80%"与"+37%"不可比较
 
 表面差距（>80% 对 37%）混合了四种效应。它并不表明 Databricks 的增长速度是对方的两倍。
 
-1. **年化运行率 vs. 已确认收入。** Databricks 的数字是一个年化快照（"超过 $7B"），计算方法未披露（例如上季度 × 4 或期末月份 × 12），且该数字是下限值。Snowflake 的 $1.49B 是当季确认的 GAAP 收入。将 Snowflake 的季度数据年化，产品收入约为 $5.96B，总收入约为 $6.19B（$1,546.8M × 4）。[^sf-q2] 这是最接近同口径的构造方式，但仍是我们的计算，而非公司的数字。
+1. **年化运行率 vs. 已确认收入。** Databricks 的数字是一个年化快照（"超过 $7B"），计算方法未披露（例如上季度 × 4 或期末月份 × 12），且该数字是下限值。Snowflake 的 $1.49B 是当季确认的 GAAP 收入。将 Snowflake 的季度数据年化，产品收入约为 $5.96B，总收入约为 $6.19B（$1,546.8M × 4）。[^sf-q2] 这是最接近同口径的构造方式，但仍是我们的计算，而非公司的数字。对于下一个季度（2026 年 8–10 月），同样的算法得出产品收入约 $6.73B、总收入约 $6.94B，但 Databricks 尚未公布与之对应的数字。[^sf-q3]
 2. **一美元收入包含什么。** Snowflake 的收入始终包含其运行所需的云基础设施。Databricks 在经典计算模式下的收入则不包含，因为客户直接向 AWS、Azure 或 Google 付费。随着客户转向无服务器，同一工作负载会产生*更多*的 Databricks 收入。因此，Databricks 的部分增长来自核算单位的变化，而非新增需求。Databricks 未披露其无服务器占比，因此这一效应无法量化 [VERIFY: 无服务器在 DBU 中的占比]。
 3. **范围。** Snowflake 的产品收入不包括专业服务；其总收入则包括。Databricks 未说明其年化运行率是否包括服务或培训。
 4. **非内生增长与新业务线。** Lakebase（>$100M）和 AI 产品（>$1.4B，2026 年 1 月）计入 Databricks 的总数。Snowflake 的 Observe 交易（2026 年 2 月完成交割）从 Q1 FY2027 起计入其数据。[^db-7b][^db-54][^ma]
 
-即使做了这些调整，**Databricks 的增长仍很可能更快**。其披露数据的内部算术是自洽的（>$7B 上的 >80% 意味着一年前的基数 ≤ 约 $3.9B，而当时披露的是">$4B"），且仅其数据仓库业务线就在三个季度内从 >$1B 增长到 >$1.5B。[^db-48][^constellation] 更值得关注的事实是**两者都在加速**。Snowflake 的产品收入增速从 30%（Q4 FY2026）升至 34%（Q1 FY2027），再升至 37%（Q2 FY2027）。这是 AI 时代的水涨船高同时抬升了两者，而非一方从另一方手中夺取份额。[^sf-fin]
+即使做了这些调整，**Databricks 的增长仍很可能更快**。其披露数据的内部算术是自洽的（>$7B 上的 >80% 意味着一年前的基数 ≤ 约 $3.9B，而当时披露的是">$4B"），且仅其数据仓库业务线就在三个季度内从 >$1B 增长到 >$1.5B。[^db-48][^constellation] 更值得关注的事实是**两者都在加速**。Snowflake 的产品收入增速从 30%（Q4 FY2026）升至 34%（Q1 FY2027）、37%（Q2 FY2027），再到 45%（Q3 FY2027）。这是 AI 时代的水涨船高同时抬升了两者，而非一方从另一方手中夺取份额。[^sf-fin][^sf-q3] 增速差距也在收窄。Ghodsi 在 11 月将 Databricks 的增速描述为"每年 70% 到 80%"（媒体报道），因此 >80% 这一数字可能已是峰值。如果 Databricks 目前的增速为 70–80%，那么 Snowflake 的 45% 落后 25–35 个百分点，而 Q2 时落后超过 43 个百分点（>80% 对 37%；基于披露数字的本书计算）。[^ghodsi-nov]
 
 <a id="valuation-gap-private-mark-vs-public-ev"></a>
 ### 估值差距：私营估值 vs. 上市公司企业价值
 
 | 指标 | Databricks | Snowflake | 备注 |
 |---|---|---|---|
-| 价值 | 投后股权估值 $190B（2026-08-13） | 企业价值 $106.31B（市值 $107.88B），2026-10-30 | 不同的对象（见正文） |
-| 收入口径 | 年化运行率 >$7B（公司披露） | 未来 12 个月 $6.30B（基于指引的估算）；Q2 总收入 × 4 = $6.19B | |
-| 倍数 | 年化运行率的**约 27 倍**；未来 12 个月收入约 22 倍（我们的估算，第 25 章） | EV/未来 12 个月收入 **16.9 倍**；EV/年化运行率约 17.2 倍 | |
-| 采用的增速 | >80% | 35%（总收入，GAAP） | |
-| 增速调整后（倍数 ÷ 增速） | **约 0.34 倍** | **约 0.48 倍** | 粗略；未考虑利润率与持续性 |
-| 以 Databricks 的 27 倍为 Snowflake 估值 | 不适用 | 约 $168B（27.1 × $6.19B） | 示意 |
-| 以 Snowflake 约 17 倍年化运行率为 Databricks 估值 | 约 $120B | 不适用 | 示意 |
-| 以 Snowflake 增速调整后的 0.48 倍为 Databricks 估值 | 约 38 倍 → 约 $269B | 不适用 | 示意 |
+| 价值 | 投后股权估值 $190B（2026-08-13）；媒体报道 2026 年 11–12 月正以约 $225–232B 进行洽谈（尚未交割） | 企业价值 $106.66B（市值 $105.30B），2026-12-02 收盘 | 不同的对象（见正文） |
+| 收入口径 | 年化运行率 >$7B（公司披露，Q2） | 未来 12 个月 $6.43B（基于指引的估算）；Q3 总收入 × 4 = $6.94B | |
+| 倍数 | 年化运行率的**约 27 倍**（按洽谈价格约 32–33 倍）；未来 12 个月收入约 22 倍（我们的估算，第 25 章） | EV/未来 12 个月收入 **16.6 倍**；EV/年化运行率约 15.4 倍 | |
+| 采用的增速 | >80% | 43%（总收入，GAAP，Q3 FY2027） | |
+| 增速调整后（倍数 ÷ 增速） | **约 0.34 倍**（按洽谈价格约 0.40–0.41 倍） | **约 0.39 倍**（2026-10-30 时约 0.48 倍） | 粗略；未考虑利润率与持续性 |
+| 以 Databricks 的 27 倍为 Snowflake 估值 | 不适用 | 约 $188B（27.1 × $6.94B） | 示意 |
+| 以 Snowflake 约 15.4 倍年化运行率为 Databricks 估值 | 约 $108B | 不适用 | 示意 |
+| 以 Snowflake 增速调整后的 0.39 倍为 Databricks 估值 | 约 31 倍 → 约 $216B | 不适用 | 示意 |
 
-*图 27.8 — 同一家公司，三个答案。取决于锚定绝对倍数还是增速调整后倍数，Snowflake 的公开市场定价意味着 Databricks 的价值介于约 $120B 至约 $270B 之间。来源：`data/public_comps.csv`；Databricks 新闻稿；我们的计算。[^comps-sf][^db-7b]*
+*图 27.8 — 同一家公司，三个答案。取决于锚定绝对倍数还是增速调整后倍数，Snowflake 的公开市场定价意味着 Databricks 的价值介于约 $108B 至约 $216B 之间。该区间上限略低于 12 月洽谈中报道的约 $225–232B，因此私募投资者支付的似乎大约就是 Snowflake 的增速调整后倍数，而非溢价（我们的解读）。来源：`data/public_comps.csv`；Databricks 新闻稿；Bloomberg 和 WSJ 的报道；我们的计算。[^comps-sf][^db-7b][^db-talks]*
 
-> **类比：私募轮次估值 vs. 上市公司企业价值。** 上市公司的**企业价值（EV）**是市值加债务减现金，由流动性普通股的边际买家每日定价。私营公司的**投后估值（post-money）**是*最近一轮优先股*的每股价格乘以全部完全稀释股数。优先股通常带有**清算优先权**（出售时优先获得偿付），有时还附带其他保护条款。因此，这一标题数字高估了普通股的价值。Databricks 未披露其优先权条款。它没有每日交易的市场，持有人无法自由出售（适用流动性折价，从业者常以 10–30% 作为估算），而且该估值比 Snowflake 的股价早两个半月。债务也未被扣除：Databricks 自 2025 年 1 月起有一笔定期贷款和循环信贷额度，自 2026 年 2 月起又增加了额度。[^funding] 另一方面，Databricks 的增速高得多，增速调整后的比率对其有利。PitchBook 的分析（经 Morningstar 转载）认为 Databricks 的经营价值要低得多，约为 $68.7B。这表明合理区间有多宽。[^ms]
+> **类比：私募轮次估值 vs. 上市公司企业价值。** 上市公司的**企业价值（EV）**是市值加债务减现金，由流动性普通股的边际买家每日定价。私营公司的**投后估值（post-money）**是*最近一轮优先股*的每股价格乘以全部完全稀释股数。优先股通常带有**清算优先权**（出售时优先获得偿付），有时还附带其他保护条款。因此，这一标题数字高估了普通股的价值。Databricks 未披露其优先权条款。它没有每日交易的市场，持有人无法自由出售（适用流动性折价，从业者常以 10–30% 作为估算），而且已交割的估值（8 月）比 Snowflake 的股价（2026-12-02）早将近四个月。债务也未被扣除：Databricks 自 2025 年 1 月起有一笔定期贷款和循环信贷额度，自 2026 年 2 月起又增加了额度。[^funding] 另一方面，Databricks 的增速更高，增速调整后的比率仍对 8 月的估值略为有利（但对 12 月的洽谈价格则不然）。PitchBook 的分析（经 Morningstar 转载）认为 Databricks 的经营价值要低得多，约为 $68.7B。这表明合理区间有多宽。[^ms]
 
-**CFA 会得出什么结论。** 约 27 倍与约 17 倍之间的差距，经增速调整后比表面上窄，经结构和披露调整后又比表面上宽。Snowflake 因增速较慢、股权激励费用（SBC）高企（FY2026 为 $1,599.5M，约占收入的 34%）以及 GAAP 经营亏损（FY2026 GAAP 营业利润率 −30.6%）而折价交易。Databricks 因增长而享有溢价，而其自身的 SBC 和 GAAP 亏损根本不可见。[^sf-fin] 未来 Databricks 的 S-1 才是把两种口径合二为一的事件。
+**CFA 会得出什么结论。** 约 27 倍与约 16.6 倍之间的差距，经增速调整后比表面上窄，经结构和披露调整后又比表面上宽。Snowflake 因增速较慢、股权激励费用（SBC）高企（FY2026 为 $1,599.5M，约占收入的 34%；Q3 FY2027 约为 26%）以及 GAAP 经营亏损（FY2026 GAAP 营业利润率 −30.6%；Q3 FY2027 为 −12.9%）而折价交易。Databricks 因增长而享有溢价，而其自身的 SBC 和 GAAP 亏损根本不可见。[^sf-fin][^sf-q3] 2026 年末的两件事已使两者的定价相互靠拢：Snowflake 加速至 45%，以及媒体报道的 12 月融资洽谈。按增长调整后，私募市场如今支付的价格与公开市场大致相同。未来 Databricks 的 S-1 才是把两种口径合二为一的事件。
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
 
-**大多数大型企业两者都在用。** 两家的大客户群体如今规模相当：年化运行率 >$1M 的 Databricks 客户超过 800 家（2026 年 1 月），过去 12 个月产品收入超过 $1M 的 Snowflake 客户 828 家（2026 年 7 月）。[^db-54][^sf-q2] Databricks 称其服务超过 60% 的财富 500 强企业。[^cust] 本次我们未能获取直接衡量重叠程度的一手调查 [VERIFY: 关于同时使用两者的企业占比的分析师或调查数据，例如 ETR 或 Gartner Peer Insights]。不过，典型模式很容易描述。数据工程和机器学习团队落地在 Databricks 上，财务和 BI 团队落地在 Snowflake 上。两者通过数据管道（pipeline）、Delta Sharing/OpenSharing，或越来越多地通过共享 Iceberg 表连接起来。随后每家供应商的一线团队都会努力把对方的工作负载迁移过来。Databricks 免费提供迁移工具（Lakebridge，源自 BladeBridge），以将数据仓库工作负载拉到 Databricks SQL 上。[^bladebridge]
+**大多数大型企业两者都在用。** 两家的大客户群体如今规模相当：年化运行率 >$1M 的 Databricks 客户超过 800 家（2026 年 1 月，其最近一次披露），过去 12 个月产品收入超过 $1M 的 Snowflake 客户 906 家（2026 年 10 月）。[^db-54][^sf-q3] Databricks 称其服务超过 60% 的财富 500 强企业。[^cust] 本次我们未能获取直接衡量重叠程度的一手调查 [VERIFY: 关于同时使用两者的企业占比的分析师或调查数据，例如 ETR 或 Gartner Peer Insights]。不过，典型模式很容易描述。数据工程和机器学习团队落地在 Databricks 上，财务和 BI 团队落地在 Snowflake 上。两者通过数据管道（pipeline）、Delta Sharing/OpenSharing，或越来越多地通过共享 Iceberg 表连接起来。随后每家供应商的一线团队都会努力把对方的工作负载迁移过来。Databricks 免费提供迁移工具（Lakebridge，源自 BladeBridge），以将数据仓库工作负载拉到 Databricks SQL 上。[^bladebridge]
 
-**市场进入（GTM）差异。** Databricks 通过 Azure Databricks 拥有更强的超大规模云渠道，该服务由 Microsoft 作为第一方服务销售和计费。这一渠道同时伴随着作为捆绑竞争者的 Microsoft Fabric。Snowflake 依靠在三大云上的云市场联合销售，立场更中立，但没有同等的第一方地位。Snowflake 的 **Marketplace 和数据共享网络**是两者中历史更久、密度更高的。数据提供方发布一次，消费方即可就地查询，因此每个新参与者都会提升其他参与者的价值。Databricks 的回应是把共享做成一种*开放协议*（OpenSharing，现归属 Linux Foundation），而不是某个平台内部的网络。[^opensharing]
+**市场进入（GTM）差异。** Databricks 通过 Azure Databricks 拥有更强的超大规模云渠道，该服务由 Microsoft 作为第一方服务销售和计费。这一渠道同时伴随着作为捆绑竞争者的 Microsoft Fabric。Snowflake 依靠在三大云上的云市场联合销售，立场更中立，但目前还没有同等的第一方地位。这一情况正开始改变。Oracle 于 2026 年 10 月表示将以 OCI 第一方服务的形式提供 Snowflake（未定上线日期），12 月 Snowflake 又披露了一项为期约五年、数十亿美元的 Azure 消费承诺。[^oci][^sf-q3] 与此同时，Databricks 与 Microsoft 的绑定更加紧密。在 2026 年 11 月的 Ignite 上，Azure Databricks 表在 OneLake 中的原生存储正式发布。[^onelake] Snowflake 的 **Marketplace 和数据共享网络**是两者中历史更久、密度更高的。数据提供方发布一次，消费方即可就地查询，因此每个新参与者都会提升其他参与者的价值。Databricks 的回应是把共享做成一种*开放协议*（OpenSharing，现归属 Linux Foundation），而不是某个平台内部的网络。[^opensharing]
 
 <a id="ma-and-investments"></a>
 ## 并购与投资

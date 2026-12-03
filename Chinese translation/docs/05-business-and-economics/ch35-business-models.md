@@ -1,5 +1,5 @@
 # 35. 商业模式：按用量计费、订阅、开放核心与托管云
-> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 25 章 — Databricks](../04-company-deep-dives/ch25-databricks.md)，[第 26 章 — Snowflake](../04-company-deep-dives/ch26-snowflake.md)
+> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 25 章 — Databricks](../04-company-deep-dives/ch25-databricks.md)，[第 26 章 — Snowflake](../04-company-deep-dives/ch26-snowflake.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,7 +7,7 @@
 - 数据基础设施的销售方式基本有四种。[按用量计费（consumption pricing）](../glossary.md#consumption-pricing)对实际完成的工作计量（credit、DBU、slot、扫描字节数）。[订阅定价（subscription pricing）](../glossary.md#seat-based-pricing)按席位、节点或已连接数据源收费。[开放核心（open core）](../glossary.md#open-core)免费提供引擎，围绕引擎出售功能、支持或托管服务。托管云服务（managed cloud service）替客户运行软件，同时对软件和基础设施收费。如今大多数大额合同都是混合形态：以按用量计量的消耗来扣减一笔[容量承诺（capacity commitment）](../glossary.md#capacity-commitment)。
 - 会计处理决定了业务的行为方式。订阅收入按期（ratably）确认，因此收入平滑、可见性高。按用量计费的收入只有在计量表转动时才确认，因此逐周跟踪客户活动。Snowflake 的 FY2026 10-K 显示，按需（on-demand）计费仅占收入约 1%。即便如此，其几乎全部收入都按消耗确认，因为预付容量只有在被使用时才转为收入。[^sf-10k26]
 - 按用量计费的收入具有双向弹性。Snowflake 产品收入在 FY2022（2021 年 2 月–2022 年 1 月）增长 106%。到 FY2024，随着客户优化支出、以及厂商自身性能提升降低了账单，增速降至 38%。[^sf-hist] 管理层此前已就自身平台改进给出约 $97M 的 FY2023 收入逆风指引。[^sf-fy22]
-- 毛利率取决于谁来支付云账单。当客户直接向 AWS 付费（"classic"或自管部署）时，厂商获得的收入接近于特许权使用费（royalty），毛利率接近软件水平。当厂商付费时（如无服务器或托管服务），单工作负载收入上升，毛利率百分比下降。Snowflake 的非 GAAP 产品毛利率约为 75%。GitLab 这类按席位定价的软件约为 86%。[^sf-q2][^comps]
+- 毛利率取决于谁来支付云账单。当客户直接向 AWS 付费（"classic"或自管部署）时，厂商获得的收入接近于特许权使用费（royalty），毛利率接近软件水平。当厂商付费时（如无服务器或托管服务），单工作负载收入上升，毛利率百分比下降。随着 AI 工作负载在营业成本中增加计算开销，Snowflake 的非 GAAP 产品毛利率已从约 75% 降至 72.6%（Q3 FY2027，2026 年 8–10 月）。GitLab 这类按席位定价的软件约为 86%。[^sf-q2][^sf-q3][^comps]
 - 对 Everpure 而言，Evergreen//One 本身已是类按用量计费的模式：以预留承诺（reserve commitment）作为计费下限，超出部分按需计费，两者都计入其 Subscription ARR KPI。[^ep-10k] 向技术栈上层的数据智能延伸，带来一个新问题：按什么单位收费。可选项包括按 TB、按查询或按受治理资产，而每种单位意味着不同的波动性、毛利率和竞争暴露。
 
 <a id="why-this-matters-business--everpure-lens"></a>
@@ -64,7 +64,7 @@
 
 根据 ASC 606，订阅属于随时待命履约义务（stand-ready obligation），因此收入在期限内平均摊开。按用量计费合同是逐单位履行的，因此收入跟随用量。Snowflake 的 10-K 描述了两种安排。在**容量（capacity）**合同下，客户按约定价格承诺一定的消耗额度，通常每年预先开票。在**按需（on-demand）**合同下，客户按月事后开票。两种合同的收入都在计算、存储和数据传输被消耗时确认。文件还警示，这使 Snowflake 对收入确认时点的可见性有限。[^sf-10k26] 现金提前到账，但收入没有，因此差额体现在递延收入和[剩余履约义务（remaining performance obligations）](../glossary.md#remaining-performance-obligations)（RPO）中。
 
-拥有自管产品的开放核心厂商还有第三种模式。定期许可证（term licence）中的软件部分在期限开始时**一次性**确认，支持部分按期确认。因此，MongoDB Enterprise Advanced 或 Confluent Platform 的一笔大额多年续约会集中落在一个季度，使报告增速呈现波动。这也是为什么这些公司的投资者把云业务线（Atlas 占 MongoDB FY2026 收入的 73%；Confluent Cloud 占 Confluent FY2025 收入的 53%）视为更干净的增长信号。[^mdb-ars][^cflt-fin]
+拥有自管产品的开放核心厂商还有第三种模式。定期许可证（term licence）中的软件部分在期限开始时**一次性**确认，支持部分按期确认。因此，MongoDB Enterprise Advanced 或 Confluent Platform 的一笔大额多年续约会集中落在一个季度，使报告增速呈现波动。这也是为什么这些公司的投资者把云业务线（Atlas 占 MongoDB FY2026 收入的 73%，在 Q3 FY2027 占 77%；Confluent Cloud 占 Confluent FY2025 收入的 53%）视为更干净的增长信号。MongoDB 的 Q3 FY2027 说明了原因：Atlas 增长 29%，而作为定期许可证业务线的 Enterprise Advanced 在季节性强劲的 Q2 之后仅增长约 10%，总增速为 24%。[^mdb-ars][^cflt-fin][^mdb-q3]
 
 <a id="the-consumption-contract-lifecycle"></a>
 ### 按用量计费合同的生命周期
@@ -87,9 +87,9 @@ flowchart LR
 
 *图 35.2 — 按用量计费合同就是一个随客户工作而逐步消耗的预付账户。结转（rollover）让厂商把消耗不足的问题转化为更大的续约。超额（overage）和提前续约是净收入留存率所衡量的扩张引擎。*
 
-结转是关键条款。Snowflake 的 10-K 称，在许多合同中，未使用的容量可以结转到后续订单，一般以客户追加购买为条件。[^sf-10k26] 这样，客户的过度承诺——本来会成为续约时缩减的理由——就变成了以更大规模续约的理由。云市场又增加了一层。Snowflake 的云市场条款允许客户将 Snowflake 容量用于部分第三方上架产品。[^sf-mp-terms] AWS、Azure 和 Google 允许客户通过[私有报价（private offers）](../glossary.md#private-offer)购买厂商软件来抵扣其云承诺。AWS 于 2025 年 11 月新增"express"私有报价，以缩短谈判时间。[^aws-mp] 客户喜欢这类云市场交易，因为花的是已承诺给云厂商的预算。厂商则接受云市场手续费，以换取更快的采购流程（见[第 40 章](ch40-gtm-partnerships.md)）。
+结转是关键条款。Snowflake 的 10-K 称，在许多合同中，未使用的容量可以结转到后续订单，一般以客户追加购买为条件。[^sf-10k26] 这样，客户的过度承诺——本来会成为续约时缩减的理由——就变成了以更大规模续约的理由。云市场又增加了一层。Snowflake 的云市场条款允许客户将 Snowflake 容量用于部分第三方上架产品。[^sf-mp-terms] AWS、Azure 和 Google 允许客户通过[私有报价（private offers）](../glossary.md#private-offer)购买厂商软件来抵扣其云承诺。AWS 于 2025 年 11 月新增"express"私有报价，以缩短谈判时间。[^aws-mp] 客户喜欢这类云市场交易，因为花的是已承诺给云厂商的预算。厂商则接受云市场手续费，以换取更快的采购流程（见[第 40 章](ch40-gtm-partnerships.md)）。这一渠道如今规模已经很大。Snowflake 在 Q3 FY2027 新闻稿中称，其每年在 AWS Marketplace 上的交易额已超过 $3B，累计合同价值超过 $8.6B（公司披露）。Oracle 也表示将把 Snowflake 作为 OCI 第一方服务提供，由 Oracle 定价和开票，因此可使用 Oracle Universal Credits。该消息于 2026-10-27 宣布，尚未公布上线日期或定价。届时，厂商的计量表将以超大规模云厂商的承诺额度货币来计价。[^sf-q3][^sf-oci]
 
-> **类比：容量承诺即照付不议的晶圆协议。** 多年期容量承诺是晶圆代工**长期协议（LTA）**的软件版本。2021–22 年，芯片设计公司签订带预付款的照付不议（take-or-pay）晶圆合同以锁定产能。Cirrus Logic 的 10-K 描述了与 GlobalFoundries 的一份协议：每季度须购买约定数量的晶圆，预付款面临风险。[^gf-lta] GlobalFoundries 在 2022 年表示，LTA 覆盖约 $27B 的未来收入，由约 $3.6B 的预付款和准入费支撑（公司披露，经电话会纪要的媒体报道）。[^gf-lta] 两者直接对应：预付款体现为 RPO，最低采购量即承诺额，风险在于客户过度采购后续约时会怎样。2023 年需求下滑时，晶圆代工厂重新谈判了合同。软件厂商则用结转条款更温和地做同样的事。
+> **类比：容量承诺即照付不议的晶圆协议。** 多年期容量承诺是晶圆代工**长期协议（LTA）**的软件版本。2021–22 年，芯片设计公司签订带预付款的照付不议（take-or-pay）晶圆合同以锁定产能。Cirrus Logic 的 10-K 描述了与 GlobalFoundries 的一份协议：每季度须购买约定数量的晶圆，预付款面临风险。[^gf-lta] GlobalFoundries 在 2022 年表示，LTA 覆盖约 $27B 的未来收入，由约 $3.6B 的预付款和准入费支撑（公司披露，经电话会纪要的媒体报道）。[^gf-lta] 两者直接对应：预付款体现为 RPO，最低采购量即承诺额，风险在于客户过度采购后续约时会怎样。2023 年需求下滑时，晶圆代工厂重新谈判了合同。软件厂商则用结转条款更温和地做同样的事。同样的合同也在上游运行。在 Q3 FY2027，Snowflake 披露了一项在约五年内于 Azure 上消费数十亿美元的承诺（公司披露）。在这里，Snowflake 是其自身投入成本的照付不议安排中的买方，正如无晶圆厂芯片设计公司之于其代工厂。[^sf-q3]
 
 <a id="volatility-a-worked-example"></a>
 ### 波动性：一个算例
@@ -113,14 +113,20 @@ flowchart LR
 
 厂商自身的工程进步带来了第二种结构性逆风。2022 年 3 月，Snowflake 下调 FY2023 产品收入指引，以计入约 $97M 因自身性能改进而损失的净收入。媒体对电话会的报道称总影响约 $160M，部分被新工作负载抵消。[^sf-fy22] Gen2 虚拟仓库（2025 年，厂商声称核心分析快约 2.1 倍）重复了这一押注。[^sf-summit25]在按用量计费模式下，每一次效率提升都是厂商给自己的一次降价。尽管如此仍坚持这样做的理由在于价格弹性，下文"摩尔定律与杰文斯悖论"类比将讨论这一点。
 
-> **类比：摩尔定律与杰文斯悖论。** 1865 年，W. S. Jevons 指出，更高效的蒸汽机会增加英国的煤炭消耗，因为更便宜的能源开辟了新用途。[^jevons] 数十年来，存储器一直遵循同样的规律：每比特成本下降，而出货总比特数增长更快。一个把每次查询所需 credit 减半的按用量计费厂商，押注的正是杰文斯式结果：客户保留更多历史数据、运行更多查询、让 AI 智能体访问数据。若弹性大于 1，效率提升会在滞后一段时间后提高收入；若小于 1，收入会缩水。Snowflake 在持续发布效率改进的同时，于 Q2 FY2027（2026 年 5–7 月）产品收入增速重新加速至 37%，表明当前弹性大于 1。[^sf-q2]
+> **类比：摩尔定律与杰文斯悖论。** 1865 年，W. S. Jevons 指出，更高效的蒸汽机会增加英国的煤炭消耗，因为更便宜的能源开辟了新用途。[^jevons] 数十年来，存储器一直遵循同样的规律：每比特成本下降，而出货总比特数增长更快。一个把每次查询所需 credit 减半的按用量计费厂商，押注的正是杰文斯式结果：客户保留更多历史数据、运行更多查询、让 AI 智能体访问数据。若弹性大于 1，效率提升会在滞后一段时间后提高收入；若小于 1，收入会缩水。在持续发布效率改进的同时，Snowflake 的产品收入增速在 Q2 FY2027（2026 年 5–7 月）重新加速至 37%，在 Q3（2026 年 8–10 月）达到 45%。这表明当前弹性大于 1。[^sf-q2][^sf-q3]
 
 <a id="forecasting-and-incentives"></a>
 ### 预测与激励
 
-按用量计费的公司对**产品收入**而非总收入给出指引，并依据近期每日消耗趋势而非订单来构建指引。Snowflake 的 FY2027 产品收入指引两度上调，从 $5.66B 升至 $6.07B（公司指引）。[^sf-q2] 这体现了该方法的上行空间；其下行一面则是 2022–23 年的一连串指引下调。该方法使最近几周的用量成为关键数据点，这就是分析师关注假期周、财年末预算冻结以及大客户迁移时间表的原因。
+按用量计费的公司对**产品收入**而非总收入给出指引，并依据近期每日消耗趋势而非订单来构建指引。Snowflake 的 FY2027 产品收入指引三度上调，从 2026 年 2 月的 $5.66B 升至 2026-12-02 的 $6.232B（+39%）（公司指引）。[^sf-q2][^sf-q3] 这体现了该方法的上行空间；其下行一面则是 2022–23 年的一连串指引下调。该方法使最近几周的用量成为关键数据点，这就是分析师关注假期周、财年末预算冻结以及大客户迁移时间表的原因。
 
-销售薪酬随商业模式而定。在订阅模式下，销售代表按订单（年度合同价值）提成。在按用量计费模式下，按订单提成的销售代表有动机超卖客户用不完的承诺额，从而导致不愉快的续约。因此 Snowflake 和 Databricks 已将配额考核转向**消耗**：销售代表按实际扣减的收入获得报酬。实际上，这让销售代表兼任了半个解决方案架构师，帮助客户落地新工作负载 [VERIFY: Snowflake 与 Databricks 当前的销售薪酬设计；依据为 2025 年之前的公开评论]。代价是每个新客户的收入爬坡更慢，换来的是更少的闲置软件（shelfware）和更好的净留存。
+销售薪酬随商业模式而定。在订阅模式下，销售代表按订单（年度合同价值）提成。在按用量计费模式下，按订单提成的销售代表有动机超卖客户用不完的承诺额，从而导致不愉快的续约。因此按用量计费的厂商已将配额考核转向**消耗**，让销售代表按实际扣减的收入获得报酬。Snowflake 在 2022 年 3 月的一篇公司博客中描述了自身的转变：
+
+- 它大约从 2019 年起开始在销售薪酬中加入消耗要素。
+- 到 2022 年，它根据销售代表所负责区域的目的，在每位代表的薪酬方案中对订单和消耗进行加权。
+- 它把配额与公司的收入预测挂钩。
+
+这是我们找到的关于其方案设计的最新公开细节，我们也没有找到 Databricks 类似的公开描述。[^sf-comp] 实际上，按消耗计提成让销售代表兼任了半个解决方案架构师，帮助客户落地新工作负载。代价是每个新客户的收入爬坡更慢，换来的是更少的闲置软件（shelfware）和更好的净留存。
 
 <a id="gross-margin-who-pays-the-cloud-bill"></a>
 ### 毛利率：谁来支付云账单
@@ -129,10 +135,10 @@ flowchart LR
 |---|---|---|---|---|
 | 自管软件（许可证或订阅） | 客户，直接付费或本地部署 | 最低 | 最高（COGS 中无基础设施成本） | Confluent Platform、MongoDB Enterprise Advanced、Collibra |
 | Classic 计算 / [自带云（bring your own cloud）](../glossary.md#bring-your-own-cloud) | 客户，直接付费 | 低（仅软件费） | 高；Databricks 披露非 GAAP 订阅毛利率 >80%（2024）[^db-j] | Databricks classic、WarpStream |
-| 厂商托管、无服务器 | 厂商，计入 COGS | 最高（软件 + 基础设施） | 较低；Snowflake 非 GAAP 产品毛利率约 75%[^sf-q2] | Snowflake、Databricks 无服务器、Atlas、Confluent Cloud |
+| 厂商托管、无服务器 | 厂商，计入 COGS | 最高（软件 + 基础设施） | 较低；Snowflake 非 GAAP 产品毛利率 72.6%（Q3 FY2027）[^sf-q3] | Snowflake、Databricks 无服务器、Atlas、Confluent Cloud |
 | 超大规模云厂商托管的开源 | 超大规模云厂商即厂商 | 由超大规模云厂商获取 | 超大规模云厂商的基础设施利润 | RDS、ElastiCache、Amazon MSK |
 
-*图 35.4 — 越往表格下方，单工作负载收入越高、毛利率百分比越低。AI 工作负载又在其上叠加了 GPU 和第三方模型成本。Snowflake 正是因此将 FY2027 产品毛利率指引下调至 74%。[^sf-q2]*
+*图 35.4 — 越往表格下方，单工作负载收入越高、毛利率百分比越低。AI 工作负载又在其上叠加了 GPU 和第三方模型成本。Snowflake 正是因此将 FY2027 产品毛利率指引下调至 74%，并于 2026 年 12 月进一步下调至 73.5%。[^sf-q2][^sf-q3]*
 
 [无服务器计算（serverless compute）](../glossary.md#serverless-compute)把更多基础设施成本转移给厂商。毛利额仍可能上升，因为厂商把许多客户装箱（bin-pack）到预热资源池上，并保留其中的价差。[第 25 章](../04-company-deep-dives/ch25-databricks.md)中的 DBU 算例显示，一个夜间作业在 classic 计算上计费约 $9，在无服务器上约 $42。这一差异主要是计价单位的变化。Databricks 的部分收入增长反映的是这种结构转移而非新需求，而 Databricks 并未披露两者的拆分。
 
@@ -207,17 +213,19 @@ timeline
     2018 至 2021 : SSPL、Confluent Community License、Elastic 许可证变更 : 云厂商分叉或回避
     2022 至 2023 : 优化周期 : Snowflake 增速从 106% 降至 38%
     2024 至 2025 : 智能体定价先按对话后按动作 : Fivetran 按连接分档 : Airbyte 基于容量定价
-    2026 : 无服务器与 AI 结构压低产品毛利率 : 混合承诺主导大额交易
+    2026 : 无服务器与 AI 结构压低产品毛利率 : 混合承诺主导大额交易 : 智能体厂商以工作单位取代 ARR 进行披露
 ```
 
 *图 35.8 — 定价从拥有软件，到租用软件，再到计量软件，如今正走向计量智能体动作。每一步都提高了收入弹性、降低了可见性。较早时期的日期为近似值。*
 
-这一模式是风险的迁移。在永久许可证下，客户承担全部利用率风险：闲置软件是客户自己的。订阅将风险一分为二。按用量计费则几乎把风险全部转移给厂商，这就是按用量计费厂商在客户成功和工作负载迁移上大举投入的原因。下一次转变正在智能体定价中发生。Salesforce 从 2024 年每次对话 $2，到 2025 年每个动作 $0.10，再到增加按用户附加包，全部在大约一年内完成。[^af-price] [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)推演了其中的算术。随着智能体成为数据平台最重度的使用者，预计数据厂商会跟进，对 token、智能体工具调用或受治理的上下文检索进行计量。
+这一模式是风险的迁移。在永久许可证下，客户承担全部利用率风险：闲置软件是客户自己的。订阅将风险一分为二。按用量计费则几乎把风险全部转移给厂商，这就是按用量计费厂商在客户成功和工作负载迁移上大举投入的原因。下一次转变正在智能体定价中发生。Salesforce 从 2024 年每次对话 $2，到 2025 年每个动作 $0.10，再到增加按用户附加包，全部在大约一年内完成。[^af-price] [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)推演了其中的算术。
+
+披露方式正在追随定价方式。在 Q3 FY2027（2026 年 8–10 月），Salesforce 停止报告 Agentforce 与 Data 360 的合并 ARR，该数字最后一次披露为 Q2 的约 $3.9B。取而代之的是以用量为先：本季度 7.2B 个 Agentic Work Units（AWU，定义为由 AI 智能体和 AI 功能执行的离散任务），以及摄取进 Data 360 的 177 万亿条记录（公司披露）。其收入类别如今在订阅之外还包括"Data 360 and Platform Flex Credits"。ARR 数字是对合同的年化，而工作单位计数衡量的是计量表。这一转变意味着，一家以席位和订阅为主的厂商在要求投资者用看待按用量计费厂商的方式来解读其部分业务。[^crm-q3] 随着智能体成为数据平台最重度的使用者，预计数据厂商会跟进，对 token、智能体工具调用或受治理的上下文检索进行计量。
 
 <a id="everpure-lens-choosing-a-unit-up-the-stack"></a>
 ### Everpure 视角：在技术栈上层选择计费单位
 
-Evergreen//One 已包含数据平台合同的主要要素。客户设定一个**预留承诺**（例如，统一块与文件层初始承诺 300 TiB，或归档层 500 TiB）。Everpure 对预留部分开票，并对超出部分的按需用量收费。合同附带 25% 的容量缓冲，以及关于正常运行时间和能耗（每 TiB 瓦数）的 SLA。[^ep-e1] Subscription ARR 统计不可撤销订阅的年化合同价值，加上最近一个季度按需计费额 × 4。FY2026 年末为 $1.924B，增长 16%；Q2 FY2027 约为 $2.1B（公司披露 KPI）。[^ep-10k][^ep-q2] 与数据平台比较时有两个细节值得注意。第一，预留承诺的表现类似图 35.3 中的模式 (c)，即带超额的按期下限，而非 Snowflake 的扣减模式，因此波动性更小。第二，10-K 指出，较长期的 Evergreen 续约拖慢了 FY2026 的 ARR 增长。[^ep-10k] 合同结构不仅影响经济性，也影响 KPI。
+Evergreen//One 已包含数据平台合同的主要要素。客户设定一个**预留承诺**（例如，统一块与文件层初始承诺 300 TiB，或归档层 500 TiB）。Everpure 对预留部分开票，并对超出部分的按需用量收费。合同附带 25% 的容量缓冲，以及关于正常运行时间和能耗（每 TiB 瓦数）的 SLA。[^ep-e1] Subscription ARR 统计不可撤销订阅的年化合同价值，加上最近一个季度按需计费额 × 4。FY2026 年末为 $1.924B（增长 16%），Q2 FY2027 约为 $2.1B，Q3 FY2027 为 $2.2B（+20%）（公司披露 KPI）。[^ep-10k][^ep-q2][^ep-q3] 与数据平台比较时有两个细节值得注意。第一，预留承诺的表现类似图 35.3 中的模式 (c)，即带超额的按期下限，而非 Snowflake 的扣减模式，因此波动性更小。第二，10-K 指出，较长期的 Evergreen 续约拖慢了 FY2026 的 ARR 增长。[^ep-10k] 合同结构不仅影响经济性，也影响 KPI。
 
 对于阵列之上的数据智能软件，基于公开信息，战略团队可能评估三种计费单位：
 
@@ -225,31 +233,40 @@ Evergreen//One 已包含数据平台合同的主要要素。客户设定一个**
 2. **按查询、扫描或向量化的 GB（按用量计费）。** 这使收入与 Data Stream 等 AI 数据管道活动对齐，并能获取杰文斯式的上行空间。但它也引入了上文所述的优化与效率逆风，并使 Everpure 与 Snowflake 和 Databricks 的计量表直接比价。
 3. **按受治理资产或数据源（订阅）。** 这与 Collibra 和 Cyera 等数据目录及数据安全厂商的采购方式一致（[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）。它面向首席数据官或 CISO 而非存储采购方销售，且与数据存放位置无关，契合 Data Intelligence 的跨厂商数据发现能力。
 
-混合方案是可能的结果：以按数据源或按 TB 的平台订阅作为下限，再对 AI 数据管道工作加一个按用量计费的计量表。分析上的要点在于，无论选择哪种单位，它同时决定了毛利结构、销售模式以及投资者将给予的估值倍数。
+Everpure 自己的公开表述已经朝这个问题靠拢：
+
+- 在 2026 年 9 月的金融分析师会议上，它把 Data Intelligence、Data Stream、Portworx 及相关软件归入"Modern Data Software"增长方向。这是三个新增长方向之一，目标是到 FY2030 合计约占收入的 20%（公司披露）。
+- 9 月下旬，它宣布为 Data Intelligence 提供原生 MCP 集成，使 AI 智能体和安全工具能够查询实时数据目录以及每个数据集的敏感度分类。它表示该功能将于 2026 年 10 月推出（公司披露）。[^ep-fam][^ep-dm]
+
+面向智能体的接口强化了选项 2 和选项 3 的理由。每次智能体查询或每个受治理资产都是天然的计量单位，而按 TB 定价会让智能体流量无从计价。
+
+混合方案是可能的结果：以按数据源或按 TB 的平台订阅作为下限，再对 AI 数据管道和智能体工作加一个按用量计费的计量表。分析上的要点在于，无论选择哪种单位，它同时决定了毛利结构、销售模式以及投资者将给予的估值倍数。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
 
 | 指标 | 数值 | 口径 | 来源 / 日期 |
 |---|---|---|---|
-| Snowflake 产品收入占总收入比重，Q2 FY2027（2026 年 5–7 月） | 约 96%（$1.547B 中的 $1.49B） | GAAP；作者计算 | Snowflake，2026-09-02[^sf-q2] |
-| Snowflake 按需收入占比，FY2026（2025 年 2 月–2026 年 1 月） | 约 1%（FY2025 为 2%，FY2024 为 3%） | 公司披露，10-K | Snowflake 10-K，2026-03[^sf-10k26] |
+| Snowflake 产品收入占总收入比重，Q2 / Q3 FY2027 | 约 96%（$1.547B 中的 $1.49B）/ 96.9%（$1,735.4M 中的 $1,681.7M） | GAAP；作者计算 | Snowflake，2026-09-02 与 2026-12-02[^sf-q2][^sf-q3] |
+| Snowflake 按需收入占比，FY2026（2025 年 2 月–2026 年 1 月） | 约 1%（FY2025 为 2%，FY2024 为 3%） | 公司披露，10-K | Snowflake 10-K，提交于 2026-03-20[^sf-10k26] |
+| Snowflake AWS Marketplace 交易额 | 每年 >$3B；累计合同价值 >$8.6B | 公司披露 | Snowflake，2026-12-02[^sf-q3] |
 | Snowflake 产品收入增速，FY2022 → FY2024 | 106% → 70% → 38% | GAAP；作者依据 10-K 计算 | `data/company_financials.csv`[^sf-hist] |
-| Snowflake NRR，FY2022 → Q2 FY2027 | 178% → 131%（FY2024）→ 126% | 公司披露 KPI | `data/company_financials.csv`[^sf-hist][^sf-q2] |
+| Snowflake NRR，FY2022 → Q3 FY2027 | 178% → 131%（FY2024）→ 126%（Q2 FY2027）→ 129%（Q3 FY2027） | 公司披露 KPI | `data/company_financials.csv`[^sf-hist][^sf-q2][^sf-q3] |
 | Snowflake 因自身性能提升造成的 FY2023 收入逆风 | 约 $97M（净额；总额约 $160M，媒体报道） | 公司指引假设 | Snowflake / The Register，2022-03[^sf-fy22] |
-| Snowflake 产品毛利率，Q2 FY2027 | 非 GAAP 74.7%；GAAP 70.9%；FY2027 指引 74% | 非 GAAP / GAAP | Snowflake，2026-09-02[^sf-q2] |
+| Snowflake 产品毛利率，Q2 / Q3 FY2027 | 非 GAAP 74.7% / 72.6%；GAAP 70.9% / 69.2%；FY2027 指引从 74% 下调至 73.5% | 非 GAAP / GAAP | Snowflake，2026-09-02 与 2026-12-02[^sf-q2][^sf-q3] |
 | Databricks 订阅毛利率（截至 2024 年 10 月的季度） | >80% | 公司披露，非 GAAP | Databricks，2024-12-17[^db-j] |
-| MongoDB 毛利率，Q2 FY2027 | GAAP 74%；非 GAAP 76% | GAAP / 非 GAAP | MongoDB，2026-09-01[^mdb-q2] |
-| MongoDB Atlas 收入占比，FY2026 | 73%（FY2024 为 66%） | 公司披露 | MongoDB ARS 与 10-K[^mdb-ars][^mdb-10k24] |
+| MongoDB 毛利率，Q2 / Q3 FY2027 | GAAP 74% 与非 GAAP 76%（Q2）；非 GAAP 74.6%（Q3） | GAAP / 非 GAAP | MongoDB，2026-09-01 与 2026-12-01[^mdb-q2][^mdb-q3] |
+| MongoDB Atlas 收入占比 | FY2026 为 73%（FY2024 为 66%）；Q3 FY2027 为 77% | 公司披露 | MongoDB ARS、10-K 与 Q3 10-Q[^mdb-ars][^mdb-10k24][^mdb-q3] |
 | Confluent Cloud 收入占比，FY2025（自然年） | 53%（$1,167M 中的 $624M） | GAAP | Confluent 10-K FY2025[^cflt-fin] |
 | GitLab 毛利率，Q2 FY2027（按席位定价的对照组） | 86.5% | 非 GAAP | `data/public_comps.csv`[^comps] |
-| Everpure Subscription ARR，FY2026 年末 / Q2 FY2027 | $1.924B（+16%）/ 约 $2.1B | 公司披露 KPI | Everpure 10-K；Q2 FY2027 新闻稿[^ep-10k][^ep-q2] |
-| Everpure RPO，Q2 FY2027 | 约 $4.1B | GAAP | Everpure，2026-08-26[^ep-q2] |
-| Everpure 毛利率，Q2 FY2027 | GAAP 68.4%；非 GAAP 69.9% | GAAP / 非 GAAP | Everpure，2026-08-26[^ep-q2] |
-| EV/未来 12 个月收入：Snowflake vs MongoDB vs Elastic vs Everpure | 16.9x / 9.0x / 4.6x / 8.5x | EV ÷ 当前财年收入指引（NTM 代理值，估算）；市场数据截至 2026-10-30 / 10-20 / 10-12 / 10-01 | `data/public_comps.csv`[^comps] |
+| Everpure Subscription ARR，FY2026 年末 / Q2 / Q3 FY2027 | $1.924B（+16%）/ 约 $2.1B / $2.2B（+20%） | 公司披露 KPI | Everpure 10-K；Q2 与 Q3 FY2027 新闻稿[^ep-10k][^ep-q2][^ep-q3] |
+| Everpure RPO，Q2 / Q3 FY2027 | 约 $4.1B / $4.2B（+44%） | GAAP | Everpure，2026-08-26 与 2026-11-18[^ep-q2][^ep-q3] |
+| Everpure 毛利率，Q2 / Q3 FY2027 | GAAP 68.4% / 68.0%；非 GAAP 69.9% / 69.2% | GAAP / 非 GAAP | Everpure，2026-08-26 与 2026-11-18[^ep-q2][^ep-q3] |
+| EV/未来 12 个月收入：Snowflake vs MongoDB vs Elastic vs Everpure | 16.6x / 6.4x / 3.8x / 7.0x | EV ÷ 当前财年收入指引（NTM 代理值，估算）；市场数据为 2026-12-02 收盘 | `data/public_comps.csv`[^comps] |
+| Salesforce 智能体用量，Q3 FY2027 | 本季度 7.2B 个 Agentic Work Units；不再披露 Agentforce + Data 360 ARR（最后一次：约 $3.9B，Q2） | 公司披露 | Salesforce，2026-12-02[^crm-q3] |
 | Arm 特许权费收入增速，FY2026（2025 年 4 月–2026 年 3 月） | +21%；总收入 $4.92B（+23%） | GAAP | Arm 20-F[^arm-20f] |
 
-*图 35.9 — 尽管毛利率更低、可见性更差，按用量计费的领先者仍享有最高的估值倍数，部分原因是 120% 以上的 NRR 具有复利效应。单靠留存率并不能赢得溢价：MongoDB 披露基于 ARR 的扩张率约为 121–122%（与 Snowflake 基于收入的 NRR 不可比），估值为 9.0x。市场为弹性买单，前提是弹性向上。*
+*图 35.9 — 尽管毛利率更低、可见性更差，按用量计费的领先者仍享有最高的估值倍数，部分原因是 120% 以上的 NRR 具有复利效应。单靠留存率并不能赢得溢价：MongoDB 披露截至 2026-10-31 基于 ARR 的扩张率为 121%（与 Snowflake 基于收入的 NRR 不可比），估值为 6.4x。NRR 升至 129% 且增长加速的 Snowflake，估值为 16.6x。市场为弹性买单，前提是弹性向上。*
 
 <a id="storage-bridge"></a>
 ## 存储桥接
@@ -325,8 +342,11 @@ Evergreen//One 已包含数据平台合同的主要要素。客户设定一个**
 <a id="sources"></a>
 ## 资料来源
 
-[^sf-10k26]: Snowflake Inc., Form 10-K for the fiscal year ended January 31, 2026（容量与按需安排；按需收入占 FY2026/FY2025/FY2024 收入约 1%/2%/3%；未用容量结转；按消耗确认收入；对确认时点可见性有限）, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm，发布 2026-03；检索 2026-11-01。
+[^sf-10k26]: Snowflake Inc., Form 10-K for the fiscal year ended January 31, 2026（容量与按需安排；按需收入占 FY2026/FY2025/FY2024 收入约 1%/2%/3%；未用容量结转；按消耗确认收入；对确认时点可见性有限）, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm，提交于 2026-03-20；检索 2026-11-01（提交日期已于 2026-12-03 在 EDGAR 上确认）。
 [^sf-q2]: Snowflake Inc., "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://www.nasdaq.com/press-release/snowflake-reports-financial-results-second-quarter-fiscal-2027-2026-09-02（Business Wire 原文：https://secure.businesswire.com/news/home/20260902386235/en/），发布 2026-09-02；检索 2026-11-01。数值依据 `data/company_financials.csv`：产品收入约 $1.49B（+37%），总收入 $1,546.8M，NRR 126%，非 GAAP 产品毛利率 74.7%，GAAP 70.9%，FY2027 产品收入指引 $6.07B（初始 $5.66B），FY2027 非 GAAP 产品毛利率指引 74%。
+[^sf-q3]: Snowflake Inc., Form 8-K Ex. 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布 2026-12-02；检索 2026-12-03。产品收入 $1,681.7M（+45%），总收入 $1,735.4M（+43%），GAAP；NRR 129%；非 GAAP 产品毛利率 72.6%（GAAP 69.2%）；FY2027 指引：产品收入 $6,232M，非 GAAP 产品毛利率 73.5%；合作亮点（公司披露）：约 5 年内在 Azure 上数十亿美元的消费承诺，每年 >$3B 的 AWS Marketplace 交易额与 >$8.6B 的累计合同总价值，Snowflake 将成为 OCI 第一方服务。
+[^sf-oci]: Oracle, "Oracle Expands Native AI and Data Services on OCI with Snowflake," https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/，发布 2026-10-27；检索 2026-12-03。计划中的第一方服务；由 Oracle 负责定价和开票，适用 Universal Credits；尚未公布上线日期或定价。
+[^sf-comp]: Snowflake, "Sales Compensation in a Consumption Pricing World," https://www.snowflake.com/en/blog/sales-compensation-in-a-consumption-pricing-world/，发布 2022-03-24；检索 2026-12-03，经由搜索摘要（直接抓取该页面时返回 HTTP 403）。公司披露的方案设计描述。
 [^sf-hist]: Snowflake Inc., Forms 10-K FY2022–FY2026 via SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001640147&type=10-K；数值依据 AI Data Atlas 数据集 `data/company_financials.csv`（产品收入 FY2021 $553.8M、FY2022 $1,140.5M、FY2023 $1,938.8M、FY2024 $2,666.8M；NRR FY2022 178%、FY2023 158%、FY2024 131%），截至 2026-11-01；检索 2026-11-01。增速为作者计算。
 [^sf-fy22]: Snowflake Inc., "Snowflake Reports Financial Results for the Fourth Quarter and Full Year of Fiscal 2022," Business Wire, https://www.businesswire.com/news/home/20220302005287/en/，发布 2022-03-02；The Register, "Snowflake Q4 FY22," https://www.theregister.com/2022/03/03/snowflake_q4fy22/，发布 2022-03-03；检索 2026-11-01。约 $97M 的 FY2023 净逆风为公司指引假设；约 $160M 总额 / 约 $60M 抵消的拆分来自 Motley Fool 社区对电话会的摘要（媒体报道，可信度较弱）。
 [^sf-cost]: Snowflake documentation, "Understanding compute cost," https://docs.snowflake.com/en/user-guide/cost-understanding-compute，持续更新文档；检索 2026-11-01。按虚拟仓库规格的每小时 credit 阶梯；每 credit 价格因版本和区域而异。
@@ -343,6 +363,7 @@ Evergreen//One 已包含数据平台合同的主要要素。客户设定一个**
 [^mdb-10k24]: MongoDB, Inc., Form 10-K for the fiscal year ended January 31, 2024（Atlas 占收入 66%；自助服务 Atlas 按用量按月事后计费）, https://www.sec.gov/Archives/edgar/data/1441816/000144181624000049/mdb-20240131.htm，发布 2024-03；检索 2026-11-01。
 [^mdb-call24]: The Motley Fool, "MongoDB (MDB) Q4 2024 Earnings Call Transcript," https://www.fool.com/earnings/call-transcripts/2024/03/07/mongodb-mdb-q4-2024-earnings-call-transcript/，发布 2024-03-07；检索 2026-11-01。管理层关于 FY2024 消耗波动低于 FY2023 的评论。
 [^mdb-q2]: MongoDB, Inc., "MongoDB, Inc. Announces Second Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial，发布 2026-09-01；检索 2026-11-01（数值依据 `data/company_financials.csv`）。
+[^mdb-q3]: MongoDB, Inc., "MongoDB, Inc. Announces Third Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-third-quarter-fiscal-2027-financial，发布 2026-12-01（收入 $781.7M，+24%；Atlas +29%；非 GAAP 毛利率 74.6%）；MongoDB, Inc., Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/mdb-20261031.htm，提交于 2026-12-01（Atlas 占季度收入 77%；净 ARR 扩张率 121%；按类别划分的收入：Atlas 相关 $605.4M vs $470.4M，Enterprise Advanced 及其他 $152.3M vs $138.7M，约 +10%）；检索 2026-12-03。FY2027 = 2026 年 2 月–2027 年 1 月。
 [^mdb-ars]: MongoDB, Inc., Annual Report to Shareholders FY2026, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026036431/ars.htm，发布 2026；检索 2026-11-01。Atlas 占 FY2026 收入 73%，公司披露（依据 `data/company_financials.csv`）。
 [^mdb-sspl]: MongoDB, Inc., "MongoDB Issues New Server Side Public License for MongoDB Community Server," https://investors.mongodb.com/news-releases/news-release-details/mongodb-issues-new-server-side-public-license-mongodb-community，发布 2018-10-16；检索 2026-11-01。
 [^cflt-ccl]: Data Center Knowledge, "Confluent Creates New 'Open Source' License to Stop Cloud Poaching," https://datacenterknowledge.com/cloud/confluent-creates-new-open-source-license-to-stop-cloud-poaching，发布 2018-12；检索 2026-11-01。覆盖 KSQL 及部分组件；Apache Kafka 仍为 Apache 2.0。
@@ -352,12 +373,16 @@ Evergreen//One 已包含数据平台合同的主要要素。客户设定一个**
 [^infa-ipu]: Informatica, "Announcing Consumption Pricing for Informatica Intelligent Data Management Cloud," https://www.informatica.com/blogs/announcing-consumption-pricing-for-informatica-intelligent-data-management-cloud.html，发布日期未记录；检索 2026-11-01。
 [^dbt-pricing]: dbt Labs, "dbt pricing," https://www.getdbt.com/pricing，持续更新文档；检索 2026-11-01。Starter 每用户每月 $100，每月含 15,000 次成功的模型构建。
 [^af-price]: Salesforce newsroom, Agentforce pricing announcements, https://www.salesforce.com/news/，2024-09（每次对话 $2）与 2025-05（Flex Credits，每个动作 $0.10，每 100,000 credit $500）；按用户附加包价格（约每用户每月 $125）依据第三方汇编，例如 11x, "Agentforce Pricing: How Much Does Agentforce Really Cost in 2026?," https://www.11x.ai/guides/agentforce-pricing，发布 2026；检索 2026-11-01。为标价；第三方来源关于 2026 年版本重组的说法相互矛盾。
+[^crm-q3]: Salesforce, Inc., Form 8-K Ex. 99.1, Q3 FY2027 results, https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm，发布 2026-12-02；检索 2026-12-03（Q3 为 7.2B 个 Agentic Work Units，累计 15.2B 个，并附 AWU 定义；Data 360 摄取 177 万亿条记录；收入类别为"Apps"和"Data 360, Platform, and Other"，后者包括 Data 360 和 Platform Flex Credits；新闻稿中没有 ARR 数字）。约 $3.9B 的 Q2 数字来自 Q2 FY2027 新闻稿（2026-08-26）。Salesforce 财年截至 1 月 31 日。
 [^aws-mp]: Amazon Web Services, "AWS Marketplace introduces express private offers for fast personalized pricing," https://aws.amazon.com/about-aws/whats-new/2025/11/aws-marketplace-express-private-offers，发布 2025-11；检索 2026-11-01。
 [^ch33]: AI Data Atlas，[第 33 章 — 数据治理、数据目录与安全公司](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)，"盈利模式"（数据目录按版本、用户和已连接数据源定价），2026-11-01。
-[^ep-10k]: Everpure, Inc.（原 Pure Storage）, Form 10-K for the fiscal year ended February 1, 2026（Subscription ARR 定义含按需计费额 × 4；$1,924.3M vs $1,657.8M，+16%；增速放缓归因于较长期的 Evergreen 续约）, https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm，发布 2026-03；检索 2026-11-01。
+[^ep-10k]: Everpure, Inc.（原 Pure Storage）, Form 10-K for the fiscal year ended February 1, 2026（Subscription ARR 定义含按需计费额 × 4；$1,924.3M vs $1,657.8M，+16%；增速放缓归因于较长期的 Evergreen 续约）, https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm，提交于 2026-03-25；检索 2026-11-01（提交日期已于 2026-12-03 在 EDGAR 上确认）。
 [^ep-q2]: Everpure, Inc., "Everpure Announces Second Quarter Fiscal 2027 Financial Results," https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx，发布 2026-08-26；检索 2026-11-01（数值依据 `data/company_financials.csv`：Subscription ARR 约 $2.1B，RPO 约 $4.1B，GAAP 毛利率 68.4%，非 GAAP 69.9%）。FY2027 ≈ 2026 年 2 月–2027 年 1 月。
+[^ep-q3]: Everpure, Inc., Form 8-K Ex. 99.1, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," https://www.sec.gov/Archives/edgar/data/1474432/000147443226000110/everpure-ex991q3fy2027xpre.htm，发布 2026-11-18；检索 2026-12-03（Subscription ARR $2.2B，+20%；RPO $4.2B，+44%；GAAP 毛利率 68.0%，非 GAAP 69.2%）。季度截至 2026-11-01。
+[^ep-fam]: Everpure, "Everpure's Expanding Business Model Fuels New Long-Term Outlook," https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html，发布 2026-09-23；检索 2026-12-03（四个增长方向，包括 Modern Data Software；新增长方向目标是到 FY2030 约占收入的 20%；公司披露）。
+[^ep-dm]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（PR Newswire 副本：https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布 2026-09-30；检索 2026-12-03（为 Data Intelligence 提供原生 MCP 集成；2026 年 10 月推出；公司披露）。
 [^ep-e1]: Everpure (Pure Storage), "Evergreen//One pricing," https://www.purestorage.com/products/staas/evergreen/pricing.html；"Evergreen//One Product Guide," https://purestorage.com/legal/evergreen-one-product-guide.html；Evergreen//One data sheet, https://purestorage.com/products/staas/pure-as-a-service/data-sheet.html；持续更新文档（产品指南版本日期为 2023–2025）；检索 2026-11-01。预留承诺计费，超出部分按需计费；25% 缓冲；正常运行时间与每 TiB 瓦数 SLA；归档层 MSRP 每 GiB-月 $0.018 起，最低 500 TiB / 36 个月；统一块与文件层初始承诺 300 TiB。
 [^arm-20f]: Arm Holdings plc, Form 20-F for the fiscal year ended March 31, 2026, https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000097/arm-20260331.htm，发布 2026-05；检索 2026-11-01。收入 $4,920M（+23%）；特许权费收入 +$445M（+21%），GAAP。
 [^gf-lta]: Cirrus Logic, Inc., Form 10-K for fiscal year 2025（GlobalFoundries 产能预留与晶圆供应协议；季度采购义务；预付款风险）, https://www.sec.gov/Archives/edgar/data/772406/000077240625000014/crus-20250329.htm，发布 2025-05；GlobalFoundries Q1 2022 earnings call summary（36 家客户签订 LTA，约 $27B 收入，约 $3.6B 预付款和准入费）, https://allmind.ai/earnings/event/2203020，2022-05（公司发言的二手摘要）；检索 2026-11-01。
 [^jevons]: W. S. Jevons, *The Coal Question* (Macmillan, 1865; 2nd ed. 1866), Library of Economics and Liberty, https://www.econlib.org/library/YPDBooks/Jevons/jvnCQ.html；检索 2026-11-01。
-[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`（GitLab 非 GAAP 毛利率 86.5%，Q2 FY2027；EV/未来 12 个月收入：Snowflake 16.9x 截至 2026-10-30，MongoDB 9.0x 截至 2026-10-20，Elastic 4.6x 截至 2026-10-12，Everpure 8.5x 截至 2026-10-01；NTM 采用公司指引代理值），来源为 stockanalysis.com 及公司新闻稿；检索 2026-11-01。
+[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`（GitLab 非 GAAP 毛利率 86.5%，Q2 FY2027；2026-12-02 收盘时的 EV/未来 12 个月收入：Snowflake 16.6x，MongoDB 6.4x，Elastic 3.8x，Everpure 7.0x；NTM 采用公司指引代理值），来源为 stockanalysis.com 及公司新闻稿；检索 2026-12-03。
