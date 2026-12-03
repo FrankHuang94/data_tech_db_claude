@@ -1,13 +1,13 @@
 # 27. Databricks 对比 Snowflake：正面交锋
-> **状态：** Databricks 为私营公司 · Snowflake 为上市公司（NYSE: SNOW） · **总部：** San Francisco, CA（Databricks）/ 据 SEC 文件为 Bozeman, MT（Snowflake） · **成立：** 2013 / 2012 · **最新估值/市值：** Databricks 投后估值 $190B（1900 亿美元）（公司披露，2026-08-13）；Snowflake 市值 $107.88B，企业价值 $106.31B（2026-10-30） · **最后核实：** 2026-11-01
+> **状态：** Databricks 为私营公司 · Snowflake 为上市公司（NYSE: SNOW） · **总部：** San Francisco, CA（Databricks）/ 据 SEC 文件为 Bozeman, MT（Snowflake） · **成立：** 2013 / 2012 · **最新估值/市值：** Databricks 投后估值 $190B（1900 亿美元）（公司披露，2026-08-13；媒体报道正以约 $225–232B 进行洽谈，尚未交割）；Snowflake 市值 $105.30B，企业价值 $106.66B（2026-12-02 收盘） · **最后核实：** 2026-12-03
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **起点不同，终点相同。** Databricks 起家于面向数据工程师的托管 Spark，随后"向上"拓展至 SQL 数据仓库。Snowflake 起家于面向分析师的托管 SQL 数据仓库，随后"向外"拓展至工程、机器学习和应用。到 2026 年，两家的产品版图几乎完全相同：开放表格式（open table format）支持、数据治理目录、无服务器计算、Postgres 数据库以及智能体（agent）层。二者仍有差别的地方在于**数据默认存放在哪里**以及**谁掌握元数据**。Databricks 默认使用客户存储桶中的开放 Delta/Iceberg 文件。Snowflake 默认使用自有的托管存储，如今也把 Iceberg 表作为一等选项提供。[^cidr][^sigmod16]
-- **规模已相近；但披露的增速不可直接比较。** Databricks 披露**年化收入运行率超过 $7B，增速超过 80%**（公司披露，未经审计，财季 Q2 为 2026 年 5–7 月）。Snowflake 同期三个月报告**产品收入 $1.49B，同比 +37%**（GAAP），年化约 $5.96B。[^db-7b][^sf-q2] 两组数字在口径（年化运行率 vs. 已确认收入）、范围以及"一美元收入"所包含的内容上都不同。在经典计算模式下，Databricks 的收入不包括客户的云虚拟机账单；Snowflake 的收入则始终包含基础设施成本。
+- **规模已相近；但披露的增速不可直接比较。** Databricks 披露**年化收入运行率超过 $7B，增速超过 80%**（公司披露，未经审计，财季 Q2 为 2026 年 5–7 月），截至 2026-12-03 尚未公布 Q3 数字。Snowflake 在同一 5–7 月季度报告**产品收入 $1.49B，同比 +37%**（GAAP），年化约 $5.96B；随后在 2026 年 8–10 月（Q3 FY2027）加速至 **$1.68B，+45%**，年化约 $6.73B。[^db-7b][^sf-q2][^sf-q3] 两组数字在口径（年化运行率 vs. 已确认收入）、范围以及"一美元收入"所包含的内容上都不同。在经典计算模式下，Databricks 的收入不包括客户的云虚拟机账单；Snowflake 的收入则始终包含基础设施成本。
 - **计价单位不同，标价正在趋同。** Databricks 销售按工作负载 SKU 定价的 **DBU**。Snowflake 销售按版本定价的 **credit（积分）**。在我们的示意性标价示例中，两个平台上最小的无服务器 SQL 单元每小时成本均约为 **$3**。真正的成本差异来自运行时长、自动挂起行为和协商折扣，而非单价。[^pricing][^sf-pricing]
-- **估值差距。** Databricks 的 $190B 估值约为**年化运行率的 27 倍**。Snowflake 的 **EV/未来 12 个月收入为 16.9 倍**（2026-10-30）。经增速调整后，Databricks 反而*更便宜*（每个百分点增速约 0.34 倍，对比约 0.48 倍），但这仅基于其自身未经审计的运行率和增速数据。分子也不同：由优先股定价的私营投后*股权*估值，与上市公司的*企业价值*不是同一个对象，而公司自定义的年化运行率也不是 GAAP 收入。[^comps-sf][^db-7b]
+- **估值差距：按增长调整后已基本弥合。** Databricks 的 $190B 估值约为**年化运行率的 27 倍**；按 12 月洽谈中报道的约 $225–232B 计算则约为 32–33 倍。Snowflake 的 **EV/未来 12 个月收入为 16.6 倍**（2026-12-02）。经增速调整后，Databricks 8 月的估值仍略*便宜*（每个百分点增速约 0.34 倍，对比 Snowflake 约 0.39 倍；随着 Snowflake 加速，后者已从 10 月的约 0.48 倍下降），而按洽谈价格计算，两者大致持平（约 0.40–0.41 倍）。以上全部基于 Databricks 自身未经审计的运行率和增速数据。[^db-talks] 分子也不同：由优先股定价的私营投后*股权*估值，与上市公司的*企业价值*不是同一个对象，而公司自定义的年化运行率也不是 GAAP 收入。[^comps-sf][^db-7b]
 - **Everpure 视角。** Everpure 是 **Databricks Storage Ecosystem 的指定首发合作伙伴**（2026-06-10），其 OpenSharing 连接器处于私有预览阶段。在本次研究中，我们未发现 Snowflake 有对等的*计划*。Snowflake 通过其 S3 兼容存储支持来访问本地对象存储。其文档曾将 Pure Storage 列为 S3 兼容供应商之一，但 Snowflake 表示其本身不测试或验证第三方产品，并且现在要求供应商提供"经测试且合规"的服务 [VERIFY: FlashBlade 在这一新表述下的状态]；两家公司于 2022 年 5 月宣布了联合本地部署方案。[^pure-sf] 双平台、格式中立的定位是显而易见值得评估的选项。[^storage-eco][^everpure-os][^sf-s3compat]
 
 <a id="snapshot-table"></a>
@@ -19,18 +19,18 @@
 | 创始人 | 七位 UC Berkeley AMPLab 研究人员，包括 Ali Ghodsi、Matei Zaharia、Ion Stoica | Benoit Dageville、Thierry Cruanes、Marcin Żukowski（前 Oracle / Vectorwise） | 公开记录[^sigmod16] |
 | CEO | Ali Ghodsi（2016 年起） | Sridhar Ramaswamy（2024 年 2 月起） | 公开记录[^ceo-sf] |
 | 财年 | 截至 1 月 31 日 | 截至 1 月 31 日（FY2027 = 2026 年 2 月–2027 年 1 月） | 公司披露[^db-7b][^sf-q2] |
-| 最新规模 | 年化收入运行率 **>$7B**（Q2，2026 年 5–7 月） | 总收入 **$1,546.8M**，产品收入 **$1.49B**（Q2 FY2027，2026 年 5–7 月） | 公司披露的年化运行率 / GAAP[^db-7b][^sf-q2] |
-| 增速 | 同比 **>80%**（运行率） | 总收入 **+35%**，产品收入 **+37%**（同比） | 公司披露 / GAAP[^db-7b][^sf-q2] |
+| 最新规模 | 年化收入运行率 **>$7B**（Q2，2026 年 5–7 月）；Q3 尚未披露（2026-12-03） | 总收入 **$1,735.4M**，产品收入 **$1,681.7M**（Q3 FY2027，2026 年 8–10 月）；Q2 为 $1,546.8M / $1.49B | 公司披露的年化运行率 / GAAP[^db-7b][^sf-q3][^sf-q2] |
+| 增速 | 同比 **>80%**（运行率，Q2） | 总收入 **+43%**，产品收入 **+45%**（Q3）；Q2 为 +35% / +37% | 公司披露 / GAAP[^db-7b][^sf-q3][^sf-q2] |
 | 全年指标 | 收入约 $2.6B（截至 2025 年 1 月的财年） | 产品收入 $4,472.3M，总收入 $4,683.9M（FY2026 = 2025 年 2 月–2026 年 1 月） | 媒体报道 / GAAP[^cnbc-25][^sf-10k] |
-| 前瞻指引 | 未发布 | FY2027 产品收入 **$6.07B**（+36%） | 公司指引[^sf-q2] |
-| 净收入留存率 | >140%（定义未披露） | 126%（过去 12 个月产品收入） | 公司披露的 KPI[^db-54][^sf-q2] |
-| $1M+ 客户 | 年化运行率 >$1M 的客户超过 800 家（2026 年 1 月） | 过去 12 个月产品收入 >$1M 的客户 828 家（2026 年 7 月） | 公司披露的 KPI[^db-54][^sf-q2] |
-| 毛利率 | 非 GAAP 订阅毛利率 >80%（2024 年 10 月季度） | 非 GAAP 产品毛利率 74.7%；GAAP 70.9%（Q2 FY2027） | 非 GAAP / GAAP[^db-j][^sf-q2] |
-| 盈利能力 | 过去 12 个月调整后自由现金流为正（未披露金额；公司披露，非 GAAP） | GAAP 营业利润率 −17.0%，非 GAAP +15.3%（Q2 FY2027）；FY2026 非 GAAP 自由现金流利润率 25.5% | 公司披露 / GAAP / 非 GAAP[^db-54][^sf-q2][^sf-fin] |
-| 价值 | 投后估值 $190B（2026-08-13） | 市值 $107.88B；企业价值 $106.31B（2026-10-30） | 公司披露 / 市场数据[^db-7b][^comps-sf] |
-| 已披露或报道的并购支出（有金额交易之和） | 约 $4.4B（MosaicML、Tabular、Neon、Arcion） | 按申报数据约 $1.86B（Streamlit、Neeva、Crunchy Data、Observe、Natoma）；若采用约 $250M（Crunchy）和约 $1B（Observe）的媒体报道数字则约 $2.35B | 我们对 `data/ma_deals.csv` 的加总。口径不同：Databricks 的 Tabular 和 Neon 金额为媒体报道；Snowflake 的 Crunchy、Observe、Neeva 和 Natoma 为 10-Q/10-K 中的购买对价（Observe 为初步数字）[^ma] |
+| 前瞻指引 | 未发布 | FY2027 产品收入 **$6,232M**（+39%；三次上调）；Q4 $1,719–1,724M（+40–41%） | 公司指引，2026-12-02[^sf-q3] |
+| 净收入留存率 | >140%（定义未披露） | 129%（过去 12 个月产品收入；Q2 为 126%） | 公司披露的 KPI[^db-54][^sf-q3] |
+| $1M+ 客户 | 年化运行率 >$1M 的客户超过 800 家（2026 年 1 月） | 过去 12 个月产品收入 >$1M 的客户 906 家（2026 年 10 月） | 公司披露的 KPI[^db-54][^sf-q3] |
+| 毛利率 | 非 GAAP 订阅毛利率 >80%（2024 年 10 月季度） | 非 GAAP 产品毛利率 72.6%；GAAP 69.2%（Q3 FY2027）；FY2027 指引 73.5% | 非 GAAP / GAAP[^db-j][^sf-q3] |
+| 盈利能力 | 过去 12 个月调整后自由现金流为正（未披露金额；公司披露，非 GAAP） | GAAP 营业利润率 −12.9%，非 GAAP +16.6%（Q3 FY2027）；FY2026 非 GAAP 自由现金流利润率 25.5% | 公司披露 / GAAP / 非 GAAP[^db-54][^sf-q3][^sf-fin] |
+| 价值 | 投后估值 $190B（2026-08-13）；媒体报道 2026 年 11–12 月正以约 $225–232B 进行洽谈，尚未交割 | 市值 $105.30B；企业价值 $106.66B（2026-12-02 收盘，早于 Q3 财报发布） | 公司披露 / 媒体报道 / 市场数据[^db-7b][^db-talks][^comps-sf] |
+| 已披露或报道的并购支出（有金额交易之和） | 约 $4.4B（MosaicML、Tabular、Neon、Arcion） | 按申报数据约 $1.87B（Streamlit、Neeva、Crunchy Data、Observe、Natoma）；若采用约 $250M（Crunchy）和约 $1B（Observe）的媒体报道数字则约 $2.36B | 我们对 `data/ma_deals.csv` 的加总。口径不同：Databricks 的 Tabular 和 Neon 金额为媒体报道；Snowflake 的 Crunchy、Observe、Neeva 和 Natoma 为 10-Q/10-K 中的购买对价（Observe 和 Natoma 为初步数字）[^ma] |
 
-*图 27.1 — 概览。各行口径不同：Databricks 的数字为公司披露且未经审计，Snowflake 的数字为 GAAP 或已定义的 KPI。两家的财年恰好对齐（均截至 1 月 31 日），因此"Q2"对两家而言都是 2026 年 5–7 月这同一季度。*
+*图 27.1 — 概览。各行口径不同：Databricks 的数字为公司披露且未经审计，Snowflake 的数字为 GAAP 或已定义的 KPI。两家的财年恰好对齐（均截至 1 月 31 日），因此"Q2"对两家而言都是 2026 年 5–7 月这同一季度。Snowflake 此后已公布 Q3（2026 年 8–10 月）业绩；Databricks 尚未披露。*
 
 <a id="the-head-to-head-at-a-glance"></a>
 ## 正面交锋一览
@@ -47,17 +47,17 @@
 | 8 | SQL / BI | Databricks SQL、Photon；年化运行率 >$1.5B | 核心业务；Gen2 和 Adaptive 仓库 | Snowflake |
 | 9 | 数据工程 / 数据摄取 | Spark、Lakeflow（Connect、Spark Declarative Pipelines、Jobs） | Snowpark、Dynamic Tables、Openflow（2025 年 5 月正式发布；第二代运行时 2026 年 9 月正式发布） | Databricks |
 | 10 | 机器学习 / 模型训练 | Mosaic AI、GPU、笔记本 | Snowpark ML、Cortex Training（2026） | Databricks |
-| 11 | 面向业务用户的 AI | Genie One（智能体式协作助手） | Snowflake CoWork（原 Snowflake Intelligence） | 胶着 |
+| 11 | 面向业务用户的 AI | Genie One（智能体式协作助手）；Genie Ontology 正式发布（2026 年 11 月） | Snowflake CoWork（原 Snowflake Intelligence；>8,500 个账户）；Business Ontology（私有预览，2026 年 11 月） | 胶着 |
 | 12 | 开发者 AI / 智能体 | Agent Bricks、Unity AI Gateway、Omnigent | Cortex Agents、CoCo（原 Cortex Code）、Natoma（MCP 网关） | 胶着；面向构建者 Databricks 更深入 |
 | 13 | 运营型数据库 | Lakebase（Neon），2026 年正式发布，年化运行率 >$100M | Snowflake Postgres（Crunchy Data），2026 年 6 月正式发布 | Databricks（更早，可量化） |
 | 14 | 数据共享 / 云市场 | Delta Sharing → OpenSharing（Linux Foundation）；Marketplace；Clean Rooms | Secure Data Sharing、Marketplace、Data Clean Rooms（Samooha） | Snowflake（网络成熟度） |
 | 15 | 可观测性 / 安全数据 | Lakewatch SIEM；Panther | Observe（2026 年 2 月完成交割） | 为时尚早 |
-| 16 | 超大规模云渠道 | Azure Databricks 是 Microsoft 第一方服务 | 在 AWS、Azure、Google Cloud 上通过云市场联合销售 | Databricks（Azure） |
+| 16 | 超大规模云渠道 | Azure Databricks 是 Microsoft 第一方服务；原生 OneLake 存储正式发布（2026 年 11 月） | 在 AWS、Azure、Google Cloud 上通过云市场联合销售；已宣布 OCI 第一方服务（2026 年 10 月，未定日期）；数十亿美元的 Azure 消费承诺 | Databricks（Azure），差距在缩小 |
 | 17 | 本地部署 / 存储合作伙伴 | 基于 OpenSharing 的 Storage Ecosystem（2026 年 6 月；Everpure 为首发合作伙伴） | S3 兼容的外部 stage/表；供应商自报名单（列有 Pure Storage；Snowflake 不做验证） | Databricks（正式计划） |
 | 18 | 信息披露质量 | 公司披露的下限值；无审计 | SEC 文件、业绩指引 | Snowflake |
 | 19 | 并购支付货币 | 估值持续上升的私营股票 | 上市股票与现金 | Databricks |
 
-*图 27.2 — SV-13：多维度对比。在大多数产品维度上，诚实的答案是"已趋同"。真正的差异在于默认数据位置、目录广度、披露质量和收购支付货币。来源：第 25 章和第 26 章的资料来源，以及本章脚注。[^dais26][^summit26][^polaris][^iceberg-v3]*
+*图 27.2 — SV-13：多维度对比。在大多数产品维度上，诚实的答案是"已趋同"。真正的差异在于默认数据位置、目录广度、披露质量和收购支付货币。来源：第 25 章和第 26 章的资料来源，以及本章脚注。[^dais26][^summit26][^polaris][^iceberg-v3][^db-genie][^ontology-sf][^oci][^onelake]*
 
 <a id="origin-story-and-strategic-arc"></a>
 ## 起源与战略演进
@@ -77,10 +77,10 @@ timeline
     2023 : Snowflake 收购 Neeva : Databricks 收购 MosaicML 与 Arcion : Snowflake Cortex 与 Data Intelligence Platform 品牌
     2024 : Ramaswamy 出任 Snowflake CEO : Snowflake 宣布 Polaris : Databricks 收购 Tabular 并开源 Unity Catalog
     2025 : Databricks 收购 Neon 与 Tecton : Snowflake 收购 Crunchy Data : Lakebase 与 Agent Bricks 预览 : Openflow 与 Snowflake Intelligence（现为 CoWork）
-    2026 : Snowflake 完成 Observe 交割并达成 Natoma 协议 : Polaris 成为 Apache 顶级项目 : CoWork 与 CoCo 更名及 Snowflake Postgres 正式发布 : Lakebase 正式发布及 Genie One 与 Storage Ecosystem : Databricks 估值达 1900 亿美元
+    2026 : Snowflake 完成 Observe 与 Natoma 交割 : Polaris 成为 Apache 顶级项目 : CoWork 与 CoCo 更名及 Snowflake Postgres 正式发布 : Lakebase 正式发布及 Genie One 与 Storage Ecosystem : Databricks 估值达 1900 亿美元 : Genie Ontology 正式发布与 Snowflake Business Ontology 预览
 ```
 
-*图 27.3 — 平行动作。一方几乎每一次发布，另一方都会在 12 个月内推出对应产品。这些配对包括 Polaris 与 Unity Catalog 开源（2024）、Crunchy 与 Neon（2025），以及 CoWork 与 Genie One（2026）。来源：`data/ma_deals.csv`；第 25 章；Summit 和 DAIS 回顾。[^ma][^summit26][^dais26][^polaris]*
+*图 27.3 — 平行动作。一方几乎每一次发布，另一方都会在 12 个月内推出对应产品。这些配对包括 Polaris 与 Unity Catalog 开源（2024）、Crunchy 与 Neon（2025）、CoWork 与 Genie One（2026），以及 2026 年 11 月相隔不到一周推出的 Snowflake Business Ontology 与 Databricks Genie Ontology。来源：`data/ma_deals.csv`；第 25 章；Summit 和 DAIS 回顾。[^ma][^summit26][^dais26][^polaris]*
 
 > **类比：x86 对比 Arm，以及 Intel 对比 AMD。** Snowflake 起步时像一家垂直整合制造商（IDM）：它拥有格式、引擎和服务，销售高利润、客户选择余地小的成品。Databricks 起步时更接近 Arm 模式。它培育开放标准（Spark、Delta、Unity Catalog OSS），让生态系统围绕这些标准发展，再通过最佳实现来变现。一旦双方都支持 **Iceberg**，局面就更像 Intel 对 AMD 共享 x86 指令集。兼容性使切换变得可以想象，于是竞争转向微架构（每 credit 或每 DBU 的性价比）以及核心周边的平台（目录，就像芯片组及其软件生态锁定 CPU 插槽一样）。共享指令集并不会终结锁定；它只是转移了锁定。
 

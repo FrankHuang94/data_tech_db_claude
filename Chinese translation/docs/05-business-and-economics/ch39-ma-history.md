@@ -85,13 +85,13 @@ timeline
 
 | 模式 | 证据交易（来自 CSV） | 战略逻辑 | 下一个是谁（推测，作者判断） |
 |---|---|---|---|
-| 1. 格式与目录控制权 | Databricks–Tabular（约 $2B，媒体报道，2024 年）；Snowflake–Select Star（2025 年）；Snowflake–Natoma（约 $110M，2026 年）；SAP–Dremio（2026 年）；ServiceNow–data.world（2025 年）；Salesforce–Informatica（目录、MDM） | 谁掌控元数据指针，谁就掌控读取该表的每一个引擎。开放格式把锁定效应上移到了目录层 | 剩余的独立业务数据目录和 Iceberg 原生查询引擎；智能体网关和 MCP 治理初创公司 |
-| 2. Postgres 圈地运动 | Databricks–Neon（约 $1B，媒体报道）、Mooncake、Electric；Snowflake–Crunchy Data（据 10-Q 为 $164.5M）；Supabase–Turso（2026 年） | 智能体按需创建数据库；拥有 OLTP 引擎就能抓住新应用，并为湖仓供数 | 剩余的独立 serverless Postgres 和智能体数据库厂商；Postgres 扩展团队（向量、列式） |
-| 3. AI 人才、人才收购、许可加聘用 | Databricks–MosaicML（$1.3B）；Snowflake–Neeva（$185.4M）；Nvidia–Run:ai（约 $700M，媒体报道）；OpenAI–Statsig（$1.1B 股票）；Meta–Scale AI（49%，约 $14.3B，媒体报道） | 买下一支经过验证的团队比自己招聘更快；交易结构围绕并购审查和人才留任来设计 | 评估、可观测性和检索团队；缺少算力的小型模型实验室 |
-| 4. 现代数据栈整合 | Fivetran–HVR、Census、Tobiko 和 dbt Labs；dbt–Transform 和 SDF；Prefect–Dagster；Boomi–Rivery 和 Elementary | 单点工具无法支撑独立估值；客户希望减少供应商数量 | 数据可观测性、编排和反向 ETL 领域的独立厂商 |
+| 1. 格式与目录控制权 | Databricks–Tabular（约 $2B，媒体报道，2024 年）；Snowflake–Select Star（2025 年）；Snowflake–Natoma（据 10-Q 为 $128.3M，2026 年完成）；SAP–Dremio（约 €0.5B，2026 年）和 Reltio（MDM，2026 年）；ServiceNow–data.world（2025 年完成）；Collibra–trail ML（2026 年）；Salesforce–Informatica（目录、MDM） | 谁掌控元数据指针，谁就掌控读取该表的每一个引擎。开放格式把锁定效应上移到了目录层 | 剩余的独立业务数据目录和 Iceberg 原生查询引擎；智能体网关和 MCP 治理初创公司 |
+| 2. Postgres 圈地运动 | Databricks–Neon（约 $1B，媒体报道）、Mooncake、Electric；Snowflake–Crunchy Data（据 10-Q 为 $164.5M）；ClickHouse–Xata（2026 年）；Supabase–Turso（2026 年）；反向案例：MongoDB–Firebolt（2026 年） | 智能体按需创建数据库；拥有 OLTP 引擎就能抓住新应用，并为湖仓供数 | 剩余的独立 serverless Postgres 和智能体数据库厂商；Postgres 扩展团队（向量、列式） |
+| 3. AI 人才、人才收购、许可加聘用 | Databricks–MosaicML（$1.3B）；Snowflake–Neeva（$185.4M）；Nvidia–Run:ai（约 $700M，媒体报道）；OpenAI–Statsig（$1.1B 股票）；Meta–Scale AI（49%，约 $14.3B，媒体报道）；Apple–Ascend.io（许可加聘用，2026 年）；Replit–Chroma（2026 年） | 买下一支经过验证的团队比自己招聘更快；交易结构围绕并购审查和人才留任来设计 | 评估、可观测性和检索团队；缺少算力的小型模型实验室 |
+| 4. 现代数据栈整合 | Fivetran–HVR、Census、Tobiko 和 dbt Labs；dbt–Transform 和 SDF；Prefect–Dagster（2026 年完成）；Boomi–Rivery 和 Elementary | 单点工具无法支撑独立估值；客户希望减少供应商数量 | 数据可观测性、编排和反向 ETL 领域的独立厂商 |
 | 5. 私募私有化与再度 IPO | TIBCO、Informatica（2015 年退市、2021 年再度 IPO、2025 年出售）、Qlik、Cloudera、New Relic、Alteryx、Couchbase；Proofpoint–Varonis | 以低倍数买入类似维护费的持久收入，削减成本，滚动并购，然后退出给战略买方或重新上市 | 以较低 EV/收入交易的低增长上市数据、可观测性和安全厂商 |
-| 6. 超大规模云厂商和应用厂商为智能体上下文而收购 | Salesforce–Informatica 和 Own；ServiceNow–Moveworks 和 data.world；IBM–DataStax 和 Confluent；SAP–Dremio；AWS–DuckLabs | 智能体需要受治理的、实时的企业上下文；应用厂商拒绝从 Snowflake 或 Databricks 那里租用 | 语义层、流处理和知识图谱厂商 |
-| 7. 存储与数据保护收购数据智能 | Pure–Portworx（2020 年）；NetApp–Instaclustr（2022 年）和 DataPelago（2026 年）；Rubrik–Laminar（2023 年）；Cohesity–Veritas（2024 年）；Veeam–Securiti（2025 年）；Everpure–1touch（2026 年） | 从存储字节转向理解字节；在装机基础上销售分类、韧性和 AI 就绪能力 | DSPM、数据访问治理、非结构化数据管道和 GPU 数据处理初创公司 |
+| 6. 超大规模云厂商和应用厂商为智能体上下文而收购 | Salesforce–Informatica 和 Own；ServiceNow–Moveworks、data.world 和 Pyramid Analytics；IBM–DataStax 和 Confluent；SAP–Dremio 和 Reltio；AWS–DuckLabs | 智能体需要受治理的、实时的企业上下文；应用厂商拒绝从 Snowflake 或 Databricks 那里租用 | 语义层、流处理和知识图谱厂商 |
+| 7. 存储与数据保护收购数据智能 | Pure–Portworx（2020 年）；NetApp–Instaclustr（2022 年）、DataPelago 和 PEAK:AIO（2026 年）；Rubrik–Laminar（2023 年）；Cohesity–Veritas（2024 年）；Veeam–Securiti（2025 年）；Everpure–1touch（2026 年） | 从存储字节转向理解字节；在装机基础上销售分类、韧性和 AI 就绪能力 | DSPM、数据访问治理、非结构化数据管道和 GPU 数据处理初创公司 |
 
 *图 39.6 — 模式表。"下一个是谁"一栏是基于公开交易模式对标的**类型**的推测，并非对任何具名公司的预测。*
 
