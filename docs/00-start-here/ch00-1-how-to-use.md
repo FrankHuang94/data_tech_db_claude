@@ -1,12 +1,12 @@
 # 0.1 How to Use This Atlas
-> **Depth:** L1 · **Reading time:** ~8 min · **Last verified:** 2026-11-01 · **Prerequisites:** none
+> **Depth:** L1 · **Reading time:** ~8 min · **Last verified:** 2026-12-03 · **Prerequisites:** none
 
 ## TL;DR
 
 - The AI Data Atlas explains the data industry in eight Parts: how databases, pipelines, catalogs and the AI-data stack work (Parts 1–3), who sells them and how they make money (Parts 4–5), where the industry came from and where it is going (Part 6), and how to talk about all of it in a meeting (Part 7).
 - It is written for a strategy and corporate-development reader joining Everpure (formerly Pure Storage). It assumes you know finance, M&A and storage hardware. It does not assume you know how a query optimizer or a vector index works.
 - Most chapters are written at **L2**, mechanism depth: enough to draw the idea on a whiteboard and judge a trade-off. Implementation detail (**L3**) appears only in short "Going deeper" boxes.
-- Every number carries a footnote, a date and a label: **GAAP**, **non-GAAP**, **company-stated run-rate**, **press-reported** or **estimate**. Figures are as of **2026-11-01**. Anything we could not confirm carries a bracketed `VERIFY: …` marker.
+- Every number carries a footnote, a date and a label: **GAAP**, **non-GAAP**, **company-stated run-rate**, **press-reported** or **estimate**. The first edition was as of **2026-11-01**; the December 2026 refresh brought changed chapters up to **2026-12-03**, and [0.3 What's New](ch00-3-whats-new.md) lists every change. Anything we could not confirm carries a bracketed `VERIFY: …` marker.
 - Pick a path by time available: **2 hours** for a first meeting, **2 days** to whiteboard any layer and read a data company's P&L, **2 weeks** to lead partnership, diligence and founder conversations.
 
 ## Who this is for
@@ -43,11 +43,11 @@ Four conventions run through all of them. First, **footnotes**: every quantitati
 
 | Label | What it means | Example from the atlas | How much weight to put on it |
 |---|---|---|---|
-| **GAAP** | Audited or reviewed figure in an SEC filing or earnings release | Snowflake product revenue ~$1.49B, Q2 FY2027[^sf-q2] | High; comparable across filers |
-| **non-GAAP** | Company-adjusted figure, usually excluding stock comp and amortisation | Snowflake non-GAAP operating margin 15.3% against GAAP −17.0%[^sf-q2] | Useful, but always check the gap |
+| **GAAP** | Audited or reviewed figure in an SEC filing or earnings release | Snowflake product revenue $1,681.7M, Q3 FY2027[^sf-q3] | High; comparable across filers |
+| **non-GAAP** | Company-adjusted figure, usually excluding stock comp and amortisation | Snowflake non-GAAP operating margin 16.6% against GAAP −12.9%, Q3 FY2027[^sf-q3] | Useful, but always check the gap |
 | **Company-stated run-rate** | A private or public company's own annualised figure, unaudited | Databricks ">$7B revenue run-rate"[^db-aug26] | Directional; definitions vary |
 | **Press-reported** | Reported by business press, not confirmed by the company | Databricks–Tabular at ~$2B (2024)[^ma-csv] | Medium; look for two sources |
-| **Estimate** | Our arithmetic or an analyst estimate, method stated | Snowflake at 16.9x EV/NTM revenue[^comps] | Only as good as its inputs |
+| **Estimate** | Our arithmetic or an analyst estimate, method stated | Snowflake at 16.6x EV/NTM revenue[^comps] | Only as good as its inputs |
 
 *Figure 0.1.2 — The five number labels. Read the label before the number: a $7B run-rate and $7B of GAAP revenue are different claims.*
 
@@ -60,6 +60,7 @@ flowchart LR
     S["Start: 0.1 How to use"] --> H["2 hours<br/>first-meeting fluency"]
     S --> D["2 days<br/>whiteboard any layer, read a P&L"]
     S --> W["2 weeks<br/>lead diligence and partner talks"]
+    S --> R["Returning reader<br/>0.3 What's New"]
     H --> H1["0.2 Market map, Ch 1, 7, 8"]
     H1 --> H2["Ch 25 and 26 TL;DRs, Ch 27"]
     H2 --> H3["Ch 45 Everpure lens, Ch 49 one-liners"]
@@ -72,7 +73,7 @@ flowchart LR
     D3 -.-> W1
 ```
 
-*Figure 0.1.3 — Three learning paths. Each is a superset of the one before; the dotted arrows show where to pick up if you extend.*
+*Figure 0.1.3 — Three learning paths, plus a shortcut for returning readers. Each path is a superset of the one before; the dotted arrows show where to pick up if you extend.*
 
 | Path | Step | Read | Goal of this step |
 |---|---|---|---|
@@ -84,6 +85,7 @@ flowchart LR
 | | 6 | [27. Databricks vs. Snowflake](../04-company-deep-dives/ch27-databricks-vs-snowflake.md) | Compare them on a like-for-like basis and avoid the run-rate trap |
 | | 7 | [45. Storage Moving Up the Stack](../06-history-and-future/ch45-storage-moving-up-the-stack.md) | Map the topic onto Everpure's public moves and options |
 | | 8 | [49. Explain It in 30 Seconds](../07-conversation-toolkit/ch49-explain-in-30-seconds.md) | Rehearse the one-liners you will need on day one |
+| **Returning reader** | 1 | [0.3 What's New: December 2026 Refresh](ch00-3-whats-new.md) | Catch up on results, deals, products and corrections since the November edition |
 | **2 days** | Day 1 | Parts 1–3: [Ch 1](../01-data-systems-foundations/ch01-data-stack-map.md) to [Ch 24](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md) | Whiteboard every layer at L2: engines, formats, pipelines, governance, retrieval, agents |
 | | Day 2 | Part 4: [Ch 25](../04-company-deep-dives/ch25-databricks.md) to [Ch 34](../04-company-deep-dives/ch34-application-giants-data-platforms.md) | Know each vendor group's product, money model and competitive position |
 | | Day 2 | [35. Business Models](../05-business-and-economics/ch35-business-models.md), [36. Unit Economics](../05-business-and-economics/ch36-unit-economics-kpis.md), [37. Comps and Valuation](../05-business-and-economics/ch37-public-comps-valuation.md) | Read a data company's P&L, KPIs and multiple with the right labels |
@@ -104,6 +106,7 @@ mindmap
     Part 0 Start Here
       How to use
       Market map
+      What is new
     Part 1 Foundations
       Data models and internals
       Engines and file formats
@@ -143,7 +146,7 @@ Three habits prevent most errors when quoting figures from this atlas.
 
 **Check what is being measured.** [Annual recurring revenue](../glossary.md#annual-recurring-revenue) (ARR) annualises contracted subscriptions. A [revenue run-rate](../glossary.md#revenue-run-rate) annualises the latest month or quarter of recognised revenue. [Product revenue](../glossary.md#product-revenue) is Snowflake's consumption line, excluding professional services; total revenue includes them. These are not interchangeable, and private companies usually report the most flattering one.
 
-**Check the basis of any multiple.** A worked example shows why. Databricks raised money at a $190B post-money valuation in August 2026 and states a revenue run-rate above $7B, so it is valued at about 27x run-rate.[^db-aug26] Snowflake trades at 16.9x [EV to NTM revenue](../glossary.md#ev-to-ntm-revenue) (as of 2026-10-30).[^comps] The first is a private [post-money valuation](../glossary.md#post-money-valuation) of the equity, divided by an unaudited company-defined run-rate. The second is a public [enterprise value](../glossary.md#enterprise-value) divided by guidance-derived forward revenue. The gap between 27x and 16.9x is real, but part of it is just the different numerators and denominators. [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md) and [Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md) make the comparison properly.
+**Check the basis of any multiple.** A worked example shows why. Databricks raised money at a $190B post-money valuation in August 2026 and states a revenue run-rate above $7B, so it is valued at about 27x run-rate.[^db-aug26] Snowflake trades at 16.6x [EV to NTM revenue](../glossary.md#ev-to-ntm-revenue) (as of 2026-12-02, the close before its Q3 results).[^comps] The first is a private [post-money valuation](../glossary.md#post-money-valuation) of the equity, divided by an unaudited company-defined run-rate. The second is a public [enterprise value](../glossary.md#enterprise-value) divided by guidance-derived forward revenue. The gap between 27x and 16.6x is real, but part of it is just the different numerators and denominators. Press reports from late November and early December 2026 put Databricks in talks at about $225–232B, which would be roughly 32–33x the same run-rate. Until a round closes, $190B stays the last priced mark, and the talks stay labelled press-reported.[^db-talks] [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md) and [Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md) make the comparison properly.
 
 > **Bridge: finance.** Treat a company-stated run-rate the way you would treat a management-adjusted EBITDA in a CIM: informative, directionally right, and never a substitute for the audited line. The atlas labels both so you can apply the haircut yourself.
 
@@ -152,8 +155,8 @@ Three habits prevent most errors when quoting figures from this atlas.
 Numbers that appear in more than one chapter live in one place: the CSV files under `data/`. They are the single source of truth, and chapters must quote them as written.
 
 - `data/public_comps.csv` holds 26 public companies with market cap, enterprise value, forward revenue, multiple, growth and margin, each with its basis and as-of date.
-- `data/private_funding.csv` holds 110 private rounds with amount, post-money valuation and whether the valuation is company-stated or press-reported.
-- `data/ma_deals.csv` holds 146 curated deals: 143 from 2010 to October 2026, the set [Ch 39](../05-business-and-economics/ch39-ma-history.md) analyses, plus three 2007 BI deals used in Ch 42, each with value, value basis (disclosed, press-reported or undisclosed), status, rationale and outcome.
+- `data/private_funding.csv` holds 117 private rounds with amount, post-money valuation and whether the valuation is company-stated or press-reported.
+- `data/ma_deals.csv` holds 168 curated deals: 165 from 2010 to November 2026, the set [Ch 39](../05-business-and-economics/ch39-ma-history.md) analyses, plus three 2007 BI deals used in Ch 42, each with value, value basis (disclosed, press-reported or undisclosed), status, rationale and outcome.
 - `data/company_financials.csv` and `data/market_sizes.csv` hold reported financials and analyst market sizes. Chapter-specific files such as `data/ch28_cloud_segments.csv` add series used by one chapter.
 
 Every row in every file has a `source` and an `as_of` column. Charts are never drawn by hand. `scripts/make_charts.py` reads the CSVs and regenerates every PNG in `docs/assets/charts/`, using per-chapter scripts in `scripts/charts/` and a shared colour-blind-safe palette. If a number changes, the CSV is updated and the charts are rebuilt, so text and charts cannot drift apart. Dense layered diagrams, such as the market map in [0.2](ch00-2-market-map.md), are original SVGs in `docs/assets/diagrams/`; flows and timelines are Mermaid diagrams written inline in the chapters.
@@ -162,11 +165,11 @@ Every row in every file has a `source` and an `as_of` column. Charts are never d
 
 Read the atlas as a well-sourced briefing, not as an audited reference. Four limitations matter.
 
-**Research was web-search-only.** The research environment allowed web search but blocked direct page fetches for most sites. Facts were therefore taken from search-engine summaries of the cited pages, cross-checked across at least two results where possible, rather than from full reads of each source. Key financial figures were re-checked against SEC filings and earnings releases where search surfaced them. Some lower-priority rows rely on a single secondary summary, and those are labelled press-reported or marked for checking.
+**Research was mostly web-search-only.** The first edition's research environment allowed web search but blocked direct page fetches for most sites. Facts were therefore taken from search-engine summaries of the cited pages, cross-checked across at least two results where possible, rather than from full reads of each source. Key financial figures were re-checked against SEC filings and earnings releases where search surfaced them. The December 2026 refresh could fetch many primary pages, including SEC exhibits, and used them for the quarter's results and deal terms; several vendor sites still blocked fetches. Some lower-priority rows rely on a single secondary summary, and those are labelled press-reported or marked for checking.
 
 **VERIFY markers are open items.** Several hundred markers remain across the atlas; the live count is in the README and comes from `scripts/qa_report.py`. A marker does not mean a claim is wrong. It means we could not confirm it from a source we could check. Before you put such a figure in front of a counterparty, open the primary source yourself.
 
-**Figures are a snapshot as of 2026-11-01.** Market caps, multiples and private marks move daily, and product names change at every vendor conference (Snowflake renamed two AI products in June 2026 alone). Each figure's as-of date tells you how stale it might be.
+**Figures are a dated snapshot.** The first edition was as of 2026-11-01; the December refresh moved market data to the 2026-12-02 close and updated the chapters listed in [0.3](ch00-3-whats-new.md). Market caps, multiples and private marks move daily, and product names change at every vendor conference (Snowflake renamed two AI products in June 2026 alone). Each figure's as-of date tells you how stale it might be. In November 2026 alone, most data-software multiples in the atlas fell even as the companies reported faster growth.
 
 **Public information only.** Everpure strategy content is framed as options a strategy team might evaluate, based on public information. Nothing here reflects non-public Everpure plans, and nothing here is investment advice.
 
@@ -187,7 +190,8 @@ Read the atlas as a well-sourced briefing, not as an audited reference. Four lim
 
 ## Sources
 
-[^sf-q2]: Snowflake Inc. via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, published 2026-09-02; retrieved 2026-11-01. Q2 FY2027 = May–Jul 2026. Values as recorded in `data/company_financials.csv`.
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, published 2026-12-02; retrieved 2026-12-03. Q3 FY2027 = Aug–Oct 2026. GAAP product revenue and GAAP and non-GAAP operating margins as recorded in `data/company_financials.csv`.
 [^db-aug26]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; retrieved 2026-11-01. Company-stated, unaudited run-rate; $190B post-money valuation per `data/private_funding.csv`.
 [^ma-csv]: AI Data Atlas dataset `data/ma_deals.csv`, Databricks–Tabular row, citing TechCrunch, "Databricks reportedly paid $2 billion in Tabular acquisition," https://techcrunch.com/2024/08/14/databricks-reportedly-paid-2-billion-in-tabular-acquisition, published 2024-08-14; retrieved 2026-11-01. Press-reported; Databricks never disclosed the price.
-[^comps]: AI Data Atlas dataset `data/public_comps.csv`, Snowflake row (EV $106.31B, NTM revenue $6.3B guidance-derived estimate, 16.9x), citing https://stockanalysis.com/stocks/snow/statistics/, as of 2026-10-30; retrieved 2026-11-01. Estimate.
+[^comps]: AI Data Atlas dataset `data/public_comps.csv`, Snowflake row (EV $106.66B, NTM revenue $6.43B guidance-derived estimate, 16.6x), citing https://stockanalysis.com/stocks/snow/statistics/, as of 2026-12-02 (close before the Q3 FY2027 release); retrieved 2026-12-03. Estimate. The November edition used 16.9x as of 2026-10-30.
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, published 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, published 2026-12-02 (paywalled); retrieved 2026-12-03. Press-reported talks, not a closed round; multiples on the >$7B run-rate are our arithmetic (estimate).

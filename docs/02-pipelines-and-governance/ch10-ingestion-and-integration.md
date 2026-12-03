@@ -1,5 +1,5 @@
 # 10. Ingestion and Integration
-> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 9 — Pipeline patterns](ch09-pipeline-patterns.md)
+> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 9 — Pipeline patterns](ch09-pipeline-patterns.md)
 
 ## TL;DR
 
@@ -145,7 +145,7 @@ The steelman for each alternative is strong. **Platform bundling** wins on simpl
 
 ## Who's who
 
-| Vendor | Model | Pricing unit | Deployment | Open source | Owner / status (Nov 2026) | Sweet spot |
+| Vendor | Model | Pricing unit | Deployment | Open source | Owner / status (Dec 2026) | Sweet spot |
 |---|---|---|---|---|---|---|
 | Fivetran (+ dbt Labs) | Managed ELT plus transformation, reverse ETL | MAR per connection | SaaS; hybrid agent | No (dbt Core is OSS) | Private; merger closed 2026-06-01[^ft-dbt-close] | Broad SaaS coverage for lean teams |
 | Airbyte | Open-core ELT | Credits / Data Workers | Cloud, self-managed, OSS | Source-available (ELv2; some connectors MIT)[^ab-license] | Private; last priced round $150M Series B at $1.5B, Dec 2021[^ab-seriesb] | Developer teams, long-tail sources |
@@ -157,10 +157,10 @@ The steelman for each alternative is strong. **Platform bundling** wins on simpl
 | Estuary | Real-time CDC plus batch | Data volume | SaaS, BYOC | Partly (Flow runtime) | Private; $17M Series A, Oct 2025 (company-stated)[^estuary] | Low-latency CDC |
 | dlt (dltHub) | Python library for pipelines-as-code | Free library | Anywhere | Yes (Apache 2.0) | Private; seed round, press-reported $8M[^dlthub] | Engineers who want code, not UI |
 | Databricks Lakeflow Connect | Bundled managed connectors | DBUs | Databricks only | No | Product (Arcion CDC inside)[^arcion] | Databricks-committed customers |
-| Snowflake Openflow | Bundled, NiFi-based ingestion | Snowflake credits plus BYOC compute | Snowflake or customer VPC | Built on Apache NiFi | Product (from Datavolo)[^datavolo] | Snowflake customers, unstructured data |
+| Snowflake Openflow | Bundled, NiFi-based ingestion | Snowflake credits plus BYOC compute | Snowflake or customer VPC | Built on Apache NiFi | Product (from Datavolo); Oracle connector (XStream-based) in private preview from Oct 2026[^datavolo][^sf-oci] | Snowflake customers, unstructured data |
 | AWS Glue / AppFlow / DMS | Serverless ETL, SaaS flows, DB migration and CDC | DPU-hours / per flow / per instance-hour | AWS only | No | Product | AWS-native estates |
 
-*Figure 10.5 — The independent vendors compete on breadth and neutrality. The platform tools compete on being already there. Owner/status is as of 2026-11-01. Striim and SnapLogic (private) and Meltano (open source, built on the Singer spec) are omitted for space.*
+*Figure 10.5 — The independent vendors compete on breadth and neutrality. The platform tools compete on being already there. Owner/status is as of 2026-12-03. Striim and SnapLogic (private) and Meltano (open source, built on the Singer spec) are omitted for space.*
 
 ```mermaid
 quadrantChart
@@ -193,7 +193,7 @@ quadrantChart
 
 The first generation (Informatica, IBM DataStage, TIBCO, Talend) sold on-prem ETL servers to IT departments, licensed by CPU or by connector. Private equity took several of them private when growth slowed: Vista bought TIBCO ($4.3B, 2014) and Permira and CPPIB bought Informatica ($5.3B, 2015).[^tibco][^infa-pe] The cloud-warehouse wave created a second generation built on ELT and SaaS. Fivetran (founded 2012) and Stitch led it, and Airbyte followed in 2020 as the open-source challenger. That generation was valued at its peak in 2021, when Fivetran raised $565M and bought HVR for $700M, and Airbyte raised $150M at $1.5B.[^hvr][^ab-seriesb]
 
-Consolidation since then has run in three directions. Platforms bought CDC and connector technology: Databricks bought Arcion (~$100M, 2023), ClickHouse bought PeerDB (2024) and Snowflake bought Datavolo (2024), which became Openflow.[^arcion][^peerdb][^datavolo] Application and infrastructure vendors bought integration: IBM bought StreamSets and webMethods (€2.13B, closed July 2024), and Salesforce bought Informatica.[^ibm][^infa-close] And the independents bundled themselves. Fivetran agreed to buy Census (reverse ETL; closing not separately announced) and bought Tobiko (SQLMesh) in 2025, then merged with dbt Labs.[^census][^tobiko][^ft-dbt-close]
+Consolidation since then has run in three directions. Platforms bought CDC and connector technology: Databricks bought Arcion (~$100M, 2023), ClickHouse bought PeerDB (2024) and Snowflake bought Datavolo (2024), which became Openflow.[^arcion][^peerdb][^datavolo] Application and infrastructure vendors bought integration: IBM bought StreamSets and webMethods (€2.13B, closed July 2024), and Salesforce bought Informatica.[^ibm][^infa-close] And the independents bundled themselves. Fivetran agreed to buy Census (reverse ETL; no closing announcement found as of December 2026) and bought Tobiko (SQLMesh) in 2025, then merged with dbt Labs.[^census][^tobiko][^ft-dbt-close] Smaller point tools are increasingly exiting by licence-and-hire rather than sale. In October 2026 Apple took hiring rights and a non-exclusive IP licence from Ascend.io, an agentic pipeline-automation startup, for an undisclosed price; Ascend.io is winding down, so its pipeline customers have to migrate.[^ascend] For a buyer of pipeline tools, the vendor's survival is now a diligence item in its own right. The platforms keep widening their source coverage at the same time. When Snowflake agreed in October 2026 to become a first-party service on Oracle Cloud Infrastructure, it also previewed an Openflow connector for Oracle databases.[^sf-oci]
 
 ```mermaid
 timeline
@@ -206,7 +206,7 @@ timeline
   2023 : Qlik closes Talend : Databricks buys Arcion
   2024 : IBM closes StreamSets and webMethods : ClickHouse buys PeerDB : Snowflake buys Datavolo : Boomi buys Rivery
   2025 : Fivetran agrees to buy Census, buys Tobiko : Openflow launches : Salesforce closes Informatica
-  2026 : Fivetran and dbt Labs close merger : Boomi buys Elementary
+  2026 : Fivetran and dbt Labs close merger : Boomi buys Elementary : Apple licence-and-hire of Ascend.io
 ```
 
 *Figure 10.7 — Each wave of buyers sat one layer further from the connector itself: PE first, then application vendors, then data platforms, and finally the merger of the two best-known independents. Sources: deal footnotes in this section and `data/ma_deals.csv`.*
@@ -329,3 +329,5 @@ timeline
 [^ibm]: IBM Newsroom, "IBM Completes Acquisition of StreamSets and webMethods," https://newsroom.ibm.com/2024-07-01-IBM-Completes-Acquisition-of-StreamSets-and-webMethods,-Bolstering-its-Automation,-Data-and-AI-Portfolios, published 2024-07-01; retrieved 2026-11-01.
 [^census]: Business Wire, "Fivetran Signs Agreement to Acquire Census," https://www.businesswire.com/news/home/20250501266140/en, published 2025-05-01; retrieved 2026-11-01. Closing not separately confirmed.
 [^tobiko]: Fivetran, "Fivetran Acquires Tobiko Data…," press release, https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation, published 2025-09-03; retrieved 2026-11-01.
+[^ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/, published 2026-10-30 (based on a European Commission notice); 9to5Mac, published 2026-10-30; retrieved 2026-12-03. Price undisclosed; Apple did not comment. Recorded in `data/ma_deals.csv` as a licence-and-hire deal.
+[^sf-oci]: Oracle, "Oracle Expands Native AI and Data Services on OCI with Snowflake," press release, https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/, published 2026-10-27; mirrored at https://www.snowflake.com/en/news/press-releases/oracle-expands-native-ai-and-data-services-on-oci-with-snowflake/; retrieved 2026-12-03. Snowflake on OCI is planned, with no launch date or pricing yet; the Openflow Connector for Oracle is in private preview.

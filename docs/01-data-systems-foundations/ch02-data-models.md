@@ -1,5 +1,5 @@
 # 2. Data Models
-> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 1 — The data stack map](ch01-data-stack-map.md)
+> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 1 — The data stack map](ch01-data-stack-map.md)
 
 ## TL;DR
 
@@ -15,7 +15,7 @@ Every database vendor in this atlas sells a data model before it sells a product
 
 AI changes the value of each model. Before large language models, the money was in structured rows: orders, ledgers, inventory. Unstructured content such as contracts, tickets, call transcripts and images was stored cheaply and rarely queried. [Embeddings](../glossary.md#embedding) turn that content into vectors that can be searched by meaning, so unstructured data becomes queryable for the first time. Graph models gain value too, because retrieval systems like GraphRAG use entity relationships to give a model better context ([Ch 19](../03-ai-data-stack/ch19-retrieval-architectures.md)).
 
-For Everpure, the link is concrete. Everpure closed its acquisition of 1touch on 7 May 2026 and relaunched the technology as **Data Intelligence**, which discovers and classifies structured and unstructured data. On 17 June 2026 it announced **Data Stream**, which vectorises selected data for AI pipelines on FlashBlade with NVIDIA GPUs.[^ep-1touch][^ep-ds] Both products sit where data models meet storage. A strategy team should understand which model a customer's data will end up in, and what I/O that model will generate.
+For Everpure, the link is concrete. Everpure closed its acquisition of 1touch on 7 May 2026 and relaunched the technology as **Data Intelligence**, which discovers and classifies structured and unstructured data. On 17 June 2026 it announced **Data Stream**, which vectorises selected data for AI pipelines on FlashBlade with NVIDIA GPUs.[^ep-1touch][^ep-ds] A September 2026 release, available from October (company-stated), added native MCP integration to Data Intelligence, so AI agents and security tools can query its catalog in natural language and see each dataset's sensitivity class.[^ep-dm-sep] Both products sit where data models meet storage. A strategy team should understand which model a customer's data will end up in, and what I/O that model will generate.
 
 ## How it works
 
@@ -248,11 +248,11 @@ flowchart LR
 ## Who's who
 
 - **Relational:** Oracle, Microsoft SQL Server, MySQL, PostgreSQL and its many managed variants, plus distributed SQL engines covered in [Ch 4](ch04-distributed-databases.md).
-- **Document:** MongoDB is the category leader and is now multi-model. Its Atlas Vector Search reached GA in December 2023, and vector search for self-managed Community Edition reached GA on 30 June 2026.[^mdb-vs]
+- **Document:** MongoDB is the category leader and is now multi-model. Its Atlas Vector Search reached GA in December 2023, and vector search for self-managed Community Edition reached GA on 30 June 2026.[^mdb-vs] In November 2026 MongoDB also bought Firebolt, an analytical engine, to run real-time analytics beside its operational data without a separate pipeline (terms undisclosed).[^mdb-firebolt]
 - **Key-value:** Redis Inc. and the Valkey fork backed by the Linux Foundation, Amazon DynamoDB, and Memcached.[^redis]
 - **Wide-column:** Apache Cassandra (with DataStax, acquired by IBM in a deal that closed on 28 May 2025),[^datastax] ScyllaDB, Google Bigtable, Apache HBase.
 - **Graph:** Neo4j, Amazon Neptune, TigerGraph. RDF stores such as Stardog and Ontotext GraphDB.
-- **Time-series:** InfluxData (InfluxDB), Timescale (TimescaleDB) [VERIFY: Timescale's 2025 rename to TigerData], and Prometheus under the CNCF.
+- **Time-series:** InfluxData (InfluxDB), Tiger Data (TimescaleDB; the company renamed itself from Timescale in June 2025 and kept the extension's name),[^tigerdata] and Prometheus under the CNCF.
 - **Search:** Elastic (Elasticsearch), OpenSearch under the Linux Foundation, Apache Solr. All three run on Lucene.[^bm25]
 - **Vector:** pure-play Pinecone, Milvus/Zilliz, Weaviate and Qdrant, plus vector features inside nearly every engine above. See [Ch 18](../03-ai-data-stack/ch18-embeddings-and-vector-search.md) and [Ch 32](../04-company-deep-dives/ch32-ai-native-data-companies.md).
 
@@ -271,7 +271,7 @@ timeline
   2023 : MongoDB Atlas Vector Search reaches GA
   2024 : ISO publishes GQL and Redis changes licence
   2025 : Redis 8 adds an AGPLv3 option
-  2026 : MongoDB vector search GA for Community Edition
+  2026 : MongoDB vector search GA for Community Edition : MongoDB buys Firebolt analytics engine
 ```
 
 *Figure 2.6 — The arc runs from one model (1970), to many specialist models (2006–2016), and back to multi-model engines (2014 onward), with AI accelerating the convergence.*
@@ -376,3 +376,6 @@ The "SQL won" story is mostly right about the *interface* and only half right ab
 [^hnsw]: Y. Malkov and D. Yashunin, "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs," arXiv:1603.09320, https://arxiv.org/abs/1603.09320, published 2016-03; retrieved 2026-11-01 (canonical citation).
 [^ep-ds]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html, published 2026-06-17; Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence, published 2026-06; retrieved 2026-11-01.
 [^ep-1touch]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm, published 2026-06; Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch, published 2026-05-11; retrieved 2026-11-01.
+[^ep-dm-sep]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," press release, https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html (also PR Newswire, https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html), published 2026-09-30; retrieved 2026-12-03. Availability "October 2026" is company-stated.
+[^tigerdata]: Tiger Data, "Timescale becomes Tiger Data…," newsroom, https://www.tigerdata.com/newsroom/timescale-becomes-tiger-data-defining-a-new-standard-as-the-fastest-postgresql-platform-for-modern-applications, published 2025-06-17; and blog, https://tigerdata.com/blog/timescale-becomes-tigerdata; retrieved 2026-12-03.
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, published 2026-11-17; MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm; retrieved 2026-12-03 (via `meta/verified-facts.md` item 24). Consideration undisclosed; closed 2026-11-16.

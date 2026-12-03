@@ -1,12 +1,12 @@
 # 43. The Modern Data Stack: Rise, Unbundling and Rebundling
-> **Depth:** L2 · **Reading time:** ~10 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 12 — Transformation and orchestration](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 12 — Transformation and orchestration](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)
 
 ## TL;DR
 
 - **The cloud warehouse created the modern data stack.** Redshift (announced November 2012), BigQuery and Snowflake (generally available June 2015) made compute elastic and cheap enough to load raw data first and transform it later.[^redshift-2012][^dremel20][^snowflake16] That one change, from ETL to [ELT](../glossary.md#elt), opened room for a dozen specialist "point tools" around the warehouse.
 - **The label arrived at the top.** Andreessen Horowitz's "Emerging Architectures for Modern Data Infrastructure" (October 2020) gave the pattern a reference diagram.[^a16z] Fivetran raised at $5.6B (September 2021) and dbt Labs at $4.2B (February 2022), both company-stated.[^funding-csv] In our curated dataset, disclosed rounds in the six core [modern data stack](../glossary.md#modern-data-stack) categories fell from about $1.2B in 2021 to $50M in 2023.
 - **The critique was about the buyer's bill, not the technology.** Practitioners led by Benn Stancil argued the "stack" had become a marketing category. Customers paid an [integration tax](../glossary.md#integration-tax): many contracts, many failure points and no owner for the end-to-end result.[^stancil]
-- **2025–26 was the rebundling.** Fivetran agreed to buy Census, bought Tobiko and closed an all-stock merger with dbt Labs (combined ARR "approaching $600M", company-stated).[^merger-close] Datadog bought Metaplane, Snowflake bought Observe ($596.2M preliminary consideration per its 10-K), Prefect agreed to buy Dagster, and FICO and Boomi bought data-quality tools.[^dd-metaplane][^sf-observe][^prefect-dagster][^gx-2026][^elementary]
+- **2025–26 was the rebundling.** Fivetran agreed to buy Census, bought Tobiko and closed an all-stock merger with dbt Labs (combined ARR "approaching $600M", company-stated).[^merger-close] Datadog bought Metaplane, Snowflake bought Observe ($596.2M preliminary consideration per its 10-K), Prefect bought Dagster, and FICO and Boomi bought data-quality tools.[^dd-metaplane][^sf-observe][^prefect-dagster][^gx-2026][^elementary] The tail end arrived in late 2026: Apple took a licence-and-hire deal with the pipeline-automation start-up Ascend.io, which is winding down, and MongoDB bought Firebolt, a cloud-warehouse challenger last valued at $1.4B in 2022, at an undisclosed price.[^apple-ascend][^mdb-firebolt]
 - **Value pooled at the platform and the metadata control point.** Survivors either became the platform (Snowflake, Databricks), became a consolidator (Fivetran), or own a control point such as the [data catalog](../glossary.md#data-catalog) or [semantic layer](../glossary.md#semantic-layer). The post-MDS stack is a [lakehouse](../glossary.md#lakehouse) on [open table formats](../glossary.md#open-table-format), a governing catalog, a few platforms and agents on top.
 
 ## Why this matters (business + Everpure lens)
@@ -76,9 +76,10 @@ No core MDS company in the dataset re-priced up from its 2021–22 mark before 2
 
 Rebundling ran in three directions at once:
 
-1. **Independents merged into suites.** Fivetran agreed to buy Census for reverse ETL (announced May 2025; closing not separately confirmed) and bought Tobiko Data for SQLMesh (September 2025), then merged with dbt Labs (announced October 2025, closed 1 June 2026).[^census][^tobiko][^merger-close] Prefect agreed to buy Dagster in July 2026.[^prefect-dagster] Fivetran also took over stewardship of the Great Expectations open-source project when FICO bought GX Cloud.[^gx-2026]
+1. **Independents merged into suites.** Fivetran agreed to buy Census for reverse ETL (announced May 2025; closing not separately confirmed) and bought Tobiko Data for SQLMesh (September 2025), then merged with dbt Labs (announced October 2025, closed 1 June 2026).[^census][^tobiko][^merger-close] Prefect agreed to buy Dagster in July 2026, and by December Dagster's website said it was part of Prefect.[^prefect-dagster] Fivetran also took over stewardship of the Great Expectations open-source project when FICO bought GX Cloud.[^gx-2026]
 2. **Platforms absorbed adjacent layers.** Snowflake bought Datavolo (integration, now Openflow), Crunchy Data (Postgres), Select Star (catalog) and Observe (observability).[^datavolo][^crunchy][^selectstar][^sf-observe] Databricks bought Tabular (Iceberg), Neon (Postgres) and Tecton's assets (features).[^tabular][^neon][^tecton] Snowflake also runs dbt projects natively, generally available since November 2025.[^dbt-sf]
 3. **Adjacent giants bought their way down.** Salesforce closed Informatica (~$8B, November 2025). IBM closed Confluent (~$11B enterprise value, March 2026). Datadog bought Metaplane, and Boomi bought Rivery and then Elementary.[^infa-close][^ibm-close][^dd-metaplane][^rivery][^elementary]
+4. **The tail was absorbed or wound down (late 2026).** Apple took hiring rights and a non-exclusive licence from Ascend.io, an agentic data-engineering and pipeline-automation company. No price was published, and Ascend.io said it would wind down, leaving customers to migrate.[^apple-ascend] Firebolt, which raised at a $1.4B valuation in 2022 as a faster cloud warehouse, was bought by MongoDB to run analytics beside its operational database; Israeli press reported a price well below that mark.[^mdb-firebolt] Metadata and telemetry specialists kept selling to larger platforms: Collibra bought trail ML (AI-governance automation) and Cribl bought Tero (telemetry-waste analysis), both at undisclosed prices.[^collibra-trail][^cribl-tero] The pattern is the same as in 2023: exits below the last private mark, or no published price at all.
 
 ```mermaid
 timeline
@@ -95,10 +96,10 @@ timeline
   2023 : ThoughtSpot buys Mode : dbt Labs buys Transform : Qlik closes Talend
   2024 : Databricks buys Tabular : Snowflake buys Datavolo : Boomi buys Rivery
   2025 : Fivetran agrees to buy Census : Fivetran buys Tobiko : Datadog buys Metaplane : Salesforce closes Informatica
-  2026 : IBM closes Confluent : Fivetran and dbt Labs merge : Prefect agrees to buy Dagster : Boomi buys Elementary
+  2026 : IBM closes Confluent : Fivetran and dbt Labs merge : Prefect buys Dagster : Boomi buys Elementary : MongoDB buys Firebolt : Apple licenses Ascend.io
 ```
 
-*Figure 43.2 — About 13 years passed between the warehouse inflection (2012) and the merger wave (2025–26). The funding peak (2021) came about two-thirds of the way through, after almost a decade of unbundling.*
+*Figure 43.2 — About 13 years passed between the warehouse inflection (2012) and the merger wave (2025–26), which was still absorbing the tail in late 2026. The funding peak (2021) came about two-thirds of the way through, after almost a decade of unbundling.*
 
 ### Why the rebundling happened
 
@@ -127,7 +128,7 @@ There are five reasons, in rough order of weight:
 
 *Figure 43.3 — The bundle wins on commercial terms and on AI context. Point tools win only on depth, portability and timing.*
 
-The strongest steelman for independence is **neutrality across platforms**. Large enterprises run Databricks and Snowflake, plus a hyperscaler or two ([Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)). A vendor that works the same way on all of them has a defensible role. That is the merged Fivetran–dbt pitch and Atlan's pitch. It is also why the Open Semantic Interchange effort exists ([Ch 14](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)).
+The strongest steelman for independence is **neutrality across platforms**. Large enterprises run Databricks and Snowflake, plus a hyperscaler or two ([Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)). A vendor that works the same way on all of them has a defensible role. That is the merged Fivetran–dbt pitch and Atlan's pitch. It is also why the Open Semantic Interchange effort exists ([Ch 14](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)). In July 2026 its specification moved to the Apache Incubator as Apache Ossie, which takes it out of any single vendor's control.[^ossie]
 
 ## Who's who
 
@@ -152,13 +153,14 @@ The survivor table below covers the main MDS companies, and the chart shows the 
 | Atlan | Catalog, active metadata | Independent | $750M (company-stated, May 2024)[^atlan] | Owns a cross-platform metadata control point |
 | Select Star | Catalog | Acquired | Snowflake, 2025-11, undisclosed[^selectstar] | Bought to strengthen Horizon |
 | Astronomer | Orchestration (Airflow) | Independent | ~$775M (press-reported, May 2025)[^astro-d] | Commercial steward of the default orchestrator |
-| Dagster Labs | Orchestration | Acquired (agreed) | Prefect, announced 2026-07-13, undisclosed[^prefect-dagster] | Two subscale orchestrators combined |
+| Dagster Labs | Orchestration | Acquired | Prefect, announced 2026-07-13, completed by Dec 2026 (date not published), undisclosed[^prefect-dagster] | Two subscale orchestrators combined |
+| Ascend.io | Pipeline automation | Licence-and-hire; winding down | Apple, reported 2026-10-30, no price[^apple-ascend] | Agentic data engineering became a platform feature; the team was worth more than the product |
 | Tobiko Data (SQLMesh) | Transformation | Acquired | Fivetran, 2025-09-03, undisclosed[^tobiko] | dbt's challenger became part of dbt's owner |
 | Airbyte | Ingestion (open core) | Independent | Last mark $1.5B (company-stated, Dec 2021)[^ab-seriesb] | Open-source long tail; unpriced since the peak |
 | Informatica | Legacy integration, catalog | Acquired | Salesforce, closed 2025-11-18, ~$8B (disclosed)[^infa-close] | Catalog and master data are worth more to an app vendor |
 | Sigma Computing | Cloud BI | Independent | $3B (press-reported, May 2026)[^sigma-e] | Spreadsheet interface on live warehouse data; repriced up |
 
-*Figure 43.4 — Of 22 names, 7 remain independent. Most exits were undisclosed tuck-ins, so the 2021 marks were never tested.*
+*Figure 43.4 — Of 23 names, 7 remain independent. Most exits were undisclosed tuck-ins, so the 2021 marks were never tested.*
 
 ![Two-panel chart. Left: stacked bars of disclosed funding in six modern-data-stack categories by year, about $1.19B across 6 rounds in 2021, $480M in 2022, $50M in 2023, $213M in 2024, $206M in 2025 and $350M in 2026. Right: latest priced valuations, led by Fivetran $5.6B (2021), Collibra $5.25B (2021) and dbt Labs $4.2B (2022), with newer 2026 marks for Sigma, Hightouch and Omni](../assets/charts/ch43_mds_funding.png)
 
@@ -268,7 +270,7 @@ The open question is whether the catalog itself rebundles into the platforms or 
 [^merger-close]: Fivetran press release, "Fivetran & dbt Labs Complete Merger to Create the Data Infrastructure for Trusted AI Agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents, published 2026-06-01; retrieved 2026-11-01. Combined ARR company-stated.
 [^census]: Business Wire, "Fivetran Signs Agreement to Acquire Census," https://www.businesswire.com/news/home/20250501266140/en, published 2025-05-01; retrieved 2026-11-01. Closing not separately confirmed [VERIFY].
 [^tobiko]: Fivetran press release, "Fivetran Acquires Tobiko Data to Power the Next Generation of Advanced, AI-Ready Data Transformation," https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation, published 2025-09-03; retrieved 2026-11-01.
-[^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster, published 2026-07-13; retrieved 2026-11-01. Terms undisclosed; closing date [VERIFY].
+[^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster, published 2026-07-13; retrieved 2026-11-01. Terms undisclosed. Completion: Dagster homepage banner "Dagster is now part of Prefect," https://dagster.io/, retrieved 2026-12-03; closing date not published.
 [^gx-2026]: Great Expectations, "An update from Great Expectations," https://www.greatexpectations.io/blog/an-update-from-great-expectations, published 2026-05-06; Fivetran, "Fivetran to Become Steward of the Great Expectations Open Source Community and GX Core Project," https://www.fivetran.com/press/fivetran-to-become-steward-of-the-great-expectations-open-source-community-and-gx-core-project, published 2026-05-13; retrieved 2026-11-01.
 [^datavolo]: Snowflake, "Snowflake Agrees to Acquire Open Data Integration Platform, Datavolo," press release, https://www.snowflake.com/news/snowflake-agrees-to-acquire-open-data-integration-platform-datavolo/, published 2024-11-20; retrieved 2026-11-01.
 [^crunchy]: Snowflake Inc., Form 10-Q for the quarter ended 2025-10-31 (Crunchy Data, $164.5M cash, closed 2025-06-06), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/1640147/000164014725000211/snow-20251031.htm, published 2025-12; retrieved 2026-11-01.
@@ -296,3 +298,8 @@ The open question is whether the catalog itself rebundles into the platforms or 
 [^sf-10k26]: Snowflake Inc., Form 10-K for the fiscal year ended January 31, 2026, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm, published 2026-03; retrieved 2026-11-01 (total revenue via `data/company_financials.csv`).
 [^dbx-rr]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," press release, https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; retrieved 2026-11-01. Company-stated run-rate.
 [^everpure-1touch]: World Wide Technology (reposting Pure Storage release), "Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch, published 2026-02-23; retrieved 2026-11-01. $125.0M cash consideration per Everpure 10-Q (via `data/ma_deals.csv`).
+[^apple-ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/, published 2026-10-30 (citing a European Commission notice); retrieved 2026-12-03 (via `meta/refresh-2026-12/r3-ma-findings.md`). No price disclosed; Apple did not comment; Ascend.io winding down per its own statement as reported.
+[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, published 2026-11-17; Calcalist, https://www.calcalistech.com/ctechnews/article/anq8b3yg3, published 2026-11-17; retrieved 2026-12-03 (per `meta/verified-facts.md` item 24). Terms undisclosed; "well below" the 2022 $1.4B valuation is press-reported.
+[^collibra-trail]: Collibra press release, "Collibra acquires trail ML to automate AI governance from policy to production," https://www.collibra.com/company/newsroom/press-releases/collibra-acquires-trail-ml-to-automate-ai-governance-from-policy-to-production, published 2026-10-05; retrieved 2026-12-03. Terms undisclosed.
+[^cribl-tero]: Channel Insider, "Cribl acquires Tero," https://www.channelinsider.com/channel-business/mergers-and-acquisitions/cribl-tero-acquisition-observability/, published 2026-11-10; retrieved 2026-12-03 (trade press; Cribl primary release not retrieved). Terms undisclosed.
+[^ossie]: Apache Ossie, "Updates," https://ossie.apache.org/updates/, entry dated 2026-07-10 (accepted into the Apache Incubator); retrieved 2026-12-03 (via `meta/refresh-2026-12/r4-product-findings.md`).

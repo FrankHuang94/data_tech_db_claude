@@ -15,8 +15,9 @@ GROUPS = {
                                     "data quality"],
     "Pipelines, streaming & MDS": ["data integration", "streaming", "modern data stack consolidation", "orchestration"],
     "AI data, models & talent": ["vector/AI data", "AI talent/acquihire", "acquihire/AI", "ML platform"],
-    "Data security & DSPM": ["data security/DSPM", "security analytics", "AI security"],
-    "Observability & BI": ["observability", "BI", "ad/marketing data", "data marketplace"],
+    "Data & AI security, DSPM": ["data security/DSPM", "security analytics", "AI security"],
+    "Observability & BI": ["observability", "BI", "ad/marketing data", "data marketplace", "AI/LLM observability",
+                           "analytics/BI", "BI/performance management"],
     "PE take-privates": ["PE take-private"],
     "App-vendor, storage & infra": ["application-vendor data layer", "storage-adjacent data",
                                     "open-source infrastructure", "infrastructure automation"],
@@ -73,8 +74,8 @@ def make():
         a2.text(v + 0.5, i, f"${v:.0f}B", va="center", fontsize=8)
     a2.set_xlabel("US$B, sum of disclosed + press-reported values")
     a2.set_title("Value where a number exists")
-    source_note(a1, f"Source: data/ma_deals.csv ({len(d)} curated deals, 2010–Oct 2026; ch39 staged corrections applied). "
+    source_note(a1, f"Source: data/ma_deals.csv ({len(d)} curated deals, {d['date'].min()[:4]}–{d['date'].max()[:7]}). "
                     "Not an exhaustive census; values mix equity and enterprise value and exclude undisclosed deals. "
-                    "Retrieved 2026-11-01.")
+                    "Retrieved 2026-12-03.")
     fig.tight_layout()
     return [save(fig, "ch39_deals_by_category")]

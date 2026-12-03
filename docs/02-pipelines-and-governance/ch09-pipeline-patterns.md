@@ -1,5 +1,5 @@
 # 9. Pipeline Patterns
-> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 1 — The data stack map](../01-data-systems-foundations/ch01-data-stack-map.md)
+> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 1 — The data stack map](../01-data-systems-foundations/ch01-data-stack-map.md)
 
 ## TL;DR
 
@@ -111,13 +111,13 @@ That catch is the main operational risk of log-based CDC. In Postgres, a replica
 
 ### Zero-ETL: the pipeline you don't see
 
-AWS introduced "zero-ETL" at re:Invent in November 2022 with Aurora-to-Redshift replication.[^aws-zetl-2022] It became generally available for Aurora MySQL in November 2023 at no extra charge beyond the underlying resources.[^aws-zetl-ga] DynamoDB-to-Redshift followed in October 2024, and the family now spans SaaS apps, S3 Tables and self-managed databases via AWS Glue.[^aws-zetl-more] Every platform has an equivalent:
+AWS introduced "zero-ETL" at re:Invent in November 2022 with Aurora-to-Redshift replication.[^aws-zetl-2022] It became generally available for Aurora MySQL in November 2023 at no extra charge beyond the underlying resources.[^aws-zetl-ga] DynamoDB-to-Redshift followed in October 2024, and the family now spans SaaS apps, S3 Tables and self-managed databases via AWS Glue.[^aws-zetl-more] At re:Invent 2026 AWS went one step further and removed the pipeline for application events too. A new S3 Tables **PutRows** API lets an application stream rows straight into an Iceberg table with no ingestion infrastructure; AWS says rows are queryable in about a minute, at up to 80% lower cost than self-managed streaming ingestion (company claims). AWS also previewed an Aurora PostgreSQL integration with S3 Tables, an Iceberg-native zero-ETL path.[^s3t-putrows][^aws-reinvent26] Every platform has an equivalent:
 
-- **Microsoft Fabric mirroring** replicates Azure SQL, Cosmos DB, Snowflake and others into OneLake as Delta tables. Replication compute is free, and each purchased capacity unit includes 1 TB of free mirror storage, so an F64 includes 64 TB.[^fabric-mirror]
+- **Microsoft Fabric mirroring** replicates Azure SQL, Cosmos DB, Snowflake and others into OneLake as Delta tables. Replication compute is free, and each purchased capacity unit includes 1 TB of free mirror storage, so an F64 includes 64 TB.[^fabric-mirror] In November 2026 Microsoft previewed **Fabric HorizonDB**, a serverless Postgres inside Fabric that mirrors to OneLake (converted to Delta) by default, so the operational database is born mirrored.[^ignite26]
 - **Google Datastream** applies CDC from MySQL, PostgreSQL, Oracle and SQL Server directly into BigQuery (BigQuery target GA April 2023).[^gcp-datastream] BigQuery **federated queries** go further and query Cloud SQL or Spanner in place.[^bq-federated]
 - **Snowflake Postgres mirroring** became GA in October 2026. A CDC worker pushes batches about every 15 seconds into Iceberg change-log tables that Snowflake reads.[^sf-pg-mirror]
 - **Databricks Lakehouse Federation** registers external databases as read-only "foreign catalogs" in Unity Catalog and pushes queries down over JDBC, with no copy at all.[^dbx-federation]
-- **Salesforce–Snowflake zero-copy** exposes Salesforce Data 360 (renamed from Data Cloud in October 2025) and Snowflake tables to each other through sharing rather than export.[^sf-sfdc]
+- **Salesforce–Snowflake zero-copy** exposes Salesforce Data 360 (renamed from Data Cloud in October 2025) and Snowflake tables to each other through sharing rather than export.[^sf-sfdc] Zero copy is now the main way data enters Data 360: Salesforce says Data 360 ingested 177 trillion records in Q3 FY2027 (Aug–Oct 2026; Salesforce's FY2027 = Feb 2026–Jan 2027), 146 trillion of them via Zero Copy (company-stated). Its federation with Microsoft OneLake became GA in November 2026.[^crm-q3fy27][^ignite26]
 
 ```mermaid
 flowchart LR
@@ -221,14 +221,14 @@ The strongest argument against the "stream everything" camp is operational. Stre
 
 ## Who's who
 
-| Layer | Players (Nov 2026) | Positioning |
+| Layer | Players (Dec 2026) | Positioning |
 |---|---|---|
 | Log-based CDC, open source | Debezium (Red Hat-sponsored), Flink CDC, PeerDB (ClickHouse) | De facto open standard; Debezium 3.3 added exactly-once; you operate it |
 | Enterprise CDC / replication | Oracle GoldenGate, Qlik Replicate (ex-Attunity), Fivetran HVR, IBM, Striim, AWS DMS | Heterogeneous, high-volume, mainframe and Oracle sources |
 | Managed ELT connectors | Fivetran (merged with dbt Labs), Airbyte, Matillion, Snowflake Openflow, Databricks Lakeflow Connect | Per-row or per-connector pricing; hundreds of SaaS APIs |
 | Streaming platforms | IBM-Confluent, Redpanda, AWS MSK/Kinesis, Azure Event Hubs | The durable log between CDC and sinks |
-| Reverse ETL / activation | Hightouch, Fivetran (Census, agreed 2025), Salesforce Data 360 | Warehouse-to-SaaS sync, moving into AI marketing |
-| Zero-ETL / mirroring | AWS zero-ETL, Fabric mirroring, Google Datastream, Snowflake Postgres mirroring | Free or cheap replication into the vendor's own platform |
+| Reverse ETL / activation | Hightouch, Fivetran (Census, agreed 2025; no closing announcement found by Dec 2026), Salesforce Data 360 | Warehouse-to-SaaS sync, moving into AI marketing |
+| Zero-ETL / mirroring | AWS zero-ETL and S3 Tables PutRows, Fabric mirroring and Fabric HorizonDB, Google Datastream, Snowflake Postgres mirroring | Free or cheap replication into the vendor's own platform |
 | Sharing / federation | Snowflake Secure Data Sharing, OpenSharing (Delta Sharing), Lakehouse Federation, BigQuery federated queries | Access without copying; governance by the provider |
 
 *Figure 9.8 — Independent CDC and connector vendors are being squeezed from below by open source and from above by platforms offering replication for free. See [Ch 10](ch10-ingestion-and-integration.md) for connector economics and [Ch 30](../04-company-deep-dives/ch30-data-movement-streaming-companies.md) for company detail.*
@@ -248,7 +248,7 @@ timeline
     2022 : AWS announces zero-ETL at reInvent
     2023 : Aurora zero-ETL GA, Databricks buys Arcion
     2025 : Fivetran agrees to buy Census, Debezium 3.3
-    2026 : IBM closes Confluent, Fivetran and dbt merge, OpenSharing to Linux Foundation, Snowflake Postgres mirroring GA
+    2026 : IBM closes Confluent, Fivetran and dbt merge, OpenSharing to Linux Foundation, Snowflake Postgres mirroring GA, S3 Tables PutRows
 ```
 
 *Figure 9.9 — Fifteen years ago CDC was niche replication software. Today it is the hidden engine of zero-ETL, and the companies that sold pipelines are being folded into platforms.*
@@ -265,6 +265,8 @@ The next step is fewer copies, not faster ones. Open table formats let one copy 
 | AWS zero-ETL announcement → GA | Nov 2022 preview → GA 2023-11-07 (Aurora MySQL) | Vendor-stated | AWS, 2022-11-29 and 2023-11-07[^aws-zetl-2022][^aws-zetl-ga] |
 | Fabric free mirror storage | 1 TB per capacity unit (F64 = 64 TB); mirroring compute free | Vendor-stated pricing | Microsoft Learn, 2026[^fabric-mirror] |
 | Snowflake Postgres mirroring batch interval | ~15 seconds | Vendor docs | Snowflake, 2026-10[^sf-pg-mirror] |
+| S3 Tables PutRows | Rows queryable in ~1 min; up to 80% cheaper than self-managed streaming ingestion | Company claim | AWS, 2026-11-29[^s3t-putrows] |
+| Salesforce Data 360 records ingested, Q3 FY2027 | 177 trillion (+461% YoY), of which 146 trillion via Zero Copy | Company-stated | Salesforce, 2026-12-02[^crm-q3fy27] |
 | Spark real-time mode latency | p99 ~40–300 ms on Databricks' GA benchmark pipelines; Spark 4.1 materials claim single-digit ms for simple stateless queries ([Ch 11](ch11-streaming-and-event-platforms.md)) | Vendor benchmark; workload-dependent | Databricks, 2026-03[^spark-rtm] |
 | Fivetran pricing change | MAR tiering per connection from 2025-03-01 | Company-stated | Fivetran docs, 2025[^fivetran-pricing] |
 | CDC deal prices | Attunity $560M (2019); HVR $700M (2021); Arcion ~$100M (2023) | Disclosed / press-reported | `data/ma_deals.csv`[^ma-csv] |
@@ -349,7 +351,7 @@ The next step is fewer copies, not faster ones. Open table formats let one copy 
 [^dms]: AWS, "AWS Database Migration Service is Now Generally Available," https://aws.amazon.com/about-aws/whats-new/2016/03/aws-database-migration-service-is-now-generally-available/, published 2016-03-15; retrieved 2026-11-01.
 [^dblog]: A. Andreakis, I. Papapanagiotou, "DBLog: A Watermark Based Change-Data-Capture Framework," arXiv:2010.12597, https://arxiv.org/abs/2010.12597, published 2020-10-23; retrieved 2026-11-01.
 [^debezium-incr]: Debezium blog, "Incremental Snapshots in Debezium," https://debezium.io/blog/2021/10/07/incremental-snapshots, published 2021-10-07; and Debezium documentation, "Sending signals to a Debezium connector," https://debezium.io/documentation/reference/stable/configuration/signalling.html; retrieved 2026-11-01.
-[^census-deal]: Fivetran press release, "Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era, published 2025-05-01; TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/, published 2025-05-01; retrieved 2026-11-01. Price undisclosed; closing date not separately announced [VERIFY: Census closing date].
+[^census-deal]: Fivetran press release, "Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era, published 2025-05-01; TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/, published 2025-05-01; retrieved 2026-11-01. Price undisclosed; closing date not separately announced (a 2026-12-03 search again found no closing announcement) [VERIFY: Census closing date].
 [^hightouch]: Adweek, "Hightouch Raised $322 Million Across Six Rounds…," https://www.adweek.com/dealroom/hightouch-raised-322-million-across-six-rounds-heres-how-the-company-skyrocketed-to-a-275-billion-valuation/, published 2026-04; Pulse 2.0, https://pulse2.com/hightouch-150-million-series-d-at-2-75-billion-valuation-raised-to-power-agentic-marketing-platform/amp/, published 2026-04-29; retrieved 2026-11-01. Press-reported; led by Goldman Sachs Alternatives and Bain Capital Ventures.
 [^aws-zetl-2022]: Amazon, "AWS Announces Two New Capabilities to Move Toward a Zero-ETL Future on AWS," https://press.aboutamazon.com/2022/11/aws-announces-two-new-capabilities-to-move-toward-a-zero-etl-future-on-aws, published 2022-11-29; retrieved 2026-11-01.
 [^aws-zetl-ga]: AWS, "AWS announces general availability of Amazon Aurora MySQL zero-ETL integration with Amazon Redshift," https://aws.amazon.com/about-aws/whats-new/2023/11/aws-general-availability-amazon-aurora-mysql-zero-etl-integration-redshift/, published 2023-11-07; retrieved 2026-11-01.
@@ -365,3 +367,7 @@ The next step is fewer copies, not faster ones. Open table formats let one copy 
 [^opensharing]: Linux Foundation, "Linux Foundation Announces OpenSharing Project to Standardize AI Asset and Data Exchange," https://www.linuxfoundation.org/press/linux-foundation-announces-opensharing-project-to-standardize-ai-asset-and-data-exchange, published 2026-06-10; Databricks press release, https://www.databricks.com/company/newsroom/press-releases/databricks-announces-opensharing, published 2026-06; retrieved 2026-11-01.
 [^dbx-medallion]: Databricks documentation, "What is the medallion lakehouse architecture?," https://docs.databricks.com/aws/en/lakehouse/medallion.html, living document; retrieved 2026-11-01.
 [^spark-rtm]: Databricks blog, "Announcing General Availability of Real-Time Mode for Apache Spark Structured Streaming on Databricks," https://www.databricks.com/blog/announcing-general-availability-real-time-mode-apache-spark-structured-streaming-databricks, published 2026-03-19 (date per localized page); retrieved 2026-11-01. Latency figures are vendor benchmarks.
+[^s3t-putrows]: AWS What's New, "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost," https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/, published 2026-11-29; retrieved 2026-12-03. Latency and cost figures are company claims.
+[^aws-reinvent26]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, published 2026-11-30 (updated 2026-12-02); retrieved 2026-12-03. Aurora PostgreSQL integration with S3 Tables listed as preview (status inferred from the announcement link).
+[^ignite26]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/, published 2026-11-17; retrieved 2026-12-03.
+[^crm-q3fy27]: Salesforce, "Salesforce Delivers Record Third Quarter Fiscal 2027 Results," https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx, published 2026-12-02; retrieved 2026-12-03. Company-stated usage KPIs.

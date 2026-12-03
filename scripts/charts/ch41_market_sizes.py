@@ -105,6 +105,6 @@ def make():
                     "press releases, IDC, Snowflake and Everpure investor materials, Confluent call, MarketsandMarkets, "
                     "Global Market Insights, Grand View, FMI via Securiti, Apps Run the World). Bases differ: vendor "
                     "revenue, end-user spending, company TAM and syndicated estimates are not comparable or additive. "
-                    "(f) = forecast (year not complete when published). Everpure figures are fiscal years (FY2030 ends ~Jan 2030); far-future rows shown only where no earlier year exists. "
-                    "Retrieved 2026-11-01.")
+                    "(f) = forecast (year not complete when published). Everpure figures are calendar-year company estimates (2026, 2030E; worldwide ex-China, product revenue basis, per its 2026-09-23 analyst-day deck); far-future rows shown only where no earlier year exists. "
+                    "Retrieved 2026-12-03.")
     return [save(fig, "ch41_market_sizes")]

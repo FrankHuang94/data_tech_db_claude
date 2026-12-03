@@ -1,5 +1,5 @@
 # 17. Unstructured Data Processing
-> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 16 — The AI data lifecycle](ch16-ai-data-lifecycle.md)
+> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 16 — The AI data lifecycle](ch16-ai-data-lifecycle.md)
 
 ## TL;DR
 
@@ -15,7 +15,7 @@ Structured data has fifty years of tooling behind it: schemas, SQL, warehouses a
 
 Generative AI changed the economics. A language model can read a contract, but only if someone first turns the PDF into clean text with the right structure, splits it into retrievable pieces, and remembers who is allowed to see each piece. That preparation work is now the bottleneck for [retrieval-augmented generation](../glossary.md#retrieval-augmented-generation) ([Ch 19](ch19-retrieval-architectures.md)) and for agents. Every major platform is moving into it. Snowflake bought Datavolo in November 2024 for multimodal ingestion.[^datavolo] Databricks shipped document parsing as a SQL function in 2025.[^dbx-parse] Box made metadata extraction a product in January 2026.[^box-extract]
 
-For Everpure, the point is simple. Most of these files already sit on file and object storage, much of it on-premises, so the processing layer is the natural adjacency for a storage vendor. Everpure's 2026 moves fit that reading. It closed the 1touch acquisition ($125M stated cash consideration) for discovery and classification,[^everpure-1touch] and it launched **Data Stream**, which vectorises data on FlashBlade with NVIDIA GPUs and applies access controls at the stream level.[^everpure-ds] The open question is which steps of the pipeline a storage vendor can credibly own, and which it should leave to partners.
+For Everpure, the point is simple. Most of these files already sit on file and object storage, much of it on-premises, so the processing layer is the natural adjacency for a storage vendor. Everpure's 2026 moves fit that reading. It closed the 1touch acquisition ($125M stated cash consideration) for discovery and classification,[^everpure-1touch] and it launched **Data Stream**, which vectorises data on FlashBlade with NVIDIA GPUs and applies access controls at the stream level.[^everpure-ds] A September 2026 release, available from October (company-stated), added native MCP access to Data Intelligence and a "privacy-first" file intelligence feature. That feature shows who can reach each file share and how stale it is without reading file contents, the step a pipeline needs before it decides what to parse at all.[^everpure-sep] The open question is which steps of the pipeline a storage vendor can credibly own, and which it should leave to partners.
 
 ## How it works
 
@@ -230,7 +230,7 @@ Positioning, in brief:
 - **Standalone startups** win evaluations on difficult pages and move fastest. Their risk is commoditisation from below: Mistral cut its price to $1 per 1,000 pages in batch, and Docling is free. They also face bundling from above.
 - **Hyperscaler APIs** are the default inside each cloud and are priced by feature. They are rarely the most accurate on messy tables, but procurement is already in place.
 - **Data platforms** turn parsing into one more SQL function under their own catalog. That is a strong position for files already staged in the lakehouse, and a weak one for the SharePoint estate.
-- **Content and storage platforms** hold the files and the permissions. Box and Glean already enforce source ACLs. NetApp, VAST and Everpure are betting that processing data where it lives beats copying it to a cloud parser.
+- **Content and storage platforms** hold the files and the permissions. Box and Glean already enforce source ACLs. NetApp, VAST and Everpure are betting that processing data where it lives beats copying it to a cloud parser. The data platforms are widening their reach into those estates too. Databricks previewed Genie Search in November 2026, one governed search across structured data and documents in Drive, Jira and Confluence.[^genie-2026]
 
 The bull case for the startups is that hard documents are where the value is, and accuracy compounds through every downstream step. The bear case is that a model upgrade, such as one better VLM, can erase a year of pipeline engineering, and buyers will take "good enough and already governed" from their data platform. Company-level detail is in [Ch 32](../04-company-deep-dives/ch32-ai-native-data-companies.md).
 
@@ -245,7 +245,7 @@ timeline
     2023 : Box-sponsored IDC paper puts unstructured share near 90 percent
     2024 : Unstructured Series B : Late chunking paper : VAST InsightEngine : Snowflake buys Datavolo
     2025 : LlamaIndex Series A and LlamaCloud GA : Granite-Docling : Snowflake layout parsing GA : NetApp AIDE : Reducto Series B : Databricks ai_parse_document : Mistral OCR 3
-    2026 : Box Extract GA : Everpure buys 1touch : Everpure Data Stream : Reducto r-1 at 1 cent per page
+    2026 : Box Extract GA : Everpure buys 1touch : Everpure Data Stream : Reducto r-1 at 1 cent per page : Everpure file intelligence and MCP
 ```
 
 *Figure 17.9 — Thirty years of "dark data" talk turned into a product category within about 24 months, once language models created a consumer for clean text.*
@@ -368,3 +368,5 @@ The trajectory since 2024 has three strands. First, **parsing moved from OCR eng
 [^nvidia-chunk]: NVIDIA Technical Blog, "Finding the Best Chunking Strategy for Accurate AI Responses," https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/, published 2025 [VERIFY: date]; retrieved 2026-11-01. Vendor benchmark; not a full grid search.
 [^gemini-doc]: Google AI for Developers, "Document understanding" (PDF pages tokenized as images, ~258 tokens per page, up to 1,000 pages), https://ai.google.dev/gemini-api/docs/document-processing, living document; retrieved 2026-11-01.
 [^gemini-price]: Morph, "Gemini API Pricing (2026)," https://www.morphllm.com/gemini-api-pricing, 2026-09 (Gemini 3 Flash $0.50 / $3.00 per 1M input / output tokens), aggregator citing https://ai.google.dev/gemini-api/docs/pricing; retrieved 2026-11-01. [VERIFY: official Gemini 3 Flash list price]
+[^everpure-sep]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," press release, https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html (also PR Newswire, https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html), published 2026-09-30; retrieved 2026-12-03. Availability "October 2026" is company-stated.
+[^genie-2026]: Databricks, "Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," press release, https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex, published 2026-11-11; retrieved 2026-12-03. Genie Search is in preview.

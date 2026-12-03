@@ -32,6 +32,10 @@ def make():
     talks = pd.read_csv(talks_path) if talks_path.exists() else pd.DataFrame(columns=["company"])
     if not talks.empty:
         talks["v"] = num(talks["reported_valuation_usd_b"])
+        # Drop talks superseded by a priced round dated on or after the talks date (e.g. Mercor, Nov 2026).
+        last_priced = dict(zip(latest["company"], latest["dt"]))
+        talks = talks[[not (c in last_priced and last_priced[c] >= pd.to_datetime(d))
+                       for c, d in zip(talks["company"], talks["date"])]]
 
     companies = list(latest["company"])
     for c in talks.get("company", []):
@@ -56,7 +60,7 @@ def make():
     ax.set_yticklabels(companies)
     ax.set_xlim(0, 38)
     ax.set_xlabel("Post-money valuation, US$ billions")
-    ax.set_title("AI training-data vendors: latest priced valuation vs. reported talks (as of Nov 2026)")
+    ax.set_title("AI training-data vendors: latest priced valuation vs. reported talks (as of Dec 2026)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in BASIS_COLOR.values()]
     handles.append(plt.Line2D([], [], marker="D", linestyle="", markerfacecolor="none",
                               markeredgecolor=PALETTE["vermillion"], markersize=8))
@@ -65,5 +69,5 @@ def make():
     source_note(ax, "Source: data/private_funding.csv + data/staging/ch20-private_funding.csv (category 'AI training data'); "
                     "data/ch20_valuation_talks.csv. Scale AI = implied by Meta's $14.3B for 49% (Jun 2025). Invisible = 'over $2B' floor. "
                     "Surge AI is bootstrapped (no priced primary round). Handshake, Labelbox, Toloka omitted: no verified valuation. "
-                    "Retrieved 2026-11-01.")
+                    "Talks superseded by a later priced round are dropped. Retrieved 2026-12-03.")
     return [save(fig, "ch20_data_vendor_valuations")]

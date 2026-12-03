@@ -1,5 +1,5 @@
 # 1. The Data Stack Map
-> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-11-01 · **Prerequisites:** none (first chapter)
+> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-12-03 · **Prerequisites:** none (first chapter)
 
 ## TL;DR
 
@@ -185,7 +185,7 @@ Four forces are folding the hops back together:
 
 1. **Lakehouse.** The CIDR 2021 lakehouse paper proposed putting warehouse features (ACID transactions, schema, indexing) directly on open files in cheap object storage. One copy can then serve BI, data science and ML.[^lakehouse] Open table formats made that work across engines, which collapses the separate lake-plus-warehouse copies of hops 4–5.
 2. **HTAP and zero-ETL.** Gartner coined hybrid transactional/analytical processing ([HTAP](../glossary.md#htap)) in 2014 for systems that run both workloads on fresh data.[^htap] Today's versions are mostly managed replication that hides hops 2–4: Aurora zero-ETL into Redshift, BigQuery replication from Spanner and AlloyDB, Snowflake's Postgres mirroring. See [Ch 23](../03-ai-data-stack/ch23-real-time-analytics-htap.md).
-3. **Postgres plus extensions.** Postgres became the default general-purpose database. The 2025 Stack Overflow survey reportedly found that 55.6% of all respondents and 58.2% of professional developers use it (secondary reports; see [Ch 2](ch02-data-models.md)).[^so2025] Extensions such as pgvector (vectors), TimescaleDB (time series) and columnar add-ons let one engine cover workloads that used to need separate systems. Both lakehouse leaders bought Postgres companies in 2025. Databricks bought Neon (about $1B, press-reported) and now reports Lakebase above a $100M revenue run-rate (company-stated). Snowflake bought Crunchy Data.[^databricks-lakebase][^crunchy]
+3. **Postgres plus extensions.** Postgres became the default general-purpose database. The 2025 Stack Overflow survey reportedly found that 55.6% of all respondents and 58.2% of professional developers use it (secondary reports; see [Ch 2](ch02-data-models.md)).[^so2025] Extensions such as pgvector (vectors), TimescaleDB (time series) and columnar add-ons let one engine cover workloads that used to need separate systems. Both lakehouse leaders bought Postgres companies in 2025. Databricks bought Neon (about $1B, press-reported) and now reports Lakebase above a $100M revenue run-rate (company-stated). Snowflake bought Crunchy Data.[^databricks-lakebase][^crunchy] By late 2026 the buying ran in both directions. In November 2026 ClickHouse, an analytics engine, bought the Postgres developer platform Xata, and MongoDB, an operational database, bought the Firebolt analytics engine so that analytics can run beside live application data without a customer-built pipeline (terms undisclosed in both cases).[^ch-xata][^mdb-firebolt]
 4. **Agents.** An agent answering "where is my order and what is my lifetime value?" needs live operational state and governed history in the same turn. That rewards platforms that hold both behind one access-control model. MCP, introduced by Anthropic in November 2024 and donated to a Linux Foundation fund in December 2025, gives every layer one interface for agents to call.[^mcp]
 
 | Design choice | Specialized best-of-breed stack | Converged platform | Who should prefer which |
@@ -209,7 +209,7 @@ The steelman for specialization still holds. Convergence has been promised befor
 | CDC and ingestion | Debezium (open source), Fivetran (now merged with dbt Labs), Airbyte, Qlik/Striim, cloud-native zero-ETL | Being absorbed into platforms and merged with transformation |
 | Streaming | Apache Kafka, Confluent (IBM since March 2026), Redpanda, Amazon Kinesis, Apache Flink | Moving onto object storage; consolidating into large-vendor portfolios |
 | Lakehouse and warehouse | Databricks, Snowflake, BigQuery, Redshift, Microsoft Fabric, ClickHouse, Starburst/Trino | The center of gravity for analytical and increasingly AI spend |
-| Transform and orchestration | dbt, SQLMesh, Apache Airflow, Dagster | Core logic layer; dbt now inside the Fivetran combination |
+| Transform and orchestration | dbt, SQLMesh, Apache Airflow, Dagster (part of Prefect since 2026), Prefect | Core logic layer; dbt now inside the Fivetran combination |
 | Semantic layer and BI | Power BI, Tableau, Looker, dbt Semantic Layer, Cube, AtScale | Semantic layers repositioned as "context for agents" |
 | Vector and retrieval | Pinecone, Weaviate, Qdrant, Milvus/Zilliz, Elasticsearch, pgvector, S3 Vectors, LanceDB | Squeezed between platforms and object-storage vector tiers |
 | Agents and MCP | Model providers, agent frameworks, MCP servers from data vendors | The newest consumer of every other layer |
@@ -230,7 +230,7 @@ timeline
     2020 : a16z modern data stack reference architecture : Many specialized boxes
     2021 : Lakehouse paper at CIDR : Open table formats gain momentum
     2024 to 2025 : MCP introduced : Platforms buy Postgres companies
-    2026 : IBM closes Confluent : Fivetran and dbt Labs merge : Storage vendors move into data intelligence
+    2026 : IBM closes Confluent : Fivetran and dbt Labs merge : Storage vendors move into data intelligence : MongoDB buys Firebolt
 ```
 
 *Figure 1.8 — The stack fragmented from about 2005 to 2020 and has been re-converging since; 2026's deals are convergence deals.*
@@ -345,3 +345,5 @@ The trajectory has three phases. In the **monolith era** (1970s–2000s) one rel
 [^everpure-1touch]: World Wide Technology (reposting Pure Storage release), "Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch, published 2026-02-23; Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm, published 2026-06; retrieved 2026-11-01.
 [^everpure-datastream]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html, published 2026-06-17; retrieved 2026-11-01.
 [^mccrory]: InfoQ (Japan), "Data Gravity formula" (on Dave McCrory's 2010 concept and 2012 formalization), https://www.infoq.com/jp/news/2012/07/datagravity-formula, published 2012-07; retrieved 2026-11-01. Secondary source.
+[^ch-xata]: ITPro, "ClickHouse expands enterprise platform with Xata acquisition," https://www.itpro.com/business/acquisition/clickhouse-expands-enterprise-platform-with-xata-acquisition, published ~2026-11-09; retrieved 2026-12-03. Terms undisclosed; ClickHouse Managed Postgres went GA the same day.
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, published 2026-11-17; MongoDB Form 10-Q for the quarter ended 2026-10-31 (closing 2026-11-16 in subsequent events), https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm; retrieved 2026-12-03 (via `meta/verified-facts.md` item 24). Consideration undisclosed.

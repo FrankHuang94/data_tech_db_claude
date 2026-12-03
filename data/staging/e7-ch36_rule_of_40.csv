@@ -1,0 +1,2 @@
+company,ticker,period,revenue_growth_yoy_pct,growth_basis,fcf_margin_pct,fcf_basis,fcf_basis_type,rule_of_40,source,as_of
+Snowflake,SNOW,Q3 FY2027 (Aug-Oct 2026; FY ends Jan 31),43,GAAP total revenue YoY ($1735.4M vs $1212.9M),23,"FY2027 company guidance for non-GAAP adjusted FCF margin, unchanged at 23% (Q3 alone was 10.5% - seasonal)",full-year,66,https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm,2026-12-02

@@ -1,5 +1,5 @@
 # 11. Streaming and Event Platforms
-> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 9 — Pipeline patterns](ch09-pipeline-patterns.md)
+> **Depth:** L2 · **Reading time:** ~12 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 9 — Pipeline patterns](ch09-pipeline-patterns.md)
 
 ## TL;DR
 
@@ -88,7 +88,7 @@ flowchart LR
 
 > **Bridge: datacenter infrastructure.** The ISR works like a RAID-1 mirror set. A write completes when all healthy mirrors have it. A mirror that lags is dropped from the set (the array runs "degraded") and is re-admitted after it resynchronizes.
 
-> **Bridge: multicore scheduling.** A consumer group looks like work-stealing across cores, but it is closer to *static* partitioning. Each partition is pinned to one consumer until a rebalance moves it. True queue-style sharing, where idle consumers take individual records from a busy partition, arrived only with "share groups" (KIP-932), declared production-ready in Kafka 4.2 in February 2026.[^kafka42]
+> **Bridge: multicore scheduling.** A consumer group looks like work-stealing across cores, but it is closer to *static* partitioning. Each partition is pinned to one consumer until a rebalance moves it. True queue-style sharing, where idle consumers take individual records from a busy partition, arrived only with "share groups" (KIP-932), declared production-ready in Kafka 4.2 in February 2026.[^kafka42] Kafka 4.3.0 (May 2026) added share-group configuration controls and faster bootstrap of follower replicas from tiered storage. The 4.3 line reached 4.3.2 in October 2026, and diskless topics (KIP-1150) had still not shipped.[^kafka43]
 
 ### From ZooKeeper to KRaft
 
@@ -228,7 +228,7 @@ Sources for the table: Flink and Spark documentation, Databricks' Spark 4.1 anno
 | Platform | Owner / status | Protocol | Storage architecture | Latency tier | Deployment | Iceberg path |
 |---|---|---|---|---|---|---|
 | Apache Kafka / Confluent | Apache project; Confluent owned by IBM since 2026-03-17 | Kafka | Broker disks plus tiered storage; Kora engine in Confluent Cloud; Freight (object-direct) | Low ms (standard); ~1–2 s (Freight) | Self-managed, Confluent Cloud, Platform | Tableflow |
-| Redpanda | Private (Series D, April 2025) | Kafka API | C++ thread-per-core, Raft per partition; tiered storage; Cloud Topics on object storage | Low ms (vendor) | Self-managed, BYOC, serverless | Iceberg Topics (GA 25.1) |
+| Redpanda | Private (Series D, April 2025) | Kafka API | C++ thread-per-core, Raft per partition; tiered storage; Cloud Topics on object storage (GA in 26.1, March 2026) | Low ms (vendor); ~1–2 s for Cloud Topics | Self-managed, BYOC, serverless | Iceberg Topics (GA 25.1) |
 | WarpStream | Confluent (acquired Sept 2024), now IBM | Kafka API | Stateless agents, S3 only | ~0.2–1 s | Bring your own cloud (BYOC) | Tableflow-style table output (WarpStream Tableflow) [VERIFY: product status] |
 | AutoMQ | Private; open-source Kafka fork | Kafka (fork) | Shared storage on S3 with a write-ahead log (S3, EBS or FSx) | Tens of ms to sub-second (vendor) | Self-managed, BYOC | Table topic [VERIFY: GA status] |
 | Apache Pulsar / StreamNative | Apache project; StreamNative commercial | Pulsar plus Kafka API (Ursa) | Brokers plus BookKeeper; Ursa is leaderless on object storage | Low ms (classic); higher (Ursa) | Self-managed, cloud, BYOC | Ursa writes Iceberg/Delta |
@@ -243,9 +243,9 @@ Sources: Confluent, Redpanda, AutoMQ, StreamNative, AWS, Google and Microsoft do
 Positioning in brief:
 
 - **Confluent (IBM)** has the broadest portfolio: open-source Kafka stewardship, Confluent Cloud, WarpStream for BYOC, Flink through the 2023 Immerok purchase ($54.9M cash per its 10-Q), and Tableflow. Under IBM it will be pulled toward watsonx, MQ, webMethods and IBM Z.[^cflt-10q][^ibm-close]
-- **Redpanda** sells performance and simplicity (no JVM, single binary) and has pushed hard into agent tooling and Iceberg. Its Cloud Topics tier, announced at Streamfest 2025 with GA targeted for March 2026, adds object-storage economics within the same cluster.[^rp-streamfest] `[VERIFY: Cloud Topics GA date]`
+- **Redpanda** sells performance and simplicity (no JVM, single binary) and has pushed hard into agent tooling and Iceberg. Its Cloud Topics tier, announced at Streamfest 2025, became generally available in Redpanda Streaming 26.1 (announced 2026-03-31). It writes message data directly to object storage, which brings object-storage economics into the same cluster; Redpanda says to expect 1–2 seconds of end-to-end latency on public-cloud object stores and claims over 90% savings on cross-AZ networking fees (company claims).[^rp-streamfest][^rp-261]
 - **AutoMQ and Bufstream** compete on price. AutoMQ keeps Kafka's own code with S3 underneath; Bufstream adds Protobuf schema enforcement at the broker and was Jepsen-tested.[^automq][^bufstream]
-- **Hyperscalers** win by default inside their clouds. MSK Express brokers (GA November 2024) claim up to 3x per-broker throughput, Google runs a managed Kafka service alongside Pub/Sub, and Event Hubs accepts Kafka clients unchanged.[^msk-express][^gcp-kafka][^eventhubs] Kinesis remains AWS-native, with shards provisioned for 1 MB/s of writes each.[^kinesis]
+- **Hyperscalers** win by default inside their clouds. MSK Express brokers (GA November 2024) claim up to 3x per-broker throughput, Google runs a managed Kafka service alongside Pub/Sub, and Event Hubs accepts Kafka clients unchanged.[^msk-express][^gcp-kafka][^eventhubs] Kinesis remains AWS-native, with shards provisioned for 1 MB/s of writes each.[^kinesis] AWS also launched an S3 Tables **PutRows** API in November 2026 that streams application rows straight into Iceberg tables, queryable in about a minute (AWS-stated). For simple append-only feeds that land in the lake, it removes the broker from the path altogether.[^s3t-putrows]
 
 Company-level economics and deal history are covered in [Ch 30](../04-company-deep-dives/ch30-data-movement-streaming-companies.md).
 
@@ -261,7 +261,7 @@ timeline
   2023 : Confluent buys Immerok for Flink : WarpStream launches
   2024 : Confluent buys WarpStream : Tiered storage production-ready in Kafka 3.9 : MSK Express brokers GA
   2025 : Kafka 4.0 removes ZooKeeper : Tableflow and Redpanda Iceberg Topics GA : Flink 2.0 : Redpanda Series D at 1B dollars
-  2026 : KIP-1150 diskless topics accepted : Kafka 4.2 share groups production-ready : IBM closes Confluent
+  2026 : KIP-1150 diskless topics accepted : Kafka 4.2 share groups production-ready : IBM closes Confluent : Redpanda Cloud Topics GA : Kafka 4.3
 ```
 
 *Figure 11.9 — Fifteen years in two phases: first the log won the data-integration argument, then the storage underneath it was rebuilt for cloud economics.*
@@ -393,3 +393,6 @@ Options a strategy team might evaluate, based on public information: certifying 
 [^streamdb]: Materialize, "Materialize Secures $60M Series C Funding," https://materialize.com/materialize-raises-a-series-c/, published 2021-09-30; TechTarget, "RisingWave Labs raises $36M for stream processing database," https://www.techtarget.com/searchdatamanagement/news/252526292/RisingWave-Labs-raises-36M-for-stream-processing-database, published 2022-10; retrieved 2026-11-01.
 [^confluent-intel]: Confluent, "Introducing Real-Time Context Engine," https://www.confluent.io/blog/introducing-real-time-context-engine-ai/, published 2025-10; retrieved 2026-11-01.
 [^everpure-ds]: Everpure, "Everpure Announces Data Stream," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-data-stream.html, published 2026-06-17; retrieved 2026-11-01.
+[^kafka43]: Apache Kafka, "Apache Kafka 4.3.0 Release Announcement," https://kafka.apache.org/blog/2026/05/22/apache-kafka-4.3.0-release-announcement/, published 2026-05-22; "Apache Kafka 4.3.2 Release Announcement," https://kafka.apache.org/blog/2026/10/23/apache-kafka-4.3.2-release-announcement/, published 2026-10-23; retrieved 2026-12-03. KIPs cited in 4.3.0 include KIP-1023 (follower bootstrap from tiered storage) and KIP-1240 (share-group configs).
+[^rp-261]: Redpanda, "Redpanda Streaming 26.1 Introduces Industry's First Adaptable Streaming Engine," press release, https://www.redpanda.com/press/redpanda-streaming-26-1-introduces-industrys-first-adaptable-streaming-engine (Business Wire, https://www.businesswire.com/news/home/20260331750230/en/), published 2026-03-31; Redpanda docs, "Manage Cloud Topics," https://docs.redpanda.com/current/develop/manage-topics/cloud-topics/, living document; retrieved 2026-12-03. Cloud Topics requires an enterprise licence; latency and savings figures are company-stated.
+[^s3t-putrows]: AWS What's New, "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost," https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/, published 2026-11-29; retrieved 2026-12-03. Company claims.

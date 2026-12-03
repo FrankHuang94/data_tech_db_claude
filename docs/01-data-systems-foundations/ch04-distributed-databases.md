@@ -1,5 +1,5 @@
 # 4. Distributed Databases
-> **Depth:** L2 · **Reading time:** ~19 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 3 — Database Internals](ch03-database-internals.md)
+> **Depth:** L2 · **Reading time:** ~19 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 3 — Database Internals](ch03-database-internals.md)
 
 ## TL;DR
 
@@ -256,24 +256,24 @@ The executive conclusion: **every option that keeps the ledger correct puts 60�
 
 | System (owner) | Consensus | Clock approach | SQL dialect | License | Deployment | Notable users (public) |
 |---|---|---|---|---|---|---|
-| Google Spanner | Paxos per split | TrueTime (GPS + atomic clocks) | GoogleSQL; PostgreSQL interface `[VERIFY: current PG-dialect feature coverage]` | Proprietary | Google Cloud managed | Google's F1 advertising backend[^spanner] |
+| Google Spanner | Paxos per split | TrueTime (GPS + atomic clocks) | GoogleSQL; PostgreSQL interface `[VERIFY: current PG-dialect feature coverage]` | Proprietary | Google Cloud managed; Spanner Omni for hybrid, edge and multicloud (GA Nov 2026)[^spanner-omni] | Google's F1 advertising backend[^spanner] |
 | CockroachDB (Cockroach Labs) | Raft per range | HLC, max-offset bound | PostgreSQL wire-compatible | CockroachDB Enterprise (source-available); free tier for firms under $10M revenue since Nov 2024[^crdb-license] | Self-hosted; CockroachDB Cloud | Netflix (380+ clusters, vendor-reported), Hard Rock Digital[^crdb-netflix] |
 | YugabyteDB (Yugabyte) | Raft per tablet | HLC | PostgreSQL-compatible (YSQL) plus Cassandra-like YCQL | Apache 2.0 database since 2019; management tooling under Polyform[^yb-license] | Self-hosted; managed cloud | Kroger, Paramount+ (vendor case studies)[^yb-customers] |
 | TiDB (PingCAP) | Raft per region (TiKV) | Central timestamp oracle in PD (Percolator model) | MySQL-compatible | Apache 2.0[^tikv-tso] | Self-hosted; TiDB Cloud | Pinterest (HBase migration, vendor case study)[^tidb-pinterest] |
 | Aurora DSQL (AWS) | Replicated journal; optimistic adjudication `[VERIFY: AWS-documented replication protocol]` | AWS Time Sync Service (microsecond-class) | PostgreSQL-compatible subset | Proprietary | AWS serverless; GA May 2025[^dsql-ga] | No flagship public reference found `[VERIFY]` |
 | Vitess / PlanetScale | None global; MySQL replication per shard | None global (per-shard MySQL) | MySQL | Vitess Apache 2.0, CNCF-graduated; PlanetScale is a commercial service[^vitess] | Self-hosted Vitess; PlanetScale cloud (also Postgres since 2025)[^planetscale] | YouTube (origin of Vitess)[^vitess] |
 
-*Figure 4.8 — The NewSQL field splits on two axes: whose clock and whose cloud. Spanner and DSQL are hyperscaler-only, while CockroachDB, YugabyteDB and TiDB run anywhere, and Postgres or MySQL compatibility decides most migrations.*
+*Figure 4.8 — The NewSQL field splits on two axes: whose clock and whose cloud. Spanner and DSQL started as hyperscaler-only services (Spanner Omni has run outside Google Cloud since its November 2026 GA), while CockroachDB, YugabyteDB and TiDB run anywhere, and Postgres or MySQL compatibility decides most migrations.*
 
 How each one positions itself:
 
-- **Spanner** is the reference design and the original database built on hardware-backed global time (AWS's Time Sync Service, which Aurora DSQL relies on, is the second hyperscaler example). It is the natural choice inside Google Cloud and ties the customer to it.
+- **Spanner** is the reference design and the original database built on hardware-backed global time (AWS's Time Sync Service, which Aurora DSQL relies on, is the second hyperscaler example). It is the natural choice inside Google Cloud and has historically tied the customer to it. Google made **Spanner Omni**, a version for hybrid, edge and multicloud deployment, generally available in November 2026, which loosens that tie and puts Spanner in direct competition with CockroachDB and YugabyteDB for run-anywhere deals.[^spanner-omni]
 - **CockroachDB** is the most mature cloud-neutral, Postgres-flavoured distributed SQL database, with strong multi-region placement features. The 2024 licence change means large self-hosted users must now pay, and the company argues that this funds development.[^crdb-license]
 - **YugabyteDB** competes on deeper Postgres compatibility (it reuses Postgres's query layer) and a permissive licence.
 - **TiDB** brings the MySQL ecosystem and adds TiFlash columnar replicas for hybrid transactional-analytical (HTAP) queries (see [Ch 5](ch05-analytical-engines.md)). It is strongest in Asia and among large internet companies.
 - **Aurora DSQL** is AWS's serverless entry: no servers to size, optimistic concurrency, and multi-Region strong consistency. AWS markets it as "the fastest distributed SQL database"; that is a company claim.[^dsql-ga] It also states availability design targets of 99.99% in one Region and 99.999% across Regions.[^dsql-ga] Its isolation level is snapshot isolation (AWS calls it strong snapshot isolation, equivalent to PostgreSQL's repeatable read), not serializable,[^dsql-arch] so write skew ([Ch 3](ch03-database-internals.md)) remains possible for invariants that span rows. Its Postgres compatibility is a subset, so check the feature gaps before planning a migration.
 - **Vitess and PlanetScale** shard MySQL rather than replace it. PlanetScale has since added a Postgres service on local-NVMe "Metal" nodes, betting that many teams want a fast single-writer Postgres more than distributed transactions.[^planetscale]
-- **Neon and Aurora** stand for the disaggregated single-writer alternative. Neon was acquired by Databricks for about $1B (press-reported, announced May 2025) and now ships as Lakebase.[^neon-deal] The [Postgres renaissance](../03-ai-data-stack/ch22-agents-and-data.md) runs mostly through this branch, not through distributed SQL.
+- **Neon and Aurora** stand for the disaggregated single-writer alternative. Neon was acquired by Databricks for about $1B (press-reported, announced May 2025) and now ships as Lakebase.[^neon-deal] Microsoft's Azure HorizonDB, a Postgres-compatible service on disaggregated storage, moved from preview to general availability at Ignite in November 2026.[^horizondb-ga] The [Postgres renaissance](../03-ai-data-stack/ch22-agents-and-data.md) runs mostly through this branch, not through distributed SQL.
 
 **Adoption reality.** Developers overwhelmingly choose plain Postgres. Secondary write-ups of the 2025 Stack Overflow Developer Survey put PostgreSQL usage at about 55.6% of respondents, the highest of any database.[^so2025] Distributed SQL wins where a single writer truly cannot cope or a regional outage is unacceptable: payments, gaming, telecom, very large SaaS. Elsewhere teams scale vertically, add read replicas and shard late. The funding record shows the strain. Cockroach Labs' last confirmed priced round was $278M at a $5B valuation (press-reported, December 2021), with no later round found.[^crdb-series-f] Fauna's leadership said a global database service was too capital-intensive to keep funding independently (press-reported).[^fauna]
 
@@ -287,6 +287,7 @@ timeline
     2014 to 2019 : 2014 Raft paper : 2017 Aurora SIGMOD paper : 2019 YugabyteDB goes Apache 2.0 and Vitess graduates CNCF
     2024 : CockroachDB retires free Core edition : Aurora DSQL preview at reInvent
     2025 : Aurora DSQL GA in May : Fauna shuts down : Databricks buys Neon : PlanetScale adds Postgres
+    2026 : Spanner Omni GA outside Google Cloud : Azure HorizonDB GA
 ```
 
 *Figure 4.9 — The theory was settled by 2014. Since then the story has been commercial: hyperscalers productised the ideas while independent vendors tightened licences or exited.*
@@ -405,3 +406,5 @@ The commercial arc is less tidy. Cockroach Labs moved from Apache 2.0 to the Bus
 [^so2025]: Secondary write-ups of the Stack Overflow 2025 Developer Survey: data-bene.io, "Most Desired Database Three Years Running," https://www.data-bene.io/en/blog/most-desired-database-three-years-running-postgresqls-developer-appeal/, published 2025; Vonng, "PostgreSQL in the 2025 SO survey," https://blog.vonng.com/en/pg/so2025-pg/, published 2025; retrieved 2026-11-01. Official survey page not retrieved; sources disagree on whether 55.6% is all respondents or professionals.
 [^crdb-series-f]: CNBC, "Software start-up Cockroach Labs doubles valuation in latest funding," https://www.cnbc.com/2021/12/16/software-start-up-cockroach-labs-doubles-valuation-in-latest-funding.html, published 2021-12-16; retrieved 2026-11-01 (matches `data/private_funding.csv`).
 [^jepsen-tidb]: Jepsen (K. Kingsbury), "TiDB 2.1.7," https://jepsen.io/analyses/tidb-2.1.7, published 2019; retrieved 2026-11-01.
+[^spanner-omni]: Google Cloud, "What's new across Google's Agentic Data Cloud," Google Cloud blog, https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud, published 2026-11-04; retrieved 2026-12-03. Company-stated GA.
+[^horizondb-ga]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/, published 2026-11-17; retrieved 2026-12-03. HorizonDB is GA; its AI features, Fabric mirroring and DMS migration remain in preview.

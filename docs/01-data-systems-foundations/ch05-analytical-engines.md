@@ -1,5 +1,5 @@
 # 5. Analytical Engines
-> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 3 — Database Internals](ch03-database-internals.md)
+> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 3 — Database Internals](ch03-database-internals.md)
 
 ## TL;DR
 
@@ -203,8 +203,8 @@ The strongest case *for* shared-nothing today is that local NVMe is faster and c
 
 - **Cloud warehouses:** Snowflake, the reference design for separated storage and compute ([Ch 26](../04-company-deep-dives/ch26-snowflake.md)); Google BigQuery (serverless); Amazon Redshift (MPP heritage, now RA3 and serverless); Microsoft Fabric/Synapse.
 - **Lakehouse engines:** Databricks Photon and Spark SQL, which run over open formats in the customer's bucket ([Ch 7](ch07-open-table-formats.md)).
-- **Challengers and open engines:** ClickHouse, which raised $400M at a $15B valuation in January 2026 (press-reported),[^clickhouse-val] plus DuckDB/MotherDuck (AWS signed a definitive agreement in August 2026 to acquire DuckDB Labs, terms undisclosed; DuckDB itself stays MIT-licensed under the DuckDB Foundation),[^aws-ducklabs] Trino/Starburst, Dremio (acquired by SAP in 2026), Firebolt, and real-time engines Druid/Imply and Pinot/StarTree ([Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md), [Ch 23](../03-ai-data-stack/ch23-real-time-analytics-htap.md)).
-- **Legacy MPP:** Teradata, Netezza (IBM), Greenplum (Broadcom via VMware), Vertica (OpenText via Micro Focus) [VERIFY: Vertica current owner]. They hold large installed bases but face steady migration to the cloud.
+- **Challengers and open engines:** ClickHouse, which raised $400M at a $15B valuation in January 2026 (press-reported),[^clickhouse-val] plus DuckDB/MotherDuck (AWS agreed in August 2026 to acquire DuckDB Labs, terms undisclosed, and welcomed the team at the end of that month; DuckDB itself stays MIT-licensed under the DuckDB Foundation),[^aws-ducklabs] Trino/Starburst, Dremio (acquired by SAP in 2026), Firebolt (acquired by MongoDB in November 2026, terms undisclosed),[^mdb-firebolt] and real-time engines Druid/Imply and Pinot/StarTree ([Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md), [Ch 23](../03-ai-data-stack/ch23-real-time-analytics-htap.md)).
+- **Legacy MPP:** Teradata, Netezza (IBM), Greenplum (Broadcom via VMware), Vertica (sold by OpenText to Rocket Software, a Bain Capital portfolio company, for $150M in cash; closed May 2026).[^vertica-rocket] They hold large installed bases but face steady migration to the cloud. Vertica's price, about 1.9x the ~$80M of annual revenue OpenText attributed to it (our arithmetic), shows what a legacy MPP engine is worth to a financial buyer.
 - **Components:** Apache Arrow, Velox, DataFusion. These sit underneath many of the above and are increasingly the shared substrate.
 
 ## History and trajectory
@@ -222,12 +222,12 @@ timeline
     2022 : Photon and Velox papers
     2023 : Composable data management manifesto
     2024 : DuckDB 1.0 : DataFusion SIGMOD paper
-    2026 : ClickHouse valued at 15 billion dollars
+    2026 : ClickHouse valued at 15 billion dollars : AWS buys DuckLabs : Athena on DuckDB preview
 ```
 
 *Figure 5.7 — Two decades of engine history: the column store and vectorization ideas came in 2005; the cloud supplied elasticity in 2015; the 2020s are about open, composable components.*
 
-The arc runs in three acts. **Act 1 (2005–2012): columnar and vectorized ideas** came from academia (C-Store, X100) and were commercialized in appliances (Vertica, Vectorwise, Netezza), which incumbents then acquired.[^cstore][^x100][^ma-netezza] **Act 2 (2012–2020): the cloud separates storage from compute.** Snowflake (GA 2015), BigQuery and later Redshift RA3 (2019) turned the warehouse into an elastic service.[^snowflake16][^ra3-launch] **Act 3 (2020–today): openness and composability.** Photon (2022) brought warehouse-grade execution to open files, Velox and DataFusion made the executor a library, and DuckDB reached 1.0 in June 2024.[^photon][^velox][^duckdb10] The trajectory points to engines as interchangeable consumers of open tables on object storage. Value then accrues to the catalog ([Ch 8](ch08-catalogs-and-metastores.md)), governance, and the storage and cache tiers that feed them ([Ch 24](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)).
+The arc runs in three acts. **Act 1 (2005–2012): columnar and vectorized ideas** came from academia (C-Store, X100) and were commercialized in appliances (Vertica, Vectorwise, Netezza), which incumbents then acquired.[^cstore][^x100][^ma-netezza] **Act 2 (2012–2020): the cloud separates storage from compute.** Snowflake (GA 2015), BigQuery and later Redshift RA3 (2019) turned the warehouse into an elastic service.[^snowflake16][^ra3-launch] **Act 3 (2020–today): openness and composability.** Photon (2022) brought warehouse-grade execution to open files, Velox and DataFusion made the executor a library, and DuckDB reached 1.0 in June 2024.[^photon][^velox][^duckdb10] The clearest sign that the executor has become a swappable part came on 1 December 2026, when AWS put a version of Athena, its serverless SQL service, powered by DuckDB into public preview. AWS says DuckDB is also coming to EMR and Redshift through 2027.[^athena-duckdb] The trajectory points to engines as interchangeable consumers of open tables on object storage. Value then accrues to the catalog ([Ch 8](ch08-catalogs-and-metastores.md)), governance, and the storage and cache tiers that feed them ([Ch 24](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)).
 
 ## Numbers that matter
 
@@ -243,6 +243,8 @@ The arc runs in three acts. **Act 1 (2005–2012): columnar and vectorized ideas
 | Photon customer speedups | >10× on some workloads | Company-stated (paper) | SIGMOD 2022[^photon] |
 | IBM–Netezza price | $1.7B (2010) | Disclosed | WilmerHale, 2010-09-22[^ma-netezza] |
 | ClickHouse valuation | $15B (Series D, $400M) | Press-reported | Bloomberg, 2026-01-16[^clickhouse-val] |
+| Athena powered by DuckDB vs Athena engine v3 | Up to 2x faster; up to 50% lower cost on queries scanning ≥100 GB (public preview) | Company claims, press-reported | GeekWire, 2026-12-01[^athena-duckdb] |
+| Rocket Software–Vertica price | $150M cash; ~$80M annual revenue in OpenText FY2025 (Jul 2024–Jun 2025) | Disclosed | OpenText, 2026-02-02 and 2026-05-11[^vertica-rocket] |
 
 ## Storage bridge
 
@@ -325,5 +327,8 @@ The arc runs in three acts. **Act 1 (2005–2012): columnar and vectorized ideas
 [^manifesto]: P. Pedreira, O. Erling, K. Karanasos, S. Schneider, W. McKinney, S. R. Valluri, M. Zait, J. Nadeau, "The Composable Data Management System Manifesto," PVLDB 16(10): 2679–2685, https://www.vldb.org/pvldb/vol16/p2679-pedreira.pdf, published 2023; retrieved 2026-11-01.
 [^duckdb10]: M. Raasveldt, H. Mühleisen, "Announcing DuckDB 1.0.0," DuckDB blog, https://duckdb.org/2024/06/03/announcing-duckdb-100.html, published 2024-06-03; retrieved 2026-11-01.
 [^clickhouse-val]: Bloomberg, "ClickHouse Lands $15 Billion Valuation in AI Database Race," https://bloomberg.com/news/articles/2026-01-16/clickhouse-lands-15-billion-valuation-in-ai-database-race, published 2026-01-16; retrieved 2026-11-01 (via `data/private_funding.csv`).
-[^aws-ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs, published ~2026-08-25/26; retrieved 2026-11-01 (via `meta/verified-facts.md` item 13 and `meta/research-briefing.md` integrator notes). Terms undisclosed.
+[^aws-ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs, published ~2026-08-25/26; retrieved 2026-11-01 (via `meta/verified-facts.md` item 13 and `meta/research-briefing.md` integrator notes). Terms undisclosed. AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/, published 2026-08-31; retrieved 2026-12-03. No formal closing release was found; the deal is treated as completed around the end of August 2026.
 [^ep-starburst]: Everpure, "Technology Alliance Partners: Starburst," https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html, n.d.; retrieved 2026-11-01 (via `meta/research-briefing.md`).
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, published 2026-11-17; MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm; retrieved 2026-12-03 (via `meta/verified-facts.md` item 24). Consideration undisclosed; Calcalist (2026-11-17) says the estimated price is well below Firebolt's $1.4B 2022 valuation (press-reported).
+[^vertica-rocket]: OpenText, "OpenText to divest Vertica for US$150 million," press release, https://www.opentext.com/au/about/press-releases/opentext-to-divest-vertica-for-us150-million, published 2026-02-02; OpenText, "OpenText completes US$150 million divestiture of Vertica to Rocket Software," https://www.opentext.com/uk/about/press-releases/opentext-completes-us-150-million-divestiture-of-vertica-to-rocket-software, published 2026-05-11; Rocket Software release via Nasdaq, https://www.nasdaq.com/press-release/rocket-software-acquire-vertica-analytics-database-platform-opentext-2026-02-02, published 2026-02-02; retrieved 2026-12-03. Revenue figure (~$80M, OpenText FY ended 2025-06-30) is company-stated; the ~1.9x multiple is our estimate.
+[^athena-duckdb]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, published 2026-11-30 (updated 2026-12-02; Athena item dated 2026-12-01, "available in preview"); GeekWire, "Amazon's DuckDB bet takes shape as AWS rebuilds Athena data service around the popular database," https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/, published 2026-12-01; retrieved 2026-12-03. Speed and cost figures are AWS claims as reported by the press; GA is targeted for 2027.

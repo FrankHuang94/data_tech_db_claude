@@ -1,5 +1,5 @@
 # 8. Catalogs and Metastores: The New Control Point
-> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 7 — Open Table Formats](ch07-open-table-formats.md)
+> **Depth:** L2 · **Reading time:** ~11 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 7 — Open Table Formats](ch07-open-table-formats.md)
 
 ## TL;DR
 
@@ -141,6 +141,8 @@ The main architectural choices a buyer makes:
 
 **Positioning in one line each.** *Databricks* uses Unity Catalog as the center of gravity of its platform and widens it to govern models, AI functions and agent traffic (Unity AI Gateway, 2026).[^uc-2026] *Snowflake* split its bet: Horizon is the rich proprietary layer, and Polaris is the neutral open-source layer that lets Snowflake argue it does not lock in data. *AWS* bundles Glue, Lake Formation and S3 Tables into the storage bill. *Google* and *Microsoft* tie catalogs to BigQuery and Fabric. *Gravitino*, *Nessie* and *Lakekeeper* are the independents: credible technology, thin commercial wrappers.
 
+**Late-2026 update: federation goes two-way and catalogs become "context".** Four autumn 2026 announcements show where the control point is heading. (1) *Federation now runs in both directions.* Since November 2026 Unity Catalog can mount Google-managed Iceberg tables (GA), and BigQuery and other engines can read Unity-managed tables without copies.[^uc-gcp] Google's Knowledge Catalog federates metadata with Snowflake, Unity Catalog, Oracle, Atlan and Collibra, and its support for semantic models from BigQuery, LookML, Databricks, Snowflake, dbt and SAP is GA.[^gcp-adc] AWS says its Glue Data Catalog can now discover Horizon and Unity Catalog objects.[^aws-context] (2) *Catalogs add business meaning.* Snowflake put a Business Ontology into private preview inside "Horizon Context", the part of Horizon Catalog that holds governed business definitions for agents.[^sf-ontology] Databricks made Genie Ontology GA,[^genie-2026] and AWS made AWS Context, a free graph of how a company's data connects across its databases and S3 Tables, GA at re:Invent.[^aws-context] (3) *Application vendors standardize on open catalogs.* SAP Business Data Cloud now has a universal catalog built on Apache Polaris.[^sap-teched] (4) *Business catalogs buy AI governance.* Collibra bought trail ML, which checks AI systems against the EU AI Act, ISO 42001 and the NIST AI RMF and enforces policy where agents run (terms undisclosed).[^collibra-trail] The common thread is that whoever holds the definitions agents read holds the next control point. Ontology features are still mostly in preview, so treat them as signposts rather than revenue.
+
 ## History and trajectory
 
 ```mermaid
@@ -161,6 +163,7 @@ timeline
   2026 : Polaris graduates to Apache top-level project
        : Dataplex Universal Catalog renamed Knowledge Catalog
        : Unity AI Gateway and catalog-as-agent-context
+       : Two-way Unity Catalog and Google federation, ontologies, November
 ```
 
 *Figure 8.5 — Fifteen years from a sidecar RDBMS to a strategic control point; the 2024 "catalog summer" compressed most of the shift into ten days in June.*
@@ -280,3 +283,10 @@ timeline
 [^polaris-14]: Snowflake engineering blog, "What's New in Apache Polaris 1.4: Advanced Multi-Tenancy and Streamlined Deployment," https://www.snowflake.com/en/engineering-blog/apache-polaris-1-4-release/, published 2026-04-23; retrieved 2026-11-01.
 [^polaris-18]: `meta/research-briefing.md`, integrator note from the Ch 7 drafter (Apache Polaris latest release 1.8.0, dated 2026-09-28, per the Apache Polaris releases page), 2026-11-01; retrieved 2026-11-01.
 [^fivetran-polaris]: Fivetran blog, "The impact of Apache Polaris graduating to top-level Apache project," https://www.fivetran.com/blog/the-impact-of-apache-polaris-graduating-to-top-level-apache-project, published 2026-02; retrieved 2026-11-01 (third-party).
+[^uc-gcp]: Databricks, "Advancing Catalog Interoperability with Unity Catalog and Google Cloud's Borderless Lakehouse," Databricks blog, https://www.databricks.com/blog/advancing-catalog-interoperability-unity-catalog-and-google-clouds-borderless-lakehouse, published 2026-11-17; retrieved 2026-12-03.
+[^gcp-adc]: Google Cloud, "What's new across Google's Agentic Data Cloud," https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud, published 2026-11-04; retrieved 2026-12-03.
+[^aws-context]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, published 2026-11-30 (updated 2026-12-02); retrieved 2026-12-03. AWS Context is listed as GA with free graph creation; the briefing lists Glue Data Catalog discovery of Snowflake Horizon and Databricks Unity Catalog without a status label [VERIFY: GA or preview].
+[^sf-ontology]: Snowflake, "Snowflake Helps Enterprises Deploy AI Agents with Trusted Business Context and Built-In Controls," press release, https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/, published 2026-11-03; Snowflake blog, "Business Ontology: Governed Context for AI," https://www.snowflake.com/en/blog/business-ontology-context/, published 2026-11-03; retrieved 2026-12-03 via search extracts (direct fetch returned HTTP 403). Status: private preview.
+[^genie-2026]: Databricks, "Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," press release, https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex, published 2026-11-11; retrieved 2026-12-03. Genie and Genie Ontology GA; Ontology Manager in preview.
+[^sap-teched]: SAP News, "Advancing SAP Lakehouse and New Data Fabric Innovations in SAP Business Data Cloud…," https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/, published 2026-10-29; retrieved 2026-12-03.
+[^collibra-trail]: Collibra, "Collibra acquires trail ML to automate AI governance from policy to production," press release, https://www.collibra.com/company/newsroom/press-releases/collibra-acquires-trail-ml-to-automate-ai-governance-from-policy-to-production, published 2026-10-05; retrieved 2026-12-03. Terms undisclosed.

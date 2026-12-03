@@ -1,0 +1,5 @@
+- **Business Ontology** — Snowflake's governed layer of approved business meanings inside Horizon Context; semantic views compute the definitions and only approved ones are served to CoWork and CoCo agents (private preview, Nov 2026). (ch26)
+- **Horizon Context** — Snowflake's name (Nov 2026) for the part of Horizon Catalog that stores governed business context such as semantic views and the Business Ontology. (ch26)
+- **Genie Ontology** — Databricks' governed model of business concepts used by its Genie agents; generally available since 2026-11-11. (ch25)
+- **Convertible senior notes** — debt that the holder can convert into the issuer's shares above a set conversion price; Snowflake issued 0% notes in 2024 and $3.75B more in Sept 2026. (ch26)
+- **Capped call** — an option package an issuer buys alongside convertible notes to offset dilution between the conversion price and a higher cap price. (ch26)

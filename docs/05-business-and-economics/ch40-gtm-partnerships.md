@@ -1,13 +1,14 @@
 # 40. Go-to-Market and Partnerships
-> **Depth:** L2 · **Reading time:** ~13 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 35 — Business models](ch35-business-models.md), [Ch 24 — Where the data stack meets compute and storage](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)
+> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 35 — Business models](ch35-business-models.md), [Ch 24 — Where the data stack meets compute and storage](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)
 
 ## TL;DR
 
-- **The hyperscaler marketplace is now a main sales channel for data platforms, and committed cloud spend pays for it.** Enterprises sign multi-year commitments with AWS, Microsoft or Google. A Databricks or Snowflake contract bought through that cloud's marketplace counts against the commitment, so the customer funds it from budget it has already promised. Snowflake reported more than $2B of AWS Marketplace sales in calendar 2025 and more than $7B over the life of the listing (company-stated).[^sf-aws-2b][^sf-aws-6b]
+- **The hyperscaler marketplace is now a main sales channel for data platforms, and committed cloud spend pays for it.** Enterprises sign multi-year commitments with AWS, Microsoft or Google. A Databricks or Snowflake contract bought through that cloud's marketplace counts against the commitment, so the customer funds it from budget it has already promised. Snowflake reported more than $2B of AWS Marketplace sales in calendar 2025, and by December 2026 more than $3B of annual AWS Marketplace transactions and more than $8.6B of lifetime total contract value (company-stated).[^sf-aws-2b][^sf-q3]
 - **The fees are small and the incentives are large.** AWS charges 3% / 2% / 1.5% on private offers, depending on contract size. Google uses the same bands. Microsoft quotes 3%.[^aws-fees][^gcp-vrs][^ms-fee] What the vendor gets for the fee is the cloud's own sellers: under AWS ISV Accelerate and Microsoft's IP co-sell programme, those sellers earn quota credit for closing the vendor's deal.[^isva][^ms-cosell]
+- **The commitments now run both ways.** Snowflake has committed $6B over five years to AWS (May 2026) and a multi-billion-dollar, roughly five-year spend to Azure (December 2026), and Oracle plans to offer Snowflake as a first-party OCI service (announced October 2026). ClickHouse signed a five-year, $1.5B+ investment framework with AWS in November 2026. All are company-stated.[^sf-aws-6b][^sf-q3][^sf-oci][^ch-aws] The platform buys the cloud's capacity, and in return the cloud's sellers sell the platform.
 - **Systems integrators generate demand.** Accenture runs dedicated business groups for Snowflake (December 2025, more than 5,000 SnowPro-certified staff) and for Databricks (March 2026, more than 25,000 Databricks-trained staff). Migrations and AI projects reach the platform through practices like these.[^acn-sf][^acn-dbx]
 - **Storage vendors work with data platforms through a certification ladder.** The rungs are S3-compatibility testing, a validated design, a joint reference architecture, co-sell, and finally a marketplace or OEM listing. Most storage–platform relationships in public view are on the first two rungs. The Databricks Storage Ecosystem (June 2026) and the NVIDIA AI Data Platform (March 2025) are the first programmes that put storage vendors on an official platform roster.[^storage-eco][^aidp]
-- **Everpure lens.** Pure Storage has appeared on Snowflake's vendor-reported list of S3-compatible storage vendors (Snowflake does not validate them; FlashBlade's status under the newer "tested and compliant" wording is unconfirmed) and is on NVIDIA's AI Data Platform roster. It has Dremio and Starburst reference architectures and is a launch partner in Databricks' Storage Ecosystem.[^sf-s3compat][^aidp][^storage-eco] Its next partnership options are to convert those listings into co-sell, MACC/EDP-eligible marketplace offers and joint pipeline.
+- **Everpure lens.** Pure Storage has appeared on Snowflake's vendor-reported list of S3-compatible storage vendors (Snowflake does not validate them; FlashBlade's status under the newer "tested and compliant" wording is unconfirmed) and is on NVIDIA's AI Data Platform roster. It has Dremio and Starburst reference architectures and is a launch partner in Databricks' Storage Ecosystem.[^sf-s3compat][^aidp][^storage-eco] No new public Everpure partnership with Databricks, Snowflake or NVIDIA was found for October–November 2026, and the OpenSharing connector was still in private preview on 2026-12-03.[^everpure-os] Its next partnership options are to convert those listings into co-sell, MACC/EDP-eligible marketplace offers and joint pipeline.
 
 ## Why this matters (business + Everpure lens)
 
@@ -75,6 +76,22 @@ A US bank has a three-year, $30M AWS EDP and has consumed less than planned. It 
 
 The structural risk is that a customer whose commitment is nearly exhausted, or a hyperscaler that changes its seller incentives, can slow a vendor's pipeline without any visible change in demand. This is the reason [Ch 25](../04-company-deep-dives/ch25-databricks.md) lists the share of Databricks revenue sold through Azure as an open question.
 
+### Reciprocal commitments: the platform buys the cloud, and the cloud sells the platform
+
+The largest data platforms now sign spend commitments with the clouds that resell them. The cloud gets a guaranteed infrastructure customer, and the platform gets the cloud's sales force and a place on its customers' commitment budgets. By December 2026 Snowflake had such arrangements with three of the four large clouds.
+
+| Platform and cloud | Commitment or structure (latest public) | Date | What each side gets | Basis |
+|---|---|---|---|---|
+| Snowflake and AWS | $6B infrastructure spend over five years; AWS Marketplace transactions above $3B a year and above $8.6B of lifetime total contract value | May 2026; Dec 2026 | AWS gets a committed Graviton and AI workload; Snowflake gets co-sell and commit burn | Company-stated[^sf-aws-6b][^sf-q3] |
+| Snowflake and Microsoft Azure | "Multi-billion dollar" Azure spend commitment over about five years, within an expanded collaboration | Dec 2026 | Same trade on Azure; no dollar figure disclosed | Company-stated[^sf-q3] |
+| Snowflake and Oracle OCI | Oracle to offer Snowflake as a first-party OCI service, with Oracle pricing and billing and Universal Credits applying; planned, no launch date | Oct 2026 | Oracle fills OCI with a data platform; Snowflake reaches Oracle commit budgets | Company-stated[^sf-oci] |
+| ClickHouse and AWS | Five-year framework for ClickHouse to invest more than $1.5B in software, services and solutions on AWS; AWS go-to-market funding up to 4x the December 2024 level | Nov 2026 | AWS gets committed spend; ClickHouse says its AWS Marketplace run-rate grew more than 10x since December 2024 | Company-stated framework, not disclosed committed spend[^ch-aws] |
+| Databricks and Microsoft Azure | First-party Azure service since 2017; Unity Catalog managed tables can now be stored natively in OneLake (GA, November 2026) | 2017; Nov 2026 | Microsoft bills and sells Databricks while competing through Fabric | Company-stated[^azure-dbx][^onelake-dbx] |
+
+*Figure 40.3 — Reciprocal commitments. Snowflake now has a spend commitment or first-party plan with AWS, Azure and Oracle, and ClickHouse copied the AWS structure. The commitments are what earn the platform the cloud's co-sell attention.*
+
+The Oracle arrangement is the notable one. Oracle sells its own Autonomous AI Lakehouse against Snowflake, yet it chose to make Snowflake a first-party OCI service. A cloud that is short of data-platform workloads will rent a rival's demand rather than cede the customer's infrastructure spend. The same logic explains Azure Databricks in 2017. For a storage vendor the lesson is that hyperscalers price these deals on committed consumption. A partner that brings infrastructure spend gets sales attention, and one that only brings an integration gets a listing.
+
 ### Systems integrators: the demand engine nobody reports
 
 An SI does not usually resell software. It sells the project that creates the software's consumption. A data-platform migration (Teradata, Hadoop or an on-prem warehouse to a lakehouse) is typically scoped, staffed and often architected by an SI before the platform vendor finalises its price. In this channel, scale means certified headcount. Accenture's Snowflake Business Group launched with more than 5,000 SnowPro-certified people. Its Databricks Business Group, launched in March 2026, cites more than 25,000 Databricks-trained professionals.[^acn-sf][^acn-dbx]
@@ -105,7 +122,7 @@ flowchart LR
     J --> A
 ```
 
-*Figure 40.3 — SIs shape the platform choice before procurement starts, then generate the consumption that grows the contract. Vendor programmes repay them with credit, tier status and incentives, which pays for more certified staff and closes the loop.*
+*Figure 40.4 — SIs shape the platform choice before procurement starts, then generate the consumption that grows the contract. Vendor programmes repay them with credit, tier status and incentives, which pays for more certified staff and closes the loop.*
 
 The vendor programmes formalise this loop. In February 2026, Databricks folded its partner programmes into a single **Brickbuilder Partner Network**. It has Bronze, Silver, Gold and Platinum tiers, specialisation badges, and a "Velocity" incentive tied to customer consumption.[^dbx-bpn] Snowflake's Partner Network has a free Registered level and three paid tiers: Select, Premier and Elite. Placement depends on certifications, closed pipeline, deal registrations and customer stories.[^spn]
 
@@ -135,7 +152,7 @@ flowchart LR
     E -. "customer wins feed new tests" .-> A
 ```
 
-*Figure 40.4 — The storage-partner certification path. Each rung costs more engineering and marketing money and earns more of the platform's sales attention. Most storage relationships stop at rung 2.*
+*Figure 40.5 — The storage-partner certification path. Each rung costs more engineering and marketing money and earns more of the platform's sales attention. Most storage relationships stop at rung 2.*
 
 **Rung 1–2: compatibility.** Snowflake can read and write S3-compatible storage through external stages and tables. Its documentation lists vendors that have told Snowflake they tested their products, including Cloudian, Dell, MinIO, NetApp StorageGRID, Pure Storage and Scality. It is explicit that Snowflake does not itself test, validate or certify them, and the current version requires the storage provider to offer a "Snowflake S3-compatible tested and compliant" service; it points customers to public tests they can run on their own devices. Whether FlashBlade meets that newer wording is not confirmed [VERIFY].[^sf-s3compat] In Databricks the equivalent object is an [external location](../glossary.md#external-location). Official support has historically covered cloud object stores, so on-prem S3 sat in a grey zone until 2026 ([Ch 25](../04-company-deep-dives/ch25-databricks.md)).
 
@@ -164,9 +181,11 @@ flowchart LR
 | Qumulo | Databricks | ISV partnership; OpenSharing integration in preview | Jul 2026 | [^qumulo] |
 | Everpure (FlashBlade + Data Stream) | NVIDIA AI Data Platform | Vectorisation pipeline built on the reference design | Jun 2026 | [^data-stream] |
 
-*Figure 40.5 — Public storage–data-platform partnerships. The pattern moved from "our array can hold your external tables" (2022) to platform-run rosters (Databricks Storage Ecosystem, NVIDIA AI Data Platform) in 2025–26. Rosters are where co-sell attention goes.*
+*Figure 40.6 — Public storage–data-platform partnerships. The pattern moved from "our array can hold your external tables" (2022) to platform-run rosters (Databricks Storage Ecosystem, NVIDIA AI Data Platform) in 2025–26. Rosters are where co-sell attention goes.*
 
-**What each side gets, and what it costs.** The data platform gets on-prem and sovereign data it could not otherwise reach, plus a storage vendor's sales force pointing at its product. The storage vendor gets relevance in data-architecture discussions, a listing, co-marketing, and sometimes deal registration. The cost is engineering for test suites and connectors, re-qualification at every platform release, market development funds ([MDF](../glossary.md#market-development-funds)) for joint campaigns, and field enablement. A platform with ten storage partners has little reason to prefer any one of them, so differentiation has to come from performance proof, support and customer references.
+**What each side gets, and what it costs.** The data platform gets on-prem and sovereign data it could not otherwise reach, plus a storage vendor's sales force pointing at its product. The storage vendor gets relevance in data-architecture discussions, a listing, co-marketing, and sometimes deal registration. The cost is engineering for test suites and connectors, re-qualification at every platform release, market development funds ([MDF](../glossary.md#market-development-funds)) for joint campaigns, and field enablement. A platform with ten storage partners has little reason to prefer any one of them, so differentiation has to come from performance proof, support and customer references. Published benchmarks are one such proof. Everpure, for example, says FlashBlade//EXA ranked first on every checkpointing and KV-cache metric in the MLPerf Storage v3.0 closed division (company-stated, November 2026).[^ep-q3]
+
+Storage vendors also meet the hyperscalers on a second front, as suppliers. Everpure reported a design win with a second top-five hyperscaler for its DirectFlash technology in Q3 FY2027, with shipments expected around mid-2027 (company-stated; timing from the earnings call, press-reported).[^ep-q3] That relationship runs through the hyperscaler's infrastructure procurement, not its marketplace or co-sell teams. Snowflake's reciprocal deals (Figure 40.3) show that the two sides of a hyperscaler relationship can be linked commercially. Whether a storage supplier can do the same is not visible in the public record.
 
 ## Design choices and trade-offs
 
@@ -179,7 +198,7 @@ flowchart LR
 | Reseller or CPPO | Customer → reseller → vendor | Reseller margin + 0.5 pt on AWS CPPO[^aws-fees] | Reaches mid-market and public sector | Margin stacking; channel conflict |
 | OEM or bundle (e.g., Dell Data Lakehouse) | Customer → OEM; royalty or licence to ISV | Lower price per unit; roadmap dependence | Rides OEM's installed base[^dell-dl] | OEM controls pricing and support |
 
-*Figure 40.6 — Each route trades margin for reach. Marketplaces have become the default for large cloud deals because the fee is small and the commitment burn helps the buyer.*
+*Figure 40.7 — Each route trades margin for reach. Marketplaces have become the default for large cloud deals because the fee is small and the commitment burn helps the buyer.*
 
 The strongest argument against heavy marketplace dependence is concentration. The hyperscaler sees the deal, the customer and the price, and also sells a competing first-party service. The strongest argument against the SI channel is that SIs are platform-agnostic. The same Accenture runs both a Snowflake and a Databricks business group.[^acn-sf][^acn-dbx]
 
@@ -194,7 +213,7 @@ The strongest argument against heavy marketplace dependence is concentration. Th
 | Google Cloud Partner Advantage and Marketplace | Partner tiers [VERIFY: current Partner Advantage tier names] | Variable revenue share down to 1.5%; commit drawdown | Marketplace listing; deal size, renewal or migration attributes[^gcp-vrs] |
 | NVIDIA AI Data Platform and Certified Storage | Certified Storage: Foundation, Enterprise, NCP | Inclusion in NVIDIA enterprise reference architectures and GTC launches | Pass NVIDIA test suites; integrate reference-design software[^nv-cert][^aidp] |
 
-*Figure 40.7 — Partner-programme comparison. Platform programmes reward consumption the partner influences. Hyperscaler programmes reward marketplace transactions. NVIDIA's rewards validated designs. A storage vendor has to work all three.*
+*Figure 40.8 — Partner-programme comparison. Platform programmes reward consumption the partner influences. Hyperscaler programmes reward marketplace transactions. NVIDIA's rewards validated designs. A storage vendor has to work all three.*
 
 ## History and trajectory
 
@@ -207,12 +226,12 @@ timeline
     2022 : Snowflake on-prem S3 tables with Pure, Dell and MinIO
     2024 : AWS tiered private-offer fees : Dell Data Lakehouse with Starburst
     2025 : NVIDIA AI Data Platform : Google variable revenue share : Accenture Snowflake Business Group
-    2026 : Brickbuilder Partner Network : Accenture Databricks Business Group : Snowflake 6 billion dollar AWS commitment : Databricks Storage Ecosystem
+    2026 : Brickbuilder Partner Network : Accenture Databricks Business Group : Snowflake 6 billion dollar AWS commitment : Databricks Storage Ecosystem : Snowflake on OCI plan and Azure commitment : ClickHouse AWS framework
 ```
 
-*Figure 40.8 — Marketplace fees fell from about 20% to 1.5–3% within five years, while co-sell incentives grew. Partnerships moved from integration lists to transactable, incentive-backed channels.*
+*Figure 40.9 — Marketplace fees fell from about 20% to 1.5–3% within five years, while co-sell incentives grew. Partnerships moved from integration lists to transactable, incentive-backed channels.*
 
-The commercial relationship now runs in both directions. In May 2026 Snowflake committed $6B over five years to AWS infrastructure while reporting more than $7B of lifetime AWS Marketplace sales. That is a reciprocal arrangement: the platform buys cloud capacity, and the cloud sells the platform.[^sf-aws-6b] The next step is likely more transactable partner bundles, such as multi-vendor private offers and storage-plus-platform offers, and more platform-run rosters like the Storage Ecosystem. The open question is whether hyperscalers keep subsidising co-sell for data platforms they also compete with.
+The commercial relationship now runs in both directions. In May 2026 Snowflake committed $6B over five years to AWS infrastructure while reporting more than $7B of lifetime AWS Marketplace sales; by December the lifetime figure passed $8.6B, and Snowflake had added an Azure commitment and an OCI first-party plan (Figure 40.3). That is a reciprocal arrangement: the platform buys cloud capacity, and the cloud sells the platform.[^sf-aws-6b][^sf-q3][^sf-oci] The next step is likely more transactable partner bundles, such as multi-vendor private offers and storage-plus-platform offers, and more platform-run rosters like the Storage Ecosystem. The open question is whether hyperscalers keep subsidising co-sell for data platforms they also compete with.
 
 ## Numbers that matter
 
@@ -223,19 +242,21 @@ The commercial relationship now runs in both directions. In May 2026 Snowflake c
 | Microsoft marketplace transaction fee | 3% (cut from 20%) | Company-stated | Microsoft ISV page, n.d.[^ms-fee] |
 | MACC contribution of eligible offers | 100% of pre-tax amount | Microsoft policy | Microsoft Learn[^macc] |
 | AWS EDP marketplace cap | ~25% of commit by default; negotiable | Estimate (consultancy) | Redress Compliance, n.d.[^edp-cap] |
-| Snowflake AWS Marketplace sales | >$2B in CY2025; >$7B lifetime | Company-stated (sales, not revenue) | Snowflake, 2025-12-03 and 2026-05-27[^sf-aws-2b][^sf-aws-6b] |
+| Snowflake AWS Marketplace sales | >$2B in CY2025; >$3B annual and >$8.6B lifetime TCV by Dec 2026 (>$7B lifetime in May 2026) | Company-stated (sales, not revenue) | Snowflake, 2025-12-03, 2026-05-27 and 2026-12-02[^sf-aws-2b][^sf-aws-6b][^sf-q3] |
 | Snowflake total revenue, FY2026 | $4,683.9M (Feb 2025–Jan 2026) | GAAP | Snowflake 10-K[^sf-10k] |
 | Snowflake commitment to AWS | $6B over five years | Company-stated | Snowflake, 2026-05-27[^sf-aws-6b] |
+| Snowflake commitment to Azure | "Multi-billion dollar" over ~five years (no figure disclosed) | Company-stated | Snowflake Q3 FY2027 release, 2026-12-02[^sf-q3] |
+| ClickHouse–AWS framework | >$1.5B over five years; AWS GTM funding up to 4x Dec 2024 level | Company-stated framework | ClickHouse, 2026-11-23[^ch-aws] |
 | Accenture certified/trained staff | >5,000 SnowPro-certified; >25,000 Databricks-trained | Company-stated | 2025-12-03; 2026-03-17[^acn-sf][^acn-dbx] |
 | Snowflake Marketplace | 3,000+ listings, 750+ providers | Company-stated | Snowflake page, n.d.[^sf-mkt] |
 | Databricks Marketplace / Delta Sharing | >2,000 listings; >16,000 recipients | Company-stated | Databricks, 2024-06[^ds-stats] |
 | NVIDIA AI Data Platform storage partners | 10 at launch | Company-stated | NVIDIA, 2025-03[^aidp] |
 
-*Figure 40.9 — Marketplace sales are gross contract value transacted, often multi-year, so they cannot be divided by revenue. They show scale, not share.*
+*Figure 40.10 — Marketplace sales are gross contract value transacted, often multi-year, so they cannot be divided by revenue. They show scale, not share.*
 
 ## Storage bridge
 
-> **Storage bridge.** Every rung of the certification ladder depends on storage semantics covered in [Ch 24](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md) and in the companion *Everpure Tech Atlas*: S3 conditional writes, LIST behaviour, credential vending and small-object latency. A failed compatibility test usually comes down to one of these, not to raw throughput. Options a strategy team might evaluate, based on public information: (1) take the Databricks OpenSharing connector from preview to GA and register it for joint co-sell;[^everpure-os] (2) publish Iceberg/Delta and Iceberg REST-catalog compatibility results with Starburst and Dremio/SAP, so that platform teams can cite them;[^starburst-ep][^dremio-pure] (3) make Everpure's existing cloud listings (Cloud Block Store has been sold through the AWS and Azure marketplaces for years; Azure since March 2021) commit-eligible, and bundle them with data-platform private offers;[^pcbs] (4) turn the NVIDIA AI Data Platform and Data Stream work into a joint reference architecture that names a data platform as well as the GPU stack.[^data-stream][^aidp]
+> **Storage bridge.** Every rung of the certification ladder depends on storage semantics covered in [Ch 24](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md) and in the companion *Everpure Tech Atlas*: S3 conditional writes, LIST behaviour, credential vending and small-object latency. A failed compatibility test usually comes down to one of these, not to raw throughput. Options a strategy team might evaluate, based on public information: (1) take the Databricks OpenSharing connector from preview to GA and register it for joint co-sell;[^everpure-os] (2) publish Iceberg/Delta and Iceberg REST-catalog compatibility results with Starburst and Dremio/SAP, so that platform teams can cite them;[^starburst-ep][^dremio-pure] (3) make Everpure's existing cloud listings (Cloud Block Store has been sold through the AWS and Azure marketplaces for years; Azure since March 2021) commit-eligible, and bundle them with data-platform private offers;[^pcbs] (4) turn the NVIDIA AI Data Platform and Data Stream work into a joint reference architecture that names a data platform as well as the GPU stack;[^data-stream][^aidp] (5) use published, partner-verifiable benchmarks such as the MLPerf Storage results as the evidence that platform field teams cite.[^ep-q3]
 
 ## Conversation playbook
 
@@ -260,6 +281,7 @@ The commercial relationship now runs in both directions. In May 2026 Snowflake c
 - "Snowflake certified our storage." Snowflake's list is vendor-reported, and Snowflake says it does not certify third-party products.[^sf-s3compat]
 - "Co-sell means AWS sells our product." It means AWS sellers are paid to help close it. The vendor still runs the deal.
 - "Being on the NVIDIA roster is differentiation." There were ten storage partners at launch. The roster is the entry ticket.
+- "Oracle already sells Snowflake on OCI." Oracle announced a plan in October 2026 with no launch date or pricing.[^sf-oci]
 
 ## Going deeper
 
@@ -333,7 +355,7 @@ The commercial relationship now runs in both directions. In May 2026 Snowflake c
 [^weka-aidp]: WEKA press release, "WEKA Expands NVIDIA Integrations and Certifications, Unveils Augmented Memory Grid at GTC 2025," https://www.weka.io/news/weka-unveils-nvidia-integrations-and-certifications-at-gtc-2025, published 2025-03-18; retrieved 2026-11-01.
 [^nv-cert]: NVIDIA documentation, "NVIDIA-Certified Storage," https://docs.nvidia.com/certification-programs/certified-storage/latest/nvidia-certified-storage.html, living document; NVIDIA blog, "NVIDIA-Certified Program Expands to Enterprise Storage," https://blogs.nvidia.com/blog/nvidia-certified-enterprise-storage/, 2025; retrieved 2026-11-01.
 [^storage-eco]: Databricks blog, "Announcing the Databricks Storage Ecosystem: Governing the Enterprise Data Estate Wherever It Lives," https://www.databricks.com/blog/announcing-databricks-storage-ecosystem-governing-enterprise-data-estate-wherever-it-lives, published 2026-06-10; StorageNewsletter, https://www.storagenewsletter.com/2026/06/24/announcing-the-databricks-storage-ecosystem-governing-the-enterprise-data-estate-wherever-it-lives/, 2026-06-24; retrieved 2026-11-01 (as cited in Ch 25).
-[^everpure-os]: Everpure blog, "Everpure OpenSharing Connector," https://blog.everpuredata.com/products/everpure-opensharing-connector/, published 2026-06; retrieved 2026-11-01. Vendor-stated; private preview from 2026-06-09.
+[^everpure-os]: Everpure blog, "Everpure OpenSharing Connector," https://blog.everpuredata.com/products/everpure-opensharing-connector/, published 2026-06; retrieved 2026-11-01. Vendor-stated; private preview from 2026-06-09. A search on 2026-12-03 found no GA announcement.
 [^minio-poy]: MinIO press release, "MinIO Awarded 2026 Databricks ISV Storage Partner of the Year at Data + AI Summit," https://www.min.io/press/minio-awarded-2026-databricks-isv-storage-partner-of-the-year-at-data-ai-summit, published 2026-06-15; retrieved 2026-11-01.
 [^qumulo]: Blocks & Files, "Qumulo pals up with Databricks," https://blocksandfiles.com/data-management/2026/07/17/qumulo-pals-up-with-databricks/5274406, published 2026-07-17; StorageNewsletter, "Qumulo Announces NeuralSearch and ISV Partnership with Databricks," https://www.storagenewsletter.com/2026/07/24/qumulo-announces-neuralsearch-and-isv-partnership-with-databricks/, 2026-07-24; retrieved 2026-11-01.
 [^data-stream]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html, published 2026-06-17; retrieved 2026-11-01 (via `meta/research-briefing.md`).
@@ -341,3 +363,8 @@ The commercial relationship now runs in both directions. In May 2026 Snowflake c
 [^sap-dremio]: Dremio newsroom, "SAP to Acquire Dremio…," https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/, published 2026-05-04; retrieved 2026-11-01 (via `meta/research-briefing.md`).
 [^starburst-ep]: Everpure partner page, "Starburst," https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html, n.d.; retrieved 2026-11-01 (via `meta/research-briefing.md`).
 [^pcbs]: Blocks & Files, "Hello Azure, Pure Cloud Block Store is here," https://www.blocksandfiles.com/block/2021/03/16/hello-azure-pure-cloud-block-store-is-here/1607078, published 2021-03-16; Everpure AWS partner page, https://www.everpuredata.com/kr/partners/technology-alliance-partners/aws.html, n.d.; retrieved 2026-11-01. [VERIFY: whether current Everpure listings are MACC/EDP-eligible]
+[^sf-q3]: Snowflake Inc., Form 8-K exhibit, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, published 2026-12-02; full-text reprint at https://www.stocktitan.net/news/SNOW/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-ddl6hqg15r56.html; retrieved 2026-12-03. Q3 FY2027 = Aug–Oct 2026. Company-stated: expanded Microsoft collaboration including a multi-billion-dollar Azure spend commitment over approximately five years; Oracle to become the first hyperscaler to offer Snowflake as a first-party service on OCI; more than $3B of annual AWS Marketplace transactions and more than $8.6B of lifetime total contract value.
+[^sf-oci]: Oracle press release, "Oracle Expands Native AI and Data Services on OCI with Snowflake," https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/, published 2026-10-27 (mirrored at https://www.snowflake.com/en/news/press-releases/oracle-expands-native-ai-and-data-services-on-oci-with-snowflake/); retrieved 2026-12-03 (via `meta/refresh-2026-12/r4-product-findings.md`). Planned; no launch date or pricing.
+[^ch-aws]: ClickHouse blog, "ClickHouse expands AWS strategic collaboration…," https://clickhouse.com/blog/clickhouse-expands-aws-strategic-collaboration-scale-unified-enterprise-ai-data-stack, published 2026-11-23; retrieved 2026-12-03 (via `meta/refresh-2026-12/r4-product-findings.md`). Company-stated framework; not disclosed committed spend.
+[^onelake-dbx]: Microsoft Fabric blog, "OneLake: The unified foundation for data, context, governance, and AI," https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-the-unified-foundation-for-data-context-governance-and-ai/5423035, published 2026-11-17; retrieved 2026-12-03 (search snippet; page fetch blocked, per `meta/refresh-2026-12/r4-product-findings.md`). Azure Databricks native storage in OneLake GA.
+[^ep-q3]: Everpure, Form 8-K Ex. 99.1, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," https://www.sec.gov/Archives/edgar/data/1474432/000147443226000110/everpure-ex991q3fy2027xpre.htm, published 2026-11-18; Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/, published 2026-11-19; retrieved 2026-12-03. Second top-five hyperscaler design win and MLPerf Storage v3.0 ranking company-stated; mid-2027 shipment timing from the call (press-reported transcript). Customer not named.

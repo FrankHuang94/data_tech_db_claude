@@ -1,5 +1,5 @@
 # 48. Question Bank: 154 Questions
-> **Depth:** L2 · **Reading time:** ~36 min · **Last verified:** 2026-11-01 · **Prerequisites:** [Ch 46 — Talking with data people](ch46-talking-with-data-people.md), [Ch 47 — Diligence checklist](ch47-diligence-checklist.md)
+> **Depth:** L2 · **Reading time:** ~36 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 46 — Talking with data people](ch46-talking-with-data-people.md), [Ch 47 — Diligence checklist](ch47-diligence-checklist.md)
 
 ## TL;DR
 
@@ -254,7 +254,7 @@ Background: [Ch 13 — Data quality, observability and lineage](../02-pipelines-
 
 **54.** What is your scanning cost per terabyte classified, and how has sampling changed gross margin? *[Topic: governance · Audience: CFO/Finance, Engineer]* — *Listen for:* first scan separated from incremental scans, and the accuracy trade-off admitted.
 
-**55.** Who is the buyer, the chief data officer or the chief information security officer, and how does that change the sales cycle and the competitor set? *[Topic: governance · Audience: PM, Partner manager]* — *Listen for:* clarity that posture-management tools sell to security teams while catalogs sell stewardship to data teams.
+**55.** Who is the buyer, the chief data officer or the chief information security officer, and how does that change the sales cycle and the competitor set? *[Topic: governance · Audience: PM, Partner manager]* — *Listen for:* clarity that posture-management tools sell to security teams while catalogs sell stewardship to data teams. Security platforms are consolidating fast: Proofpoint agreed to buy Varonis in October 2026, and CrowdStrike agreed to buy Zscaler in November for about $43.9B of enterprise value (disclosed, pending).[^crwd-zs]
 
 **56.** How does your product treat tokenized or pseudonymised data under GDPR? *[Topic: governance · Audience: Customer, Engineer]* — *Listen for:* recognition that pseudonymised data generally remains personal data if anyone can re-identify it.
 
@@ -288,7 +288,7 @@ Background: [Ch 16 — The AI data lifecycle](../03-ai-data-stack/ch16-ai-data-l
 
 **64.** Where does your vector index live, in DRAM, on NVMe or in object storage, and how has your cost per million vectors moved since S3 Vectors launched? *[Topic: AI data stack · Audience: PM, Engineer, CFO/Finance]* — *Listen for:* bytes per vector in each tier, for example quantized vectors in RAM with full precision on flash for rescoring.
 
-**65.** What share of new workloads do you win against pgvector or S3 Vectors already in the customer's stack, and on what criterion? *[Topic: AI data stack · Audience: Founder/CEO, PM]* — *Listen for:* a measurable edge such as cost per million vectors at a stated recall, not "we are purpose-built".
+**65.** What share of new workloads do you win against pgvector or S3 Vectors already in the customer's stack, and on what criterion? *[Topic: AI data stack · Audience: Founder/CEO, PM]* — *Listen for:* a measurable edge such as cost per million vectors at a stated recall, not "we are purpose-built". The cost of having no such edge became visible in late 2026, when Chroma joined Replit and its hosted Chroma Cloud began a 60-day shutdown.[^chroma]
 
 **66.** When a customer changes embedding models, what does re-embedding cost in time and money, and do you help? *[Topic: AI data stack · Audience: Customer, PM]* — *Listen for:* a worked estimate and a migration path that does not double the index for weeks.
 
@@ -351,7 +351,7 @@ Background: [Ch 25 — Databricks](../04-company-deep-dives/ch25-databricks.md),
 | Answer you may hear | Why it should worry you | Follow-up |
 |---|---|---|
 | "Databricks' revenue is $7B." | It is a company-stated, unaudited run-rate, not GAAP revenue.[^db-7b] | "How is the run-rate calculated?" |
-| "Snowflake is profitable." | Only on a non-GAAP basis; GAAP operating margin was negative in Q2 FY2027.[^sf-q2] | "How much of the gap is stock-based compensation?" |
+| "Snowflake is profitable." | Only on a non-GAAP basis; GAAP operating margin was −12.9% in Q3 FY2027.[^sf-q3] | "How much of the gap is stock-based compensation?" |
 | "A DBU is cheaper than a credit." | The units meter different amounts of work. | "What does this workload cost per finished job on each?" |
 
 *Figure 48.10 — Common misstatements about the two platforms, and the question that replaces each.*
@@ -414,7 +414,7 @@ Background: [Ch 35 — Business models](../05-business-and-economics/ch35-busine
 
 **106.** If we priced this feature per query rather than per terabyte, what would we need to meter, and what would stop customers from gaming the unit? *[Topic: business model · Audience: PM, Engineer]* — *Listen for:* a meter tied to the cost driver and a view on how customers will optimise against it.
 
-**107.** How do you define net revenue retention: which cohort, which window, and are reseller end-customers included? *[Topic: business model · Audience: CFO/Finance]* — *Listen for:* the cohort entry rule, revenue- or ARR-based measurement and trailing smoothing. Snowflake reported 126% for Q2 FY2027 (May–July 2026), which is not directly comparable to another company's NRR.[^sf-q2]
+**107.** How do you define net revenue retention: which cohort, which window, and are reseller end-customers included? *[Topic: business model · Audience: CFO/Finance]* — *Listen for:* the cohort entry rule, revenue- or ARR-based measurement and trailing smoothing. Snowflake reported 129% for Q3 FY2027 (August–October 2026), up from 126% a quarter earlier, which is not directly comparable to another company's NRR.[^sf-q3]
 
 **108.** What share of remaining performance obligations converts in the next twelve months, and how much of current revenue is on-demand? *[Topic: business model · Audience: CFO/Finance]* — *Listen for:* current RPO coverage of next-year revenue and the rollover terms.
 
@@ -424,7 +424,7 @@ Background: [Ch 35 — Business models](../05-business-and-economics/ch35-busine
 
 **111.** Which engine-efficiency gains did you pass to customers as lower consumption? *[Topic: business model · Audience: PM, CFO/Finance]* — *Listen for:* specific examples, plus an admission that revenue dips before elasticity brings it back.
 
-**112.** How do you reconcile GAAP and non-GAAP operating margin, and how much of the gap is stock-based compensation? *[Topic: business model · Audience: CFO/Finance]* — *Listen for:* stock-based compensation treated as a real cost. In Q2 FY2027 Snowflake's operating margin was 15.3% non-GAAP and −17.0% GAAP.[^sf-q2]
+**112.** How do you reconcile GAAP and non-GAAP operating margin, and how much of the gap is stock-based compensation? *[Topic: business model · Audience: CFO/Finance]* — *Listen for:* stock-based compensation treated as a real cost. In Q3 FY2027 (August–October 2026) Snowflake's operating margin was 16.6% non-GAAP and −12.9% GAAP.[^sf-q3]
 
 **113.** Which line items in a customer's budget does your total addressable market replace? Name the cost centres. *[Topic: business model · Audience: Founder/CEO, CFO/Finance]* — *Listen for:* a bottom-up build from workloads and price points, with a basis and a year.
 
@@ -450,7 +450,7 @@ Background: [Ch 37 — Public comps and valuation](../05-business-and-economics/
 
 **117.** Which part of this year's growth is price and which is volume? *[Topic: valuation & M&A · Audience: CFO/Finance]* — *Listen for:* list-price changes and pass-through separated from usage growth. Investors capitalize the second, not the first.
 
-**118.** When you compare a private round with a public multiple, how do you adjust for preferences, run-rate versus GAAP, equity versus enterprise value and illiquidity? *[Topic: valuation & M&A · Audience: CFO/Finance]* — *Listen for:* all four adjustments. Databricks' $190B is a post-money price of preferred stock set against a company-stated run-rate, not an EV/NTM revenue multiple.[^db-7b]
+**118.** When you compare a private round with a public multiple, how do you adjust for preferences, run-rate versus GAAP, equity versus enterprise value and illiquidity? *[Topic: valuation & M&A · Audience: CFO/Finance]* — *Listen for:* all four adjustments. Databricks' $190B is a post-money price of preferred stock set against a company-stated run-rate, not an EV/NTM revenue multiple.[^db-7b] The late-2026 reports of talks at about $225–232B are press-reported, and until a round closes they are not a price at all.[^db-talks]
 
 **119.** When you benchmark a posture-management or catalog target, which comparables do you use, and why those? *[Topic: valuation & M&A · Audience: CFO/Finance, Founder/CEO]* — *Listen for:* platform deals separated from capability tuck-ins, with the value basis of each.
 
@@ -538,7 +538,7 @@ Background: [Ch 47 — Diligence checklist](ch47-diligence-checklist.md), [Ch 32
 
 **146.** How much of your revenue runs on top of a platform's consumption meter, and what do you do when customers cut that platform bill? *[Topic: founder diligence · Audience: Founder/CEO, CFO/Finance]* — *Listen for:* a plan for the moment the customer's FinOps team arrives.
 
-**147.** Where does your product read and write metadata: your own store, the platform catalog or an open standard? *[Topic: founder diligence · Audience: Engineer, Founder/CEO]* — *Listen for:* Iceberg REST, OpenLineage or Open Semantic Interchange named. Private APIs are fragile ground.
+**147.** Where does your product read and write metadata: your own store, the platform catalog or an open standard? *[Topic: founder diligence · Audience: Engineer, Founder/CEO]* — *Listen for:* Iceberg REST, OpenLineage or Open Semantic Interchange (now Apache Ossie, in the Apache Incubator since July 2026) named.[^ossie] Private APIs are fragile ground.
 
 **148.** What breaks for a customer if the platform changes its API or bundles a competing feature? *[Topic: founder diligence · Audience: Engineer, Customer]* — *Listen for:* a specific dependency list and a mitigation for each.
 
@@ -593,7 +593,11 @@ The questions synthesize the "Conversation playbook" sections of Chapters 1–45
 
 [^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; cross-checked with IT Brief, https://itbrief.com.au/story/databricks-tops-usd-7-billion-run-rate-after-funding, 2026-08; retrieved 2026-11-01. Company-stated run-rate, unaudited; $190B post-money valuation (company-stated).
 
-[^sf-q2]: Snowflake via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, published 2026-09-02; retrieved 2026-11-01 (via `data/company_financials.csv`). GAAP operating margin −17.0% and non-GAAP operating margin 15.3% as reported in Ch 26 and Ch 36; NRR 126% is a company KPI. FY2027 = Feb 2026–Jan 2027.
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, published 2026-12-02; retrieved 2026-12-03. GAAP and non-GAAP operating margins as labelled; NRR is a company-stated KPI. Q3 FY2027 = Aug–Oct 2026 (via Ch 26).
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, published 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, published 2026-12-02 (paywalled); retrieved 2026-12-03. Press-reported talks (via Ch 25).
+[^crwd-zs]: CrowdStrike Holdings and Zscaler, joint release, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, published 2026-11-23; retrieved 2026-12-03. Disclosed, all-stock, pending; Proofpoint–Varonis per `data/ma_deals.csv` (Varonis 8-K, 2026-10-15).
+[^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, published 2026-10-28; retrieved 2026-12-03. Terms undisclosed.
+[^ossie]: Apache Ossie (incubating), "Updates," https://ossie.apache.org/updates/, entry dated 2026-07-10; retrieved 2026-12-03.
 
 [^dbx-storage]: Databricks blog, "Announcing the Databricks Storage Ecosystem: Governing the Enterprise Data Estate Wherever It Lives," https://www.databricks.com/blog/announcing-databricks-storage-ecosystem-governing-enterprise-data-estate-wherever-it-lives, published 2026-06-10; retrieved 2026-11-01 (cited in Ch 25).
 

@@ -49,5 +49,5 @@ def make():
                     "data/company_financials.csv (Snowflake 10-K and earnings releases). NOT like-for-like: Databricks figures are "
                     "company-stated floors on an undisclosed run-rate definition and exclude cloud VM costs on classic compute; "
                     "Snowflake figures are GAAP product revenue (excludes professional services) that include cloud infrastructure "
-                    "cost. Both fiscal years end Jan 31. Retrieved 2026-11-01.")
+                    "cost. Both fiscal years end Jan 31. Retrieved 2026-12-03.")
     return [save(fig, "ch27_growth_compare")]

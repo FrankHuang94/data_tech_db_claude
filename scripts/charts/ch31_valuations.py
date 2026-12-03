@@ -26,7 +26,9 @@ def make():
         basis = str(r["valuation_basis"])
         label = f"{co} (private post-money, {r['round']}, {r['dt']:%b %Y}; {basis})"
         if co == "Dremio":
-            label = f"Dremio (last private mark, {r['round']}, {r['dt']:%b %Y}; acquired by SAP 2026, terms undisclosed)"
+            label = f"Dremio (last private mark, {r['round']}, {r['dt']:%b %Y}; sold to SAP Jul 2026 for ~EUR0.5B cash)"
+        if co == "Firebolt":
+            label = f"Firebolt (last private mark, {r['round']}, {r['dt']:%b %Y}; sold to MongoDB Nov 2026, ~$164M net cash)"
         rows.append((label, float(r["val"]), "private"))
     c = load("public_comps")
     c["mc"] = num(c["market_cap_usd_b"])
@@ -54,10 +56,11 @@ def make():
     ax.legend(handles, ["Private post-money valuation (point in time)", "Public market capitalization"],
               fontsize=8, frameon=False, loc="lower right")
     note = ("Source: data/private_funding.csv (Bloomberg, Business Wire, The Register, Dremio) and data/public_comps.csv "
-            "(stockanalysis.com, 2026-10-28/30). Private and public figures are different bases and are not directly "
+            "(stockanalysis.com, close 2026-12-02). Sale prices: SAP Half-Year Report 2026 (Dremio); MongoDB 10-Q for the "
+            "quarter ended 2026-10-31 (Firebolt). Private and public figures are different bases and are not directly "
             "comparable. ")
     if missing:
         note += "No priced valuation on file for: " + ", ".join(missing) + ". "
-    note += "Retrieved 2026-11-01."
+    note += "Retrieved 2026-12-03."
     source_note(ax, note)
     return [save(fig, "ch31_valuations")]

@@ -382,3 +382,9 @@ Every `[VERIFY: …]` left in the text is listed here with its chapter. Resolve 
 | ch46 | ch46: No [VERIFY] markers in text. Inherited caveat: NVIDIA AI Data Platform launch partner list (ten storage partners) is flagged [VERIFY] in Ch 40's footnote and is reused here. | open |
 | ch47 | ch47: `[VERIFY date]` in the [^scale] footnote (Scale Venture Partners, "A History of the Magic Number" publication date), inherited from Ch 36. | open |
 | ch50 | ch50 Q251 / deal poster: Pure Storage–Portworx value ~$370M (2020-09-16) rests on a `data/ma_deals.csv` row sourced to "training knowledge (pre-mid-2025) [VERIFY]"; confirm against Pure Storage's 2020 press release or 10-Q. (ch50) | open |
+| e1 | ch25/ch26/ch27: Databricks funding talks (~$225B WSJ 2026-11-20; ~$232B Bloomberg 2026-12-02, TPG to lead $2–3B) — confirm close, size, pre- vs post-money and any accompanying Q3 FY2027 (Aug–Oct 2026) run-rate; then update the $190B "latest closed mark" everywhere. (e1 refresh) | open |
+| e1 | ch25: Everpure OpenSharing connector for Databricks still private preview as of 2026-12-03 (no GA announcement found); re-check Everpure and Databricks newsrooms. (e1 refresh) | open |
+| e1 | ch26: SAP Snowflake (SAP-managed offering) GA date not found; the SAP BDC Zerocopy Connector went GA 2026-05-04 (Snowflake release notes). (e1 refresh) | open |
+| e1 | ch26: Snowflake absolute total customer count and Forbes Global 2000 revenue share (Q3 FY2027 release gives only +21% total-customer growth and 841 G2000 customers). (e1 refresh) | open |
+| e1 | ch26: Snowflake 2024 convertible-note terms and buyback authorisation sizes (the Sept 2026 $3.75B notes are verified from the 8-K). (e1 refresh) | open |
+| e1 | ch26: Snowflake Q3 FY2027 SBC (~$447M) is derived from the release reconciliation ($470.9M stock-based compensation-related charges less ~$23.7M employer payroll tax); confirm against the 10-Q when filed. (e1 refresh) | open |

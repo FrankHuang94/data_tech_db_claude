@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" role="img" aria-labelledby="t00 d00" font-family="Helvetica, Arial, sans-serif">
-  <title id="t00">The one-page market map of the data and AI-data stack (SV-1), as of 2026-11-01</title>
-  <desc id="d00">Nine horizontal layers stacked from bottom to top: infrastructure and object storage (AWS S3, Azure Blob Storage, Google Cloud Storage, Everpure, NetApp, Dell, VAST Data, MinIO); file and table formats (Parquet, Arrow, Lance, Iceberg, Tabular acquired by Databricks, Delta Lake, Hudi); catalogs and governance (Unity Catalog, Polaris and Horizon, AWS Glue, Dataplex or Knowledge Catalog, Microsoft Purview, Collibra, Atlan, Alation, BigID, Cyera, 1touch acquired by Everpure, Varonis pending sale to Proofpoint); operational databases (Oracle, MongoDB, PostgreSQL with Neon acquired by Databricks, Crunchy Data acquired by Snowflake and Supabase, Redis, CockroachDB, DynamoDB, Spanner, Aurora); analytical platforms and engines (Databricks, Snowflake, BigQuery, Redshift, Microsoft Fabric, ClickHouse, DuckDB with DuckLabs agreed to be acquired by AWS, Trino and Starburst, Dremio acquired by SAP, Teradata); pipelines and streaming (Fivetran plus dbt Labs, Airbyte, Informatica acquired by Salesforce, Confluent acquired by IBM, Redpanda, Flink, Airflow and Astronomer, Dagster agreed to be acquired by Prefect); semantic layer and BI (Power BI, Tableau, Looker, Sigma, ThoughtSpot, Cube, AtScale); AI data (Pinecone, Weaviate, Qdrant, Milvus and Zilliz, Unstructured, LlamaIndex, Scale AI, Snorkel AI, MLflow, Weights and Biases acquired by CoreWeave); and agents and applications (Model Context Protocol, Salesforce Agentforce and Data 360, ServiceNow, SAP Business Data Cloud, Palantir AIP, Workday Data Cloud). Chip borders mark public companies (solid), private companies (dashed) and open-source projects or standards (grey fill). Arrows inside labels name the acquirer for 2024 to 2026 deals. Everpure is outlined in vermillion. A right-hand arrow shows value migrating upward from storage and compute toward catalogs, semantics and agents. Original diagram based on public information.</desc>
+  <title id="t00">The one-page market map of the data and AI-data stack (SV-1), as of 2026-12-03</title>
+  <desc id="d00">Nine horizontal layers stacked from bottom to top: infrastructure and object storage (AWS S3, Azure Blob Storage, Google Cloud Storage, Everpure, NetApp, Dell, VAST Data, MinIO); file and table formats (Parquet, Arrow, Lance, Iceberg, Tabular acquired by Databricks, Delta Lake, Hudi); catalogs and governance (Unity Catalog, Polaris and Horizon, AWS Glue, Dataplex or Knowledge Catalog, Microsoft Purview, Collibra, Atlan, Alation, BigID, Cyera, 1touch acquired by Everpure, Varonis pending sale to Proofpoint, Zscaler pending sale to CrowdStrike); operational databases (Oracle, MongoDB, PostgreSQL with Neon acquired by Databricks, Crunchy Data acquired by Snowflake, Xata acquired by ClickHouse, and Supabase, Redis, CockroachDB, DynamoDB, Spanner, Aurora); analytical platforms and engines (Databricks, Snowflake, BigQuery, Redshift, Microsoft Fabric, ClickHouse, DuckDB with DuckLabs acquired by AWS, Trino and Starburst, Dremio acquired by SAP, Firebolt acquired by MongoDB, Teradata); pipelines and streaming (Fivetran plus dbt Labs, Airbyte, Informatica acquired by Salesforce, Confluent acquired by IBM, Redpanda, Flink, Airflow and Astronomer, Dagster acquired by Prefect); semantic layer and BI (Power BI, Tableau, Looker, Sigma, ThoughtSpot, Cube, AtScale); AI data (Pinecone, Weaviate, Qdrant, Milvus and Zilliz, Unstructured, LlamaIndex, Scale AI, Snorkel AI, MLflow, Weights and Biases acquired by CoreWeave, Chroma acquired by Replit, Arize acquired by Dynatrace); and agents and applications (Model Context Protocol, Salesforce Agentforce and Data 360, ServiceNow, SAP Business Data Cloud, Palantir AIP, Workday Data Cloud). Chip borders mark public companies (solid), private companies (dashed) and open-source projects or standards (grey fill). Arrows inside labels name the acquirer for 2024 to 2026 deals; pending deals are marked. Everpure is outlined in vermillion. A right-hand arrow shows value migrating upward from storage and compute toward catalogs, semantics and agents. Original diagram based on public information.</desc>
   <rect x="0" y="0" width="1400" height="1000" fill="#FFFFFF"/>
-  <text x="700" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#000000">The data and AI-data stack on one page (as of 2026-11-01)</text>
-  <text x="700" y="56" text-anchor="middle" font-size="13" fill="#666666">Representative companies and projects per layer, bottom (closest to the bytes) to top (closest to the user). Not a ranking. "A → B" = A acquired by, or agreed to sell to, B (2024–26).</text>
+  <text x="700" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#000000">The data and AI-data stack on one page (as of 2026-12-03)</text>
+  <text x="700" y="56" text-anchor="middle" font-size="13" fill="#666666">Representative companies and projects per layer, bottom (closest to the bytes) to top (closest to the user). Not a ranking. "A → B" = A acquired by B (2024–26); "(pending)" = agreed, not yet closed.</text>
   <g id="layer1">
     <rect x="16" y="809.4" width="1216" height="85.6" rx="6" fill="#DCEBF6" stroke="#0072B2" stroke-width="1.2"/>
     <rect x="16" y="809.4" width="10" height="85.6" rx="3" fill="#0072B2"/>
@@ -78,6 +78,8 @@
     <text x="394.3" y="689.6" text-anchor="middle" font-size="12.5" fill="#000000">1touch <tspan font-weight="bold" fill="#D55E00">→ Everpure</tspan></text>
     <rect x="470.6" y="672.1" width="208.9" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
     <text x="575.1" y="689.6" text-anchor="middle" font-size="12.5" fill="#000000">Varonis <tspan font-weight="bold" fill="#000000">→ Proofpoint (pending)</tspan></text>
+    <rect x="687.5" y="672.1" width="236.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="805.5" y="689.6" text-anchor="middle" font-size="12.5" fill="#000000">Zscaler <tspan font-weight="bold" fill="#000000">→ CrowdStrike (pending)</tspan></text>
   </g>
   <g id="layer4">
     <rect x="16" y="534.8" width="1216" height="85.6" rx="6" fill="#FCF0D9" stroke="#E69F00" stroke-width="1.2"/>
@@ -107,6 +109,8 @@
     <text x="388.5" y="598.1" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Spanner</text>
     <rect x="431.4" y="580.6" width="62.9" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
     <text x="462.8" y="598.1" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Aurora</text>
+    <rect x="502.3" y="580.6" width="138.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="571.3" y="598.1" text-anchor="middle" font-size="12.5" fill="#000000">Xata <tspan font-weight="bold" fill="#000000">→ ClickHouse</tspan></text>
   </g>
   <g id="layer5">
     <rect x="16" y="443.2" width="1216" height="85.6" rx="6" fill="#FDF5E3" stroke="#E69F00" stroke-width="1.2"/>
@@ -128,16 +132,18 @@
     <text x="790.9" y="472.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">ClickHouse</text>
     <rect x="841.8" y="455.0" width="66.1" height="26" rx="5" fill="#EDEDED" stroke="#888888" stroke-width="1.2"/>
     <text x="874.8" y="472.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000" font-style="italic">DuckDB</text>
-    <rect x="915.9" y="455.0" width="177.8" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
-    <text x="1004.8" y="472.5" text-anchor="middle" font-size="12.5" fill="#000000">DuckLabs <tspan font-weight="bold" fill="#000000">→ AWS (agreed)</tspan></text>
-    <rect x="1101.7" y="455.0" width="52.9" height="26" rx="5" fill="#EDEDED" stroke="#888888" stroke-width="1.2"/>
-    <text x="1128.2" y="472.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000" font-style="italic">Trino</text>
+    <rect x="915.9" y="455.0" width="118.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="974.9" y="472.5" text-anchor="middle" font-size="12.5" fill="#000000">DuckLabs <tspan font-weight="bold" fill="#000000">→ AWS</tspan></text>
+    <rect x="1041.9" y="455.0" width="52.9" height="26" rx="5" fill="#EDEDED" stroke="#888888" stroke-width="1.2"/>
+    <text x="1068.4" y="472.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000" font-style="italic">Trino</text>
     <rect x="462.4" y="489.0" width="83.5" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2" stroke-dasharray="4 3"/>
     <text x="504.2" y="506.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Starburst</text>
     <rect x="262.0" y="489.0" width="107.7" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
     <text x="315.9" y="506.5" text-anchor="middle" font-size="12.5" fill="#000000">Dremio <tspan font-weight="bold" fill="#000000">→ SAP</tspan></text>
     <rect x="377.8" y="489.0" width="76.6" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
     <text x="416.1" y="506.5" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Teradata</text>
+    <rect x="553.9" y="489.0" width="146.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="626.9" y="506.5" text-anchor="middle" font-size="12.5" fill="#000000">Firebolt <tspan font-weight="bold" fill="#000000">→ MongoDB</tspan></text>
   </g>
   <g id="layer6">
     <rect x="16" y="351.7" width="1216" height="85.6" rx="6" fill="#FCFADF" stroke="#F0E442" stroke-width="1.2"/>
@@ -161,8 +167,8 @@
     <text x="1049.1" y="380.9" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000" font-style="italic">Apache Airflow</text>
     <rect x="1114.0" y="363.4" width="94.1" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2" stroke-dasharray="4 3"/>
     <text x="1161.1" y="380.9" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000">Astronomer</text>
-    <rect x="262.0" y="397.4" width="188.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
-    <text x="356.0" y="414.9" text-anchor="middle" font-size="12.5" fill="#000000">Dagster <tspan font-weight="bold" fill="#000000">→ Prefect (pending)</tspan></text>
+    <rect x="262.0" y="397.4" width="137.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="330.5" y="414.9" text-anchor="middle" font-size="12.5" fill="#000000">Dagster <tspan font-weight="bold" fill="#000000">→ Prefect</tspan></text>
   </g>
   <g id="layer7">
     <rect x="16" y="260.1" width="1216" height="85.6" rx="6" fill="#F7E8F0" stroke="#CC79A7" stroke-width="1.2"/>
@@ -210,6 +216,10 @@
     <text x="1082.4" y="197.8" text-anchor="middle" font-size="12.5" font-weight="normal" fill="#000000" font-style="italic">MLflow</text>
     <rect x="262.0" y="214.3" width="132.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
     <text x="328.0" y="231.8" text-anchor="middle" font-size="12.5" fill="#000000">W&amp;B <tspan font-weight="bold" fill="#000000">→ CoreWeave</tspan></text>
+    <rect x="402.0" y="214.3" width="124.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="464.0" y="231.8" text-anchor="middle" font-size="12.5" fill="#000000">Chroma <tspan font-weight="bold" fill="#000000">→ Replit</tspan></text>
+    <rect x="534.0" y="214.3" width="138.0" height="26" rx="5" fill="#FFFFFF" stroke="#333333" stroke-width="1.2"/>
+    <text x="603.0" y="231.8" text-anchor="middle" font-size="12.5" fill="#000000">Arize <tspan font-weight="bold" fill="#000000">→ Dynatrace</tspan></text>
   </g>
   <g id="layer9">
     <rect x="16" y="77.0" width="1216" height="85.6" rx="6" fill="#D0ECE2" stroke="#009E73" stroke-width="1.2"/>
@@ -248,7 +258,7 @@
     <text x="636.9600000000003" y="934" font-size="12.5" fill="#000000">Open-source project or open standard</text>
     <rect x="867.1900000000004" y="921" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#D55E00" stroke-width="2.6"/>
     <text x="909.1900000000004" y="934" font-size="12.5" fill="#000000">Everpure (formerly Pure Storage)</text>
-    <text x="1115.8800000000006" y="934" font-size="12.5" fill="#000000"><tspan font-weight="bold">A → B</tspan> acquired by / agreed to sell to B</text>
+    <text x="1115.8800000000006" y="934" font-size="12.5" fill="#000000"><tspan font-weight="bold">A → B</tspan> acquired by B (pending = not yet closed)</text>
     <text x="30" y="968" font-size="13" font-weight="bold" fill="#000000">Layer colour</text>
     <rect x="130" y="956" width="18" height="16" rx="3" fill="#0072B2"/>
     <text x="154" y="969" font-size="12.5" fill="#000000">Storage</text>

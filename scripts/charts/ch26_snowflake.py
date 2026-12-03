@@ -14,7 +14,7 @@ def growth_vs_nrr(f):
     qg = _sf(f, "product_revenue_growth_yoy_pct")
     nrr = _sf(f, "nrr_pct")
     fy = [p for p in ["FY2021", "FY2022", "FY2023", "FY2024", "FY2025", "FY2026"] if p in rev.index]
-    q = [p for p in ["Q4 FY2026", "Q1 FY2027", "Q2 FY2027"] if p in qg.index]
+    q = [p for p in ["Q4 FY2026", "Q1 FY2027", "Q2 FY2027", "Q3 FY2027"] if p in qg.index]
     cats, growth, exp = [], [], []
     for p in fy:
         prev = f"FY{int(p[2:]) - 1}"
@@ -45,13 +45,13 @@ def growth_vs_nrr(f):
     ax.set_title("Snowflake: product revenue growth tracks net revenue retention")
     ax.legend(fontsize=8, frameon=False, loc="upper right")
     source_note(ax, "Source: data/company_financials.csv (Snowflake 10-K and quarterly releases; GAAP product revenue; NRR is a "
-                    "company-stated trailing-12-month KPI). FY ends Jan 31: FY2026 = Feb 2025-Jan 2026; Q2 FY2027 = May-Jul 2026. "
-                    "Annual growth computed from FY product revenue. Retrieved 2026-11-01.")
+                    "company-stated trailing-12-month KPI). FY ends Jan 31: FY2026 = Feb 2025-Jan 2026; Q3 FY2027 = Aug-Oct 2026. "
+                    "Annual growth computed from FY product revenue. Retrieved 2026-12-03.")
     return save(fig, "ch26_snowflake_growth_vs_nrr")
 
 
 def margin_bridge(f):
-    periods = ["FY2025", "FY2026", "Q2 FY2027"]
+    periods = ["FY2025", "FY2026", "Q2 FY2027", "Q3 FY2027"]
     gaap = _sf(f, "gaap_operating_margin_pct")
     ng = _sf(f, "non_gaap_operating_margin_pct")
     fcf = _sf(f, "non_gaap_fcf_margin_pct")
@@ -77,14 +77,15 @@ def margin_bridge(f):
             ax.text(xi, y + (1.5 if y >= 0 else -4.5), txt, ha="center", fontsize=7.5)
     ax.axhline(0, color=PALETTE["black"], linewidth=0.8)
     ax.set_xticks(x)
-    ax.set_xticklabels(["FY2025\n(Feb 2024-Jan 2025)", "FY2026\n(Feb 2025-Jan 2026)", "Q2 FY2027\n(May-Jul 2026)"])
+    ax.set_xticklabels(["FY2025\n(Feb 2024-Jan 2025)", "FY2026\n(Feb 2025-Jan 2026)", "Q2 FY2027\n(May-Jul 2026)",
+                        "Q3 FY2027\n(Aug-Oct 2026)"])
     ax.set_ylabel("Percent of total revenue")
     ax.set_ylim(-48, 70)
     ax.set_title("Snowflake: GAAP losses, non-GAAP profits; stock comp is most of the gap")
     ax.legend(fontsize=8, frameon=False, loc="upper right", ncol=2)
-    source_note(ax, "Source: data/company_financials.csv (Snowflake 10-K FY2026 for SBC; Q4 FY2026 and Q2 FY2027 releases for margins). "
+    source_note(ax, "Source: data/company_financials.csv (Snowflake 10-K FY2026 for SBC; Q4 FY2026, Q2 and Q3 FY2027 releases for margins). "
                     "SBC % = GAAP stock-based compensation / GAAP total revenue (author arithmetic). n/a = not in dataset. "
-                    "Q2 FCF margin is seasonally low; FY2027 guide is 23%. Retrieved 2026-11-01.")
+                    "Q2/Q3 FCF margins are seasonally low; FY2027 guide is 23%. Retrieved 2026-12-03.")
     return save(fig, "ch26_snowflake_margin_bridge")
 
 
