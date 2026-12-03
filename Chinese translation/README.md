@@ -2,7 +2,7 @@
 
 > **说明：** 本文件是 AI Data Atlas 的简体中文参考译本。位于仓库根目录的英文原版为权威版本；数据（`data/`）、脚本（`scripts/`）和元文件（`meta/`）与英文版共用，未作翻译。第一版数据截至 2026-11-01；经 2026 年 12 月更新后，文中数字截至 2026-12-03（变更见 [0.3 最新变化](docs/00-start-here/ch00-3-whats-new.md)）。
 
-> **打印版 PDF：** [`AI-Data-Atlas-zh.pdf`](AI-Data-Atlas-zh.pdf)（A4，903 页，含封面、带页码的目录、书签、全部章节与术语表；由 `scripts/zh_build_pdf.py` 生成）。
+> **打印版 PDF：** [`AI-Data-Atlas-zh.pdf`](AI-Data-Atlas-zh.pdf)（A4，1006 页，2026-12-03 更新，含封面、带页码的目录、书签、全部章节与术语表；由 `scripts/zh_build_pdf.py` 生成）。
 
 
 **数据库、数据管道、数据平台与 AI 数据栈：技术如何运作、企业如何赚钱，以及这一切如何与存储交汇。**
