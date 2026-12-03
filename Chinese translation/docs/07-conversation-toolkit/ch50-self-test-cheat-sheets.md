@@ -2267,32 +2267,32 @@ flowchart TB
 <a id="databricks-vs-snowflake-one-pager"></a>
 ## Databricks 与 Snowflake 一页纸对比
 
-两个平台在产品功能上已经趋同。但它们在以下方面仍有差异：数据默认存放在哪里、谁掌握元数据、如何进行信息披露，以及用什么"货币"支付收购。下表采用与[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 26 章](../04-company-deep-dives/ch26-snowflake.md)和[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)相同的数字与标签。两家公司的财年均于 1 月 31 日结束，因此对两者而言"Q2"都指 2026 年 5–7 月。
+两个平台在产品功能上已经趋同。但它们在以下方面仍有差异：数据默认存放在哪里、谁掌握元数据、如何进行信息披露，以及用什么"货币"支付收购。下表采用与[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 26 章](../04-company-deep-dives/ch26-snowflake.md)和[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)相同的数字与标签。两家公司的财年均于 1 月 31 日结束。Databricks 最新披露的是财季 Q2（2026 年 5–7 月）；Snowflake 最新披露的是 Q3 FY2027（2026 年 8–10 月），晚一个季度，因此规模与增长两行并非同一期间。
 
 | 项目 | Databricks | Snowflake | 口径 |
 |---|---|---|---|
 | 状态 | 私营 | 自 2020 年 9 月上市（NYSE：SNOW） | 公开记录 |
 | 成立 / 起源 | 2013 年；Spark，UC Berkeley AMPLab | 2012 年；前 Oracle 创始人，SIGMOD 2016 设计 | 公开记录[^cidr][^sigmod16] |
 | CEO | Ali Ghodsi（自 2016 年） | Sridhar Ramaswamy（自 2024 年 2 月） | 公开记录[^ceo-sf] |
-| 最新规模 | 收入年化运行率 **>$7B**（Q2，2026 年 5–7 月） | 产品收入 **$1.49B**，总收入 **$1,546.8M**（Q2 FY2027） | 公司披露的年化运行率 / GAAP[^db-7b][^sf-q2] |
-| 增长 | 同比 **>80%** | 产品收入 **+37%**，总收入 **+35%** | 公司披露 / GAAP[^db-7b][^sf-q2] |
+| 最新规模 | 收入年化运行率 **>$7B**（Q2，2026 年 5–7 月） | 产品收入 **$1,681.7M**，总收入 **$1,735.4M**（Q3 FY2027） | 公司披露的年化运行率 / GAAP[^db-7b][^sf-q3] |
+| 增长 | 同比 **>80%** | 产品收入 **+45%**，总收入 **+43%** | 公司披露 / GAAP[^db-7b][^sf-q3] |
 | 最近完整年度 | 收入约 $2.6B（截至 2025 年 1 月的财年） | 产品收入 $4,472.3M，总收入 $4,683.9M（FY2026） | 媒体报道 / GAAP[^cnbc-25][^sf-10k] |
-| 前瞻指引 | 未公布 | FY2027 产品收入 **$6.07B**（+36%） | 公司指引[^sf-q2] |
-| 净留存率 | >140%（定义未披露） | 126%（过去 12 个月） | 公司披露的 KPI[^db-54][^sf-q2] |
-| $1M+ 客户 | 年化运行率 >$1M 的客户超过 800 家（2026 年 1 月） | 过去 12 个月产品收入 >$1M 的客户 828 家（2026 年 7 月） | 公司披露的 KPI[^db-54][^sf-q2] |
-| 毛利率 | 非 GAAP 订阅毛利率 >80%（2024 年 10 月所在季度） | 非 GAAP 产品毛利率 74.7%；GAAP 70.9%（Q2 FY2027） | 非 GAAP / GAAP[^sf-q2] |
-| 盈利能力 | 过去 12 个月调整后 FCF 为正（未披露金额） | GAAP 营业利润率 −17.0%；非 GAAP +15.3%（Q2 FY2027）；FY2026 调整后 FCF 利润率 25.5% | 公司披露 / GAAP / 非 GAAP[^db-7b][^sf-q2][^sf-fin] |
-| 价值 | 投后估值 **$190B**（2026-08-13） | 市值 $107.88B；**EV $106.31B**（2026-10-30） | 公司披露 / 市场数据[^db-7b][^comps-sf] |
-| 倍数 | 约 27 倍年化运行率 | 16.9 倍 EV/未来 12 个月收入 | 估算；对象不同[^comps-sf] |
-| 增长调整后倍数 | 每个增长百分点约 0.34 倍 | 每个增长百分点约 0.48 倍 | 本书计算（第 27 章） |
+| 前瞻指引 | 未公布 | FY2027 产品收入 **$6,232M**（+39%），已三次上调 | 公司指引[^sf-q3] |
+| 净留存率 | >140%（定义未披露） | 129%（过去 12 个月，Q3 FY2027） | 公司披露的 KPI[^db-54][^sf-q3] |
+| $1M+ 客户 | 年化运行率 >$1M 的客户超过 800 家（2026 年 1 月） | 过去 12 个月产品收入 >$1M 的客户 906 家（2026 年 10 月） | 公司披露的 KPI[^db-54][^sf-q3] |
+| 毛利率 | 非 GAAP 订阅毛利率 >80%（2024 年 10 月所在季度） | 非 GAAP 产品毛利率 72.6%；GAAP 69.2%（Q3 FY2027）；FY2027 指引 73.5% | 非 GAAP / GAAP[^sf-q3] |
+| 盈利能力 | 过去 12 个月调整后 FCF 为正（未披露金额） | GAAP 营业利润率 −12.9%；非 GAAP +16.6%（Q3 FY2027）；FY2026 调整后 FCF 利润率 25.5% | 公司披露 / GAAP / 非 GAAP[^db-7b][^sf-q3][^sf-fin] |
+| 价值 | 投后估值 **$190B**（2026-08-13）；媒体报道约 $225–232B 的融资洽谈，尚未完成 | 市值 $105.30B；**EV $106.66B**（2026-12-02） | 公司披露；媒体报道 / 市场数据[^db-7b][^db-talks][^comps-sf] |
+| 倍数 | 约 27 倍年化运行率（按报道的 $232B 计约 33 倍） | 16.6 倍 EV/未来 12 个月收入 | 估算；对象不同[^comps-sf] |
+| 增长调整后倍数 | 每个增长百分点约 0.34 倍 | 每个增长百分点约 0.39 倍 | 本书计算（第 27 章方法，2026-12-02 数据） |
 | 默认存储 | 存放在**客户**对象存储中的 Delta 表（支持 UniForm） | **Snowflake 托管**的微分区；Iceberg 表可选 | 产品文档（第 27 章） |
 | 目录 | Unity Catalog（2024 年开源；Linux Foundation） | Horizon（专有）加捐赠的 Apache Polaris | 公开记录[^uc-oss][^polaris] |
 | 计价单位 | DBU，按工作负载 SKU 定价；经典计算不含云虚拟机账单 | Credit，按版本定价；始终包含基础设施 | 定价页面（第 27 章） |
 | Postgres / OLTP | Lakebase（Neon），年化运行率 >$100M | Snowflake Postgres（Crunchy Data），2026 年 6 月正式商用 | 公司披露[^db-7b][^summit26] |
-| 智能体层 | Agent Bricks；Genie One；Unity AI Gateway | Cortex Agents；Snowflake CoWork；CoCo；Natoma（已宣布） | 2026 年产品发布[^summit26][^uc-dais26] |
-| 并购支出（有金额的交易） | 约 $4.4B（MosaicML、Tabular、Neon、Arcion） | 申报口径约 $1.86B；含媒体数字约 $2.35B | 本书对 `data/ma_deals.csv` 的加总[^ma] |
-| 超大规模云渠道 | Azure Databricks 是 Microsoft 的第一方服务 | 在 AWS、Azure、Google Cloud 云市场联合销售；CY2025 AWS Marketplace 销售额 >$2B | 公司披露[^sf-aws-2b] |
-| 与 Everpure 的关联（公开信息） | Storage Ecosystem 首发合作伙伴（2026-06-10）；OpenSharing 连接器处于私有预览 | S3 兼容的外部 stage 与 Iceberg 卷；Pure Storage 列于 Snowflake 的 S3 兼容厂商名单（Snowflake 不做验证；当前状态 [VERIFY]）；2022 年 5 月本地部署联合解决方案；无具名存储计划 | 公司披露[^storage-eco][^everpure-os][^sf-s3compat][^pure-sf] |
+| 智能体层 | Agent Bricks；Genie One；Unity AI Gateway；常驻（always-on）Genie 与 Genie Ontology 正式商用（2026 年 11 月） | Cortex Agents；Snowflake CoWork；CoCo；Natoma（2026 年 6 月完成交割）；Business Ontology（私有预览，2026 年 11 月） | 2026 年产品发布[^summit26][^uc-dais26][^db-genie][^sf-expedition] |
+| 并购支出（有金额的交易） | 约 $4.4B（MosaicML、Tabular、Neon、Arcion） | 申报口径约 $1.87B；含媒体数字约 $2.36B | 本书对 `data/ma_deals.csv` 的加总[^ma] |
+| 超大规模云渠道 | Azure Databricks 是 Microsoft 的第一方服务 | 在 AWS、Azure、Google Cloud 云市场联合销售；CY2025 AWS Marketplace 销售额 >$2B；计划推出 OCI 第一方服务（2026 年 10 月宣布） | 公司披露[^sf-aws-2b][^sf-oci] |
+| 与 Everpure 的关联（公开信息） | Storage Ecosystem 首发合作伙伴（2026-06-10）；OpenSharing 连接器处于私有预览 | S3 兼容的外部 stage 与 Iceberg 卷；“PureStorage”列于 Snowflake 当前的 S3 兼容厂商名单，即该厂商告知 Snowflake 已测试过部分产品（Snowflake 本身不做测试；2026-12-03 核查）；2022 年 5 月本地部署联合解决方案；无具名存储计划 | 公司披露[^storage-eco][^everpure-os][^sf-s3compat][^pure-sf] |
 
 *图 50.19 — 一页纸看懂 Databricks 与 Snowflake。各行口径不同：Databricks 的数字为公司披露且未经审计，Snowflake 的为 GAAP 或有明确定义的 KPI。可直接比较的是关于规模、产品和渠道的各行。关于估值的各行是在拿私募股权估值与公开市场 EV 作比较，需要明确说出这一前提。*
 

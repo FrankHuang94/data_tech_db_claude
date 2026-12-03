@@ -2,7 +2,7 @@
 
 **Databases, data pipelines, data platforms and the AI-data stack: how the technology works, how the businesses make money, and where it all meets storage.**
 
-This atlas is a GitHub-hosted knowledge base of 50 chapters plus a two-chapter Part 0 orientation, written for a corporate-development and strategy professional (CFA, MBA, legal background, semiconductor and AI-infrastructure M&A experience) joining **Everpure** (formerly Pure Storage; NYSE: P, formerly PSTG) as the company moves up the stack from storage into data management and data intelligence. A companion repo, the *Everpure Tech Atlas*, covers storage hardware and protocols, so this atlas does not re-teach storage; where storage matters, chapters include a short **Storage bridge** box.
+This atlas is a GitHub-hosted knowledge base of 50 chapters plus a three-chapter Part 0 orientation, written for a corporate-development and strategy professional (CFA, MBA, legal background, semiconductor and AI-infrastructure M&A experience) joining **Everpure** (formerly Pure Storage; NYSE: P, formerly PSTG) as the company moves up the stack from storage into data management and data intelligence. A companion repo, the *Everpure Tech Atlas*, covers storage hardware and protocols, so this atlas does not re-teach storage; where storage matters, chapters include a short **Storage bridge** box.
 
 **简体中文参考译本 (Simplified Chinese reference translation):** [`Chinese translation/`](Chinese%20translation/README.md), same structure as this repo, plus a print-ready PDF: [`AI-Data-Atlas-zh.pdf`](Chinese%20translation/AI-Data-Atlas-zh.pdf) (A4, 903 pages).
 
@@ -89,7 +89,7 @@ Depth labels used throughout: **L1** vocabulary, **L2** mechanism (default), **L
 - **Every number is labelled**: GAAP, non-GAAP, company-stated run-rate, press-reported, or estimate. Fiscal years are explicit (Snowflake's FY2027 = Feb 2026–Jan 2027).
 - **Single source of truth:** [`data/`](data/) holds the canonical CSVs (`public_comps.csv`, `private_funding.csv`, `ma_deals.csv`, `company_financials.csv`, `market_sizes.csv`, plus chapter datasets). Every row carries `source` and `as_of`.
 - **Charts regenerate from data:** `python3 scripts/make_charts.py` rebuilds every PNG in `docs/assets/charts/`.
-- **Figures are as of 2026-11-01** unless a footnote says otherwise. Facts the integrator re-checked late in the build are collected in [`meta/verified-facts.md`](meta/verified-facts.md).
+- **Figures are as of 2026-12-03** (December 2026 refresh; see [0.3 What's New](docs/00-start-here/ch00-3-whats-new.md)) unless a footnote says otherwise; the first edition was built with facts as of 2026-11-01. Facts the integrator re-checked late in the build are collected in [`meta/verified-facts.md`](meta/verified-facts.md).
 - **Limitations:** research used web search only (direct page fetches were blocked in the build environment), so footnotes cite the primary URLs surfaced by search. Anything that could not be confirmed carries an inline `[VERIFY: …]` marker, listed in [`meta/open-questions.md`](meta/open-questions.md). Strategy sections use public information only and are framed as options a strategy team might evaluate.
 
 ## Repository map
