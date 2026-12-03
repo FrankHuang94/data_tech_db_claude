@@ -1,5 +1,5 @@
 # 24. 数据栈与计算和存储的交汇点
-> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 5 章 — 分析引擎](../01-data-systems-foundations/ch05-analytical-engines.md)、[第 7 章 — 开放表格式](../01-data-systems-foundations/ch07-open-table-formats.md)
+> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 5 章 — 分析引擎](../01-data-systems-foundations/ch05-analytical-engines.md)、[第 7 章 — 开放表格式](../01-data-systems-foundations/ch07-open-table-formats.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -17,7 +17,7 @@
 
 有三项变化使这一接口在 2026 年具有商业重要性。第一，存算分离（separation of storage and compute）让对象存储成为分析的记录系统，因此存储 API 如今已成为数据库的一部分。第二，AI 工作负载把 GPU 放到了数据管道旁边。一个在等待 ETL 的 GPU 集群，浪费的是数据中心里最昂贵的资本。第三，出口流量费定价、主权规则以及回迁兴趣意味着，数据*放在哪里*再次成为一项战略决策，而不是默认选项。
 
-对 Everpure（原 Pure Storage；NYSE: P，原 PSTG）而言，正是在这一层，存储公司要么沦为一个商品化的存储桶，要么成为数据平台的参与者。Everpure 的公开动作指向第二条路径。这些动作包括：与 Dremio 和 Starburst 合作的 FlashBlade 参考架构、Databricks Storage Ecosystem 的首发合作伙伴身份（2026 年 6 月），以及 Data Stream——一个基于 FlashBlade 加 NVIDIA GPU 的向量化数据管道。[^dremio-pure][^starburst-ep][^storage-eco][^data-stream] 后续章节将基于公开信息，阐述战略团队可能评估的选项。
+对 Everpure（原 Pure Storage；NYSE: P，原 PSTG）而言，正是在这一层，存储公司要么沦为一个商品化的存储桶，要么成为数据平台的参与者。Everpure 的公开动作指向第二条路径。这些动作包括：与 Dremio 和 Starburst 合作的 FlashBlade 参考架构、Databricks Storage Ecosystem 的首发合作伙伴身份（2026 年 6 月），以及 Data Stream——一个基于 FlashBlade 加 NVIDIA GPU 的向量化数据管道。[^dremio-pure][^starburst-ep][^storage-eco][^data-stream] 在 2026 年 9 月的金融分析师会议（Financial Analyst Meeting）上，Everpure 将"Modern Data Software"（Data Intelligence、Data Stream、Portworx、Resilience 和 Cloud）列为三大新增长方向之一。它与"Scale AI"（面向新兴云厂商和 AI 原生企业的 FlashBlade//EXA）及"Hyperscale Solutions"（DirectFlash）一起，目标是到 FY2030（≈ 2029 年 2 月–2030 年 1 月；公司披露）占收入的约 20%。[^ep-fam] 后续章节将基于公开信息，阐述战略团队可能评估的选项。
 
 <a id="how-it-works"></a>
 ## 工作原理
@@ -61,7 +61,7 @@ S3 于 2006 年推出时，是一个具有最终一致性的简单键值存储�
 1. **强读后写一致性**（2020 年 12 月）。一次成功的写入对随后的每次读取和 LIST 都立即可见，且不额外收费。[^s3-consistency] 这消除了 Spark 和 Hive 作业中一整类"文件未找到"和列表过时的缺陷。
 2. **条件写入。** 2024 年 8 月，S3 增加了 `If-None-Match`（仅在不存在时创建）。2024 年 11 月，它又增加了 `If-Match`，即只有在对象的 ETag 未改变时才会成功的写入。[^s3-cond][^s3-ifmatch] 两者结合，在存储 API 本身中提供了一个[比较并交换（compare-and-swap）](../glossary.md#compare-and-swap)原语。如今，一条 Delta 日志条目或一个目录指针文件无需单独的锁服务即可安全提交，这让"无目录"或存储原生的提交变得切实可行。
 3. **低延迟层。** S3 Express One Zone（2023 年 11 月）把数据存放在单个可用区的"目录存储桶"（directory buckets）中，AWS 声称可实现个位数毫秒级的访问。[^s3-express] AWS 于 2025 年 4 月下调了其价格：存储降价 31%，PUT 降价 55%，GET 降价 85%。[^s3-express-cut] 它是一种存储类别，而不是自动缓存，但各团队把它用作表和训练数据分片的托管热数据层。
-4. **感知表与向量的存储。** S3 Tables（2024 年 12 月）是带有自动压缩功能的托管 Iceberg。S3 Vectors（2025 年 12 月正式发布）每个索引最多可存储 20 亿个向量，AWS 称查询耗时约 100 ms，厂商还声称成本比替代方案最多低 90%。[^s3tables][^s3-vectors]
+4. **感知表与向量的存储。** S3 Tables（2024 年 12 月）是带有自动压缩功能的托管 Iceberg。S3 Vectors（2025 年 12 月正式发布）每个索引最多可存储 20 亿个向量，AWS 称查询耗时约 100 ms，厂商还声称成本比替代方案最多低 90%。[^s3tables][^s3-vectors] 2026 年，S3 Tables 新增了对全部 Iceberg v3 数据类型的支持（9 月）、将 Hive 表托管迁移至 Iceberg 的功能（11 月），以及一个 **PutRows** API：它把应用程序的行数据直接流式写入 Iceberg 表，约一分钟后即可查询（AWS 声明，11 月）。[^s3t-2026] 对象存储如今可以接受行级写入，而这项工作过去需要在其前端部署一条流处理管道。
 
 > **类比：半导体。** S3 的演进类似于指令集架构获得原子操作。早期的多处理器只有加载和存储指令，软件在其之上以高昂代价构建锁。在 ISA 中加入比较并交换指令后，无锁结构变得廉价。条件写入就是 S3 的 CAS 指令。如今每个"兼容 S3"的存储都必须在竞争条件下正确实现它，否则表提交会在无声无息中损坏数据。
 
@@ -207,7 +207,7 @@ xychart-beta
 - **查询联邦**（query federation）把查询下推到持有数据的系统，只返回结果（Trino/Starburst 连接器、Databricks Lakehouse Federation、BigQuery Omni 式跨云引擎）。
 - **零拷贝共享**就地授予对表的访问权限（Snowflake 共享、Delta Sharing/OpenSharing），因此消费方支付计算费用，但不产生副本（[第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)）。
 - **在数据所在之处运行的引擎。** 开放表格式让 Trino、Spark、Dremio 或 DuckDB 能在本地针对兼容 S3 存储上的 Iceberg 运行，同时这些表通过 REST 目录对云端引擎可见。
-- **存储层内部的计算。** 存储厂商正在阵列旁增加处理能力。NetApp 收购了 DataPelago（2026 年 7 月，条款未披露），其 Nucleus 引擎可就地对数据执行 CPU/GPU 处理，厂商声称成本最多可降低 80%。[^datapelago] Everpure 的 Data Stream 在 FlashBlade 上借助 NVIDIA GPU 对数据进行向量化，基于 NVIDIA AI Data Platform 参考设计。[^data-stream][^aidp]
+- **存储层内部的计算。** 存储厂商正在阵列旁增加处理能力。NetApp 收购了 DataPelago（2026 年 7 月，条款未披露），其 Nucleus 引擎可就地对数据执行 CPU/GPU 处理，厂商声称成本最多可降低 80%。[^datapelago] Everpure 的 Data Stream 在 FlashBlade 上借助 NVIDIA GPU 对数据进行向量化，基于 NVIDIA AI Data Platform 参考设计。[^data-stream][^aidp] Everpure 随后推出了 FlashBlade 上的 PureKVA（2026 年 10 月可用，公司披露），它将 KV 缓存上下文预置到 GPU 内存中，据称可使首个 token 生成时间（time-to-first-token）最多加快 20 倍（厂商宣称）。[^ep-sep] NetApp 于 2026-11-02 前后完成了对英国软件定义 AI 存储厂商 PEAK:AIO 的收购（条款未披露）。其目的是将元数据与数据分离，使元数据服务能够针对 GPU 集群独立扩展。NetApp 如今既拥有存储内数据引擎（DataPelago），也拥有元数据与并行命名空间方面的布局。[^peakaio] 超大规模云厂商的存储也正在成为其他厂商数据表的默认归宿。自 2026 年 11 月起，Azure Databricks 可以将 Unity Catalog 托管表原生存储在 Microsoft OneLake 中（GA）。[^onelake-dbx]
 
 <a id="on-prem-and-sovereign-lakehouses"></a>
 ### 本地部署与主权湖仓
@@ -265,10 +265,11 @@ xychart-beta
 | Voltron Data Theseus | 分布式 GPU SQL 引擎 | Accenture 于 2025 年 2 月投资[^voltron]；[VERIFY: Voltron Data 在 2026 年的运营状况] | 2025 年以来公开消息很少 |
 | HEAVY.AI（HeavyDB） | GPU 原生 SQL 数据库（前身为 MapD/OmniSci） | 据报道于 2025 年被 NVIDIA 收购；文档现位于 NVIDIA 网站[^heavy] [VERIFY: NVIDIA 收购 HEAVY.AI 的交易条款和日期] | 小众：地理空间和可视化分析 |
 | NetApp DataPelago（Nucleus） | 存储层的 CPU/GPU 数据处理 | 2026 年 7 月被 NetApp 收购[^datapelago] | 存储厂商的直接先例 |
+| NetApp PEAK:AIO | 软件定义 AI 存储；元数据与 pNFS 并行文件系统 | 约 2026-11-02 完成收购，条款未披露[^peakaio] | 针对 GPU 集群独立扩展元数据 |
 | Alluxio、Starburst Warp Speed | 缓存与索引层 | 商业产品[^alluxio][^warp] | 隐藏对象存储延迟 |
-| AWS S3 / Express / Tables / Vectors | 参考对象 API 及其类数据库扩展 | 正式发布[^s3tables][^s3-vectors][^s3-express-cut] | 设定了兼容性标准 |
+| AWS S3 / Express / Tables / Vectors | 参考对象 API 及其类数据库扩展 | 正式发布；自 2026 年 11 月起支持 S3 Tables PutRows 流式摄取[^s3tables][^s3-vectors][^s3-express-cut][^s3t-2026] | 设定了兼容性标准 |
 | Cloudflare R2 | 零出口流量费的兼容 S3 存储 | 正式发布[^r2] | 对出口流量定价形成压力 |
-| Everpure FlashBlade | 本地统一文件与 S3 对象平台 | Dremio 和 Starburst 参考架构；Databricks Storage Ecosystem 首发合作伙伴；基于 NVIDIA 的 Data Stream[^dremio-pure][^starburst-ep][^storage-eco][^data-stream] | 见存储桥接 |
+| Everpure FlashBlade | 本地统一文件与 S3 对象平台 | Dremio 和 Starburst 参考架构；Databricks Storage Ecosystem 首发合作伙伴；基于 NVIDIA 的 Data Stream；PureKVA KV 缓存预置（2026 年 10 月）[^dremio-pure][^starburst-ep][^storage-eco][^data-stream][^ep-sep] | 见存储桥接 |
 
 *图 24.9 — GPU 数据工具如今覆盖数据框、Spark、向量检索和现有 SQL 引擎。更不起眼的趋势是存储厂商在自己的产品中加入计算能力。*
 
@@ -286,7 +287,7 @@ timeline
     2023 : cudf pandas 加速器模式 : S3 Express One Zone
     2024 : S3 条件写入 : S3 Tables : 云迁出费用豁免
     2025 : GTC 发布 Project Aether 与 cuML accel : 欧盟数据法案开始适用 : S3 Vectors 正式发布
-    2026 : AWS European Sovereign Cloud : NetApp 收购 DataPelago : Databricks Storage Ecosystem : Everpure Data Stream
+    2026 : AWS European Sovereign Cloud : NetApp 收购 DataPelago : Databricks Storage Ecosystem : Everpure Data Stream : S3 Tables PutRows : NetApp 完成收购 PEAK AIO
 ```
 
 *图 24.10 — 二十年间，对象存储从一个"哑"存储桶变成了具备事务、表、向量和 GPU 数据路径的组件。2024–2026 年的集中爆发把数据库特性搬进了存储 API。*
@@ -310,6 +311,8 @@ RAPIDS 的起始年份 2018 年，对应的是 NVIDIA 于 2018 年 10 月在 GTC
 | FINRA 在 GPU 上运行 Spark | 提速 14 倍，节省 90% 成本，单一工作负载 | 客户/厂商声明 | re:Invent 2025[^finra] |
 | OpenSearch GPU 索引构建 | 约 274 → 29 分钟（10M × 768 维） | 项目基准测试 | OpenSearch，2025[^cuvs] |
 | DataPelago 宣称的收益 | 成本最多降低 80%，速度最多快 10 倍 | 厂商宣称 | NetApp，2026-07[^datapelago] |
+| S3 Tables PutRows | 行数据约 1 分钟后可查询；成本比自管流式摄取最多低 80% | 厂商宣称 | AWS，2026-11-29[^s3t-2026] |
+| NetApp 全闪存收入，Q2 FY2027（2026 年 8 月–10 月；NetApp 的 FY2027 = 2026 年 5 月–2027 年 4 月） | $1.48B（同比 +45%）；总收入 $2.30B（+35%）；非 GAAP 毛利率 66.5%，上年同期约 72% | 收入为 GAAP；毛利率为非 GAAP | NetApp 8-K，2026-12-01[^ntap-q2] |
 | AI 工作负载回迁（12 个月） | 66% 的受访者 | 厂商委托调查 | Cloudera，2026-08[^cloudera-survey] |
 
 *图 24.11 — 价格均为标价，提速数据均为厂商宣称。两者都只是谈判或概念验证的起点，而不是可据以规划的结果。*
@@ -317,7 +320,7 @@ RAPIDS 的起始年份 2018 年，对应的是 NVIDIA 于 2018 年 10 月在 GTC
 <a id="storage-bridge"></a>
 ## 存储桥接
 
-> **存储桥接。** 湖仓使用 FlashBlade 这类兼容 S3 的本地存储，作为 Iceberg 或 Delta 表之下的持久层。引擎（Dremio、Starburst/Trino、Spark）通过范围 GET 读取 Parquet，并通过目录进行提交。Everpure 的公开资料显示了一个面向混合 Iceberg 湖仓的 Dremio 联合解决方案（2024 年简介；Dremio 现归 SAP 所有），以及一个 Starburst"可扩展湖仓分析"（Scalable Lakehouse Analytics）参考架构。[^dremio-pure][^starburst-ep][^sap-dremio] Pure 与 Snowflake 于 2022 年宣布了一个通过兼容 S3 的外部表使用本地数据的联合解决方案。[^sf-onprem] Everpure 是 Databricks Storage Ecosystem 的首发合作伙伴，其 OpenSharing 连接器自 2026 年 6 月起处于私有预览阶段。[^storage-eco][^everpure-os] FlashBlade 还在 NVIDIA AI Data Platform 设计上承载 Data Stream。[^data-stream][^aidp] 基于公开信息，战略团队可能评估的选项包括：（1）与引擎合作伙伴一起，针对上文的要求表发布独立测试结果；（2）像 S3 Tables 那样增加感知表的服务（REST 目录、维护）；（3）认证基于 RDMA 的 S3（cuObject）路径，使 GPU ETL 能直接读取湖仓表；（4）将 DataPelago 先例与通过合作实现存储内计算进行比较。协议和硬件细节见配套的 *Everpure Tech Atlas*。
+> **存储桥接。** 湖仓使用 FlashBlade 这类兼容 S3 的本地存储，作为 Iceberg 或 Delta 表之下的持久层。引擎（Dremio、Starburst/Trino、Spark）通过范围 GET 读取 Parquet，并通过目录进行提交。Everpure 的公开资料显示了一个面向混合 Iceberg 湖仓的 Dremio 联合解决方案（2024 年简介；Dremio 现归 SAP 所有），以及一个 Starburst"可扩展湖仓分析"（Scalable Lakehouse Analytics）参考架构。[^dremio-pure][^starburst-ep][^sap-dremio] Pure 与 Snowflake 于 2022 年宣布了一个通过兼容 S3 的外部表使用本地数据的联合解决方案。[^sf-onprem] Everpure 是 Databricks Storage Ecosystem 的首发合作伙伴，其 OpenSharing 连接器自 2026 年 6 月起处于私有预览阶段；截至 2026-12-03 尚未宣布 GA。[^storage-eco][^everpure-os] FlashBlade 还在 NVIDIA AI Data Platform 设计上承载 Data Stream。[^data-stream][^aidp] 基于公开信息，战略团队可能评估的选项包括：（1）与引擎合作伙伴一起，针对上文的要求表发布独立测试结果；（2）像 S3 Tables 那样增加感知表的服务（REST 目录、维护）；（3）认证基于 RDMA 的 S3（cuObject）路径，使 GPU ETL 能直接读取湖仓表；（4）将 DataPelago 先例与通过合作实现存储内计算进行比较。协议和硬件细节见配套的 *Everpure Tech Atlas*。
 
 <a id="conversation-playbook"></a>
 ## 对话手册
@@ -426,3 +429,9 @@ RAPIDS 的起始年份 2018 年，对应的是 NVIDIA 于 2018 年 10 月在 GTC
 [^aws-esc]: Amazon press release, "AWS Launches AWS European Sovereign Cloud and Announces Expansion Across Europe," https://press.aboutamazon.com/2026/1/aws-launches-aws-european-sovereign-cloud-and-announces-expansion-across-europe，发布 2026-01-14（Business Wire, https://www.businesswire.com/news/home/20260114444935/en/）；检索 2026-11-01。
 [^cloudera-survey]: Virtualization Review, "Cloudera survey: 66 percent repatriated AI workloads from public cloud," https://virtualizationreview.com/articles/2026/08/12/cloudera-survey-66-percent-repatriated-ai-workloads-from-public-cloud.aspx，发布 2026-08-12；检索 2026-11-01。厂商委托调查。
 [^assump]: 作者的示意性假设（估算，非厂商数据）：两个 400 Gb/s 端口 ≈ 每节点最大摄取 100 GB/s；1 PB = 1,000,000 GB；S3 Standard 存储在 50 TB / 450 TB / 500 TB+ 各档的混合费率 ≈ $0.022/GB-月；阶梯折扣后的互联网出口流量混合费率 ≈ $0.06/GB（第一档标价 ≈ $0.09/GB）。小文件算例：1B 个对象 × $0.005/1,000 次 PUT = $5,000；4,000 GB × $0.023 ≈ $92。
+[^ep-fam]: Everpure, "Everpure's Expanding Business Model Fuels New Long-Term Outlook," 新闻稿, https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html，发布 2026-09-23；检索 2026-12-03。增长方向以及 FY2030 约占收入 20% 的目标均为公司披露；Everpure 的财年于 2 月初结束。
+[^s3t-2026]: AWS What's New, "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost," https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/，发布 2026-11-29；Hive 到 Iceberg 的托管迁移, https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-managed-migration-hive-to-iceberg/，发布 2026-11-04；Iceberg V3 数据类型, https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-s3-tables-iceberg-v3-data-types/，发布 2026-09-30；检索 2026-12-03。公司声称。
+[^ep-sep]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," 新闻稿, https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html，发布 2026-09-30；检索 2026-12-03。"首个 token 生成时间最多加快 20 倍"为厂商宣称；"2026 年 10 月"可用为公司披露。
+[^peakaio]: NetApp, 宣布拟收购 PEAK:AIO 的新闻稿, https://www.netapp.com/newsroom/press-releases/news-rel-20260925-520072/，发布 2026-09-25；HPCwire/BigDATAwire, "NetApp Completes Acquisition of PEAK:AIO," https://www.hpcwire.com/bigdatawire/this-just-in/netapp-completes-acquisition-of-peakaio/，发布 2026-11-02；检索 2026-12-03。条款未披露。
+[^onelake-dbx]: Microsoft Fabric blog, "OneLake: The unified foundation for data, context, governance, and AI," https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-the-unified-foundation-for-data-context-governance-and-ai/5423035，发布 2026-11-17；2026-12-03 通过搜索摘录检索（直接抓取被拦截）。
+[^ntap-q2]: NetApp, Form 8-K Exhibit 99.1（Q2 FY2027 业绩）, https://www.sec.gov/Archives/edgar/data/0001002047/000119312526483686/ntap-ex99_1.htm，发布 2026-12-01；检索 2026-12-03。NetApp 还推出了面向 GPU 密集型 AI 基础设施提供商的 NetApp Novus。

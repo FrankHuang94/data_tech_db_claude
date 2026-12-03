@@ -223,27 +223,27 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 
 **增速为何重新加速。** 三股力量共同作用，按重要性大致排序如下：
 
-1. **Atlas 用量恢复。** 在 FY2024–25，客户优化云支出、新工作负载爬坡缓慢，Atlas 增速逐步滑落至 20% 区间中段 [VERIFY: FY2025–FY2026 各季度 Atlas 增速]。到 Q2 FY2027，Atlas 在大得多的基数上增长 29%，管理层给出的全年指引约为 27%。[^mdb-q2] 按 Atlas 约占四分之三的收入结构计算，仅 Atlas 就贡献了约 21 个百分点的总增速（0.73 × 29%，本书计算）。
-2. **Enterprise Advanced 不再拖累。** FY2025 面临前一年一次性确认的异常大额多年期 EA 交易带来的高基数，管理层曾将此列为不利因素 [VERIFY: FY2025 多年期许可证不利因素的规模]。这在图 29.6 中 Q2 FY2025 13% 的增速上清晰可见。高基数消化后，业务中非 Atlas 的那四分之一不再拉低增速，Q4 FY2026（+27%）显示 EA 重新作出贡献。
+1. **Atlas 用量恢复。** 在 FY2024–25，客户优化云支出、新工作负载爬坡缓慢，Atlas 增速逐步滑落至 20% 区间中段 [VERIFY: FY2025–FY2026 各季度 Atlas 增速]。Atlas 在大得多的基数上于 Q1、Q2 和 Q3 FY2027 各增长 29%（公司披露），媒体摘要称全年 Atlas 展望已上调至约 28%（媒体报道）。[^mdb-q1][^mdb-q2][^mdb-q3] 按 Atlas 约占四分之三的收入结构计算，仅 Atlas 就贡献了约 21–22 个百分点的总增速（0.73–0.75 × 29%，我们的计算）。这就是为什么 Q3 放缓至 24% 并不像表面看起来那么严重：几乎全部放缓都来自业务中非 Atlas 的那四分之一。
+2. **Enterprise Advanced 不再拖累。** FY2025 面临前一年一次性确认的异常大额多年期 EA 交易带来的高基数，管理层曾将此列为不利因素 [VERIFY: FY2025 多年期许可证不利因素的规模]。这在图 29.6 中 Q2 FY2025 13% 的增速上清晰可见。高基数消化后，业务中非 Atlas 的那四分之一不再拉低增速，Q4 FY2026（+27%）显示 EA 重新作出贡献。同样的机制如今反向起作用：Q2 FY2027 强劲的 EA 季度（+36%）导致 Q3 仅 +10%，而 Q4 的比较基数 Q4 FY2026 本身也是一个 EA 占比较高的季度。
 3. **AI 时代的新工作负载。** MongoDB 认为，AI 应用需要灵活的模式以及紧邻运营数据的向量检索，而 Voyage 的模型能提升检索质量。[^voyage][^mdb-vs] 更干净的证据是 Atlas 的加速。公司未披露任何 AI 专项收入数字，因此应将增长归因于 AI 视为管理层叙事加相关性。
 
-**管理层。** 自 2014 年起担任 CEO 的 Dev Ittycheria 将职位交给了 **Chirantan "CJ" Desai**，后者此前任 Cloudflare 产品与工程总裁。MongoDB 于 2025-11-03 宣布此次变更，2025-11-10 生效。Desai 的任期很短：**2026 年 9 月，他卸任并加入 Meta**，董事会在物色正式继任者期间**任命 Ittycheria 为临时总裁兼 CEO**。[^mdb-ceo] 重新加速始于第一次交接前后的几个季度，因此主要建立在 Ittycheria 任内推行的市场进入（GTM）调整之上，而他如今又重新掌舵。对分析师而言，问题在于执行风险和继任者搜寻的时长，而非战略转向：临时 CEO 正是当前 Atlas 优先模式的缔造者。不过，CEO 在任十个月便离职，仍是值得追问的公司治理黄灯信号。
+**管理层。** 自 2014 年起担任 CEO 的 Dev Ittycheria 将职位交给了 **Chirantan "CJ" Desai**，后者此前任 Cloudflare 产品与工程总裁。MongoDB 于 2025-11-03 宣布此次变更，2025-11-10 生效。Desai 的任期很短：**2026-09-28，他卸任并加入 Meta**，董事会在物色正式继任者期间**任命 Ittycheria 为临时总裁兼 CEO**。2026-12-01 发布的 Q3 FY2027 新闻稿仍称 Ittycheria 为临时 CEO，截至 2026-12-03 尚未宣布正式任命。[^mdb-ceo][^mdb-q3] 这位临时 CEO 并非看守者：Firebolt 收购在他第二个任期开始七周后即完成交割。[^mdb-10q-q3] 重新加速始于第一次交接前后的几个季度，因此主要建立在 Ittycheria 任内推行的市场进入（GTM）调整之上，而他如今又重新掌舵。对分析师而言，问题在于执行风险和继任者搜寻的时长，而非战略转向：临时 CEO 正是当前 Atlas 优先模式的缔造者。不过，CEO 在任十个月便离职，仍是值得追问的公司治理黄灯信号。
 
-**估值。** 按 9.0x 的 EV/未来 12 个月收入（2026-10-20；未来 12 个月收入以 FY2027 指引中值替代）计算，MongoDB 的估值约为 Snowflake 16.9x（2026-10-30，采用相同的指引替代法）的一半，尽管两者增速相近，均约 30%。毛利率解释不了这一差距：MongoDB 76% 的非 GAAP 毛利率与 Snowflake 约 75% 的非 GAAP 产品毛利率相当。折价反映的是另外几点。市场怀疑在经历数年百分之十几到二十出头的增长之后，约 30% 的增速能否持续（FY2027 指引中值意味着全年增速约 22%）；市场在为 2026 年 9 月 CEO 离职后的管理层不确定性定价；并且市场认为运营型数据库比分析型平台更容易受到免费的、由超大规模云厂商运营的 Postgres 冲击。非 GAAP 数字所剔除的股权激励费用（SBC）对两家公司都构成压力。[^comps-mdb][^comps-sf]
+**估值。** 按 6.4x 的 EV/未来 12 个月收入（2026-12-02；未来 12 个月收入以 FY2027 指引中值替代）计算，MongoDB 的估值远不到 Snowflake 16.6x（2026-12-02 收盘，Snowflake 发布 Q3 业绩之前；采用相同的指引替代法）的一半。六周前，这一对比是 9.0x 对 16.9x；在两次快照之间，MongoDB 市值下跌约 26%，从 $29.5B 降至 $21.8B，而 Snowflake 几乎未变。与 10 月相比，增速差距如今能解释更大一部分折价。Snowflake 的产品收入在 Q3 FY2027 加速至 +45%，而 MongoDB 的总增速放缓至 +24%，其 FY2027 指引中值意味着全年增速约 24%（我们的计算，$3,057.5M ÷ 约 $2,460M）。按每个百分点增速计，MongoDB 的估值约为 0.27x，而 Snowflake 为 0.39x（我们的计算）。毛利率解释不了这一差距：MongoDB 74.6% 的非 GAAP 毛利率高于 Snowflake 同季度 72.6% 的非 GAAP 产品毛利率。其余折价反映的是 CEO 搜寻仍在进行中带来的管理层不确定性，以及市场认为运营型数据库比分析型平台更容易受到免费的、由超大规模云厂商运营的 Postgres 冲击。非 GAAP 数字所剔除的股权激励费用（SBC）对两家公司都构成压力。[^comps-mdb][^comps-sf][^mdb-q3]
 
 <a id="the-private-postgres-and-nosql-companies"></a>
 ### 非上市的 Postgres 与 NoSQL 公司
 
-本章中没有任何非上市厂商公布经审计的收入。估值定价反而说明了问题。Supabase 的估值从 $2B（2025 年 4 月）升至 $5B（2025 年 10 月），再升至 $10.5B（2026 年 6 月），投资者明确表示买的是"智能体式基础设施"。[^supabase-e][^supabase-f] Cockroach Labs 的 $5B 估值来自 2021 年 12 月，此后未发现新的定价轮次。[^crdb-f] Couchbase、SingleStore 和 DataStax 通过私募股权或战略买家退出，按多数说法，成交价格低于其 2021 年的峰值 [VERIFY: DataStax 与 SingleStore 2021–22 年的估值]。
+本章中没有任何非上市厂商公布经审计的收入。估值定价反而说明了问题。Supabase 的估值从 $2B（2025 年 4 月）升至 $5B（2025 年 10 月），再升至 $10.5B（2026 年 6 月），投资者明确表示买的是"智能体式基础设施"。其 2026 年 10 月由 GIC 领投的 $150M 追加融资未披露估值；早前单一来源报道的 $10.65B 看起来只是简单相加，不应采用。Supabase 称有超过 13M 开发者使用其平台，约 70% 的新数据库由智能体或 AI 工具创建（公司披露）。[^supabase-e][^supabase-f][^supabase-turso] Cockroach Labs 的 $5B 估值来自 2021 年 12 月，此后未发现新的定价轮次。[^crdb-f] Couchbase、SingleStore 和 DataStax 通过私募股权或战略买家退出，按多数说法，成交价格低于其 2021 年的峰值 [VERIFY: DataStax 与 SingleStore 2021–22 年的估值]。
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
 
 **Oracle** 通过企业许可协议和审计自上而下地向 CIO 销售。许可证合规审查是一个众所周知的杠杆，用于把审计风险敞口转化为云承诺。其客户是全球 2000 强企业的记录系统，在这些场景中，数据库是需要压缩的成本，而不是用来构建的平台。
 
-**MongoDB** 采用双速模式。自助式开发者漏斗（Community Edition、Atlas 免费层、高校项目）为企业现场销售团队输送线索，后者销售 Atlas 承诺合同和 EA。截至 FY2026 年末，MongoDB 拥有超过 65,200 名客户。[^mdb-q4] 超大规模云厂商的云市场（marketplace）也是合作伙伴：Atlas 通过 AWS、Azure 和 Google 的云市场销售，客户因此可以用它来抵扣云承诺消费额度（committed spend）。
+**MongoDB** 采用双速模式。自助式开发者漏斗（Community Edition、Atlas 免费层、高校项目）为企业现场销售团队输送线索，后者销售 Atlas 承诺合同和 EA。截至 FY2026 年末，MongoDB 拥有超过 65,200 名客户；截至 Q3 FY2027 末超过 71,900 名，其中超过 70,600 名使用 Atlas，3,080 名的 ARR 至少为 $100K（公司披露）。[^mdb-q4][^mdb-q3] 超大规模云厂商的云市场（marketplace）也是合作伙伴：Atlas 通过 AWS、Azure 和 Google 的云市场销售，客户因此可以用它来抵扣云承诺消费额度（committed spend）。
 
-**Postgres 挑战者**由开发者主导，并越来越多地由智能体主导。Supabase 是 Lovable 和 Bolt 等 AI 应用构建工具的默认后端（公司及媒体表述 [VERIFY]）。Neon 在被 Databricks 收购时表示，其平台上创建的数据库中超过 80% 是由 AI 智能体自动配置的（公司披露，媒体报道）。[^neon-deal] 这一个统计数字就解释了 2025–26 年的大部分交易。如果由智能体创建数据库，那么智能体默认选用的平台无需一通销售电话就能拿下新工作负载。
+**Postgres 挑战者**由开发者主导，并越来越多地由智能体主导。Supabase 把自己定位为 AI 应用构建工具的默认后端，并称其平台上约 70% 的新数据库如今由智能体或 AI 工具创建（公司披露，2026 年 10 月）。[^supabase-turso]Neon 在被 Databricks 收购时表示，其平台上创建的数据库中超过 80% 是由 AI 智能体自动配置的（公司披露，媒体报道）。[^neon-deal] 这一个统计数字就解释了 2025–26 年的大部分交易。如果由智能体创建数据库，那么智能体默认选用的平台无需一通销售电话就能拿下新工作负载。
 
 <a id="ma-and-investments"></a>
 ## 并购与投资
@@ -259,12 +259,16 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | 2025 年 6–9 月 | Haveli Investments | Couchbase | 约 $1.5B（每股 $24.50 现金） | 私募股权对一家增长较慢的 NoSQL 厂商进行私有化 | 2025-09-24 完成；退市[^couchbase] |
 | 2025 年 9 月 | Vector Capital | SingleStore | 股权价值约 $500M（Bloomberg 援引知情人士） | 控股收购 | 交割未获确认 [VERIFY][^singlestore] |
 | 2025 年 10 月 | Databricks | Mooncake Labs | 未披露 | Postgres 到列式存储的镜像 | 并入 Lakebase[^mooncake] |
-| 2026 年 8 月 | Databricks | Electric（PGlite） | 未披露 | 面向智能体沙箱的嵌入式/本地 Postgres | 已宣布；交割未见报道[^electric] |
-| 2026 年 10 月 | Supabase | Turso | 未披露 | 基于 SQLite 的智能体数据库 | 与 $150M 融资一同宣布[^supabase-turso] |
+| 2026 年 8 月 | Databricks | Electric（PGlite） | 未披露 | 面向智能体沙箱的嵌入式/本地 Postgres | 已宣布；截至 2026-12-03 交割未见报道[^electric] |
+| 2026 年 10 月 | Supabase | Turso | 未披露 | 基于 SQLite 的智能体数据库 | 与 $150M 融资一同宣布；2026 年 11 月下旬仍列为计划中[^supabase-turso] |
+| 2026 年 11 月 | ClickHouse | Xata | 未披露 | 智能体原生 Postgres：即时分支、缩容至零 | 已完成；并入 ClickHouse Managed Postgres（同日正式可用）[^ch-xata] |
+| 2026 年 11 月 | MongoDB | Firebolt | 现金约 $164M，已扣除所获得的约 $85M 现金（10-Q） | 紧邻运营型数据库的实时分析引擎 | 2026-11-16 完成；“实时分析”处于候补名单阶段[^mdb-firebolt][^mdb-10q-q3] |
 
-*图 29.8 — 交易。有两个模式尤为突出。分析型平台在收购 Postgres（Neon、Crunchy、Mooncake、Electric），而私募股权或战略买家在吸收那些缺乏自有云的 NoSQL 厂商（Couchbase、SingleStore、DataStax）。资料来源：`data/ma_deals.csv`、`data/private_funding.csv`。*
+*图 29.8 — 交易。有三个模式尤为突出。分析型平台在收购 Postgres（Neon、Crunchy、Mooncake、Electric，如今还有 ClickHouse–Xata）。私募股权或战略买家在吸收那些缺乏自有云的 NoSQL 厂商（Couchbase、SingleStore、DataStax）。而在 2026 年 11 月，方向首次逆转：一家运营型数据库厂商收购了一个分析引擎（MongoDB–Firebolt）。资料来源：`data/ma_deals.csv`、`data/private_funding.csv`。*
 
 **迄今为止的整合结果。** Neon 是最明确的成功案例。Lakebase 在交易宣布约 14 个月后突破了公司披露的 $100M 年化运行率。[^db-7b] Crunchy 的价格是解读媒体报道的一课：10-Q 显示现金对价为 $164.5M，而宣布时的报道约为 $250M。[^crunchy] MongoDB"收购托管商"的模式（mLab，2018 年）在业内被反复复制，而 Voyage 是一种更新的"收购模型"变体。IBM 收购 DataStax 是押注 Langflow 和向量检索能把 watsonx 带入 AI 应用构建。其成效尚未在 IBM 的披露中体现。
+
+**Firebolt 显示了 2022 年的估值在 2026 年值多少。** Firebolt 于 2022 年 1 月以约 $1.4B 的估值完成 C 轮融资，累计融资约 $270M（均为媒体报道）。MongoDB 支付了约 $164M 现金，已扣除 Firebolt 自有的约 $85M 现金，因此股权价值约为 $249M，低于累计融资额，约为 2022 年投后估值的五分之一（我们基于 10-Q 数字的计算）。[^mdb-10q-q3][^mdb-firebolt] 对 MongoDB 而言，这是一笔便宜的分析能力期权：约占其自身企业价值的 0.8%。对 Firebolt 的后期投资者而言，这是一笔亏损。这笔交易是迄今为止最清晰的公开定价，反映出一家未能找到爆发性工作负载的 2021–22 年分析挑战者值多少钱（见[第 31 章](ch31-analytical-engine-challengers-legacy.md)）。
 
 <a id="competitive-position"></a>
 ## 竞争地位
@@ -274,13 +278,13 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 
 | 厂商 | 数据模型 | 许可证 | 部署方式 | 所有者 / 状态 | 最新估值 / 市值（日期） | 收入 / 增速（已标注） | AI 功能 |
 |---|---|---|---|---|---|---|---|
-| Oracle Database | 融合型关系（JSON、图、向量） | 专有 | 本地、Exadata、OCI、Database@Azure/Google/AWS | 上市（ORCL） | 市值 $382.45B（2026-10-23） | Q1 FY2027 总收入约 $19.35B，OCI +121%（GAAP，Oracle 整体） | AI Database 26ai：库内向量与智能体 |
-| MongoDB | 文档 | SSPL（Community）；商业许可（EA、Atlas） | Atlas 运行于 3 家云；自管理 | 上市（MDB） | 市值 $29.5B（2026-10-20） | Q2 FY2027 $771.8M，+30%（GAAP） | Atlas Vector Search；Voyage 嵌入；Community 版向量检索 |
+| Oracle Database | 融合型关系（JSON、图、向量） | 专有 | 本地、Exadata、OCI、Database@Azure/Google/AWS | 上市（ORCL） | 市值 $334.19B（2026-12-02） | Q1 FY2027 总收入约 $19.35B，OCI +121%（GAAP，Oracle 整体） | AI Database 26ai：库内向量与智能体；面向智能体的 Deep Trust 管控（2026 年 10 月） |
+| MongoDB | 文档 | SSPL（Community）；商业许可（EA、Atlas） | Atlas 运行于 3 家云；自管理 | 上市（MDB） | 市值 $21.81B（2026-12-02） | Q3 FY2027 $781.7M，+24%（GAAP） | Atlas Vector Search；Voyage 嵌入；Community 版向量检索；Firebolt 实时分析（候补名单） |
 | PostgreSQL（社区） | 关系 + 扩展 | PostgreSQL License（宽松） | 任意环境 | 社区项目 | n/a | n/a | pgvector |
 | Supabase | Postgres 后端平台 | Apache 2.0 / MIT 组件 | 云；自部署 | 非上市 | 投后估值 $10.5B（2026 年 6 月） | n/d | AI 应用构建工具的默认后端；Turso（已宣布） |
 | Neon / Lakebase | 无服务器 Postgres | Apache 2.0（Neon） | Databricks 云 | Databricks | 交易约 $1B（2025 年 5 月） | Lakebase 年化运行率 >$100M（公司披露，2026 年 7 月） | 智能体创建的数据库；分支 |
 | Crunchy / Snowflake Postgres | Postgres | Postgres License | Snowflake 云 | Snowflake | 交易 $164.5M（2025 年 6 月） | n/d | 镜像至 Snowflake AI 技术栈 |
-| PlanetScale | MySQL（Vitess）与 Postgres | Vitess 为 Apache 2.0；服务为专有 | 云；Metal NVMe | 非上市 | 最近披露轮次为 C 轮，2021 年 [VERIFY] | n/d | n/d |
+| PlanetScale | MySQL（Vitess）与 Postgres | Vitess 为 Apache 2.0；服务为专有 | 云；Metal NVMe | 非上市 | 最近披露轮次：由 Kleiner Perkins 领投的 $50M C 轮（2021 年 11 月）；未披露估值[^planetscale-c] | n/d | n/d |
 | EDB | 企业级 Postgres | Postgres License + 专有工具 | 本地、云 | Bain Capital [VERIFY] | n/d | n/d | EDB Postgres AI [VERIFY] |
 | Redis | 内存键值、向量 | RSALv2 / SSPLv1 / AGPLv3（Redis 8） | Redis Cloud；软件 | 非上市 | >$2B（2021 年 4 月，媒体报道）[VERIFY] | n/d | 向量集合；语义缓存；智能体记忆 |
 | Valkey | 内存键值 | BSD-3 | AWS、Google、自部署 | Linux Foundation | n/a | n/a | 向量检索开发中 [VERIFY] |
