@@ -57,9 +57,12 @@ def render_mermaid(src: Path, build: Path, cfg: Path, mcfg: Path) -> Path:
     if "```mermaid" not in src.read_text(encoding="utf-8"):
         shutil.copy(src, out)
         return out
-    r = subprocess.run(["mmdc", "-q", "-p", str(cfg), "-c", str(mcfg), "-i", str(src), "-o", str(out),
-                        "-e", "png", "-s", "1.8", "-b", "white"],
-                       capture_output=True, text=True)
+    for attempt in range(3):  # Chromium screenshots occasionally time out under load: retry
+        r = subprocess.run(["mmdc", "-q", "-p", str(cfg), "-c", str(mcfg), "-i", str(src), "-o", str(out),
+                            "-e", "png", "-s", "1.8", "-b", "white"],
+                           capture_output=True, text=True)
+        if r.returncode == 0 and out.exists():
+            break
     if r.returncode != 0 or not out.exists():
         print(f"  mmdc failed for {src.name}; keeping Mermaid as code: {r.stderr[:200]}")
         shutil.copy(src, out)
@@ -222,7 +225,7 @@ def main() -> int:
     build.mkdir(parents=True, exist_ok=True)
     cfg, mcfg = build / "puppeteer.json", build / "mermaid.json"
     exe = "/opt/pw-browsers/chromium"
-    cfg.write_text(json.dumps({"executablePath": exe, "args": ["--no-sandbox", "--headless"]} if Path(exe).exists() else {"args": ["--no-sandbox"]}))
+    cfg.write_text(json.dumps({"executablePath": exe, "args": ["--no-sandbox", "--headless"], "protocolTimeout": 600000} if Path(exe).exists() else {"args": ["--no-sandbox"], "protocolTimeout": 600000}))
     mcfg.write_text(json.dumps({"theme": "default", "themeVariables": {"fontFamily": "Noto Sans SC, WenQuanYi Zen Hei, sans-serif"}}))
 
     files = [ZH / "docs" / "index.md"]
