@@ -53,13 +53,13 @@
 
 Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + comparison tables (`scripts/qa_report.py`).
 
-**Totals:** 53/53 chapters drafted · 233,045 prose words · 502 visuals · 344 [VERIFY] markers.
+**Totals:** 53/53 chapters drafted · 233,127 prose words · 502 visuals · 344 [VERIFY] markers.
 
 | Ch | File | Status | Words | Budget | Visuals | VERIFY | Reviewed |
 |---|---|---|---|---|---|---|---|
 | 0.1 | ch00-1-how-to-use.md | reviewed | 1,896 | 1200 | 5 | 0 | yes |
-| 0.2 | ch00-2-market-map.md | reviewed | 2,301 | 1800 | 4 | 0 | yes |
-| 0.3 | ch00-3-whats-new.md | QA pass | 2,065 | 1200 | 7 | 2 | no |
+| 0.2 | ch00-2-market-map.md | reviewed | 2,309 | 1800 | 4 | 0 | yes |
+| 0.3 | ch00-3-whats-new.md | QA pass | 2,111 | 1200 | 7 | 2 | no |
 | 1 | ch01-data-stack-map.md | reviewed | 3,479 | 2200 | 10 | 4 | yes |
 | 2 | ch02-data-models.md | reviewed | 3,297 | 1900 | 7 | 3 | yes |
 | 3 | ch03-database-internals.md | reviewed | 4,485 | 2300 | 10 | 1 | yes |
@@ -96,7 +96,7 @@ Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + compa
 | 34 | ch34-application-giants-data-platforms.md | reviewed | 5,553 | 2000 | 12 | 26 | yes |
 | 35 | ch35-business-models.md | reviewed | 4,360 | 2500 | 9 | 0 | yes |
 | 36 | ch36-unit-economics-kpis.md | reviewed | 4,793 | 2500 | 12 | 1 | yes |
-| 37 | ch37-public-comps-valuation.md | reviewed | 4,964 | 2500 | 17 | 2 | yes |
+| 37 | ch37-public-comps-valuation.md | reviewed | 4,968 | 2500 | 17 | 2 | yes |
 | 38 | ch38-open-source-strategy.md | reviewed | 3,490 | 2000 | 8 | 6 | yes |
 | 39 | ch39-ma-history.md | reviewed | 5,844 | 3500 | 11 | 0 | yes |
 | 40 | ch40-gtm-partnerships.md | reviewed | 3,387 | 2000 | 10 | 7 | yes |
@@ -105,8 +105,8 @@ Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + compa
 | 43 | ch43-modern-data-stack.md | reviewed | 2,493 | 2000 | 6 | 4 | yes |
 | 44 | ch44-future-trends.md | reviewed | 5,060 | 3000 | 9 | 7 | yes |
 | 45 | ch45-storage-moving-up-the-stack.md | reviewed | 3,476 | 2000 | 9 | 8 | yes |
-| 46 | ch46-talking-with-data-people.md | reviewed | 4,038 | 2200 | 7 | 0 | yes |
-| 47 | ch47-diligence-checklist.md | reviewed | 3,832 | 2000 | 6 | 0 | yes |
+| 46 | ch46-talking-with-data-people.md | reviewed | 4,044 | 2200 | 7 | 0 | yes |
+| 47 | ch47-diligence-checklist.md | reviewed | 3,839 | 2000 | 6 | 0 | yes |
 | 48 | ch48-question-bank.md | reviewed | 8,386 | 2000 | 15 | 0 | yes |
 | 49 | ch49-explain-in-30-seconds.md | reviewed | 4,749 | 1500 | 7 | 0 | yes |
-| 50 | ch50-self-test-cheat-sheets.md | reviewed | 13,950 | 1300 | 21 | 0 | yes |
+| 50 | ch50-self-test-cheat-sheets.md | reviewed | 13,961 | 1300 | 21 | 0 | yes |

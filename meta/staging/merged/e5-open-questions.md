@@ -1,0 +1,6 @@
+- ch40: Snowflake's Azure commitment (Q3 FY2027 release, 2026-12-02) is "multi-billion dollar over approximately five years"; no dollar figure found. Add when disclosed (10-Q for the quarter ended 2026-10-31 or 10-K).
+- ch40/ch45/ch44: Everpure OpenSharing connector for the Databricks Storage Ecosystem: private preview since 2026-06-09; no GA announcement found on 2026-12-03.
+- ch44: Databricks managed MCP servers: public preview since 2026-01-27; no GA release note found on 2026-12-03 (Genie One MCP server GA 2026-09-25 is a separate product).
+- ch39/ch43: exact closing dates for AWS–DuckLabs (~end Aug 2026) and Prefect–Dagster (completed by Dec 2026) not published.
+- ch44: Databricks Q3 FY2027 run-rate (expected mid-Dec by precedent) and the outcome of the ~$232B round talks (pre- vs post-money, size, lead) — update T8 evidence, Numbers table and scenario table when available.
+- ch41: data/staging/e5-ch41_market_sizes_additions.csv (Everpure TAM corrections) needs a manual merge; scripts/merge_staging.py does not cover ch41_market_sizes_additions.csv. After merge, the Everpure bars in Figure 41.1 lose their hatching.

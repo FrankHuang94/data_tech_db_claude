@@ -421,3 +421,12 @@ Every `[VERIFY: …]` left in the text is listed here with its chapter. Resolve 
 | e3 | ch34: SAP-managed "SAP Snowflake" edition GA date (zero-copy connector GA 2026-05-04 per Snowflake release notes; no dated GA notice found for the managed edition). | open |
 | e3 | ch34: SAP BDC Connect for Microsoft Fabric timing (heise: end Q1 2027; SAP release gives no date). | open |
 | e3 | ch34: Workday Data Cloud zero-copy GA for Databricks and Salesforce (Snowflake GA 2026-10-07; others not found). | open |
+| e4 | ch37: Eon $250M Series E at $7B post-money (2026-12-01) rests on secondary press only (Beinsure; earlier reports of ~$6B talks); confirm against a company release or tier-1 report before the private-marks chart caption drops its [VERIFY]. | open |
+| e4 | ch37: Databricks talks (~$225B WSJ 2026-11-20; ~$232B pre-money Bloomberg 2026-12-02, TPG to lead) are unclosed; update the private-marks table, Figure 37.9 and the ~32–34x multiple when a round closes, and check pre- vs post-money. | open |
+| e4 | ch36: data/ch36_rule_of_40.csv (Figure 36.4) is still a snapshot of quarters ending Jun–Aug 2026; Q3 values (SNOW ~66 guide basis, MDB ~46, DDOG ~56, PLTR ~149 on adjusted FCF, P ~64 estimate, NTAP ~50, NTNX ~42, WDAY ~37) are in the ch36 text, not the chart. | open |
+| e5 | ch40: Snowflake's Azure commitment (Q3 FY2027 release, 2026-12-02) is "multi-billion dollar over approximately five years"; no dollar figure found. Add when disclosed (10-Q for the quarter ended 2026-10-31 or 10-K). | open |
+| e5 | ch40/ch45/ch44: Everpure OpenSharing connector for the Databricks Storage Ecosystem: private preview since 2026-06-09; no GA announcement found on 2026-12-03. | open |
+| e5 | ch44: Databricks managed MCP servers: public preview since 2026-01-27; no GA release note found on 2026-12-03 (Genie One MCP server GA 2026-09-25 is a separate product). | open |
+| e5 | ch39/ch43: exact closing dates for AWS–DuckLabs (~end Aug 2026) and Prefect–Dagster (completed by Dec 2026) not published. | open |
+| e5 | ch44: Databricks Q3 FY2027 run-rate (expected mid-Dec by precedent) and the outcome of the ~$232B round talks (pre- vs post-money, size, lead) — update T8 evidence, Numbers table and scenario table when available. | open |
+| e5 | ch41: data/staging/e5-ch41_market_sizes_additions.csv (Everpure TAM corrections) needs a manual merge; scripts/merge_staging.py does not cover ch41_market_sizes_additions.csv. After merge, the Everpure bars in Figure 41.1 lose their hatching. | open |

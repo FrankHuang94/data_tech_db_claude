@@ -121,7 +121,7 @@ The two storage names are the largest negative residuals in the whole dataset de
 | Snowflake | 16.9x (2026-10-30) | 16.6x | −2% | Close taken before the Q3 release (product +45%, NRR 129%); +7.3% after hours |
 | **Median of 24 comps** | **6.7x** | **5.6x** | **−16%** | 18 lower, 3 flat, 3 higher (C3.ai, Alphabet, Amazon) |
 
-*Figure 37.2 — The de-rating was broad but not uniform. Consumption-software names that guided to slower growth (Datadog, MongoDB) and seat-based platforms (ServiceNow) lost the most. Snowflake, the one consumption name that accelerated, held its multiple. The infrastructure names that grew fastest (NetApp, Everpure) were marked down on gross margin, not growth. Sources: `data/public_comps.csv` (prior snapshots as published in the 2026-11-01 edition of this chapter; current at the 2026-12-02 close); company releases.[^comps][^ddog][^mdb][^ep-q3]*
+*Figure 37.2 — The de-rating was broad but not uniform. Consumption-software names that guided to slower growth (Datadog, MongoDB) and seat-based platforms (ServiceNow) lost the most. Snowflake, the one consumption name that accelerated, held its multiple. The infrastructure names that grew fastest (NetApp, Everpure) fell despite raised guidance; the common factor in their releases is lower gross margin, not slower growth. Sources: `data/public_comps.csv` (prior snapshots as published in the 2026-11-01 edition of this chapter; current at the 2026-12-02 close); company releases.[^comps][^ddog][^mdb][^ep-q3]*
 
 ### EV/NTM against growth: the regression
 
@@ -308,13 +308,15 @@ The deal also extends a pattern Ch 33 and Ch 39 track. In about six weeks, secur
 
 *Figure 37.11 — Valuation methods and their failure modes. Use at least two. The steelman for plain EV/revenue is that it is the only metric defined for most of the universe. The steelman against it is that it treats a 68%-margin dollar the same as an 85%-margin dollar.*
 
-Converting Figure 37.1 to EV/gross profit narrows Everpure's discount but does not close it (our arithmetic, mixing GAAP and non-GAAP margins as labelled):
+Converting Figure 37.1 to EV/gross profit narrows Everpure's discount to Snowflake slightly but does not close it (our arithmetic, mixing GAAP and non-GAAP margins as labelled):
 
 | Company | EV/NTM revenue | Gross margin used | EV/gross profit | Turns of gross profit per point of growth |
 |---|---|---|---|---|
 | Snowflake | 16.6x | 72.6% (non-GAAP product) | ~22.9x | 0.53 (43% growth) |
 | Everpure | 7.0x | 68.0% (GAAP) | ~10.3x | 0.20 (51% growth) |
 | MongoDB | 6.4x | 74.6% (non-GAAP) | ~8.6x | 0.36 (24% growth) |
+
+*Figure 37.12 — EV/gross profit for the three companies the chapter compares most often (our arithmetic on Figure 37.1). Adjusting for margin narrows Everpure's discount to Snowflake only slightly (2.4x to 2.2x) and lifts it further above MongoDB, yet per point of growth it remains the cheapest of the three: the discount is not a margin artefact.*
 
 On a gross-profit basis Everpure now trades *above* MongoDB, but it grows more than twice as fast, so per point of growth it is still the cheapest of the three. The residual discount is about durability and mix, not margin alone.
 
@@ -331,7 +333,7 @@ On a gross-profit basis Everpure now trades *above* MongoDB, but it grows more t
 | Private anchors | Databricks, VAST Data, Mercor, Modal, ClickHouse, Supabase, Cyera | Set expectations for "AI-native" data and AI-infrastructure assets |
 | Multiple trackers | Clouded Judgement (Altimeter data), BVP Nasdaq Emerging Cloud Index, Meritech, Dealroom / multiples.vc | Index-level context for re-rating claims; check each tracker's universe before comparing |
 
-*Figure 37.12 — Who sets the reference prices. For any target in this space, the bid range comes from the PE, strategic and security-platform rows, not from the private-anchor row.*
+*Figure 37.13 — Who sets the reference prices. For any target in this space, the bid range comes from the PE, strategic and security-platform rows, not from the private-anchor row.*
 
 ## History and trajectory
 
@@ -350,7 +352,7 @@ timeline
          : CrowdStrike agrees an all-stock deal for Zscaler at about 11x forward revenue
 ```
 
-*Figure 37.13 — The arc. The 2025–26 "AI re-rating" is not a sector-wide multiple expansion. The median software multiple kept falling while capital concentrated in AI-exposed winners, and in November 2026 even some of those winners gave back part of their premium.*
+*Figure 37.14 — The arc. The 2025–26 "AI re-rating" is not a sector-wide multiple expansion. The median software multiple kept falling while capital concentrated in AI-exposed winners, and in November 2026 even some of those winners gave back part of their premium.*
 
 The cloud-software median EV/NTM revenue multiple tracked by Clouded Judgement (Altimeter data) went through four reference points:
 
@@ -383,7 +385,7 @@ Take an illustrative target with $1.0B of trailing revenue, 30% growth and an 80
 | Growth-adjusted at 0.32–0.39 turns per point (Rubrik–Snowflake) | 9.6–11.7x | ~$12.5–15.2B | Requires software-leader durability |
 | Control precedent: Varonis 8.5x (transaction value ÷ CY2026 guide) at 18%; Confluent 9.4x (EV ÷ FY2025 revenue) at 21%; Zscaler ~11.2x (EV ÷ FY2027 guide) at ~17% guided | ~9–11x | ~$12–14B | What buyers have actually paid; mixed bases and currencies |
 
-*Figure 37.14 — Worked example (illustrative; our arithmetic on `data/public_comps.csv`). A reasonable public range is now 8–10x NTM, about $10–13B of EV, against 10–12x ($13–16B) on the 2026-11-01 data. The same business lost roughly $3B of public value in a month with no change in its own numbers. The top end requires 120%+ NRR and a positive FCF margin.*
+*Figure 37.15 — Worked example (illustrative; our arithmetic on `data/public_comps.csv`). A reasonable public range is now 8–10x NTM, about $10–13B of EV, against 10–12x ($13–16B) on the 2026-11-01 data. The same business lost roughly $3B of public value in a month with no change in its own numbers. The top end requires 120%+ NRR and a positive FCF margin.*
 
 The 80% gross margin is in line with Rubrik (81.0% non-GAAP) and above Varonis (76.3% GAAP, TTM), so it supports the peer-group method. The swing factor is free cash flow. At a 15–20% FCF margin the Rule of 40 score is 45–50, and the upper half of the range is defensible. Burning cash would push it toward the regression line.
 
@@ -413,7 +415,7 @@ Investors read that profile as AI-cycle hardware growth with lumpy working capit
 | Disclosed software KPIs | No standalone ARR for Modern Data Software or Data Intelligence (1touch); no NRR disclosed | NRR, cloud ARR, RPO disclosed every quarter |
 | FCF conversion | FY2026 16.8%; Q3 FY2027 18.1%; TTM 7.2% after the negative Q2 | 15–25% FCF margin alongside growth |
 
-*Figure 37.15 — Options a strategy team might evaluate, based on public information. The table lists the observable milestones that would move Everpure from "best-in-class storage" (7.0x) toward the software line (~10.3x at Q3 growth). That move is worth roughly $17B of EV at constant NTM revenue (our arithmetic). On the full-year growth rate (42%), the line gives ~9.2x and the gap is ~2.2 turns, about $12B.*
+*Figure 37.16 — Options a strategy team might evaluate, based on public information. The table lists the observable milestones that would move Everpure from "best-in-class storage" (7.0x) toward the software line (~10.3x at Q3 growth). That move is worth roughly $17B of EV at constant NTM revenue (our arithmetic). On the full-year growth rate (42%), the line gives ~9.2x and the gap is ~2.2 turns, about $12B.*
 
 The arithmetic is unforgiving on one point. Data-management software acquired at small scale, such as 1touch at $125M, cannot move a $36B EV through its own revenue. It moves the multiple only if it changes how investors classify the *whole* revenue base. That means attach rates, subscription mix and disclosed KPIs that let analysts model Everpure's recurring revenue the way they model Rubrik's or MongoDB's.
 
@@ -445,13 +447,13 @@ Storage peers show the counterweight. NetApp's 35% growth now earns only 3.5x, b
 | Listed business-software median EV/NTM (1,303 companies) | 2.9x (Sep 2025) → 2.2x (Sep 2026) | Dealroom / multiples.vc | Updated 2026-10-29[^dealroom] |
 | Venture terms: 1x preference / non-participating | 98.2% / 96.4% of deals | Cooley Q1 2026 | 2026-04-29[^cooley] |
 
-*Figure 37.16 — Numbers that matter. Every multiple carries its as-of date and basis. When a deck drops the basis, ask for it.*
+*Figure 37.17 — Numbers that matter. Every multiple carries its as-of date and basis. When a deck drops the basis, ask for it.*
 
 ## Storage bridge
 
 Storage vendors face a structural multiple ceiling. Their gross margin includes NAND, controllers and chassis, and their growth is exposed to component-price cycles that investors discount. NetApp at 35% growth trades at 3.5x and Everpure at 51% at 7.0x. Rubrik, which sells data-protection software that runs on others' hardware, trades at 12.1x even after a 24% de-rating.
 
-November 2026 sharpened the point. Both storage vendors posted their fastest growth in years and raised guidance, and both multiples fell, because gross margin moved the wrong way as product mix and component costs rose. The companion *Everpure Tech Atlas* covers the hardware economics. The valuation point here is that moving up the stack changes the multiple only when it changes the revenue mix that investors model.
+November 2026 sharpened the point. Both storage vendors posted their fastest growth in years and raised guidance, and both multiples fell. In both releases gross margin moved the wrong way as the mix shifted toward product. The companion *Everpure Tech Atlas* covers the hardware economics. The valuation point here is that moving up the stack changes the multiple only when it changes the revenue mix that investors model.
 
 ## Conversation playbook
 
