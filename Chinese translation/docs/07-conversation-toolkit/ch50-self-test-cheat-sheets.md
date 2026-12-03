@@ -1,14 +1,14 @@
 # 50. 自测与速查表
-> **深度：** L1–L2 · **阅读时间：** 约 57 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** 速查表无需前置阅读；抽认卡默认读者已读过第 1–5 部分（[第 1 章](../01-data-systems-foundations/ch01-data-stack-map.md)、[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
+> **深度：** L1–L2 · **阅读时间：** 约 57 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** 速查表无需前置阅读；抽认卡默认读者已读过第 1–5 部分（[第 1 章](../01-data-systems-foundations/ch01-data-stack-map.md)、[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **8 个主题卡组，共 253 张抽认卡。** 每张卡是一个问题，配一段简短答案和一个指向讲解该内容章节的链接。卡组涵盖定义、机制、带标签的数字（"公司披露的年化运行率"、"GAAP"、"媒体报道"）以及"哪个更大、为什么"之类的比较。每个数字都与所引章节或 `data/*.csv` 中出现的数字相同，标签也相同。
 - **4 张单页海报。** 一张缩略语表（79 个条目）、一张约 40 家代表性公司的分层市场地图、一张最能解释本行业的 25 笔交易表（取自 `data/ma_deals.csv`），以及一张与[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)对应的 Databricks 与 Snowflake 对比单页。
-- **最常被说错的三个数字。** Databricks 的 **>$7B** 是公司披露的年化运行率，不是 GAAP 收入。Snowflake 约 **$1.49B** 的季度产品收入（+37%）是 GAAP 口径。**$190B** 的私募投后估值与 Snowflake **$106.31B** 的企业价值（EV）是两种不同的东西。[^db-7b][^sf-q2][^comps-sf]
+- **最常被说错的三个数字。** Databricks 的 **>$7B** 是公司披露的年化运行率，不是 GAAP 收入。Snowflake 约 **$1.68B** 的季度产品收入（+45%，Q3 FY2027）是 GAAP 口径。**$190B** 的私募投后估值与 Snowflake **$106.66B** 的企业价值（EV）是两种不同的东西，而媒体报道的约 $225–232B 的融资洽谈则根本不是估值定价。[^db-7b][^sf-q3][^comps-sf][^db-talks]
 - **贯穿所有卡组的核心观点：** 价值已从字节和引擎转移到元数据。目录（catalog）、语义层（semantic layer）和数据治理（governance）决定数据的含义以及谁可以使用它，这也是 2024–2026 年大多数交易都在收购这几层的原因。
-- **Everpure 视角。** 最后一个卡组仅使用公开信息，涵盖对 1touch 的收购（$125.0M）、Data Intelligence 与 Data Stream、Databricks Storage Ecosystem 首发合作伙伴席位，以及"向上层延伸"叙事试图推动的约 8.5x EV/未来 12 个月收入倍数。[^ep-10q][^storage-eco][^ep-comps]
+- **Everpure 视角。** 最后一个卡组仅使用公开信息，涵盖对 1touch 的收购（$125.0M）、Data Intelligence 与 Data Stream、Databricks Storage Ecosystem 首发合作伙伴席位，以及"向上层延伸"叙事试图推动的约 7.0x EV/未来 12 个月收入倍数（2026-12-02，低于 10 月的约 8.5x）。[^ep-10q][^storage-eco][^ep-comps]
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（业务 + Everpure 视角）
@@ -78,6 +78,19 @@ mindmap
 ```
 
 *图 50.2 — 八个卡组及各自考查的内容。卡组自下而上贯穿技术栈（先是基础，然后是湖仓、数据管道和 AI），接着覆盖公司、经济模型和交易历史，最后以 Everpure 视角收尾。*
+
+**2026 年 12 月更新的变化。** 如果你学习的是 11 月版，请先重新测试下列卡片。它们的答案现已采用 Q3 业绩、截至 2026-12-02 收盘的市场数据，以及截至 2026-12-03 的交易状态。卡片总数不变，仍为 253 张。[第 0.3 章](../00-start-here/ch00-3-whats-new.md)列出了整部图谱的全部变更。
+
+| 卡组 | 答案已更新的卡片 | 变化内容 |
+|---|---|---|
+| 湖仓与目录；数据管道与数据治理 | Q52、Q75 | SAP–Dremio 价格披露（约 €0.5B 现金）；Prefect–Dagster 完成交割 |
+| AI 数据栈 | Q107、Q118、Q126、Q131 | Chroma 并入 Replit；Mercor 估值 $20B；Arize 与 Fiddler 被收购；Xata 并入 ClickHouse |
+| 公司 | Q142、Q148–Q152、Q155、Q156、Q162、Q163、Q165、Q168–Q171、Q175、Q177、Q178、Q180、Q183 | Snowflake 与 MongoDB 的 Q3 FY2027 业绩；Databricks 融资洽谈；DuckLabs 与 Firebolt 交易；Cyera 与 Varonis 的最新进展 |
+| 商业与估值 | Q187、Q189–Q192、Q194、Q195、Q199、Q200、Q204 | 估值倍数收缩；回归斜率现为每个百分点 0.12x，R² 为 0.30 |
+| 并购与历史 | Q214、Q218、Q219、Q224、Q233 | 自 2007 年以来共 174 笔交易；CrowdStrike–Zscaler 现为最大交易；Natoma 为 $128.3M |
+| Everpure 视角 | Q236、Q241、Q242、Q245、Q249、Q253 | Q3 FY2027 +51%；FY2027 指引 $5.20–5.21B；约 7.0x；FY2028 展望 |
+
+*图 50.2a — 更新地图。正如图 50.1 所预测，公司卡组与商业与估值卡组变化最大；定义类卡片没有变化。*
 
 <a id="flashcards"></a>
 ## 抽认卡

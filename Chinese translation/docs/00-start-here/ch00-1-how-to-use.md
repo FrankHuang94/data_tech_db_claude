@@ -1,5 +1,5 @@
 # 0.1 如何使用本图谱
-> **深度：** L1 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** 无
+> **深度：** L1 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** 无
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,7 +7,7 @@
 - AI Data Atlas 用八个部分解读数据行业：数据库、数据管道、目录和 AI 数据栈如何运作（第 1–3 部分），谁在销售这些产品、如何赚钱（第 4–5 部分），行业从何而来、去往何方（第 6 部分），以及如何在会议中谈论这一切（第 7 部分）。
 - 本图谱为加入 Everpure（原 Pure Storage）的战略与企业发展读者而写。它假定你熟悉金融、并购和存储硬件，但不假定你了解查询优化器（query optimizer）或向量索引如何工作。
 - 大多数章节以 **L2**（机制深度）撰写：足以在白板上画出思路并判断取舍。实现细节（**L3**）仅出现在简短的"深入阅读"方框中。
-- 每个数字都带有脚注、日期和标签：**GAAP**、**非 GAAP**、**公司披露的年化运行率**、**媒体报道**或**估算**。数字截至 **2026-11-01**。凡我们无法确认的内容，均带有方括号中的 `VERIFY: …` 标记。
+- 每个数字都带有脚注、日期和标签：**GAAP**、**非 GAAP**、**公司披露的年化运行率**、**媒体报道**或**估算**。第一版数据截至 **2026-11-01**；2026 年 12 月更新将有变动的章节更新至 **2026-12-03**，[0.3 最新变化](ch00-3-whats-new.md)列出了每一项变更。凡我们无法确认的内容，均带有方括号中的 `VERIFY: …` 标记。
 - 按可用时间选择路径：**2 小时**应对首次会议，**2 天**能在白板上讲解任意一层并读懂数据公司的损益表，**2 周**能主导合作伙伴、尽职调查和创始人对话。
 
 <a id="who-this-is-for"></a>
@@ -47,11 +47,11 @@ L2 的实用检验标准是"第二个问题"。任何人都能说"Iceberg 是一
 
 | 标签 | 含义 | 本图谱中的示例 | 应赋予多少权重 |
 |---|---|---|---|
-| **GAAP** | SEC 文件或财报新闻稿中经审计或审阅的数字 | Snowflake 产品收入约 $1.49B，Q2 FY2027[^sf-q2] | 高；可在各申报公司之间比较 |
-| **非 GAAP** | 公司调整后的数字，通常剔除股权激励和摊销 | Snowflake 非 GAAP 营业利润率 15.3%，对比 GAAP −17.0%[^sf-q2] | 有用，但务必检查两者差距 |
+| **GAAP** | SEC 文件或财报新闻稿中经审计或审阅的数字 | Snowflake 产品收入 $1,681.7M，Q3 FY2027[^sf-q3] | 高；可在各申报公司之间比较 |
+| **非 GAAP** | 公司调整后的数字，通常剔除股权激励和摊销 | Snowflake 非 GAAP 营业利润率 16.6%，对比 GAAP −12.9%，Q3 FY2027[^sf-q3] | 有用，但务必检查两者差距 |
 | **公司披露的年化运行率** | 私有或上市公司自行计算的年化数字，未经审计 | Databricks ">$7B 收入年化运行率"[^db-aug26] | 方向性参考；定义各不相同 |
 | **媒体报道** | 由商业媒体报道，未经公司确认 | Databricks–Tabular 约 $2B（2024）[^ma-csv] | 中等；寻找两个来源 |
-| **估算** | 我们的计算或分析师估算，注明方法 | Snowflake 为 16.9x EV/未来 12 个月收入[^comps] | 可靠程度取决于输入数据 |
+| **估算** | 我们的计算或分析师估算，注明方法 | Snowflake 为 16.6x EV/未来 12 个月收入[^comps] | 可靠程度取决于输入数据 |
 
 *图 0.1.2 — 五种数字标签。先看标签再看数字：$7B 的年化运行率与 $7B 的 GAAP 收入是两种不同的说法。*
 
@@ -65,6 +65,7 @@ flowchart LR
     S["起点 0.1 如何使用"] --> H["2 小时<br/>首次会议所需的熟悉度"]
     S --> D["2 天<br/>白板讲解任意一层，读懂损益表"]
     S --> W["2 周<br/>主导尽职调查与合作伙伴对话"]
+    S --> R["回访读者<br/>0.3 最新变化"]
     H --> H1["0.2 市场地图，第 1、7、8 章"]
     H1 --> H2["第 25 和 26 章要点速览，第 27 章"]
     H2 --> H3["第 45 章 Everpure 视角，第 49 章一句话讲解"]
@@ -77,7 +78,7 @@ flowchart LR
     D3 -.-> W1
 ```
 
-*图 0.1.3 — 三条学习路径。每一条都是前一条的超集；虚线箭头表示扩展阅读时从哪里接续。*
+*图 0.1.3 — 三条学习路径，外加一条供回访读者使用的捷径。每条路径都是前一条的超集；虚线箭头表示扩展阅读时从哪里接续。*
 
 | 路径 | 步骤 | 阅读内容 | 本步目标 |
 |---|---|---|---|
@@ -89,6 +90,7 @@ flowchart LR
 | | 6 | [27. Databricks 对比 Snowflake](../04-company-deep-dives/ch27-databricks-vs-snowflake.md) | 在同口径基础上比较两者，避开年化运行率陷阱 |
 | | 7 | [45. 存储向上层栈延伸](../06-history-and-future/ch45-storage-moving-up-the-stack.md) | 把这一主题映射到 Everpure 的公开举措和可选方案上 |
 | | 8 | [49. 30 秒讲清楚](../07-conversation-toolkit/ch49-explain-in-30-seconds.md) | 演练第一天就会用到的一句话讲解 |
+| **回访读者** | 1 | [0.3 最新变化：2026 年 12 月更新](ch00-3-whats-new.md) | 了解自 11 月版以来的业绩、交易、产品和更正 |
 | **2 天** | 第 1 天 | 第 1–3 部分：[第 1 章](../01-data-systems-foundations/ch01-data-stack-map.md)至[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md) | 在 L2 层面白板讲解每一层：引擎、格式、数据管道、数据治理、检索、智能体 |
 | | 第 2 天 | 第 4 部分：[第 25 章](../04-company-deep-dives/ch25-databricks.md)至[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md) | 了解每组厂商的产品、盈利模式和竞争地位 |
 | | 第 2 天 | [35. 商业模式](../05-business-and-economics/ch35-business-models.md)、[36. 单位经济效益](../05-business-and-economics/ch36-unit-economics-kpis.md)、[37. 可比公司与估值](../05-business-and-economics/ch37-public-comps-valuation.md) | 带着正确的标签读懂数据公司的损益表、KPI 和估值倍数 |
@@ -109,6 +111,7 @@ mindmap
     第 0 部分 从这里开始
       如何使用
       市场地图
+      最新变化
     第 1 部分 基础
       数据模型与内部机制
       引擎与文件格式
@@ -149,7 +152,7 @@ mindmap
 
 **核对衡量的是什么。** [年度经常性收入](../glossary.md#annual-recurring-revenue)（ARR）是把已签约订阅年化。[收入年化运行率](../glossary.md#revenue-run-rate)是把最近一个月或一个季度已确认的收入年化。[产品收入](../glossary.md#product-revenue)是 Snowflake 的按用量计费收入项，不含专业服务；总收入则包含专业服务。这些指标不可互换，而私有公司通常报告最好看的那一个。
 
-**核对任何估值倍数的口径。** 一个算例可以说明原因。Databricks 于 2026 年 8 月以 $190B（1,900 亿美元）的投后估值融资，并披露收入年化运行率超过 $7B，因此其估值约为年化运行率的 27x。[^db-aug26] Snowflake 的交易价格为 16.9x [EV/未来 12 个月收入](../glossary.md#ev-to-ntm-revenue)（截至 2026-10-30）。[^comps] 前者是私有公司股权的[投后估值](../glossary.md#post-money-valuation)，除以一个未经审计、由公司自行定义的年化运行率。后者是上市公司的[企业价值](../glossary.md#enterprise-value)，除以由业绩指引推算的前瞻收入。27x 与 16.9x 之间的差距是真实存在的，但其中一部分仅仅源于分子和分母的不同。[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)和[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)会进行规范的比较。
+**核对任何估值倍数的口径。** 一个算例可以说明原因。Databricks 于 2026 年 8 月以 $190B（1,900 亿美元）的投后估值融资，并披露收入年化运行率超过 $7B，因此其估值约为年化运行率的 27x。[^db-aug26] Snowflake 的交易价格为 16.6x [EV/未来 12 个月收入](../glossary.md#ev-to-ntm-revenue)（截至 2026-12-02，即其 Q3 业绩发布前的收盘价）。[^comps] 前者是私有公司股权的[投后估值](../glossary.md#post-money-valuation)，除以一个未经审计、由公司自行定义的年化运行率。后者是上市公司的[企业价值](../glossary.md#enterprise-value)，除以由业绩指引推算的前瞻收入。27x 与 16.6x 之间的差距是真实存在的，但其中一部分仅仅源于分子和分母的不同。2026 年 11 月下旬和 12 月初的媒体报道称，Databricks 正以约 $225–232B 的估值洽谈融资，这相当于同一年化运行率的约 32–33x。在新一轮融资完成之前，$190B 仍是最近一次定价的估值，而这些洽谈仍标注为媒体报道。[^db-talks][第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)和[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)会进行规范的比较。
 
 > **类比：金融。** 对待公司披露的年化运行率，就像对待 CIM（保密信息备忘录）中管理层调整后的 EBITDA：有参考价值，方向上正确，但永远不能替代经审计的数字。本图谱对两者都加了标签，便于你自行打折扣。
 
@@ -159,8 +162,8 @@ mindmap
 出现在多个章节中的数字统一存放在一处：`data/` 下的 CSV 文件。它们是单一事实来源，各章必须按原样引用。
 
 - `data/public_comps.csv` 收录 26 家上市公司的市值、企业价值、前瞻收入、估值倍数、增长率和利润率，每项都附有口径和截至日期。
-- `data/private_funding.csv` 收录 110 轮私募融资的金额、投后估值，以及该估值是公司披露还是媒体报道。
-- `data/ma_deals.csv` 收录 146 笔精选交易：其中 143 笔发生于 2010 年至 2026 年 10 月，即[第 39 章](../05-business-and-economics/ch39-ma-history.md)分析的样本，另有第 42 章使用的三笔 2007 年 BI 交易；每笔交易都记录了金额、金额口径（已披露、媒体报道或未披露）、状态、交易逻辑和结果。
+- `data/private_funding.csv` 收录 117 轮私募融资的金额、投后估值，以及该估值是公司披露还是媒体报道。
+- `data/ma_deals.csv` 收录 174 笔精选交易，即[第 39 章](../05-business-and-economics/ch39-ma-history.md)分析的完整样本：其中 171 笔发生于 2010 年至 2026 年 11 月，另有三笔 2007 年 BI 交易（第 42 章也使用了这三笔）；每笔交易都记录了金额、金额口径（已披露、公司披露、媒体报道或未披露）、状态、交易逻辑和结果。
 - `data/company_financials.csv` 和 `data/market_sizes.csv` 收录已报告的财务数据和分析师市场规模数据。`data/ch28_cloud_segments.csv` 等章节专用文件则补充仅由某一章使用的数据序列。
 
 每个文件的每一行都有 `source` 和 `as_of` 两列。图表绝不手工绘制。`scripts/make_charts.py` 读取这些 CSV，使用 `scripts/charts/` 中的各章脚本和一套共享的色盲友好配色，重新生成 `docs/assets/charts/` 中的所有 PNG。如果某个数字发生变化，就更新 CSV 并重建图表，因此正文与图表不会出现偏差。密集的分层示意图（例如 [0.2](ch00-2-market-map.md) 中的市场地图）是存放在 `docs/assets/diagrams/` 中的原创 SVG；流程图和时间线则是直接写在各章中的 Mermaid 图。
@@ -170,11 +173,11 @@ mindmap
 
 请把本图谱当作一份来源充分的简报，而不是经过审计的参考资料。有四项局限性值得注意。
 
-**研究仅依赖网络搜索。** 研究环境允许网络搜索，但屏蔽了对大多数网站的直接网页抓取。因此，事实取自搜索引擎对所引页面的摘要，并尽可能在至少两条结果之间交叉核对，而非逐一完整阅读每个来源。关键财务数字在搜索结果中出现 SEC 文件和财报新闻稿时，均已据此复核。部分优先级较低的数据行仅依赖单一的二手摘要，这些都标注为媒体报道或标记为待核实。
+**研究主要依赖网络搜索。** 第一版的研究环境允许网络搜索，但屏蔽了对大多数网站的直接网页抓取。因此，事实取自搜索引擎对所引页面的摘要，并尽可能在至少两条结果之间交叉核对，而非逐一完整阅读每个来源。关键财务数字在搜索结果中出现 SEC 文件和财报新闻稿时，均已据此复核。2026 年 12 月更新能够抓取许多一手页面（包括 SEC 文件附件），并据此采用了本季度的业绩和交易条款；仍有若干厂商网站屏蔽了抓取。部分优先级较低的数据行仅依赖单一的二手摘要，这些都标注为媒体报道或标记为待核实。
 
 **VERIFY 标记是未决事项。** 全书仍有数百个此类标记；实时计数见 README，由 `scripts/qa_report.py` 生成。标记并不意味着说法有误，而是意味着我们无法从可核查的来源确认它。在把此类数字摆到交易对手面前之前，请亲自查阅一手来源。
 
-**数字是截至 2026-11-01 的快照。** 市值、估值倍数和私募估值每天都在变化，产品名称在每场厂商大会上都会更改（仅 2026 年 6 月，Snowflake 就更名了两款 AI 产品）。每个数字的截至日期能告诉你它可能有多陈旧。
+**数字是带日期的快照。** 第一版数据截至 2026-11-01；12 月更新将市场数据更新至 2026-12-02 收盘，并更新了 [0.3](ch00-3-whats-new.md) 所列的章节。市值、估值倍数和私募估值每天都在变化，产品名称在每场厂商大会上都会更改（仅 2026 年 6 月，Snowflake 就更名了两款 AI 产品）。每个数字的截至日期能告诉你它可能有多陈旧。仅在 2026 年 11 月，本图谱中大多数数据软件公司的估值倍数都出现下跌，尽管这些公司报告的增长在加速。
 
 **仅使用公开信息。** 涉及 Everpure 战略的内容均以"战略团队可能评估的选项"的方式表述，且仅基于公开信息。本文任何内容均不反映 Everpure 的非公开计划，也不构成投资建议。
 
@@ -197,7 +200,8 @@ mindmap
 <a id="sources"></a>
 ## 资料来源
 
-[^sf-q2]: Snowflake Inc. via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027，发布 2026-09-02；检索 2026-11-01。Q2 FY2027 = May–Jul 2026（2026 年 5–7 月）。数值以 `data/company_financials.csv` 中的记录为准。
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布 2026-12-02；检索 2026-12-03。Q3 FY2027 = Aug–Oct 2026（2026 年 8–10 月）。GAAP 产品收入以及 GAAP 和非 GAAP 营业利润率以 `data/company_financials.csv` 中的记录为准。
 [^db-aug26]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13；检索 2026-11-01。公司披露、未经审计的年化运行率；$190B 投后估值依据 `data/private_funding.csv`。
 [^ma-csv]: AI Data Atlas 数据集 `data/ma_deals.csv`，Databricks–Tabular 行，引用 TechCrunch, "Databricks reportedly paid $2 billion in Tabular acquisition," https://techcrunch.com/2024/08/14/databricks-reportedly-paid-2-billion-in-tabular-acquisition，发布 2024-08-14；检索 2026-11-01。媒体报道；Databricks 从未披露交易价格。
-[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.31B，未来 12 个月收入 $6.3B 为基于业绩指引的估算，16.9x），引用 https://stockanalysis.com/stocks/snow/statistics/，截至 2026-10-30；检索 2026-11-01。估算。
+[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.66B，未来 12 个月收入 $6.43B 为基于业绩指引的估算，16.6x），引用 https://stockanalysis.com/stocks/snow/statistics/，截至 2026-12-02（Q3 FY2027 业绩发布前的收盘价）；检索 2026-12-03。估算。11 月版使用的是截至 2026-10-30 的 16.9x。
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo，发布 2026-11-21；Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding，发布 2026-12-02（需付费）；检索 2026-12-03。媒体报道的洽谈，并非已完成的融资轮；基于 >$7B 年化运行率计算的倍数为我们的计算（估算）。

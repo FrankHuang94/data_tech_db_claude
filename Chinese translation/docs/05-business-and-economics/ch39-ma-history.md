@@ -1,21 +1,21 @@
 # 39. 数据行业并购史，2010–2026
-> **深度：** L2 · **阅读时间：** 约 21 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 37 章 上市可比公司与估值](ch37-public-comps-valuation.md)；有助理解：[第 38 章 开源战略](ch38-open-source-strategy.md)、[第 43 章 现代数据栈](../06-history-and-future/ch43-modern-data-stack.md)
+> **深度：** L2 · **阅读时间：** 约 25 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 37 章 上市可比公司与估值](ch37-public-comps-valuation.md)；有助理解：[第 38 章 开源战略](ch38-open-source-strategy.md)、[第 43 章 现代数据栈](../06-history-and-future/ch43-modern-data-stack.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
-- **五个时代，一个方向。** 数据行业的并购经历了以下演变：老牌厂商收购分析一体机（2010–2014）；私募股权将低增长厂商私有化，同时应用厂商收购 BI（2015–2019）；云时代的补强型收购（2020–2022）；AI 人才与格式控制权之争（2023–2024）；最终是大范围的整合浪潮（2025–2026）。在每个时代，买方都在为当时看起来最具战略意义的那一层的控制权付费。
-- **数据集。** `data/ma_deals.csv` 收录了 **143 笔精选交易**（2010 年至 2026 年 10 月）。它不是全量统计。只有 **52%** 的交易附有任何金额，只有 **38%** 附有公司披露的金额。有金额交易的中位数为 **$825M**，这高估了典型交易的规模，因为小型补强收购很少披露价格。2025–26 年是文件中最活跃的时期，共 **54 笔交易**，但也是透明度最低的时期：仅 **43%** 有金额。[^ma-csv]
-- **七种模式解释了大部分近期交易。** 分别是：(1) 格式与目录控制权（Tabular、Dremio、Select Star）；(2) Postgres 圈地运动（Neon、Crunchy Data、Mooncake、Electric）；(3) 通过[人才收购（acquihire）](../glossary.md#acquihire)和**[许可加聘用（license-and-hire）](../glossary.md#license-and-hire)**结构获取 AI 人才，包括 Meta 以约 $14.3B（媒体报道）取得 Scale AI 49% 股权；(4) 现代数据栈整合（Fivetran + dbt Labs）；(5) 私募股权私有化（take-private）与再度 IPO（Informatica、Cloudera、Couchbase）；(6) 应用厂商和超大规模云厂商为智能体（agent）收购上下文（Informatica、Confluent、DuckLabs）；(7) 存储与数据保护厂商收购数据智能（Cohesity–Veritas、Veeam–Securiti、Everpure–1touch）。
+- **五个时代，一个方向。** 数据行业的并购经历了以下演变：老牌厂商收购分析一体机（2010–2014）；私募股权将低增长厂商私有化，同时应用厂商收购 BI（2015–2019）；云时代的补强型收购（2020–2022）；AI 人才与格式控制权之争（2023–2024）；最终是大范围的整合浪潮（2025–2026）。在每个时代，买方都在为当时看起来最具战略意义的那一层的控制权付费。到 2026 年末，这轮浪潮中最大的买方是安全平台：CrowdStrike 同意以全股票方式收购 Zscaler，交易对应企业价值约 $43.9B（公司披露，待完成），如今是数据集中最大的一笔交易。[^crwd-zs]
+- **数据集。** `data/ma_deals.csv` 收录了 **174 笔精选交易**（2007 年至 2026 年 11 月）。它不是全量统计。只有 **53%** 的交易附有任何金额，只有 **41%** 附有公司披露的金额。有金额交易的中位数为 **$883M**，这高估了典型交易的规模，因为小型补强收购很少披露价格。2025–26 年是文件中最活跃的时期，共 **82 笔交易**，但也是透明度最低的时期：仅 **46%** 有金额。[^ma-csv]
+- **七种模式解释了大部分近期交易。** 分别是：(1) 格式与目录控制权（Tabular、Dremio、Select Star）；(2) Postgres 圈地运动（Neon、Crunchy Data、Mooncake、Electric、Xata）；(3) 通过[人才收购（acquihire）](../glossary.md#acquihire)和**[许可加聘用（license-and-hire）](../glossary.md#license-and-hire)**结构获取 AI 人才，包括 Meta 以约 $14.3B（媒体报道）取得 Scale AI 49% 股权；(4) 现代数据栈整合（Fivetran + dbt Labs）；(5) 私募股权私有化（take-private）与再度 IPO（Informatica、Cloudera、Couchbase）；(6) 应用厂商和超大规模云厂商为智能体（agent）收购上下文（Informatica、Confluent、DuckLabs）；(7) 存储与数据保护厂商收购数据智能（Cohesity–Veritas、Veeam–Securiti、Everpure–1touch）。第八种模式正在形成：安全平台收购 AI 智能体技术栈（CrowdStrike–Fiddler，以及 Palo Alto Networks–Applied Compute，后者金额 $4.5B，公司披露，待完成）。
 - **哪些奏效，哪些没有。** 买下一个*控制点（control point）*并将其接入分销引擎的交易创造了价值：Salesforce–MuleSoft 以及 Databricks–MosaicML（如今是一项年化运行率超过 $1.4B 的 AI 业务，公司披露）。买下*衰退架构中的收入*的交易则没有：HP–Autonomy 以 $8.8B 的减值告终，Cloudera–Hortonworks 三年后以大致相同的股权价值被私有化。
 - **Everpure 视角。** Everpure 以 $125M 收购 1touch（2026 年 5 月完成）符合一个早已确立的模式。存储与数据保护厂商正在收购数据发现、分类和数据治理，也就是紧贴字节之上的那一层。2010 年代的先例（EMC–Greenplum、Hitachi–Pentaho）是一个警示：收购数据*引擎*很少能带动硬件销售。收购数据*元数据*是更新、证据更充分的押注。
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
 
-并购是战略变得可见的地方。产品路线图带有理想色彩，财报电话会经过精心编排，但一份签署的合并协议能显示一家公司愿意花多少钱去拥有什么。按时间顺序阅读，本书数据集中的 143 笔交易构成了一张地图，标出了行业认为控制点在哪里。这张地图不断变化：从一体机，到发行版，到 BI 工具，到云数据仓库，到表格式，到目录，如今到了运营型数据库和智能体的上下文。
+并购是战略变得可见的地方。产品路线图带有理想色彩，财报电话会经过精心编排，但一份签署的合并协议能显示一家公司愿意花多少钱去拥有什么。按时间顺序阅读，本书数据集中的 174 笔交易构成了一张地图，标出了行业认为控制点在哪里。这张地图不断变化：从一体机，到发行版，到 BI 工具，到云数据仓库，到表格式，到目录，如今到了运营型数据库和智能体的上下文。
 
-对企业发展团队而言，这段历史有三个用途。第一，它设定了**价格锚**。当投行推介一个目录或 DSPM（[数据安全态势管理（data security posture management）](../glossary.md#data-security-posture-management)）标的时，相关可比交易是 Securiti（$1.725B）、Varonis（$6.3B 标题金额）、Dig Security（约 $400M）和 1touch（$125M），而不是泛软件指数。第二，它提供了**整合证据**。保留品牌的标的（Tableau、Portworx、Kaggle）与被吸收的团队（Neeva、Tabular）表现不同，数据集展示了两种结果。第三，它提供了**关于竞争对手的模式识别**。当 NetApp 收购 GPU 数据处理公司（DataPelago）、Veeam 收购 DSPM 公司（Securiti），而 Everpure 在同一个十二个月内收购 1touch 时，说明存储行业正在集体移动，剩余标的会变得更稀缺、更昂贵。
+对企业发展团队而言，这段历史有三个用途。第一，它设定了**价格锚**。当投行推介一个目录或 DSPM（[数据安全态势管理（data security posture management）](../glossary.md#data-security-posture-management)）标的时，相关可比交易是 Securiti（$1.725B）、Varonis（$6.3B 标题金额）、Cyera–Oasis（约 $1B，媒体报道）、Dig Security（约 $400M）和 1touch（$125M），而不是泛软件指数。第二，它提供了**整合证据**。保留品牌的标的（Tableau、Portworx、Kaggle）与被吸收的团队（Neeva、Tabular）表现不同，数据集展示了两种结果。第三，它提供了**关于竞争对手的模式识别**。当 NetApp 收购 GPU 数据处理公司（DataPelago）、Veeam 收购 DSPM 公司（Securiti），而 Everpure 在同一个十二个月内收购 1touch 时，说明存储行业正在集体移动，剩余标的会变得更稀缺、更昂贵。
 
 Everpure 自身的交易史很短，也很好解读。Portworx（$370M，2020 年）买下了 Kubernetes 数据服务，1touch（$125M，2026 年）买下了数据发现、分类和语义上下文。[^portworx][^1touch] 两者都是阵列*之上*的层，能让阵列更有价值，又不与客户选定的数据平台竞争。这正是本章末尾"收购"一栏应有的框架，该栏仅使用公开信息。
 

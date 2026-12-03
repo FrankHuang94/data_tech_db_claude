@@ -286,9 +286,9 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | Crunchy / Snowflake Postgres | Postgres | Postgres License | Snowflake 云 | Snowflake | 交易 $164.5M（2025 年 6 月） | n/d | 镜像至 Snowflake AI 技术栈 |
 | PlanetScale | MySQL（Vitess）与 Postgres | Vitess 为 Apache 2.0；服务为专有 | 云；Metal NVMe | 非上市 | 最近披露轮次：由 Kleiner Perkins 领投的 $50M C 轮（2021 年 11 月）；未披露估值[^planetscale-c] | n/d | n/d |
 | EDB | 企业级 Postgres | Postgres License + 专有工具 | 本地、云 | Bain Capital [VERIFY] | n/d | n/d | EDB Postgres AI [VERIFY] |
-| Redis | 内存键值、向量 | RSALv2 / SSPLv1 / AGPLv3（Redis 8） | Redis Cloud；软件 | 非上市 | >$2B（2021 年 4 月，媒体报道）[VERIFY] | n/d | 向量集合；语义缓存；智能体记忆 |
+| Redis | 内存键值、向量 | RSALv2 / SSPLv1 / AGPLv3（Redis 8） | Redis Cloud；软件 | 非上市 | >$2B（2021 年 4 月，公司披露） | n/d | 向量集合；语义缓存；智能体记忆 |
 | Valkey | 内存键值 | BSD-3 | AWS、Google、自部署 | Linux Foundation | n/a | n/a | 向量检索开发中 [VERIFY] |
-| Couchbase | 文档，内存优先 | BSL（服务器）[VERIFY] | Capella 云；自管理；移动端 | Haveli（非上市） | 私有化约 $1.5B（2025 年 9 月） | 退市后 n/d | Capella AI 服务 [VERIFY] |
+| Couchbase | 文档，内存优先 | BSL（服务器）[VERIFY] | Capella 云；自管理；移动端 | Haveli（非上市） | 私有化约 $1.5B（2025 年 9 月） | FY2025 $209.5M（GAAP，最后一个公开年度）；退市后 n/d | Capella AI 服务 [VERIFY] |
 | CockroachDB | 分布式 SQL（Postgres 线协议） | 专有企业许可证（收入低于 $10M 者免费） | 自托管；Cockroach Cloud | 非上市 | $5B（2021 年 12 月） | n/d | 向量索引 [VERIFY] |
 | YugabyteDB | 分布式 SQL（兼容 Postgres） | Apache 2.0 | 自托管；托管服务 | 非上市 | $1.3B（2021 年 10 月）[VERIFY] | n/d | 兼容 pgvector [VERIFY] |
 | TiDB（PingCAP） | 分布式 SQL（兼容 MySQL），HTAP | Apache 2.0 | 自托管；TiDB Cloud | 非上市 | n/d | n/d | TiDB Cloud 中的向量检索 [VERIFY] |
@@ -296,8 +296,9 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | ScyllaDB | 宽列（兼容 Cassandra） | 自 2024 年 12 月起源码可用 | 云；自管理 | 非上市 | n/d | n/d | 向量检索 [VERIFY] |
 | DataStax | 宽列（Cassandra）、向量 | Apache 2.0（Cassandra）；服务为专有 | Astra DB 云 | IBM | 未披露（2025 年 5 月） | n/d | Astra 向量；Langflow |
 | Aerospike | 键值 / 文档，闪存优化 | 专有企业版；社区版 | 自管理；云 | 非上市 | E 轮 $109M（2024 年 4 月）[VERIFY] | n/d | 向量检索 [VERIFY] |
+| ClickHouse Managed Postgres（含 Xata） | Postgres | Postgres License；服务为专有 | ClickHouse Cloud（AWS 上正式可用；GCP 私有预览） | ClickHouse（非上市，$15B，2026 年 1 月，媒体报道） | Xata 收购价未披露（2026 年 11 月） | n/d | 面向智能体的分支与缩容至零（计划来自 Xata） |
 
-*图 29.9 — 厂商矩阵（18 家厂商 × 7 个维度）。"n/d" = 未披露。只有两家上市公司有收入数据。AI 功能大多是向量检索，这使其成为入场门槛而非差异化因素。资料来源：`data/public_comps.csv`、`data/private_funding.csv`、`data/ma_deals.csv` 以及本章脚注。*
+*图 29.9 — 厂商矩阵（19 家厂商 × 7 个维度；数据截至 2026-12-03）。"n/d" = 未披露。只有两家上市公司有收入数据。AI 功能大多是向量检索，这使其成为入场门槛而非差异化因素。资料来源：`data/public_comps.csv`、`data/private_funding.csv`、`data/ma_deals.csv` 以及本章脚注。*
 
 <a id="positioning"></a>
 ### 定位
@@ -336,9 +337,9 @@ quadrantChart
 <a id="why-its-winning--bull-case"></a>
 ## 制胜原因 / 看多逻辑
 
-1. **MongoDB 在 $3B 规模上重新加速。** 增速从 19%（Q3 FY2026）升至约 30%（Q2 FY2027），Atlas 增长 29%，全年指引上调至 $2.99–3.03B。[^mdb-q2][^mdb-qtr] 在这种体量下重新加速的基础设施软件公司寥寥无几。按 9.0x 的未来 12 个月收入倍数，看多者认为市场尚未对增长的持久性定价。
+1. **MongoDB 在 $3B 规模上重新加速，且 Atlas 保持稳健。** 增速从 19%（Q3 FY2026）升至约 30%（Q2 FY2027），在高基数的许可证比较下 Q3 FY2027 为 24%；Atlas 连续三个季度增长 29%，全年指引在每次发布业绩时都有上调，现为 $3,055–3,060M。[^mdb-q3][^mdb-q2][^mdb-qtr] GAAP 营业利润和净利润如今均为正，Q3 自由现金流为 $169.2M。按 6.4x 的未来 12 个月收入倍数，看多者认为市场计入的放缓程度超过了 Atlas 数据所显示的。
 2. **AI 让数据库数量成倍增加。** 智能体和 AI 应用构建工具以编程方式创建数据库。Neon 超过 80% 由智能体创建的统计数字，以及 Supabase 在 14 个月内估值增长 5 倍，就是证据。[^neon-deal][^supabase-f] 应用越多，运营型数据库就越多，而运营数据正是 AI 智能体所需的新鲜上下文。
-3. **Oracle 的年金极其持久。** 关键任务数据库的支持服务在经济衰退中照样续约，而多云模式让 Oracle 即便在客户迁往 Azure 或 AWS 时也能保住这笔收入。[^orcl-aiworld]
+3. **Oracle 的年金极其持久。** Oracle 的云服务与许可证支持科目在 FY2025 的 $57.4B 收入中占 $44.0B（GAAP）。[^orcl-fy25] 关键任务数据库的支持服务在经济衰退中照样续约，而多云模式让 Oracle 即便在客户迁往 Azure 或 AWS 时也能保住这笔收入。[^orcl-aiworld]
 4. **向量检索把 AI 拉进了运营层。** 将嵌入与交易记录存放在一起，省去了同步到独立向量数据库（vector database）的数据管道。这有利于掌握数据的在位者（Oracle、MongoDB、Postgres 服务商），而不利于独立的向量数据库（见[第 32 章](ch32-ai-native-data-companies.md)）。
 
 <a id="risks--bear-case-and-open-questions"></a>
@@ -347,9 +348,10 @@ quadrantChart
 1. **Postgres 让引擎商品化。** 当引擎免费且每家云都在运行它时，利润流向平台（AWS、Databricks、Snowflake），而不是引擎专业厂商。MongoDB 相对 Snowflake 的折价部分反映了这一点。[^comps-mdb]
 2. **独立厂商的退出记录不佳。** DataStax、Couchbase 和 SingleStore 都卖给了战略或私募股权买家。Cockroach Labs 自 2021 年以来没有定价轮次。收紧许可证并没有造就第二个 MongoDB。[^datastax][^couchbase][^singlestore][^crdb-f]
 3. **重新授权会招来分叉。** Redis 在 2024 年的切换催生了 Valkey，而 AWS 和 Google 如今都在销售 Valkey；Redis 在 14 个月内就增加了 AGPLv3。[^valkey][^redis] 任何收紧条款的厂商都必须预设最大的云厂商会资助一个分叉。
-4. **智能体创建的数据库可能价值不高。** 成千上万个采用缩容至零计价的一次性数据库，每个带来的收入可能微乎其微。智能体带来的数量能否转化为持久的付费工作负载尚未得到证明。Lakebase 的 $100M 年化运行率是最好的公开数据点。[^db-7b]
-5. **Oracle 的资产负债表如今承载着 AI 建设。** EV 约 $515B，而市值约 $382B，且过去 12 个月 FCF 为负，数据库年金正在为一场 AI 算力豪赌提供资金，同时也暴露于其风险之中。[^comps-orcl]
-6. **待解问题。** MongoDB 的 Atlas 增长中有多大比例来自 AI 工作负载？Supabase 会在 IPO 之前披露收入吗？Snowflake Postgres 能否在与 Lakebase 的竞争中获得牵引力？在 Desai 于 2026 年 9 月离职后，谁将成为 MongoDB 的正式 CEO？继任者搜寻会改变优先事项或延误决策吗？
+4. **MongoDB 的总增速依赖波动的许可证收入和一项未经验证的分析押注。** 随着 Enterprise Advanced 放缓至 +10%，Q3 FY2027 增速降至 24%。Firebolt 是 MongoDB 首次收购分析引擎，且是在临时 CEO 任内完成的，这使 MongoDB 在实时分析领域与 Snowflake、Databricks 和 ClickHouse 正面竞争。[^mdb-q3][^mdb-firebolt]
+5. **智能体创建的数据库可能价值不高。** 成千上万个采用缩容至零计价的一次性数据库，每个带来的收入可能微乎其微。智能体带来的数量能否转化为持久的付费工作负载尚未得到证明。Lakebase 的 $100M 年化运行率是最好的公开数据点。[^db-7b]
+6. **Oracle 的资产负债表如今承载着 AI 建设。** EV 约 $466B，而市值约 $334B（2026-12-02），且过去 12 个月 FCF 为负，数据库年金正在为一场 AI 算力豪赌提供资金，同时也暴露于其风险之中。[^comps-orcl]
+7. **待解问题。** MongoDB 的 Atlas 增长中有多大比例来自 AI 工作负载？Firebolt 引擎能否按时在 Atlas 内上线？是否单独定价？Supabase 会在 IPO 之前披露收入吗？Snowflake Postgres 能否在与 Lakebase、ClickHouse Managed Postgres 和 Azure HorizonDB 的竞争中获得牵引力？在 Desai 于 2026-09-28 离职后，谁将成为 MongoDB 的正式 CEO？继任者搜寻会改变优先事项或延误决策吗？
 
 <a id="relevance-to-everpure"></a>
 ## 与 Everpure 的相关性
@@ -377,7 +379,7 @@ quadrantChart
 
 **向厂商产品经理或高管提出的三个问题**
 
-1. （MongoDB）"Atlas 的重新加速中，有多少来自新工作负载、多少来自现有工作负载的用量增长？你们如何在遥测数据中识别 AI 工作负载？" *好的回答*会区分新工作负载与现有工作负载的增长，给出"AI 工作负载"的定义（例如向量索引的使用情况），并承认归因只是近似。
+1. （MongoDB）"Atlas 的重新加速中，有多少来自新工作负载、多少来自现有工作负载的用量增长？你们如何在遥测数据中识别 AI 工作负载？" *好的回答*会区分新工作负载与现有工作负载的增长，给出"AI 工作负载"的定义（例如向量索引的使用情况），并承认归因只是近似。关于 Firebolt 的追问："实时分析将按 Atlas 用量计费还是作为独立产品定价？你们预计会从哪家竞争对手手中赢得工作负载？"
 2. （Postgres 平台）"你们平台上创建的数据库中，由智能体创建的占多少？有多少能存活 30 天？每个存活数据库的收入是多少？" *好的回答*会给出队列存活率和转化率，而不只是创建数量。
 3. （Oracle）"在 Database@Azure 交易中，许可证、支持和基础设施收入在 Oracle 与 Microsoft 之间如何划分？BYOL 支持是否继续？" *好的回答*会解释自带许可证与含许可证两种模式的区别，以及哪一方确认哪部分收入。
 
@@ -395,7 +397,9 @@ quadrantChart
 - "Redis 现在是闭源的。" *Redis 8 在 RSALv2 和 SSPLv1 之外增加了经 OSI 批准的 AGPLv3 许可证；Valkey 仍采用 BSD。*
 - "Postgres 归 [某厂商] 所有。" *没有任何公司拥有 PostgreSQL；厂商拥有的是服务、扩展和分叉。*
 - "Oracle 是一家传统数据库公司。" *其估值如今由 OCI 和 AI 基础设施驱动（RPO $664B）；数据库是底层的年金。*
-- "CJ Desai 是 MongoDB 的 CEO。" *Desai 已于 2026 年 9 月离职加入 Meta；在物色正式继任者期间，Dev Ittycheria 担任临时总裁兼 CEO。*
+- "CJ Desai 是 MongoDB 的 CEO。" *Desai 已于 2026-09-28 离职加入 Meta；在物色正式继任者期间，Dev Ittycheria 担任临时总裁兼 CEO（截至 2026-12-03 仍为临时）。*
+- "MongoDB 是一家纯 OLTP 公司。" *它在 2026 年 11 月收购了实时分析引擎 Firebolt。*
+- "Supabase 在 10 月的估值为 $10.65B。" *2026 年 10 月的追加融资未披露估值；$10.5B（2026 年 6 月）是最新的定价估值。*
 - "Snowflake 花了 $250M 收购 Crunchy。" *那是媒体报道；10-Q 显示现金对价为 $164.5M。*
 - "Supabase 的收入是 $X。" *Supabase 不披露收入；公开的只有估值。*
 
