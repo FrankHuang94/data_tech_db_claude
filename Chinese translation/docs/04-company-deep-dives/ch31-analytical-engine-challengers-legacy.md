@@ -236,15 +236,33 @@ flowchart LR
 | 2021-06 | KKR 与 CD&R | Cloudera | 约 $5.3B（每股 $16） | 私有化（take-private） | 自 2021 年 10 月起非上市[^ma-cloudera] |
 | 2024-07 | ClickHouse | PeerDB | 未披露 | Postgres CDC | 已在 ClickPipes 中上线[^ch-peerdb] |
 | 2025-03 | ClickHouse | HyperDX | 未披露 | 可观测性界面 | 成为 ClickStack 的界面[^ch-hyperdx] |
+| 2025-08 | Cloudera | Taikun | 未披露 | Kubernetes 与多云管理 | 捷克团队成为欧洲研发中心[^cloudera-taikun] |
 | 2026-01 | ClickHouse | Langfuse | 未披露 | LLM 可观测性 | 与 $400M 融资同时宣布[^ch-langfuse] |
-| 2026-05 | SAP | Dremio | 未披露 | Iceberg 湖仓引擎 | 约 2026 年 7 月完成；并入 Business Data Cloud[^sap-dremio] |
-| 2026-08 | AWS | DuckLabs | 未披露 | DuckDB 核心团队 | 项目在 Foundation 名下保持 MIT 许可；完成情况 [VERIFY][^aws-duck] |
+| 2026-02 | Rocket Software | Vertica（来自 OpenText） | $150M 现金（已披露） | 列式 MPP 及其客户群 | 2026-05-11 完成；约为 Vertica 约 $80M 收入的 1.9 倍（我们的计算）[^vertica-sale] |
+| 2026-05 | SAP | Dremio | 约 €0.5B 现金（SAP 半年报；约 $590M，估算） | Iceberg 湖仓引擎 | 2026-07-06 完成；并入 Business Data Cloud；约为其 2022 年估值的 0.3 倍[^sap-dremio][^sap-h1] |
+| 2026-08 | AWS | DuckLabs | 未披露 | DuckDB 核心团队 | 约 2026 年 8 月底完成 [VERIFY: 确切日期]；项目在 Foundation 名下保持 MIT 许可；基于 DuckDB 的 Athena 于 2026 年 12 月预览[^aws-duck][^ducklabs-close][^athena-duck] |
+| 2026-11 | ClickHouse | Xata | 未披露 | 智能体原生 Postgres（分支、缩容至零） | 并入 ClickHouse Managed Postgres（同日 GA）[^ch-xata] |
+| 2026-11 | MongoDB | Firebolt | 扣除所获约 $85M 现金后现金对价约 $164M（10-Q） | 实时分析引擎 | 2026-11-16 完成；按股权口径约为其 2022 年估值的五分之一（我们的计算）[^mdb-10q][^mdb-firebolt] |
 
-*图 31.6 — 交易表。买家类型反复出现：应用和系统厂商收购引擎（2010–11 年，以及 2026 年再次出现），私募股权收购增长放缓的平台，而唯一资金充裕的挑战者（ClickHouse）收购相邻工具以成为平台。一些聚合网站还列出了 ClickHouse 对 LibreChat（2025 年）和 RunReveal（2026 年）的收购 [VERIFY]。*
+*图 31.6 — 交易表。买家类型反复出现：应用和系统厂商收购引擎（2010–11 年，以及 2026 年再次出现），私募股权及其支持的整合商收购增长放缓的平台（Cloudera、Vertica），一家操作型数据库厂商如今收购了一个分析引擎（MongoDB–Firebolt），而唯一资金充裕的挑战者（ClickHouse）收购相邻工具以成为平台。一些聚合网站还列出了 ClickHouse 对 LibreChat（2025 年）和 RunReveal（2026 年）的收购 [VERIFY]。*
 
-**SAP 为什么收购 Dremio。** SAP 的客户希望为 AI 智能体把 SAP 数据与其他所有数据结合起来。与 Databricks、BigQuery 和 Snowflake 的合作为 SAP 带来了湖仓覆盖面，但也让强大的合作伙伴横亘在 SAP 与客户的非 SAP 数据之间。[^sap-snow] 拥有一个 Iceberg 引擎和一个与 Polaris 对齐的目录，让 SAP 对这些"其他所有数据"有了自己的控制点（control point）。Forrester 将此举描述为 SAP 瞄准 AI 数据控制平面。[^sap-dremio] 整合风险在于文化。Dremio 的价值来自中立、可部署于任何地方，而 SAP 旗下的 Dremio 将以其能否保持这一点来接受评判。
+**2026 年的退出支付了多少。** 2026 年的交易中有三笔披露了价格，它们讲述了一个关于 2021–22 年估值的一致故事。
 
-**AWS 为什么收购 DuckLabs。** DuckDB 已经成为数据科学家默认的本地引擎，也越来越多地成为需要快速分析文件的 AI 智能体的默认引擎。AWS 获得了核心团队、一种把快速分析能力植入每一项触及 S3 的服务的方式，以及对蚕食 Redshift 和 EMR 的"小数据"论点的回应。它付出的代价是一项治理承诺：代码在独立的 Foundation 名下保持 MIT 许可。[^duck-aws-blog]
+| 标的（收购方） | 交易前最近一次估值（日期、口径） | 退出价格（口径） | 退出价格 ÷ 最近估值（我们的计算） | 启示 |
+|---|---|---|---|---|
+| Dremio（SAP） | 投后估值 $2.0B（2022 年 1 月，公司披露） | 约 €0.5B 现金，约 $590M（SAP 半年报；汇率换算为估算） | 约 0.3x | 一个具有战略意义的 Iceberg 引擎和目录，以远低于其风投估值的价格被收购 |
+| Firebolt（MongoDB） | 投后估值约 $1.4B（2022 年 1 月，媒体报道） | 扣除所获约 $85M 现金后现金对价约 $164M；毛额约 $249M（MongoDB 10-Q） | 按毛额约 0.18x；扣除现金后约 0.12x | 低于 Firebolt 累计融资的约 $270M；后期投资者亏损 |
+| Vertica（Rocket Software） | 无单独估值（隶属 OpenText） | $150M 现金（已披露） | 约 1.9 倍收入（约 $80M，公司披露） | 传统引擎以较低的个位数收入倍数成交 |
+| DuckLabs（AWS） | 无定价融资 | 未披露 | 不适用 | 超大规模云厂商买下了团队；许可证仍为 MIT |
+| Xata（ClickHouse） | 未披露 | 未披露 | 不适用 | 为获取面向智能体的 Postgres 功能而进行的补强收购 |
+
+*图 31.6a — 2026 年退出价格与最近一次估值对比。资料来源：SAP Half-Year Report 2026、MongoDB 10-Q、OpenText 新闻稿、AWS 与 ClickHouse 公告。[^sap-h1][^mdb-10q][^mdb-firebolt][^vertica-sale][^ducklabs-close][^ch-xata] 作为对照，ClickHouse 自身 2026 年 1 月的 $15B 估值约为其公司披露 ARR 的 60 倍；本表显示的是增长撑不起估值的挑战者会有怎样的结局。*
+
+**SAP 为什么收购 Dremio。** SAP 的客户希望为 AI 智能体把 SAP 数据与其他所有数据结合起来。与 Databricks、BigQuery 和 Snowflake 的合作为 SAP 带来了湖仓覆盖面，但也让强大的合作伙伴横亘在 SAP 与客户的非 SAP 数据之间。[^sap-snow] 拥有一个 Iceberg 引擎和一个与 Polaris 对齐的目录，让 SAP 对这些"其他所有数据"有了自己的控制点（control point）。Forrester 将此举描述为 SAP 瞄准 AI 数据控制平面。[^sap-dremio] 整合风险在于文化。Dremio 的价值来自中立、可部署于任何地方，而 SAP 旗下的 Dremio 将以其能否保持这一点来接受评判。价格与逻辑同样重要。按约 €0.5B（按我们数据集中使用的欧洲央行汇率约合 $590M，为估算）计算，SAP 支付的价格约为 Dremio 2022 年 $2B 估值的 0.3 倍。[^sap-h1] 买家之所以能低价获得一个具有战略意义的引擎，是因为独立的湖仓引擎市场已不再按 2022 年的价格买单。
+
+**MongoDB 为什么收购 Firebolt。** MongoDB 的客户构建需要基于实时数据采取行动的应用和智能体，而在此之前，这项工作中分析的那一半会离开 MongoDB，流向 Snowflake、Databricks 或 ClickHouse。Firebolt 为它提供了一个与操作型存储并行运行、自动同步的低延迟引擎。这是通过收购实现的混合事务分析处理（HTAP），与[第 29 章](ch29-operational-database-vendors.md)所述的 Postgres 圈地运动方向相反。这一价格——扣除 Firebolt 自有现金后约 $164M 现金——对 MongoDB 而言很小（不到其企业价值的 1%），对 Firebolt 的 2022 年投资者而言则是亏损。[^mdb-10q][^mdb-firebolt]
+
+**AWS 为什么收购 DuckLabs。** DuckDB 已经成为数据科学家默认的本地引擎，也越来越多地成为需要快速分析文件的 AI 智能体的默认引擎。AWS 获得了核心团队、一种把快速分析能力植入每一项触及 S3 的服务的方式，以及对蚕食 Redshift 和 EMR 的"小数据"论点的回应。它付出的代价是一项治理承诺：代码在独立的 Foundation 名下保持 MIT 许可。[^duck-aws-blog] 交易完成三个月后，产品逻辑已经显现：AWS 的无服务器 SQL 服务 Athena 正在基于 DuckDB 重建，AWS 还计划于 2027 年将 DuckDB 引入 EMR 和 Redshift。[^athena-duck]
 
 <a id="competitive-position"></a>
 ## 竞争地位
@@ -262,7 +280,7 @@ quadrantChart
     DuckDB MotherDuck: [0.92, 0.72]
     Starburst Trino: [0.72, 0.45]
     SAP 旗下 Dremio: [0.62, 0.50]
-    Firebolt: [0.55, 0.22]
+    MongoDB 旗下 Firebolt: [0.50, 0.30]
     Imply Druid: [0.70, 0.30]
     StarTree Pinot: [0.74, 0.36]
     Palantir: [0.15, 0.92]
@@ -270,16 +288,16 @@ quadrantChart
     Cloudera: [0.45, 0.28]
     Teradata: [0.12, 0.12]
     IBM 数据业务: [0.28, 0.48]
-    Vertica: [0.18, 0.15]
+    Rocket 旗下 Vertica: [0.18, 0.12]
 ```
 
 *图 31.7 — 定位（作者判断）。开放本身并不会带来增长势头：ClickHouse 和 DuckDB 有势头，Druid 和 Pinot 的厂商则大多没有。Palantir 是专有阵营中的例外。非上市公司的势头根据披露的 ARR、融资和交易活动推断；上市公司则依据报告的增长。*
 
-**ClickHouse 对比 Databricks 和 Snowflake。** ClickHouse 凭借成本优势赢得对延迟敏感、高并发的事件分析。Databricks 正在构建实时引擎并收购安全分析公司，Snowflake 则收购了 Observe，二者都瞄准 ClickHouse 在可观测性领域的滩头阵地（[第 25 章](ch25-databricks.md)、[第 26 章](ch26-snowflake.md)）。ClickHouse 的防线是性价比，以及平台厂商无法复制的开源用户基础。
+**ClickHouse 对比 Databricks 和 Snowflake。** ClickHouse 凭借成本优势赢得对延迟敏感、高并发的事件分析。借助 Managed Postgres 和 Xata，它如今也在效仿二者向操作型数据库的扩张，而其 AWS 框架协议则为它带来了两家更大平台早已拥有的那种超大规模云联合销售渠道。[^ch-xata][^ch-aws] Databricks 正在构建实时引擎并收购安全分析公司，Snowflake 则收购了 Observe，二者都瞄准 ClickHouse 在可观测性领域的滩头阵地（[第 25 章](ch25-databricks.md)、[第 26 章](ch26-snowflake.md)）。ClickHouse 的防线是性价比，以及平台厂商无法复制的开源用户基础。
 
-**Starburst 对比 Dremio 对比平台厂商。** 二者都主打"在数据所在之处查询数据湖，包括本地部署"。Dremio 卖给 SAP 后，Starburst 成为面向混合环境的主要独立联邦查询和 Iceberg 引擎厂商。交易宣布后不久，Starburst 就发表了相关评论。[^starburst-dremio] 二者面临的结构性威胁是：Databricks、Snowflake 和各大云厂商如今都能读取 Iceberg，而目录联邦（[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）正在侵蚀联邦查询这一细分市场。
+**Starburst 对比 Dremio 对比平台厂商。** 二者都主打"在数据所在之处查询数据湖，包括本地部署"。Dremio 卖给 SAP 后，Starburst 成为面向混合环境的主要独立联邦查询和 Iceberg 引擎厂商。交易宣布后不久，Starburst 就发表了相关评论。[^starburst-dremio] 二者面临的结构性威胁是：Databricks、Snowflake 和各大云厂商如今都能读取 Iceberg，而目录联邦（[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）正在侵蚀联邦查询这一细分市场。基于 DuckDB 的 Athena 则在低端为 AWS 上的数据湖 SQL 增加了一个廉价的无服务器选项。
 
-**Teradata 和 Cloudera 对比迁移工具。** Teradata 的主要竞争对手是迁移项目。Databricks 在 2025 年收购了 BladeBridge，并将其代码转换工具免费用于迁移，明确包括从 Teradata 迁移。[^bladebridge] 迁移成本每降低一分，Teradata 的流失风险就上升一分。
+**Teradata 和 Cloudera 对比迁移工具。** Teradata 的主要竞争对手是迁移项目。Databricks 在 2025 年收购了 BladeBridge，并将其代码转换工具免费用于迁移，明确包括从 Teradata 迁移。[^bladebridge] 迁移成本每降低一分，Teradata 的流失风险就上升一分。Teradata 的 Q3 2026 数据展示了这场赛跑：云 ARR 增长 11% 至 $700M，但总 ARR 仅增长 1%，收入下降 4%。[^tdc-q3]
 
 **Palantir 对比所有人，又不与任何人竞争。** Palantir 与 Databricks 和 Snowflake 的智能体产品争夺"企业数据上的 AI"这一叙事，但它往往又运行在它们的数据之上。它的护城河是本体加上前置部署工程（forward-deployed engineering），而不是存储或计算。
 
@@ -287,20 +305,20 @@ quadrantChart
 ## 制胜原因 / 看多逻辑
 
 1. **ClickHouse 拥有一个被平台厂商低估的增长引擎。** 可观测性数据的增长快于业务数据，AI 智能体又带来了追踪和评估数据。ARR 增长两倍多、超过 $250M（公司披露），说明需求拉动是真实的。[^ch-arr]
-2. **开放引擎正在成为基础设施。** AWS 中的 DuckDB、Dell 一体机和 IBM watsonx.data 中的 Trino，以及无处不在的 Arrow，意味着无论最终哪些公司攫取利润，这些引擎都将存续数十年。[^aurora-duck]
+2. **开放引擎正在成为基础设施。** Aurora 以及如今 Athena 中的 DuckDB、Dell AI Data Platform 和 IBM watsonx.data 中的 Trino，以及无处不在的 Arrow，意味着无论最终哪些公司攫取利润，这些引擎都将存续数十年。[^aurora-duck][^athena-duck][^dell-starburst]
 3. **本地部署和主权需求有利于混合部署厂商。** 一项由 Cloudera 委托的调查显示，66% 的受访者在过去 12 个月内把 AI 工作负载从公有云迁回；AWS 自己也在 2026 年 1 月推出了欧洲主权云。[^cloudera-survey][^aws-esc] Cloudera、Teradata、Starburst 和 SAP-Dremio 销售的软件都能在数据必须留驻的地方运行。
-4. **传统厂商的现金流很便宜。** Teradata 以约 1.7 倍 EV/过去 12 个月收入的估值且持有净现金，其定价已反映衰退预期。只要总 ARR 企稳，它就是典型的价值股或私有化候选标的。我们没有发现已确认的私有化进程 [VERIFY]。[^comps-tdc]
-5. **Palantir 证明语义层可以比引擎更值钱。** 本体通过回写把数据转化为决策，而这正是智能体创造价值的地方。在 $6B 基数上接近 79% 的收入增速支持这一论点。[^fin-pltr]
+4. **传统厂商的现金流很便宜。** Teradata 以约 1.7 倍 EV/过去 12 个月收入的估值、持有净现金且长期债务已偿清，其定价已反映衰退预期。总 ARR 仍在小幅增长（Q3 2026 为 +1%），云 ARR 增长 11%，因此只要收入企稳，它就是典型的价值股或私有化候选标的。Vertica 以不到 2 倍收入的价格出售，显示了这类资产的成交水平。我们没有发现 Teradata 已确认的私有化进程 [VERIFY]。[^comps-tdc][^tdc-q3][^vertica-sale]
+5. **Palantir 证明语义层可以比引擎更值钱。** 本体通过回写把数据转化为决策，而这正是智能体创造价值的地方。Q3 2026 收入增长 96%，其中美国商业收入增长 148% 且如今已超过美国政府收入，这支持了这一论点。[^pltr-q3]
 
 <a id="risks--bear-case-and-open-questions"></a>
 ## 风险 / 看空逻辑与待解问题
 
-1. **挑战者估值跑在收入前面。** ClickHouse 约 60 倍过往 ARR 的估值需要多年极高的增长来支撑。数个 2021–22 年的估值（Starburst、Firebolt、StarTree）尚未重新定价，很可能高于这些公司如今能卖出的价格。[^ch-seriesd]
+1. **挑战者估值跑在收入前面。** ClickHouse 约 60 倍过往 ARR 的估值需要多年极高的增长来支撑。2026 年的退出显示了 2022 年估值的真实价值：Dremio 的售价约为其最近一次非上市估值的 0.3 倍，Firebolt 约为五分之一（我们的计算）。Starburst 和 StarTree 2021–22 年的估值尚未重新定价，很可能高于这些公司如今能卖出的价格。[^ch-seriesd][^sap-h1][^mdb-10q]
 2. **平台厂商吞并细分市场。** 每一项重要的引擎功能（Iceberg 读取、向量化执行、联邦查询、实时摄取）如今都在 Databricks 和 Snowflake 的路线图上。挑战者需要找到一个自己便宜数倍、而不仅仅是更快的工作负载。
-3. **超大规模云厂商的引力。** AWS 拥有 DuckDB 的核心团队，可能挤压 MotherDuck 和其他基于 DuckDB 的初创公司，正如 AWS 服务过去挤压过其他开源厂商那样。
+3. **超大规模云厂商的引力。** AWS 拥有 DuckDB 的核心团队，可能挤压 MotherDuck 和其他基于 DuckDB 的初创公司，正如 AWS 服务过去挤压过其他开源厂商那样。自 2026-12-01 起处于预览阶段的基于 DuckDB 的 Athena 是第一场直接检验。[^athena-duck]
 4. **传统厂商的衰退是结构性的。** Teradata 的收入多年来大致持平甚至下滑，免费的迁移工具又加速了客户流失。[^bladebridge] Cloudera 的非上市状态掩盖了其发展轨迹，而私募股权持有意味着几年内会出售或重新上市。
-5. **Palantir 的估值倍数没有安全边际。** 在约 70 倍 EV/过去 12 个月收入的水平上，增长一旦放缓，倍数就会急剧压缩。上面的算例显示了仍需实现多少收入。
-6. **待解问题。** AWS–DuckLabs 交易能否顺利完成？MotherDuck 的工程合同能否延续？SAP 会让 Dremio 继续可部署于非 SAP 的本地环境吗？Teradata 的 Q3 2026 云 ARR 和总 ARR 是多少？Starburst 下一步是融资、出售还是合作？
+5. **Palantir 的估值倍数没有安全边际。** 在约 59 倍 EV/过去 12 个月收入的水平上，增长一旦放缓，倍数就会急剧压缩。上面的算例显示了仍需实现多少收入。
+6. **待解问题。** MotherDuck 与 DuckLabs 的工程合同能否在 AWS 内部延续？基于 DuckDB 的 Athena 能否在 2027 年 GA？SAP 会让 Dremio 继续可部署于非 SAP 的本地环境吗？MongoDB 会继续把 Firebolt 作为独立产品销售吗？Teradata 的云 ARR（+11%）能否在收入下滑迫使其出售之前跑赢本地部署业务的流失？Starburst 下一步是融资、出售还是合作？
 
 <a id="relevance-to-everpure"></a>
 ## 与 Everpure 的相关性
@@ -313,8 +331,8 @@ quadrantChart
 
 | 选项 | 含义 | 为何可能重要 | 注意事项 |
 |---|---|---|---|
-| 与 SAP 重新签订 Dremio 合作 | 把 SAP Business Data Cloud 作为合作伙伴，将 FlashBlade 定位为 SAP 与非 SAP Iceberg 数据的本地落地区 | SAP 的存量客户规模庞大且受监管；本地 SAP 环境需要数据湖 | SAP 可能偏向超大规模云存储；Dremio 的本地部署在 SAP 内部的优先级未知 |
-| 深化与 Starburst 的关系 | 推出联合的 FlashBlade 上 Icehouse 方案，可能像 Dell 那样采用 OEM 形式 | Starburst 如今是主要的独立混合引擎；相对 Databricks 和 Snowflake 保持中立 | Starburst 的资金状况不透明；Dell 是直接的存储竞争对手，且已在嵌入 Starburst |
+| 与 SAP 重新签订 Dremio 合作 | 把 SAP Business Data Cloud 作为合作伙伴，借助 BDC 新推出的基于 Polaris 的目录，将 FlashBlade 定位为 SAP 与非 SAP Iceberg 数据的本地落地区 | SAP 的存量客户规模庞大且受监管；本地 SAP 环境需要数据湖 | SAP 可能偏向超大规模云存储（AWS、Google 和 Microsoft 均为 BDC Connect 合作伙伴）；Dremio 的本地部署在 SAP 内部的优先级未知 |
+| 深化与 Starburst 的关系 | 推出联合的 FlashBlade 上 Icehouse 方案，可能像 Dell 那样采用 OEM 形式 | Starburst 如今是主要的独立混合引擎；相对 Databricks 和 Snowflake 保持中立 | Starburst 的资金状况不透明；Dell 是直接的存储竞争对手，并以"powered by Starburst"作为其 AI Data Platform 的卖点 |
 | 在 Everpure 上认证自管 ClickHouse | 经验证的方案，将 ClickHouse 冷数据片段分层至本地 S3，面向可观测性和 AI 遥测 | ClickHouse 是增长最快的挑战者；遥测数据量大且对主权敏感 | ClickHouse 的增长主要来自其自有云服务 |
 | 与 Cloudera 和 Teradata 合作推进混合 AI | 为 Cloudera 的 Iceberg 湖仓和基于对象存储的 Teradata 提供参考设计 | 二者都向希望数据留在本地的受监管行业销售；一项厂商调查报告了回迁趋势[^cloudera-survey] | 二者的增长或在萎缩、或不透明；合作价值取决于它们的销售管道 |
 | 将 Data Intelligence 与引擎目录打通 | 把源自 1touch 的分类标签推送到 Polaris、Iceberg REST 目录或 Trino 策略中 | 把存储侧元数据转化为查询引擎中的强制执行 | 目录厂商正在构建自己的分类功能（[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)） |
@@ -342,12 +360,15 @@ quadrantChart
 
 **不要这样说**
 
-- "DuckDB 被 AWS 收购了。" *AWS 同意收购的是 DuckLabs 这家公司；DuckDB 在独立的 DuckDB Foundation 名下保持 MIT 许可。*
+- "DuckDB 被 AWS 收购了。" *AWS 收购的是 DuckLabs 这家公司（约于 2026 年 8 月底完成）；DuckDB 在独立的 DuckDB Foundation 名下保持 MIT 许可。基于 DuckDB 的 Athena 是一项处于预览阶段的 AWS 服务，而不是许可证的变化。*
 - "ClickHouse 赚了 $15B。" *$15B 是媒体报道的投后估值；ARR 超过 $250M（公司披露）。*
 - "Trino 和 Presto 是同一个项目。" *二者同源，但 Trino 是创建者的分支，于 2020 年 12 月更名；Presto 则在 Linux Foundation 下继续发展。*
-- "Palantir 的估值是 70 倍远期收入。" *我们可比公司文件中的 70 倍是 EV 除以过去 12 个月收入。*
+- "Palantir 的估值是 59 倍远期收入。" *约 59 倍是 EV 除以过去 12 个月收入（2026-12-02）；按 FY2026 指引代理口径约为 51 倍，按年化的 Q4 指引约为 41 倍。*
 - "Teradata 现在是一家云公司了。" *云 ARR 在增长，但大部分收入仍来自本地部署和混合部署的存量客户。*
 - "Dremio 是一个中立的合作伙伴。" *自 2026 年年中起，它已是 SAP 的一部分。*
+- "SAP 从未披露收购 Dremio 的价格。" *SAP 半年报给出的现金对价约为 €0.5B。*
+- "Firebolt 是一家独立的挑战者。" *MongoDB 已于 2026-11-16 将其收购。*
+- "Vertica 属于 OpenText。" *OpenText 已以 $150M 将其出售给 Rocket Software；交易于 2026-05-11 完成。*
 
 <a id="key-terms"></a>
 ## 关键术语
