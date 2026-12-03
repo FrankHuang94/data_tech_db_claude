@@ -1,5 +1,5 @@
 # 49. 30 秒讲清楚
-> **深度：** L1–L2 · **阅读时间：** 约 20 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** 无；每条一句话解释都链接到详细讲解它的章节（[第 1 章 — 数据栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)是最好的单一起点）
+> **深度：** L1–L2 · **阅读时间：** 约 20 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** 无；每条一句话解释都链接到详细讲解它的章节（[第 1 章 — 数据栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)是最好的单一起点）
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -228,7 +228,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **32. RBAC vs ABAC（基于角色与基于属性的访问控制）.** 基于角色的访问控制（RBAC）把权限授予角色；基于属性的访问控制（ABAC）则根据敏感度标签、区域和用途等属性对每个请求作出决定。规模一大，RBAC 就会膨胀出成千上万个角色，而 ABAC 通过标签实现扩展，就像办公室钥匙与检查安全级别的门禁读卡器之间的区别。（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）
 
-**33. DSPM（数据安全态势管理）.** 数据安全态势管理（DSPM）持续发现敏感数据存放在哪里、谁能够接触它以及其暴露程度，覆盖各个云、SaaS 和本地存储。它相当于审计前的存货盘点；Proofpoint 待完成的 Varonis 交易于 2026 年 10 月宣布，交易价值约 $6.3B（股权价值约 $5.71B；预计 2027 年上半年完成交割），为该类别定了价。[^varonis]（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)、[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
+**33. DSPM（数据安全态势管理）.** 数据安全态势管理（DSPM）持续发现敏感数据存放在哪里、谁能够接触它以及其暴露程度，覆盖各个云、SaaS 和本地存储。它相当于审计前的存货盘点；Proofpoint 待完成的 Varonis 交易于 2026 年 10 月宣布，交易价值约 $6.3B（股权价值约 $5.71B；股东将于 2026-12-22 投票，预计 2027 年上半年完成交割），为该类别定了价。[^varonis]（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)、[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
 
 **34. Data classification（数据分类）.** 按类型和敏感度（电子邮件地址、卡号、健康记录）给数据贴标签，使策略附着在标签上，而不是附着在每一张表上。分类器结合模式匹配、校验和以及机器学习模型，而规则随标签而行，就像集装箱上的危险品标识。（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）
 
@@ -243,7 +243,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **38. Embedding（嵌入向量）.** 由模型生成的一串数字，长度从几百到几千不等，使相似的条目彼此靠近。嵌入让软件能够按含义而不是按精确字词进行搜索：它是含义的 GPS 坐标，"invoice"（发票）和"bill"（账单）只隔一个街区。（[第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）
 
-**39. Vector database vs vector index（向量数据库与向量索引）.** 向量索引（HNSW、IVF、DiskANN）是快速查找最近邻的数据结构；向量数据库则在索引之外包裹了存储、过滤、更新、访问控制和扩展能力。如今大多数主流数据库都自带索引，这挤压了独立向量数据库的空间，正如集成内存控制器挤压了独立北桥芯片。（[第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）
+**39. Vector database vs vector index（向量数据库与向量索引）.** 向量索引（HNSW、IVF、DiskANN）是快速查找最近邻的数据结构；向量数据库则在索引之外包裹了存储、过滤、更新、访问控制和扩展能力。如今大多数主流数据库都自带索引，这挤压了独立向量数据库的空间，正如集成内存控制器挤压了独立北桥芯片。Chroma 出售给 Replit，并于 2026 年末关停其托管云服务，正体现了这种挤压。[^chroma]（[第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）
 
 **40. HNSW（分层可导航小世界图）.** Hierarchical Navigable Small World，一种分层图索引：搜索先在稀疏的上层跳跃，再在稠密的下层精细查找——先走高速公路，再走主干道，最后走本地街道。它是内存向量检索的默认选择，快速而准确，但很耗内存。（[第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）
 
@@ -257,7 +257,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **45. Context engineering（上下文工程）.** 在每一次模型调用时决定哪些指令、检索到的数据、工具结果和记忆进入有限的上下文窗口，以及以什么顺序进入。它已经取代提示词措辞，成为提升智能体质量的主要杠杆，因为冗长嘈杂的上下文会降低模型表现；它就是对模型最快一级存储的缓存管理。（[第 16 章](../03-ai-data-stack/ch16-ai-data-lifecycle.md)、[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）
 
-**46. MCP（模型上下文协议）.** 模型上下文协议（MCP）是一项通过"MCP 服务器"把 AI 应用连接到工具和数据的开放标准，由 Anthropic 于 2024 年 11 月推出，并于 2025 年 12 月捐赠给 Linux Foundation 旗下的 Agentic AI Foundation。[^mcp] 它是智能体的 USB-C：做好一个连接器，任何兼容的智能体都能使用，这也是为什么大多数主要数据厂商如今都提供 MCP 服务器。（[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）
+**46. MCP（模型上下文协议）.** 模型上下文协议（MCP）是一项通过"MCP 服务器"把 AI 应用连接到工具和数据的开放标准，由 Anthropic 于 2024 年 11 月推出，并于 2025 年 12 月捐赠给 Linux Foundation 旗下的 Agentic AI Foundation。[^mcp] 它是智能体的 USB-C：做好一个连接器，任何兼容的智能体都能使用，这也是为什么大多数主要数据厂商如今都提供 MCP 服务器。其 2026-07-28 修订版使协议核心变为无状态。[^mcp-spec]（[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）
 
 **47. Text-to-SQL（文本转 SQL）.** 由 LLM 把一个用自然英语提出的问题翻译成 SQL 查询。演示很容易，生产很难，因为在真实的企业模式上准确率会下降，除非模型以语义层为依据，就像一位精通 SQL 却不了解你们会计科目表的新分析师。（[第 14 章](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)、[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）
 
@@ -276,15 +276,15 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **53. Consumption model（按用量计费模式）.** 客户按实际使用量付费，而不是按席位或许可证付费，因此收入跟随工作负载变化。它把价格与价值挂钩，并让小额交易得以成长，但也使收入更难预测，并把客户的优化行为转化为增长放缓：这是收费公路，而不是租约。（[第 35 章](../05-business-and-economics/ch35-business-models.md)）
 
-**54. NRR（净收入留存率）.** 净收入留存率（NRR）是去年那批客户今年带来的收入，除以同一批客户一年前带来的收入，包含扩张并扣除缩减和流失：相当于软件行业的同店销售额。Snowflake 披露 Q2 FY2027（2026 年 5–7 月，公司 KPI）的 NRR 为 126%，低于 FY2022 的 178% 峰值和 FY2023 的 158%。[^sf-q2][^sf-hist]（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+**54. NRR（净收入留存率）.** 净收入留存率（NRR）是去年那批客户今年带来的收入，除以同一批客户一年前带来的收入，包含扩张并扣除缩减和流失：相当于软件行业的同店销售额。Snowflake 披露 Q3 FY2027（2026 年 8–10 月，公司 KPI）的 NRR 为 129%，高于上一季度的 126%，但仍远低于 FY2022 的 178% 峰值和 FY2023 的 158%。[^sf-q3][^sf-hist]（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
-**55. RPO（剩余履约义务）.** 剩余履约义务（RPO）是已签约但尚未确认的收入：即在手订单。Snowflake 在 Q2 FY2027 的 RPO 约为 $9.0B（GAAP；其中约 54% 预计在 12 个月内确认，即当期部分 cRPO），低于 FY2026 年末的 $9.77B。这一下降部分是季节性的：许多续约在财年 Q4 签订，随后在 Q1–Q2 被消耗的速度快于新承诺到来的速度。[^sf-q2]（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+**55. RPO（剩余履约义务）.** 剩余履约义务（RPO）是已签约但尚未确认的收入：即在手订单。Snowflake 在 Q3 FY2027 的 RPO 为 $9.57B（GAAP，+21%；其中约 55% 预计在 12 个月内确认，即当期部分 cRPO），仍低于 FY2026 年末的 $9.77B。年中的这一下降部分是季节性的：许多续约在财年 Q4 签订，随后在 Q1–Q2 被消耗的速度快于新承诺到来的速度。[^sf-q3]（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
 **56. Cloud COGS（云销货成本）.** 对于云数据平台而言，销货成本（COGS）主要是支付给超大规模云厂商的账单，用于运行客户查询所需的计算、存储和网络。毛利率是在一项厂商无法控制的成本之上获得的溢价，相当于无晶圆厂公司的晶圆成本，而承诺消费额度协议就是它的长期晶圆协议。（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
-**57. Rule of 40（40 法则）.** 收入增速加上自由现金流利润率应至少达到 40%，这是检验增长是否靠花钱买来的快速测试。Snowflake 得分约 58（Q2 FY2027 GAAP 收入增速 35%，加上 23% 的全年调整后 FCF 利润率指引），Palantir 披露的得分为 155%（公司披露，Q2 2026）。[^r40][^pltr]（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+**57. Rule of 40（40 法则）.** 收入增速加上自由现金流利润率应至少达到 40%，这是检验增长是否靠花钱买来的快速测试。Snowflake 得分约 66（Q3 FY2027 GAAP 收入增速 43%，加上 23% 的全年调整后 FCF 利润率指引；为我们的计算），Palantir 披露的得分为 158（公司定义，Q3 2026）。[^sf-q3][^pltr]（[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
-**58. EV/NTM revenue（EV/未来 12 个月收入）.** 企业价值除以预期未来十二个月收入，相当于尚无可观 EBITDA 的公司的 EV/EBITDA。2026 年 10 月 30 日，Snowflake 的交易倍数接近 16.9x，Palantir 接近 53x（以 FY2026 指引为基础；按过去 12 个月收入计约为 70x），两者都基于由指引推导出的未来 12 个月估算值。[^comps]（[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
+**58. EV/NTM revenue（EV/未来 12 个月收入）.** 企业价值除以预期未来十二个月收入，相当于尚无可观 EBITDA 的公司的 EV/EBITDA。按 2026 年 12 月 2 日收盘价，Snowflake 的交易倍数接近 16.6x，Palantir 接近 51x（以 FY2026 指引为基础），两者都基于由指引推导出的未来 12 个月估算值。[^comps]（[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
 
 **59. Run-rate vs ARR（年化运行率与 ARR）.** 收入年化运行率把最近一个季度或月份的全部收入（包括用量收入）年化；年度经常性收入（ARR）则把已签约的订阅价值年化。Databricks 的">$7B 收入年化运行率"（公司披露，2026 年 8 月）既不是 ARR，也不是经审计的 GAAP 收入，正如晶圆厂某一个月的强劲产出并不等于一份已签署的长期协议。[^db-7b]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
@@ -295,9 +295,9 @@ pie title "按类别划分的一句话解释（共 71 条）"
 <a id="companies"></a>
 ## 公司
 
-**62. Databricks.** 湖仓一体公司，由 Apache Spark 的创建者创立，基于开放格式销售数据工程、数据仓库、数据治理（Unity Catalog）、Postgres（Lakebase）和 AI 工具。2026 年 8 月，公司披露其收入年化运行率超过 $7B，增速超过 80%，并以 $190B 估值融资 $5B（公司披露）。[^db-7b]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）
+**62. Databricks.** 湖仓一体公司，由 Apache Spark 的创建者创立，基于开放格式销售数据工程、数据仓库、数据治理（Unity Catalog）、Postgres（Lakebase）和 AI 工具。2026 年 8 月，公司披露其收入年化运行率超过 $7B，增速超过 80%，并以 $190B 估值融资 $5B（公司披露）。[^db-7b] 2026 年末有媒体报道称公司正以约 $225–232B 的估值洽谈融资，尚未完成。[^db-talks]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）
 
-**63. Snowflake.** 将存算分离商业化的云数据仓库，目前正扩展到 Iceberg、Postgres 和 AI 智能体（Snowflake CoWork）。Q2 FY2027（2026 年 5–7 月）产品收入约为 $1.49B，增长 37%（GAAP），FY2027 产品收入指引上调至 $6.07B（公司披露）。[^sf-q2]（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)、[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
+**63. Snowflake.** 将存算分离商业化的云数据仓库，目前正扩展到 Iceberg、Postgres 和 AI 智能体（Snowflake CoWork）。Q3 FY2027（2026 年 8–10 月）产品收入为 $1.68B，增长 45%（GAAP），FY2027 产品收入指引第三次上调，至 $6,232M（公司指引）。[^sf-q3]（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)、[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
 
 **64. Microsoft Fabric.** Microsoft 的 SaaS 分析套件（数据管道、Spark、数据仓库、实时分析、Power BI），构建在 OneLake 之上——一个以 Delta 和 Parquet 格式存储、覆盖整个租户的数据湖。它的优势在于能够以一张容量账单分发到现有的 Power BI 和 Microsoft 365 环境中，就像一家把整块板卡打包销售的垂直整合器件制造商（IDM）。（[第 28 章](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md)）
 
@@ -305,15 +305,15 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **66. ClickHouse.** 一个源自 Yandex 的开源列式数据库，为极速实时分析而构建：相当于市场中的高主频芯片。其公司于 2026 年 1 月获得媒体报道的 $15B 估值，并于 2026 年 5 月披露 ARR 超过 $250M。[^ch-seriesd][^ch-arr]（[第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)、[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
-**67. DuckDB.** 一个进程内分析型数据库（"分析领域的 SQLite"），无需服务器即可在笔记本电脑、notebook 或应用程序内部运行，是数据世界里的边缘芯片。AWS 于 2026 年 8 月同意收购其背后的公司 DuckLabs，条款未披露；DuckDB 仍在 DuckDB Foundation 之下保持 MIT 许可。[^aws-duck]（[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
+**67. DuckDB.** 一个进程内分析型数据库（"分析领域的 SQLite"），无需服务器即可在笔记本电脑、notebook 或应用程序内部运行，是数据世界里的边缘芯片。AWS 收购了其背后的公司 DuckLabs（2026 年 8 月宣布，约 9 月完成，条款未披露），并于 12 月推出基于 DuckDB 的 Amazon Athena 预览；DuckDB 仍在 DuckDB Foundation 之下保持 MIT 许可。[^aws-duck]（[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
 **68. Confluent.** 由 Kafka 创建者创立的公司，销售托管的 Kafka 和 Flink。FY2025（日历年）收入为 $1,166.7M，增长 21%（GAAP），其中 Confluent Cloud 贡献 $624M；IBM 于 2026 年 3 月 17 日完成了约 $11B 的收购。[^cflt][^ibm-close]（[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)）
 
 **69. Fivetran + dbt Labs.** Fivetran 的托管抽取与加载连接器与 dbt Labs 的数据转换框架进行了合并，这是一笔全股票交易，于 2025 年 10 月宣布、2026 年 6 月 1 日完成，合并后 ARR "接近 $600M"（公司披露）。[^ft-dbt-close] 这是现代数据栈的整合，正如当年单点工具型 EDA 厂商被并入套件。（[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)、[第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）
 
-**70. Palantir.** 一种构建"本体（ontology）"的软件——本体是对客户业务对象及其允许操作的受治理模型——使操作人员和 AI 智能体通过它采取行动（Foundry、AIP）；在这里，语义层本身就是产品。Q2 2026 收入增长 93%（GAAP），股票交易倍数接近 53x EV/未来 12 个月收入（以 FY2026 指引为基础，估算；EV/过去 12 个月收入约为 70x）。[^pltr][^comps]（[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）
+**70. Palantir.** 一种构建"本体（ontology）"的软件——本体是对客户业务对象及其允许操作的受治理模型——使操作人员和 AI 智能体通过它采取行动（Foundry、AIP）；在这里，语义层本身就是产品。Q3 2026 收入增长 96%（GAAP），2026 年 12 月 2 日股票交易倍数接近 51x EV/未来 12 个月收入（以 FY2026 指引为基础，估算）。[^pltr][^comps]（[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）
 
-**71. Everpure and 1touch（Everpure 与 1touch）.** Everpure（原 Pure Storage；NYSE: P）以 $125.0M 的披露现金对价收购了一家数据发现、数据分类和语义上下文公司 1touch；交易于 2026 年 5 月 7 日完成交割，并于 2026 年 6 月以 Everpure Data Intelligence 的名义重新发布。[^ep-10q][^ep-di] 这是一家存储厂商从"存储数据"走向"理解数据"；战略团队基于公开信息可能评估的选项见第 45 章。（[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)、[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)、[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
+**71. Everpure and 1touch（Everpure 与 1touch）.** Everpure（原 Pure Storage；NYSE: P）以 $125.0M 的披露现金对价收购了一家数据发现、数据分类和语义上下文公司 1touch；交易于 2026 年 5 月 7 日完成交割，并于 2026 年 6 月以 Everpure Data Intelligence 的名义重新发布。[^ep-10q][^ep-di] Everpure Q3 FY2027 收入增长 51%（GAAP），主要由产品收入（+77%）带动。[^ep-q3] 这是一家存储厂商从"存储数据"走向"理解数据"；战略团队基于公开信息可能评估的选项见第 45 章。（[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)、[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)、[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
 
 <a id="how-the-concepts-connect"></a>
 ## 概念之间如何关联
@@ -360,12 +360,12 @@ flowchart LR
 | 指标 | 数值 | 口径与期间 | 条目 |
 |---|---|---|---|
 | Databricks 收入年化运行率 | >$7B，增速 >80% | 公司披露的年化运行率，2026 年 8 月 | 59、62 |
-| Databricks 估值 | $190B（$5B 融资轮） | 公司披露，私募融资轮于 2026-08-13 完成 | 62 |
-| Snowflake 产品收入 | 约 $1.49B，+37% | GAAP，Q2 FY2027（2026 年 5–7 月） | 63 |
-| Snowflake NRR | 126% | 公司 KPI，Q2 FY2027 | 54 |
-| Snowflake RPO | 约 $9.0B（FY2026 年末为 $9.77B） | GAAP，Q2 FY2027 | 55 |
-| Snowflake EV/未来 12 个月收入 | 约 16.9x | 估算，基于指引推导的未来 12 个月收入，截至 2026-10-30 | 58 |
-| Palantir EV/未来 12 个月收入 | 约 53x | 估算，FY2026 指引中值，截至 2026-10-30 | 58、70 |
+| Databricks 估值 | $190B（$5B 融资轮）；洽谈中约 $225–232B | 公司披露，私募融资轮于 2026-08-13 完成；洽谈为媒体报道，2026 年 11–12 月 | 62 |
+| Snowflake 产品收入 | $1.68B，+45% | GAAP，Q3 FY2027（2026 年 8–10 月） | 63 |
+| Snowflake NRR | 129% | 公司 KPI，Q3 FY2027 | 54 |
+| Snowflake RPO | $9.57B，+21%（FY2026 年末为 $9.77B） | GAAP，Q3 FY2027 | 55 |
+| Snowflake EV/未来 12 个月收入 | 约 16.6x | 估算，基于指引推导的未来 12 个月收入，截至 2026-12-02 | 58 |
+| Palantir EV/未来 12 个月收入 | 约 51x | 估算，FY2026 指引中值，截至 2026-12-02 | 58、70 |
 | Confluent 收入 | $1,166.7M，+21% | GAAP，FY2025（日历年） | 68 |
 | IBM–Confluent 交易 | 约 $11B | 披露的企业价值，2026-03-17 完成交割 | 22、68 |
 | ClickHouse 估值 | $15B | 媒体报道，2026 年 1 月 | 66 |
@@ -447,15 +447,15 @@ flowchart LR
 
 [^dbx-pricing]: CloudForecast, "Databricks Pricing Guide (2026)," https://www.cloudforecast.io/guides/databricks-pricing-costs-guide/, 发布 2026; Espresso AI, "Databricks Pricing Explained," https://espresso.ai/guides/databricks-pricing-explained, 发布 2026; 检索 2026-11-01. 第三方整理的 AWS 美国标价；权威来源为 Databricks 定价页面（经由第 35 章）。
 
-[^sf-q2]: Snowflake via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, 发布 2026-09-02; 检索 2026-11-01. FY2027 = 2026 年 2 月–2027 年 1 月。GAAP 产品收入约 $1.49B（+37%），RPO 约 $9.0B；NRR 126% 为公司 KPI；FY2027 产品收入指引 $6.07B 为公司披露（经由第 26 章和 `meta/verified-facts.md` #6）。FY2026 年末 RPO $9.77B 依据第 26 章引用的 Snowflake FY2026 Form 10-K；根据 10-Q，Q2 FY2027 RPO 中约 54% 预计在 12 个月内确认，依据 `data/company_financials.csv` 的记录。
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布 2026-12-02; 检索 2026-12-03. FY2027 = 2026 年 2 月–2027 年 1 月。GAAP 产品收入 $1,681.7M（+45%），总收入 +43%，RPO $9.57B；NRR 129% 为公司 KPI；FY2027 产品收入指引 $6,232M 和调整后 FCF 利润率指引 23% 为公司指引（经由第 26 章和 `data/company_financials.csv`）。
 
 [^sf-hist]: Snowflake Inc., Forms 10-K FY2022–FY2026 via SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001640147&type=10-K; 数值依据 `data/company_financials.csv` 的记录（NRR 在 FY2022 = 2021 年 2 月–2022 年 1 月为 178%；在 FY2023 = 2022 年 2 月–2023 年 1 月为 158%），截至 2026-11-01； 检索 2026-11-01 （经由第 35 章）.
 
-[^r40]: AI Data Atlas 数据集 `data/ch36_rule_of_40.csv`, Snowflake 行（Q2 FY2027 GAAP 总收入增速 35% 加上 FY2027 公司非 GAAP 调整后 FCF 利润率指引 23% = 58），来源为 Snowflake Q2 FY2027 新闻稿， https://www.nasdaq.com/press-release/snowflake-reports-financial-results-second-quarter-fiscal-2027-2026-09-02, 发布 2026-09-02; 检索 2026-11-01. 得分为作者计算（估算）。
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布 2026-12-02（付费墙）; 检索 2026-12-03. 媒体报道的融资洽谈（经由第 25 章）。
 
-[^pltr]: Palantir Technologies Inc., "Q2 2026 results," Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000039/a2026q2ex991pressrelease.htm, 发布 2026-08; 检索 2026-11-01. GAAP 收入 $1.935B（+93%）；公司定义的调整后 FCF 利润率 63%；公司披露的 40 法则得分 155%（经由第 36 章和 `data/ch36_rule_of_40.csv`）。
+[^pltr]: Palantir Technologies Inc., Form 8-K Exhibit 99.1 (Q3 2026 results), https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm, 发布 2026-11-02; 检索 2026-12-03. GAAP 收入 $2,313.4M（+96%）；公司定义的 40 法则得分 158；FY2026 收入指引 $8.530–8.534B（公司指引）。
 
-[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`, Snowflake 行（EV $106.31B；未来 12 个月收入 $6.30B，为根据 FY2027 产品收入指引上推得出的估算；16.9x）和 Palantir 行（EV $433.23B；未来 12 个月收入 $8.154B，取自 FY2026 指引中值；53.1x）， stockanalysis.com, https://stockanalysis.com/stocks/snow/statistics/ 和 https://stockanalysis.com/stocks/pltr/market-cap/，截至 2026-10-30； 检索 2026-11-01.
+[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`, Snowflake 行（EV $106.66B；未来 12 个月收入 $6.43B，为根据 FY2027 产品收入指引上推得出的估算；16.6x）和 Palantir 行（EV $432.63B；未来 12 个月收入 $8.532B，取自 FY2026 指引中值；50.7x）， stockanalysis.com, https://stockanalysis.com/stocks/snow/statistics/ 和 https://stockanalysis.com/stocks/pltr/statistics/，2026-12-02 收盘价（Snowflake 的股价早于其盘后发布的 Q3 财报）； 检索 2026-12-03. 估算。
 
 [^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布 2026-08-13; 检索 2026-11-01. 公司披露的年化运行率，未经审计；以 $190B 估值融资 $5B 为公司披露（`data/private_funding.csv`；`meta/verified-facts.md` #8）。
 
@@ -465,10 +465,16 @@ flowchart LR
 
 [^ch-arr]: ClickHouse via Business Wire, "ClickHouse Tops $250M ARR and 4,000 Customers…," https://www.businesswire.com/news/home/20260527813115/en/, 发布 2026-05-27; 检索 2026-11-01. 公司披露的 ARR（经由第 31 章）。
 
-[^aws-duck]: Amazon, "AWS to acquire DuckLabs, the Amsterdam-based company behind DuckDB," https://www.aboutamazon.com/news/company-news/aws-ducklabs, 发布 2026-08-26; M. Raasveldt and H. Mühleisen, "DuckLabs to Join AWS, Projects to Remain Open Source," DuckDB blog, https://duckdb.org/2026/08/26/ducklabs-to-join-aws.html, 发布 2026-08-26; 检索 2026-11-01. 条款未披露（经由第 31 章；`meta/verified-facts.md` #13）。
+[^aws-duck]: Amazon, "AWS to acquire DuckLabs, the Amsterdam-based company behind DuckDB," https://www.aboutamazon.com/news/company-news/aws-ducklabs, 发布 2026-08-26; AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/, 发布 2026-08-31; Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, 发布 2026-11-30（基于 DuckDB 的 Athena，公开预览）; 检索 2026-12-03. 条款未披露；完成时间视为约 2026 年 9 月（`data/ma_deals.csv`）。
 
 [^ft-dbt-close]: Fivetran, "Fivetran & dbt Labs Complete Merger to Create the Data Infrastructure for Trusted AI Agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents, 发布 2026-06-01; 宣布公告：Business Wire， https://www.businesswire.com/news/home/20251013172495/en, 发布 2025-10-13; 检索 2026-11-01. 合并 ARR 为公司披露（经由第 30 章）。
 
 [^ep-10q]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03 （1touch 于 2026-05-07 完成交割；披露现金对价 $125.0M，需经调整并受托管安排约束）, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm, 发布 2026-06; Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch, 发布 2026-05-11; 检索 2026-11-01. 更名和股票代码变更依据 Everpure 2026-04-07 新闻稿（`meta/verified-facts.md` #10）。
 
 [^ep-di]: Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence, 发布 2026-06; Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html, 发布 2026-06-17; 检索 2026-11-01 （经由 `meta/research-briefing.md` A 部分）.
+
+[^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, 发布 2026-10-28; 检索 2026-12-03. 条款未披露；该开源数据库保持 Apache 2.0 许可。
+
+[^mcp-spec]: Model Context Protocol, "Key Changes" (2026-07-28 specification changelog), https://modelcontextprotocol.io/specification/2026-07-28/changelog, 发布 2026-07-28; 检索 2026-12-03. 移除了协议层会话和 initialize 握手。
+
+[^ep-q3]: Everpure, Inc., Form 8-K Exhibit 99.1, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," https://www.sec.gov/Archives/edgar/data/1474432/000147443226000110/everpure-ex991q3fy2027xpre.htm, 发布 2026-11-18; 检索 2026-12-03. GAAP 收入 $1,459.8M（+51%）；产品收入 +77%。

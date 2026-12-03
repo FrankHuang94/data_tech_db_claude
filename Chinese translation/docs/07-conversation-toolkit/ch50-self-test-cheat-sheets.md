@@ -2378,7 +2378,7 @@ flowchart TB
 
 [^s3v]: AWS News Blog, "Amazon S3 Vectors now generally available with increased scale and performance," https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance ，发布于 2025-12-02；AWS What's New, "Amazon S3 Vectors is now generally available with 40 times the scale of preview," https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/ ，发布于 2025-12-02；延迟与成本数据依据 AWS, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025 ，发布于 2025-12；检索于 2026-11-01。公司披露。
 
-[^ma]: AI Data Atlas 数据集 `data/ma_deals.csv`（143 笔精选交易，2010 年至 2026 年 10 月，另加为第 42 章补充的三笔 2007 年 BI 交易，共 146 行；每行均附有各自的来源 URL、发布日期和金额口径：已披露、媒体报道或未披露），as_of 2026-11-01；检索于 2026-11-01。本章交易表中的金额均用 pandas 直接从该文件读取。
+[^ma]: AI Data Atlas 数据集 `data/ma_deals.csv`（174 笔精选交易，为 2026 年 12 月的最终计数：171 笔日期介于 2010 年至 2026-11-23，另加为第 42 章补充的三笔 2007 年 BI 交易；2026-12-03 发现的重复 Rocket Software–Vertica 行已删除；每行均附有各自的来源 URL、发布日期和金额口径：已披露、公司披露、媒体报道或未披露），as_of 2026-12-03；检索于 2026-12-03。本章交易表中的金额与数据集统计均直接从该文件读取，与第 39 章采用相同的全部行口径（2026-12-03 用 pandas 重新计算：174 笔中 92 笔有金额，占 53%；71 笔为公司披露，占 41%，其中计入唯一一笔公司披露口径的行 Workday–Sana；有金额交易的中位数为 $882.5M；2025–26 年宣布的交易 82 笔，其中 38 笔有金额，占 46%）。为 2026 年变化所引用的行包括：MongoDB–Firebolt（MongoDB 截至 2026-10-31 季度的 Form 10-Q，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm ：现金约 $164M，已扣除所获现金约 $85M，2026-11-16 完成交割，已披露；MongoDB blog，2026-11-17）、ClickHouse–Xata（ITPro，约 2026-11-09）、Dynatrace–Arize（https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize ，2026-10-01）、CrowdStrike–Fiddler（CrowdStrike 新闻稿，2026-11-03）、Cyera–Oasis Security（TechCrunch，2026-07-28；约 $1B，媒体报道）、ServiceNow–data.world（据 ServiceNow 新闻室，于 2025 年第三季度完成交割）、ServiceNow–Pyramid Analytics（https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html ，2026-03-10 完成交割）、Snowflake–Natoma（截至 2026-07-31 季度的 10-Q：初步对价 $128.3M）以及 NetApp–PEAK:AIO（HPCwire，2026-11-02）。
 
 [^redshift-2012]: Computerworld, "Amazon introduces data warehouse service"（Redshift 发布；预留定价低于 $1,000/TB/年；AWS 估算自建成本为 $19,000–25,000/TB/年），https://www.computerworld.com/article/1401411/amazon-introduces-data-warehouse-service.html ，发布于 2012-11-28；检索于 2026-11-01。自建成本数字为 AWS 估算，引自 Jeff Barr 的发布博文。
 
@@ -2398,7 +2398,7 @@ flowchart TB
 
 [^temporal]: Temporal, "Temporal raises $550M at a $12.55B valuation," https://temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation ，发布于 2026-09-14；GeekWire, https://www.geekwire.com/2026/temporal-raises-550m-hits-12-55b-valuation-as-agentic-ai-wave-fuels-massive-growth/ ，2026-09；The Next Web, "Temporal raises $550m at $12.55bn," https://thenextweb.com/news/temporal-550m-series-e-12-55bn-valuation-lightspeed ，2026-09-14（>$250M 年化收入数字的来源，媒体报道）；检索于 2026-11-01。
 
-[^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster ，发布于 2026-07-13；Dagster, "Customer FAQ: Prefect Acquisition," https://dagster.io/dagster-customer-faq ，2026-07；Techstrong.ai, "Prefect to acquire Dagster Labs to drive AI workflow automation," https://techstrong.ai/features/prefect-to-acquire-dagster-labs-to-drive-ai-workflow-automation/ ，2026-07；检索于 2026-11-01。
+[^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster ，发布于 2026-07-13；Dagster 官网首页横幅 "Dagster is now part of Prefect," https://dagster.io/ ，检索于 2026-12-03；Dagster, "Customer FAQ: Prefect Acquisition," https://dagster.io/dagster-customer-faq ，2026-07；检索于 2026-12-03。条款未披露；交割日期未公布。
 
 [^gartner-129]: Reliable (reliamag.com), "The Cost of Bad Manufacturing Data (2026)"，对 Gartner $12.9M 数字出处的分析（2020 Magic Quadrant for Data Quality Solutions，对 154 家机构的参考调查），https://reliamag.com/topics/guides/cost-of-bad-manufacturing-data ，发布于 2026；以及 Verato, "Gartner DQ"，引用 Gartner, "12 Actions Data and Analytics Leaders Can Take to Improve Data Quality"（2024 年 7 月），https://verato.com/resources/gartner-dq ，无日期；检索于 2026-11-01。（已在第 13 章标记复核并记录：需对照 Gartner 原始文件确认措辞）
 
@@ -2464,7 +2464,7 @@ flowchart TB
 
 [^wandb]: CoreWeave, "CoreWeave Completes Acquisition of Weights & Biases," https://investors.coreweave.com/news/news-details/2025/CoreWeave-Completes-Acquisition-of-Weights--Biases/default.aspx ，发布于 2025-05-05；检索于 2026-11-01。约 $1.7B 的价格为媒体报道（The Information，经由 Maginative），记录于 `data/ma_deals.csv`。
 
-[^nscale]: TechCrunch, "Nscale buys Anyscale as it seeks to own more of the AI compute stack," https://techcrunch.com/2026/07/30/nscale-buys-anyscale-as-it-seeks-to-own-more-of-the-ai-compute-stack/ ，发布于 2026-07-30；The Star（通讯社稿），https://www.thestar.com.my/tech/tech-news/2026/07/30/ai-cloud-provider-nscale-to-buy-software-startup-anyscale ，发布于 2026-07-30；均检索于 2026-11-01。约 $1.65B 依据 Bloomberg 消息来源（媒体报道）；双方公司未披露交易条款；预计 2026 年下半年完成。Runtime Wire 报道此前估值为 $1.38B（2022）；另一则报道称">$1B"。
+[^nscale]: Nscale, Form S-1/A, https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm ，提交于 2026-11-12；TechCrunch, "Nscale buys Anyscale as it seeks to own more of the AI compute stack," https://techcrunch.com/2026/07/30/nscale-buys-anyscale-as-it-seeks-to-own-more-of-the-ai-compute-stack/ ，发布于 2026-07-30；检索于 2026-12-03。以 $1.65B 的 Nscale 股权支付（已在 S-1 中披露）；最终协议于 2026-07-28 签署；交割以 Nscale IPO 为条件，并预计与其同步完成。
 
 [^spider2]: Fangyu Lei et al., "Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows," ICLR 2025 (oral), arXiv:2411.07763v2, https://arxiv.org/abs/2411.07763v2 ，发布于 2025-03-17（v1 为 2024-11）；检索于 2026-11-01。
 
@@ -2498,7 +2498,7 @@ flowchart TB
 
 [^ceo-sf]: BIIA（转载 Snowflake 公告），"Frank Slootman Steps Down as Snowflake CEO, AI Lead Sridhar Ramaswamy Steps Up," https://www.biia.com/?p=111893 ，发布于 2024-02；检索于 2026-11-01。
 
-[^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（市值 $107.88B，EV $106.31B，未来 12 个月收入 $6.30B 为基于指引推算的估算，EV/NTM 16.9 倍，增长 35%），截至 2026-10-30；基础来源 https://stockanalysis.com/stocks/snow/statistics/ 及 Q2 FY2027 业绩公告；检索于 2026-11-01。
+[^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（市值 $105.30B，EV $106.66B，未来 12 个月收入 $6.43B 为基于指引推算的估算，EV/NTM 16.6 倍，增长 43%），2026-12-02 收盘（Q3 FY2027 盘后发布业绩之前）；基础来源 https://stockanalysis.com/stocks/snow/statistics/ ；检索于 2026-12-03。11 月版采用的是 16.9 倍（2026-10-30）。增长调整后倍数为本书计算（估算）。
 
 [^g-dbms24]: Gartner，DBMS 市场份额摘要（2024 年 DBMS 收入 $119.7B，+13.4%；云端 64% vs 本地 36%；非关系型 +22.7%，关系型 +10.8%），https://www.gartner.com/en/documents/6494271 ，发布于 2025-05；检索于 2026-11-01。分析师估算；完整报告需付费。
 
@@ -2512,7 +2512,7 @@ flowchart TB
 
 [^mdb-q2]: MongoDB, Inc., "MongoDB, Inc. Announces Second Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial ，发布于 2026-09-01；检索于 2026-11-01（数值依据 `data/company_financials.csv` 及 `meta/verified-facts.md` 第 7 项：Atlas +29% 且约占收入 73%，EA/其他 +36%，净利润 $40.9M GAAP，非 GAAP 营业利润率 24% vs 15%，Q3 指引 $756–761M；Atlas 客户数仅依据搜索摘要（已在第 29 章标记复核并记录））。FY2027 = 2026 年 2 月–2027 年 1 月。
 
-[^mdb-ceo]: MongoDB, Inc., "MongoDB Announces Leadership Transition," https://www.mongodb.com/press/mongodb-announces-leadership-transition （另见 https://investors.mongodb.com ），发布于 2025-11-03（Desai 被任命为总裁兼 CEO，自 2025-11-10 起生效）；StorageNewsletter, "MongoDB Announces CEO Transition," 发布于 2026-09（Desai 离职加入 Meta；Ittycheria 被任命为临时总裁兼 CEO；正在物色正式人选）；均依据 `meta/verified-facts.md` 第 9 项（整合者于 2026-11-01 实时核实）；检索于 2026-11-01。公司披露。
+[^mdb-ceo]: MongoDB, Inc., "MongoDB Announces Leadership Transition," https://www.mongodb.com/press/mongodb-announces-leadership-transition ，发布于 2025-11-03（Desai 被任命为总裁兼 CEO，自 2025-11-10 起生效）；MongoDB, "MongoDB Announces CEO Transition," https://www.mongodb.com/company/newsroom/press-releases/mongodb-announces-ceo-transition ，发布于 2026-09-28（Ittycheria 出任临时总裁兼 CEO）；检索于 2026-12-03。Q3 FY2027 业绩公告（2026-12-01）仍称其为临时 CEO。公司披露。
 
 [^valkey]: Linux Foundation, "Linux Foundation Launches Open Source Valkey Community," https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community ，发布于 2024-03-28；检索于 2026-11-01（标准引用，未实时抓取；支持方名单依据该公告）。
 
@@ -2528,21 +2528,21 @@ flowchart TB
 
 [^ch-seriesd]: Bloomberg, "ClickHouse Lands $15 Billion Valuation in AI Database Race," https://bloomberg.com/news/articles/2026-01-16/clickhouse-lands-15-billion-valuation-in-ai-database-race ，发布于 2026-01-16；Business Wire 新闻稿经由 https://www.standard-journal.com/ap/business/article_fc7656bf-059e-533c-9dae-7646b95fb9eb.html ，2026-01-16；检索于 2026-11-01（经由 `data/private_funding.csv`）。
 
-[^aws-duck]: Amazon, "AWS to acquire DuckLabs, the Amsterdam-based company behind DuckDB," https://www.aboutamazon.com/news/company-news/aws-ducklabs ，发布于 2026-08-26；The Register, "AWS buys DuckLabs, the people behind the popular in-process OLAP database," https://www.theregister.com/databases/2026/08/26/aws-buys-ducklabs-the-people-behind-the-popular-in-process-olap-database/5292590 ，2026-08-26；检索于 2026-11-01。条款未披露；交割状态未经一手来源确认（已在第 23 章标记复核并记录）。
+[^aws-duck]: Amazon, "AWS to acquire DuckLabs, the Amsterdam-based company behind DuckDB," https://www.aboutamazon.com/news/company-news/aws-ducklabs ，发布于 2026-08-26；AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/ ，发布于 2026-08-31；Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates ，发布于 2026-11-30（基于 DuckDB 的 Athena，公开预览）；检索于 2026-12-03。条款未披露；由于未找到正式的交割新闻稿，交易完成时间按约 2026 年 9 月处理（`data/ma_deals.csv`）。
 
-[^sap-dremio]: Dremio newsroom, "SAP to Acquire Dremio to Unify SAP and Non-SAP Data to Power Agentic AI," https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/ ，发布于 2026-05-04；CIO.com, https://www.cio.com/article/4166881/sap-to-acquire-data-lakehouse-vendor-dremio.html ，2026-05；Forrester, "SAP is targeting the AI data control plane," https://www.forrester.com/blogs/sap-is-targeting-the-ai-data-control-plane/ ，2026-05；检索于 2026-11-01（经由 `meta/research-briefing.md` 和 `meta/sources.md`）。据研究简报，约于 2026 年 7 月完成（据 SAP News 于 2026-07-06 完成，记录于 `data/ma_deals.csv`）。
+[^sap-dremio]: SAP SE, Half-Year Report 2026 (Form 6-K Exhibit 99.2), https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_ex99-2.htm ，发布于 2026-07-23（现金对价约 €0.5B；购买价格分摊尚未完成）；SAP News, "SAP Completes Dremio Acquisition," https://news.sap.com/2026/07/sap-completes-dremio-acquisition/ ，发布于 2026-07-06；Dremio newsroom, https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/ ，发布于 2026-05-04；检索于 2026-12-03。约 $590M 按 ECB 汇率 1.1770（2026-05-07）换算，为估算。
 
 [^dremio-pure]: Dremio 合作伙伴页面，https://www.dremio.com/partners/pure-storage/ ，无日期；Pure Storage/Dremio 解决方案简介，https://dremio.com/wp-content/uploads/2024/10/Dremio-Pure-Storage-Solutions-Brief-1.pdf ，发布于 2024-10；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
 
-[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`（市值、EV、NTM 收入口径、EV/NTM、增长口径；各行市场数据日期介于 2026-06-05 至 2026-11-01，主要来自 https://stockanalysis.com 及公司 SEC 申报文件），检索于 2026-11-01。倍数为基于指引推算的 NTM 收入所做的估算。
+[^comps]: AI Data Atlas 数据集 `data/public_comps.csv`（市值、EV、NTM 收入口径、EV/NTM、增长口径），所有已更新行均采用 2026-12-02 收盘数据（Confluent 行截至其 2026-03-17 被收购之日），主要来自 https://stockanalysis.com 统计页面及公司 SEC 申报文件；检索于 2026-12-03。倍数与回归（不含 Palantir、Confluent 和 Domo）均为基于指引推算的 NTM 收入所做的估算；11 月版数值的日期为 2026-10-01 至 2026-10-30。
 
 [^vast-f]: Quartz, "Nvidia-backed VAST Data Series F at $30B," https://qz.com/nvidia-vast-data-series-f-billion-valuation-042226 ，发布于 2026-04-22；检索于 2026-11-01。公司披露；约一半为老股转让。
 
 [^pinecone-b]: Crunchbase News, "Pinecone raises $100M Series B"（向量数据库融资），https://news.crunchbase.com/ai-robotics/startup-venture-funding-database-pinecone ，发布于 2023-04-27；检索于 2026-11-01。估值为媒体报道。
 
-[^cyera-g]: SecurityWeek, "Cyera raises $600 million at $12 billion valuation," https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/amp/ ，发布于 2026-06；检索于 2026-11-01（记录于 `data/private_funding.csv`）。约 80 倍 ARR 的倍数为媒体报道（据二手摘要来自 Calcalist/TechCrunch），并遭 Cyera 发言人否认。上一轮：StorageNewsletter, "Cyera raised $400 million at $9 billion valuation," https://www.storagenewsletter.com/2026/01/06/cyera-raised-400-million-at-9-billion-valuation/ ，2026-01-06。
+[^cyera-g]: SecurityWeek, "Cyera raises $600 million at $12 billion valuation," https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/amp/ ，发布于 2026-06；Goldman Sachs Asset Management 关于其对 Cyera 投资 $400M 的新闻稿（"valued at over $12 billion"），https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise ，发布于 2026-09-22；检索于 2026-12-03（记录于 `data/private_funding.csv`）。约 80 倍 ARR 的倍数为媒体报道，并遭 Cyera 发言人否认。上一轮：StorageNewsletter, https://www.storagenewsletter.com/2026/01/06/cyera-raised-400-million-at-9-billion-valuation/ ，2026-01-06。
 
-[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1（与 Proofpoint 的合并协议），SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm ，发布于 2026-10-15；检索于 2026-11-01。SiliconANGLE, "Proofpoint agrees to buy data security company Varonis for $6.3B in cash," https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/ ，2026-10-15。收入倍数采用 `data/public_comps.csv` 中 FY2026（自然年）指引 $735–739M 的中值（估算）。依据 `meta/verified-facts.md` 第 14 项，$6.3B 为交易价值，约 $5.71B 为股权价值；预计 2027 年上半年完成。
+[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1（与 Proofpoint 的合并协议），SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm ，发布于 2026-10-15；检索于 2026-11-01。SiliconANGLE, "Proofpoint agrees to buy data security company Varonis for $6.3B in cash," https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/ ，2026-10-15。收入倍数采用 `data/public_comps.csv` 中 FY2026（自然年）指引 $735–739M 的中值（估算）。依据 `meta/verified-facts.md` 第 14 项，$6.3B 为交易价值，约 $5.71B 为股权价值；预计 2027 年上半年完成。状态：最终代理声明（DEFM14A）已于 2026-11-16 提交，https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm ；特别股东大会定于 2026-12-22 召开（检索于 2026-12-03）。
 
 [^securiti]: Veeam via Business Wire, "Veeam Completes Acquisition of Securiti AI…," https://www.businesswire.com/news/home/20251211040418/en/Veeam-Completes-Acquisition-of-Securiti-AI-to-Create-the-Industrys-First-Trusted-Data-Platform-for-Accelerating-Safe-AI-at-Scale ，发布于 2025-12-11；检索于 2026-11-01。$1.725B 依据交易报道；宣布日期 `（宣布日期 2025-10-21，依据已更正的 `data/ma_deals.csv` 行）`。
 
@@ -2608,7 +2608,7 @@ flowchart TB
 
 [^ep-10q]: Everpure, Inc.，截至 2026-05-03 季度的 Form 10-Q（1touch 于 2026-05-07 完成交割；所述现金对价 $125.0M，可能根据调整和托管安排变动），SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm ，发布于 2026-06；检索于 2026-11-01。交割亦由 Cleary Gottlieb 宣布，https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch ，2026-05-11。
 
-[^ep-comps]: AI Data Atlas 数据集 `data/public_comps.csv`，Everpure 行：市值 $43.79B，EV $43.01B，EV/NTM 约 8.5 倍，截至 2026-10-01，来自 https://stockanalysis.com/stocks/p/financials/ratios/ ；检索于 2026-11-01。1touch 占比：$125.0M ÷ $43.79B ≈ 0.3%（估算）。
+[^ep-comps]: AI Data Atlas 数据集 `data/public_comps.csv`，Everpure 行：市值 $37.19B，EV $36.31B，未来 12 个月收入 $5.205B（FY2027 指引中值），EV/NTM 约 7.0 倍，2026-12-02 收盘，来自 https://stockanalysis.com/stocks/p/statistics/ ；检索于 2026-12-03。11 月版采用的是 $43.79B 和约 8.5 倍（2026-10-01）。1touch 占比：$125.0M ÷ $37.19B ≈ 0.3%（估算）。
 
 [^ep-cw]: Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence ，发布于 2026-06；检索于 2026-11-01。
 
@@ -2620,7 +2620,7 @@ flowchart TB
 
 [^everpure-os]: Everpure blog, "Everpure OpenSharing Connector," https://blog.everpuredata.com/products/everpure-opensharing-connector/ ，发布于 2026-06；检索于 2026-11-01。厂商披露；自 2026-06-09 起私有预览。
 
-[^sf-s3compat]: Snowflake 文档, "Work with Amazon S3-compatible storage," https://docs.snowflake.com/en/user-guide/data-load-s3-compatible-storage ，持续更新文档；检索于 2026-11-01。厂商列表（包括 PureStorage）为厂商自报；Snowflake 表示其不测试或验证第三方产品，现在要求提供 "Snowflake S3-compatible tested and compliant" 服务（`meta/verified-facts.md` #21）。
+[^sf-s3compat]: Snowflake 文档, "Work with Amazon S3-compatible storage," https://docs.snowflake.com/en/user-guide/data-load-s3-compatible-storage ，持续更新文档；检索于 2026-12-03。厂商支持列表（15 家厂商，包括 "PureStorage"）记录的是告知 Snowflake 已至少测试过部分产品的厂商；Snowflake 表示其本身不测试这些产品，并要求提供 "Snowflake S3-compatible tested and compliant" 服务（`meta/verified-facts.md` #21）。
 [^pure-sf]: Blocks & Files, "Pure gets FlashBlade up close and cloud-adjacent co-lo personal with Snowflake," https://blocksandfiles.com/2022/05/11/pure-gets-flashblade-up-close-and-cloud-adjacent-co-lo-personal-with-snowflake/ ，发布于 2022-05-11；检索于 2026-11-01（如第 40 章所引；`meta/verified-facts.md` #21）。
 
 [^ep-q4]: Everpure，Q4 FY2026 业绩新闻稿（8-K Ex. 99.1），https://www.sec.gov/Archives/edgar/data/1474432/000147443226000015/pstg-ex991q4fy2026.htm ，发布于 2026-02-25；检索于 2026-11-01。FY2026 收入 >$3.6B（+16%），订阅 ARR $1.924B，RPO $3.7B，FCF $616M（非 GAAP）；Q4 订阅服务 $440M，占约 $1.1B 收入的约 40%（本书估算）。
@@ -2636,3 +2636,31 @@ flowchart TB
 [^aidp]: HPCwire, "NVIDIA Unveils AI Data Platform for Accelerated AI Query Workloads in Enterprise Storage," https://www.hpcwire.com/off-the-wire/nvidia-unveils-ai-data-platform-for-accelerated-ai-query-workloads-in-enterprise-storage/ ，发布于 2025-03-18（NVIDIA 新闻稿；合作伙伴名单 DDN、Dell、HPE、Hitachi Vantara、IBM、NetApp、Nutanix、Pure Storage、VAST Data、WEKA）；StorageNewsletter, "NVIDIA GTC 2025: Pure Storage Integrates NVIDIA AI Data Platform into FlashBlade," https://www.storagenewsletter.com/2025/03/19/nvidia-gtc-2025-pure-storage-integrates-nvidia-ai-data-platform-into-flashblade/ ，2025-03-19；检索于 2026-11-01。（已在第 40 章标记复核并记录：需对照 NVIDIA 新闻室原文核实合作伙伴名单）
 
 [^starburst-ep]: Everpure 合作伙伴页面, "Starburst," https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html ，无日期；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
+
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm ，发布于 2026-12-02（转载：https://finance.yahoo.com/markets/stocks/articles/snowflake-reports-financial-results-third-210500698.html ）；检索于 2026-12-03。收入与利润率为 GAAP；非 GAAP 利润率均已标注；NRR、RPO 覆盖率和 $1M 客户等 KPI 为公司披露；FY2027 指引为公司披露。Q3 FY2027 = 2026 年 8–10 月。数值依据 `data/company_financials.csv`。
+
+[^sf-cfo]: Snowflake Inc., Form 8-K（CFO 交接），https://www.sec.gov/Archives/edgar/data/0001640147/000162828026076732/snow-20261127.htm ，提交于 2026-11-27；检索于 2026-12-03。
+
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo ，发布于 2026-11-21；Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding ，发布于 2026-12-02（付费墙）；检索于 2026-12-03。媒体报道的融资洽谈；截至 2026-12-03 尚无任何一轮完成交割；基于 >$7B 年化运行率的倍数为本书计算（估算）。
+
+[^mdb-q3]: MongoDB, Inc., "MongoDB, Inc. Announces Third Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-third-quarter-fiscal-2027-financial ，发布于 2026-12-01；检索于 2026-12-03。收入为 GAAP；Atlas 增速为公司披露；Atlas 占比（$605.4M ÷ $781.7M）为本书估算；FY2027 指引为公司披露。FY2027 = 2026 年 2 月–2027 年 1 月。
+
+[^crm-q3]: Salesforce, "Salesforce Delivers Record Third Quarter Fiscal 2027 Results," https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx ，发布于 2026-12-02；检索于 2026-12-03。分部收入为 GAAP；增速按固定汇率计算；Q3 未披露 Agentforce 或 Data 360 的 ARR。
+
+[^mercor-d]: Reuters via Investing.com, "AI training startup Mercor valued at $20 billion in latest funding round," https://www.investing.com/news/stock-market-news/ai-training-startup-mercor-valued-at-20-billion-in-latest-funding-round-5016179 ，发布于 2026-11-10；检索于 2026-12-03。$750M D 轮融资；估值依据 Mercor 自身声明（公司披露）；未说明是投前还是投后估值。
+
+[^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/ ，发布于 2026-10-28；检索于 2026-12-03。条款未披露；Chroma Cloud 于 2026-11-22 停止写入、2026-12-22 停止读取；开源的 ChromaDB 仍保持 Apache 2.0 许可。
+
+[^crwd-zs]: CrowdStrike Holdings 与 Zscaler 联合新闻稿，Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm ，发布于 2026-11-23；检索于 2026-12-03。已披露：每股 Zscaler 股票换 1.135 股 CrowdStrike 股票，按 CrowdStrike 2026-11-20 收盘价计企业价值约 $43.9B；预计于 CrowdStrike FY2028 下半年（2027 年 8 月–2028 年 1 月）完成交割。
+
+[^sf-oci]: Oracle 新闻稿, "Oracle Expands Native AI and Data Services on OCI with Snowflake," https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/ ，发布于 2026-10-27；检索于 2026-12-03。尚处计划阶段；未公布上线日期或定价。
+
+[^db-genie]: Databricks 新闻稿, "Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex ，发布于 2026-11-11；检索于 2026-12-03。
+
+[^sf-expedition]: Snowflake 新闻稿, "Snowflake Helps Enterprises Deploy AI Agents with Trusted Business Context and Built-In Controls," https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/ ，发布于 2026-11-03；检索于 2026-12-03（经由搜索摘要）。Business Ontology 处于私有预览阶段。
+
+[^ep-q3]: Everpure, Inc., Form 8-K Exhibit 99.1, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," https://www.sec.gov/Archives/edgar/data/1474432/000147443226000110/everpure-ex991q3fy2027xpre.htm ，发布于 2026-11-18；检索于 2026-12-03。GAAP 收入 $1,459.8M（+51%），产品收入 $947.8M（+77%），订阅服务收入 $512.0M（+19%）；订阅 ARR 为公司披露；FY2027 指引为公司披露。订阅服务占比（约 35%）为本书估算。
+
+[^ep-fam26]: Everpure 新闻稿, "Everpure's Expanding Business Model Fuels New Long-Term Outlook," https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html ，发布于 2026-09-23；检索于 2026-12-03。初步 FY2028 展望（FY2028 ≈ 2027 年 2 月–2028 年 1 月），并非正式指引。
+
+[^ep-dm]: Everpure 新闻稿, "Everpure Announces New Data Management Capabilities for Production AI at Scale," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html ，发布于 2026-09-30；检索于 2026-12-03。厂商声明；2026 年 10 月上市（公司披露）。
