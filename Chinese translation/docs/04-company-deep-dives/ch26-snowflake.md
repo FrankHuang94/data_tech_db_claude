@@ -148,14 +148,14 @@ flowchart TB
 <a id="from-warehouse-to-ai-data-cloud-what-was-added-and-why"></a>
 ### 从数据仓库到"AI Data Cloud"：新增了什么，为什么
 
-| 层级 | 产品（截至 2026 年 11 月状态） | 功能 | 战略目的 |
+| 层级 | 产品（截至 2026 年 12 月状态） | 功能 | 战略目的 |
 |---|---|---|---|
 | 可编程性 | **Snowpark**（Python、Java、Scala）；**Streamlit in Snowflake**；**Native App Framework** | 在 Snowflake 的治理边界内运行 DataFrame 代码、机器学习和应用 | 争夺过去运行在 Spark 上的数据工程和应用工作负载 |
 | 事务型 | **Hybrid Tables**（Unistore）；**Snowflake Postgres**（来自 Crunchy Data；Summit 2026 上 GA），支持 Postgres 到 Snowflake 的镜像 | 面向运营数据的行存储和完整 Postgres | 回应 Databricks Lakebase；拥有智能体构建应用的记录系统[^sf-summit26][^sf-pg-mirror] |
 | 开放格式 | **Iceberg 表**（托管或由外部编目；Iceberg v3 于 2026 年 5 月 GA）；带 Iceberg REST 端点的 **Horizon Catalog**；**Apache Polaris**（已捐赠；2026 年成为 Apache 顶级项目） | 让 Snowflake 与其他引擎读写同一批开放表 | 化解湖仓一体阵营的"锁定"质疑[^iceberg-v3][^horizon-irc][^polaris-tlp] |
 | 数据摄取 | **Openflow**（来自 Datavolo，基于 Apache NiFi；2025 年 GA，第二代运行时 2026 年 9 月 GA）；Snowpipe Streaming | 批量、流式和非结构化数据摄取，包括自带 VPC 部署 | 不再为每一个流入的字节向 Fivetran 类工具支付"过路费"[^openflow-ga][^datavolo] |
-| AI | **Cortex AI** 函数与 **AISQL**（在 SQL 中调用 LLM）；Cortex Search；**Cortex Agents**；**Snowflake CoWork**（原 Snowflake Intelligence）；**CoCo**（原 Cortex Code） | 在受治理的数据旁运行托管 LLM；智能体回答业务问题 | 让 AI 支出经由 credit 流入，而不是绕过 Snowflake[^sf-cowork][^sf-summit25] |
-| 语义 | **语义视图（semantic view）**（DDL 对象）；与 Salesforce、dbt Labs 等共同发起的 **Open Semantic Interchange（OSI）** 规范 | 编码可供智能体和 BI 工具复用的指标定义 | 让 Snowflake 成为业务含义的归属地（[第 14 章](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)）[^sf-sv][^osi-launch][^osi-v1] |
+| AI | **Cortex AI** 函数与 **AISQL**（在 SQL 中调用 LLM）；Cortex Search；**Cortex Agents**；**Snowflake CoWork**（原 Snowflake Intelligence；截至 Q3 FY2027 已有 >8,500 个账户）；**CoCo**（原 Cortex Code；>9,100 个账户，2026 年 11 月）；**Cortex AI Gateway**（2026 年 11 月发布） | 在受治理的数据旁运行托管 LLM；智能体回答业务问题；网关为模型调用设定预算和配额 | 让 AI 支出经由 credit 流入，而不是绕过 Snowflake[^sf-cowork][^sf-summit25][^sf-q3][^expedition] |
+| 语义 | **语义视图（semantic view）**（DDL 对象）；"Horizon Context"中的 **Business Ontology（业务本体）**（私有预览，2026 年 11 月）；与 Salesforce、dbt Labs 等共同发起的 **Open Semantic Interchange（OSI）** 规范，现为 **Apache Ossie（孵化中）** | 编码可供智能体和 BI 工具复用的指标定义与经批准的业务含义 | 让 Snowflake 成为业务含义的归属地（[第 14 章](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)）[^sf-sv][^ontology][^osi-launch][^osi-v1][^ossie] |
 | 计算 | **Gen2 仓库**（厂商宣称核心分析快约 2.1 倍）；**自适应仓库**（按查询自动定规格，2025 年预览） | 更快的硬件与自动规格调整 | 以牺牲短期收入为代价，提升相对 Databricks SQL 和 BigQuery 的性价比[^sf-summit25] |
 | 可观测性 | **Observe**（2026 年 2 月完成交割） | 在 Snowflake 上存储日志、指标和链路追踪 | 遥测数据也只是数据，而且量极大[^sf-observe] |
 
@@ -163,9 +163,11 @@ flowchart TB
 
 **开放格式转向解析。** 2022 年之前，交易逻辑很简单：把数据加载进 Snowflake 的存储，Snowflake 让它快速、受治理且可共享。Databricks 的湖仓一体论点（[第 25 章](ch25-databricks.md)）恰恰攻击了这一交易：为什么要把数据放进某一家厂商的格式？Snowflake 的回应分三步。第一，**Iceberg 表**：数据以 Parquet 加 Iceberg 元数据的形式写入客户自有存储桶中的"外部卷"。第二，**Polaris** 目录：2024 年 6 月发布并捐赠给 Apache，2026 年初毕业成为顶级项目（ASF 公告 2026-03-05）。第三，**Horizon** 开放 Iceberg REST 端点，使外部引擎可以读取受 Snowflake 治理的表，计划于 2026 年起按每百万次调用 0.5 credit 收取请求费用。[^sf-polaris][^polaris-tlp][^horizon-irc] [第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)和[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)讲解了格式与目录。
 
-收入逻辑是一笔交换。Snowflake 的存储一直是低毛利的转手业务（见下文），因此失去它损失的毛利很少。真正利害攸关的是**锁定**。以 Snowflake 格式存储的数据只能由 Snowflake 的计算查询，而以 Iceberg 存储的数据任何引擎都能查询。Snowflake 押注：对开放数据说"是"所赢得的计算量，多于输给那些如今能读取同一批表的引擎的量。早期证据（产品收入重新加速、NRR 稳定在 126%）支持这一押注。但这并非定论，因为 AI 工作负载同时到来，使归因变得模糊。[^sf-q2]
+收入逻辑是一笔交换。Snowflake 的存储一直是低毛利的转手业务（见下文），因此失去它损失的毛利很少。真正利害攸关的是**锁定**。以 Snowflake 格式存储的数据只能由 Snowflake 的计算查询，而以 Iceberg 存储的数据任何引擎都能查询。Snowflake 押注：对开放数据说"是"所赢得的计算量，多于输给那些如今能读取同一批表的引擎的量。早期证据（Q3 FY2027 产品收入增速重新加速至 45%，NRR 从 126% 升至 129%）支持这一押注。但这并非定论，因为 AI 工作负载同时到来，使归因变得模糊。[^sf-q3]
 
 > **深入（L3）。** 对于 Snowflake 托管的 Iceberg 表，Snowflake 充当目录。它将 Parquet 数据文件和 Iceberg 元数据（metadata JSON、manifest list、manifest）写入外部卷，并通过更新自身指针完成提交。外部引擎通过 Horizon Iceberg REST 端点读取，该端点下发限定范围的存储凭证。对于外部管理的表（例如在 Polaris 或 AWS Glue 中编目的表），Snowflake 是读取方，负责刷新其对元数据的视图。双方都要写入时，需要一个唯一的权威目录，这就是为什么真正的设计决策是目录选择而非文件格式（[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。[^horizon-irc]
+
+**Expedition 2026：从语义视图到受治理的本体。** 在 Expedition 2026（11 月 3–6 日）上，Snowflake 在其现称为 Horizon Context 的部分中新增了 **Business Ontology（业务本体）**；Horizon Context 是 Horizon 目录中存放受治理业务含义的部分。分工十分明确：本体记录某一业务概念经批准的含义，语义视图负责计算它，而一项名为 Cortex Sense 的服务则为尚无人定义的术语提出含义建议。CoWork 和 CoCo 等智能体只会获得经批准的定义。该本体处于私有预览阶段。同一活动还新增了 Cortex AI Gateway（模型路由、可观测性、预算与配额），并让 Snowpark Connect 可以读写在 Horizon、AWS Glue 或 Unity Catalog 中编目的 Iceberg 表。[^ontology][^expedition][^sf-de26] 从战略上看，这是对 Databricks 于 2026 年 11 月 GA 的 Genie Ontology 以及 Palantir 本体（ontology）主张的回应。[^db-genie] 谁存储经批准的定义，谁就决定了智能体答案的含义（[第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）。
 
 <a id="how-it-makes-money"></a>
 ## 盈利模式
@@ -175,11 +177,11 @@ flowchart TB
 
 Snowflake 对三类项目计费。[^sf-cost]
 
-1. **计算，以 credit 计。** 仓库按规格每小时消耗 credit：X-Small 1、Small 2、Medium 4、Large 8，逐级翻倍，直到 6X-Large 的 512。按秒计费，每次仓库恢复运行时最低计 60 秒。无服务器功能（Snowpipe 数据摄取、自动聚簇、搜索优化、物化视图维护、Openflow、Cortex AI 函数）也按各功能的特定费率以 credit 计费。Cortex AI 函数按每百万 token 定价并折算为 credit。云服务层在当日仓库 credit 的 10% 以内免费，超出部分计费。
+1. **计算，以 credit 计。** 标准（Gen1）仓库按规格每小时消耗 credit：X-Small 1、Small 2、Medium 4、Large 8，逐级翻倍，直到 6X-Large 的 512。Gen2 仓库的 credit 消耗速率不同，列于 Snowflake 的服务消耗表中。按秒计费，每次仓库恢复运行时最低计 60 秒。无服务器功能（Snowpipe 数据摄取、自动聚簇、搜索优化、物化视图维护、Openflow、Cortex AI 函数）也按各功能的特定费率以 credit 计费。Cortex AI 函数按每百万 token 定价并折算为 credit。云服务层在当日仓库 credit 的 10% 以内免费，超出部分计费。
 2. **存储，按每 TB 每月计，** 采用接近云厂商自身对象存储价格的统一费率，预购容量可享折扣。Snowflake 在存储上赚得很少。它是把数据留在计算计量表旁边的诱饵。
 3. **数据传输，** 按字节计，适用于数据离开某一区域或云的情形（复制、跨区域共享、卸载到另一个云）。
 
-**每 credit 价格**取决于**版本**（Standard、Enterprise、Business Critical、Virtual Private Snowflake）、云和区域。长期以来，前三个版本在美国按需购买的标价约为每 credit $2、$3 和 $4 [VERIFY: 各区域当前标价]。[^sf-cost] 更高版本买到的是功能而非速度：更长的 Time Travel、多集群仓库、列脱敏（masking）与行访问策略、客户自管密钥、私有连接。这使版本阶梯成为一种数据治理与合规的追加销售。
+**每 credit 价格**取决于**版本**（Standard、Enterprise、Business Critical、Virtual Private Snowflake）、云和区域。在 AWS 美国东部区域，前三个版本的按需标价为每 credit $2、$3 和 $4，其他区域更高（例如 AWS 欧洲伦敦区域为 $2.70、$4.00 和 $5.40）。[^sf-cost] 更高版本买到的是功能而非速度：更长的 Time Travel、多集群仓库、列脱敏（masking）与行访问策略、客户自管密钥、私有连接。这使版本阶梯成为一种数据治理与合规的追加销售。
 
 | 仓库规格 | 每小时 credit | 按 $3/credit 的示意每小时成本（Enterprise，标价） | 典型用途 |
 |---|---|---|---|
@@ -217,7 +219,7 @@ flowchart LR
 <a id="gross-margin-and-the-cloud-bill"></a>
 ### 毛利率与云账单
 
-Snowflake 在其于 AWS、Azure 和 Google 开设的自有账户中运行每个仓库。因此，云基础设施是其最大的收入成本，它与每家云厂商都签订了多年期承诺消费额度（committed spend）协议 [VERIFY: 10-K 附注中当前的云采购承诺]。[^sf-10k26] Q2 FY2027 非 GAAP 产品毛利率（gross margin）为 **74.7%**，低于一年前的 76.4%。GAAP 产品毛利率为 70.9%。管理层将 FY2027 指引定为 **74%**，低于年初水平，理由是工作负载结构向 AI 转移。这些工作负载带有更高的 GPU 和第三方模型成本。[^sf-q2] 毛利率的驱动因素包括：来自云厂商的规模折扣、仓库利用率（空闲时间是客户的成本，但服务层是 Snowflake 的成本）、引擎效率以及 AI 占比。
+Snowflake 在其于 AWS、Azure 和 Google 开设的自有账户中运行每个仓库。因此，云基础设施是其最大的收入成本，它与每家云厂商都签订了多年期承诺消费额度（committed spend）协议 [VERIFY: 10-K 附注中当前的云采购承诺]。[^sf-10k26] 最新的一项是随 Q3 业绩披露的、为期约五年的数十亿美元 Azure 消费承诺（公司披露；未给出具体金额）。[^sf-q3] Q3 FY2027 非 GAAP 产品毛利率（gross margin）为 **72.6%**，低于 Q2 的 74.7% 和一年前的约 76%。GAAP 产品毛利率为 69.2%。管理层第二次下调 FY2027 指引，由 74% 降至 **73.5%**，原因是 AI 工作负载的边际贡献率更低。这些工作负载带有 GPU 和第三方模型成本。[^sf-q3][^sf-q2] 毛利率的驱动因素包括：来自云厂商的规模折扣、仓库利用率（空闲时间是客户的成本，但服务层是 Snowflake 的成本）、引擎效率以及 AI 占比。
 
 <a id="the-efficiency-headwind"></a>
 ### 效率逆风
@@ -229,44 +231,44 @@ Snowflake 不断推出让客户现有查询更便宜的改进。更快的引擎�
 <a id="financials"></a>
 ## 财务数据
 
-除标注为非 GAAP 或公司披露 KPI 者外，所有数字均为 GAAP。Snowflake 将**产品收入**（按用量计费部分，Q2 FY2027 约占总收入的 96%）与**专业服务及其他收入**分开披露。产品收入是投资者建模的那一行。[^sf-q2]
+除标注为非 GAAP 或公司披露 KPI 者外，所有数字均为 GAAP。Snowflake 将**产品收入**（按用量计费部分，Q3 FY2027 约占总收入的 97%）与**专业服务及其他收入**分开披露。产品收入是投资者建模的那一行。[^sf-q2]
 
 ![Snowflake 各财年产品收入柱状图：从 FY2020 的 $0.25B 增至 FY2026 的 $4.47B，同比增速从 FY2021 的 +120% 降至 FY2026 的 +29%](../../../docs/assets/charts/snowflake_product_revenue.png)
 
 *图 26.8 — FY2020 至 FY2026 产品收入增长约 18 倍（GAAP）。增速从三位数放缓至 FY2025 的约 30%，随后保持在该水平。财年截至 1 月 31 日；FY2026 = 2025 年 2 月–2026 年 1 月。来源：`data/company_financials.csv`。*
 
-**重新加速。** 季度产品收入增速从约 30%（Q4 FY2026，2025 年 11 月–2026 年 1 月）升至 34%（Q1 FY2027）和 **37%**（Q2 FY2027）。Q3 指引为 37–38%。[^sf-q4][^sf-q1][^sf-q2] FY2027 产品收入指引从 $5.66B（2 月）上调至 $5.84B（5 月），再到 **$6.07B**（9 月），+36%。该指引意味着下半年产品收入约 $3.25B，因此在 Q3 中值 $1.59B 之后，Q4 FY2027 约为 $1.66B。这相对 Q4 FY2026 约 $1.23B 的增速约为 35%，即出现放缓——鉴于当前趋势，这一假设显得保守（作者计算）。[^sf-q2][^sf-q4] Snowflake 的指引历来基于当季观察到的用量趋势编制，因此在用量加速时往往会被超越。
+**重新加速。** 季度产品收入增速从约 30%（Q4 FY2026，2025 年 11 月–2026 年 1 月）升至 34%（Q1 FY2027）、37%（Q2）和 **45%**（Q3 FY2027，2026 年 8–10 月）。[^sf-q4][^sf-q1][^sf-q2][^sf-q3] FY2027 产品收入指引从 $5.66B（2 月）上调至 $5.84B（5 月）、$6.07B（9 月），再到 **$6,232M**（12 月），+39%。Q4 指引 $1,719–1,724M 意味着相对 Q4 FY2026 约 $1.23B 增长 40–41%，较 Q3 的 45% 有所回落——鉴于当前趋势，这一指引再次显得保守（作者计算）。[^sf-q3][^sf-q4] Snowflake 的指引历来基于当季观察到的用量趋势编制，因此在用量加速时往往会被超越。Q3 印证了这一点：$1,681.7M 的产品收入比 $1,588–1,593M 的指引高出约 6%。财报新闻稿指出 AI 采用是驱动因素之一：CoWork 已有超过 8,500 个账户，其中本季度新增超过 2,700 个（公司披露）。[^sf-q3]
 
-![Snowflake 净收入留存率折线图：从 FY2020 的 158% 升至 FY2022 的 178%，FY2024 降至 131%，FY2025 降至 126%，并在 Q2 FY2027 前保持在 125–126%](../../../docs/assets/charts/snowflake_nrr.png)
+![Snowflake 净收入留存率折线图：从 FY2020 的 158% 升至 FY2022 的 178%，FY2024 降至 131%，FY2025 降至 126%，在 Q2 FY2027 前保持在 125–126%，并在 Q3 FY2027 升至 129%](../../../docs/assets/charts/snowflake_nrr.png)
 
-*图 26.9 — 净收入留存率在 FY2022 达到 178% 的峰值，在 2022–2023 年优化周期中大幅下滑，过去两年稳定在 125–126%。NRR 是公司披露的过去 12 个月 KPI。来源：`data/company_financials.csv`。*
+*图 26.9 — 净收入留存率在 FY2022 达到 178% 的峰值，在 2022–2023 年优化周期中大幅下滑，此后两年保持在 125–126%，并在 Q3 FY2027 回升至 129%。NRR 是公司披露的过去 12 个月 KPI，因此这一上行意味着扩张已强劲到足以推动这个变化缓慢的平均值。来源：`data/company_financials.csv`。*
 
-**把 NRR 当作同期群分析来读。** Snowflake 将 NRR 定义为：一年前即为客户者在过去 12 个月的产品收入，除以这些客户在此前 12 个月的产品收入。它是一个按金额计算的同期群比率，且由于是滚动口径，变化较慢。NRR 稳定在 126% 而增长加速，意味着以下两种情况之一或兼而有之：新客户贡献更多（新客户收入），和/或最近几个季度的扩张尚未完全进入滚动窗口。下图将产品收入增速与 NRR 减 100 进行比较。在 FY2021–FY2022，新客户在扩张之上额外贡献了约 30–50 个百分点。从 FY2024 到 Q4 FY2026，差距缩小至 4–7 个百分点。Q2 FY2027 差距再次扩大到约 11 个百分点，这是新工作负载和新客户正在推动加速的最清晰信号（作者计算）。[^sf-q2]
+**把 NRR 当作同期群分析来读。** Snowflake 将 NRR 定义为：一年前即为客户者在过去 12 个月的产品收入，除以这些客户在此前 12 个月的产品收入。它是一个按金额计算的同期群比率，且由于是滚动口径，变化较慢。直到 Q2 FY2027，NRR 一直停留在 126%，而增长却在加速。这一模式意味着以下两种情况之一或兼而有之：新客户贡献更多（新客户收入），和/或最近几个季度的扩张尚未完全进入滚动窗口。下图将产品收入增速与 NRR 减 100 进行比较。在 FY2021–FY2022，新客户在扩张之上额外贡献了约 30–50 个百分点。从 FY2024 到 Q4 FY2026，差距缩小至 4–7 个百分点。Q2 FY2027 差距扩大到约 11 个百分点，Q3 FY2027 扩大到约 16 个百分点（45% 的增速对比 NRR − 100 = 29），而 NRR 本身也升至 129%。两台引擎如今都在运转：存量客户扩张加快，新工作负载和新客户又在其上额外贡献（作者计算）。[^sf-q2][^sf-q3]
 
-![Snowflake 产品收入增速与净收入留存率减 100 的柱线组合图（FY2021 至 Q2 FY2027）：增速从 120% 降至约 30%，随后在 Q2 FY2027 回升至 37%；NRR 减 100 从 78 个百分点降至约 26 个百分点并保持平稳](../../../docs/assets/charts/ch26_snowflake_growth_vs_nrr.png)
+![Snowflake 产品收入增速与净收入留存率减 100 的柱线组合图（FY2021 至 Q3 FY2027）：增速从 120% 降至约 30%，随后在 Q2 回升至 37%、在 Q3 FY2027 升至 45%；NRR 减 100 从 78 个百分点降至约 25–26 个百分点，随后在 Q3 FY2027 升至 29 个百分点](../../../docs/assets/charts/ch26_snowflake_growth_vs_nrr.png)
 
-*图 26.10 — 增长与留存同步。自 FY2024 起，存量客户扩张（NRR − 100）解释了 Snowflake 的大部分增长，而 2026 年的加速在其之上拉开了更大差距，与新工作负载和新客户的贡献相符。来源：`data/company_financials.csv`（作者图表）。*
+*图 26.10 — 增长与留存同步。自 FY2024 起，存量客户扩张（NRR − 100）解释了 Snowflake 的大部分增长。到 Q3 FY2027，2026 年的加速已在其之上拉开 16 个百分点的差距，与新工作负载和新客户的贡献相符，而扩张本身也已开始上升。来源：`data/company_financials.csv`（作者图表）。*
 
-![Snowflake 剩余履约义务柱状图：从 FY2021 的 $1.3B 增至 FY2026 年末的 $9.77B，随后在 Q1 FY2027 回落至 $9.21B，Q2 FY2027 约为 $9.0B](../../../docs/assets/charts/snowflake_rpo.png)
+![Snowflake 剩余履约义务柱状图：从 FY2021 的 $1.3B 增至 FY2026 年末的 $9.77B（以 Q4 FY2026 显示），在 Q1 FY2027 回落至 $9.21B，Q2 FY2027 约为 $9.0B，随后在 Q3 FY2027 回升至 $9.57B](../../../docs/assets/charts/snowflake_rpo.png)
 
-*图 26.11 — RPO 从 FY2021 到 FY2026 增长约 7.5 倍，随后在用量加速的同时连续两个季度回落。客户消耗大额承诺的速度快于签署新承诺的速度，这对近期收入是利好，对日后的续约周期则是一个问题。注意"FY2026"与"Q4 FY2026"两根柱是同一个数据点。来源：`data/company_financials.csv`。*
+*图 26.11 — RPO 从 FY2021 到 FY2026 增长约 7.5 倍，随后在客户消耗大额承诺期间连续两个季度回落，又随着续约跟上，在 Q3 FY2027 回升至 $9.57B（同比 +21%）。FY2026 年末数值以 Q4 FY2026 柱显示。来源：`data/company_financials.csv`。*
 
-**RPO 与 cRPO。** FY2026 年末 $9.77B 的 RPO 包含了管理层所称的公司历史上最大的一份合同，因此环比降至 $9.21B（Q1）和约 $9.0B（Q2），部分反映了高基数。[^sf-q1][^sf-q2] 约 $9.0B 的 RPO 约覆盖 1.4 年的未来 12 个月收入（$6.3B，作者计算）。Snowflake 还披露其预计在 12 个月内确认的 RPO 部分，即当期 RPO（cRPO），这是更干净的领先指标 [VERIFY: Q2 FY2027 cRPO 占比或金额]。值得关注的模式是：大客户在承诺耗尽时是否会提前、以更大规模续约。这一现象在 FY2021–FY2022 出现过，而它在 FY2023–FY2024 的缺失则是优化的第一个信号。
+**RPO 与 cRPO。** FY2026 年末 $9.77B 的 RPO 包含了管理层所称的公司历史上最大的一份合同，因此环比降至 $9.21B（Q1）和约 $9.0B（Q2），部分反映了高基数。[^sf-q1][^sf-q2] Q3 FY2027 的 RPO 回升至 **$9.57B，同比 +21%**。[^sf-q3] Snowflake 还披露其预计在 12 个月内确认的 RPO 部分，即当期 RPO（cRPO），这是更干净的领先指标。该比例在 Q2 约为 54%，在 Q3 约为 55%（公司披露），因此 cRPO 约为 $5.3B（本书计算）。[^sf-q3][^sf-fin] 按 $9.57B 计，RPO 约覆盖 1.5 年的未来 12 个月收入（$6.43B，基于指引），而仅 cRPO 就覆盖其约 82%（估算）。RPO 增长 21% 而产品收入增长 45%，说明客户的消耗跑在了合同前面。值得关注的模式是：大客户在承诺耗尽时是否会提前、以更大规模续约。这一现象在 FY2021–FY2022 出现过，而它在 FY2023–FY2024 的缺失则是优化的第一个信号。
 
 **GAAP 与非 GAAP。** Snowflake 在非 GAAP 口径下稳健盈利，在 GAAP 口径下仍然亏损。两者差异几乎全部来自**股权激励费用（SBC）**，另有收购无形资产摊销和股权奖励相关的雇主薪资税。
 
-![FY2025、FY2026 与 Q2 FY2027 分组柱状图：GAAP 营业利润率分别为 -40.0%、-30.6% 和 -17.0%；非 GAAP 营业利润率 FY2026 为 10.5%、Q2 FY2027 为 15.3%；非 GAAP 调整后自由现金流利润率 FY2026 为 25.5%、Q2 FY2027 为 6.0%；股权激励费用占收入比例 FY2025 为 40.8%、FY2026 为 34.1%](../../../docs/assets/charts/ch26_snowflake_margin_bridge.png)
+![FY2025、FY2026、Q2 FY2027 与 Q3 FY2027 分组柱状图：GAAP 营业利润率分别为 -40.0%、-30.6%、-17.0% 和 -12.9%；后三个期间的非 GAAP 营业利润率分别为 10.5%、15.3% 和 16.6%；非 GAAP 调整后自由现金流利润率分别为 25.5%、6.0% 和 10.5%；股权激励费用占收入比例分别为 40.8%、34.1%、27.4% 和约 25.8%](../../../docs/assets/charts/ch26_snowflake_margin_bridge.png)
 
-*图 26.12 — GAAP 与非 GAAP 营业利润率差距在 FY2026 约为 41 个百分点，在 Q2 FY2027 约为 32 个百分点，其中大部分来自股权激励。SBC 占收入比重正在下降（40.8% → 34.1%），因为收入增速快于 SBC（+29% 对 +8%），但它仍超过年度自由现金流。来源：`data/company_financials.csv`（作者图表）。*
+*图 26.12 — GAAP 与非 GAAP 营业利润率差距在 FY2026 约为 41 个百分点，在 Q2 FY2027 约为 32 个百分点，在 Q3 FY2027 约为 30 个百分点，其中大部分来自股权激励。SBC 占收入比重正在下降（FY2025 为 40.8%，FY2026 为 34.1%，Q3 FY2027 约为 26%），因为收入增速快于 SBC，但按年度口径它仍超过自由现金流。来源：`data/company_financials.csv`（作者图表；Q3 FY2027 的 SBC 数值由财报新闻稿中的调节表推算）。*
 
 关键数字：
 
-- **SBC：** FY2025 为 $1,479.3M（占收入 40.8%），FY2026 为 $1,599.5M（34.1%）。[^sf-10k26]
-- **自由现金流：** FY2026 非 GAAP 调整后 FCF 约 $1,192.7M（利润率 25.5%）。现金流具有季节性，因为年度账单在 Q4（FCF 利润率 61%）和 Q1 收回，而 Q2 FY2027 仅为 6.0%（$92.3M）。FY2027 指引为 23%。[^sf-q4][^sf-q2][^comps-sf]
+- **SBC：** FY2025 为 $1,479.3M（占收入 40.8%），FY2026 为 $1,599.5M（34.1%）。[^sf-10k26] 在 Q3 FY2027，财报新闻稿中与股权激励相关的费用为 $470.9M，其中约 $23.7M 为雇主薪资税，剔除后 SBC 约为 $447M，约占收入的 26%（本书计算）。[^sf-q3]
+- **自由现金流：** FY2026 非 GAAP 调整后 FCF 约 $1,192.7M（利润率 25.5%）。现金流具有季节性，因为年度账单在 Q4（FCF 利润率 61%）和 Q1 收回，而 Q2 FY2027 仅为 6.0%（$92.3M），Q3 为 10.5%（$181.8M）。FY2027 指引仍为 23%。[^sf-q4][^sf-q2][^sf-q3]
 - **FCF 减 SBC：** FY2026 约为 **−$0.4B**（$1,192.7M − $1,599.5M，作者计算）。按将 SBC 视为真实成本的股东盈余口径，Snowflake 尚未为股东创造正现金。
-- **稀释与回购：** 自 2023 年以来，Snowflake 在数十亿美元的授权额度下回购股票，主要用于抵消 SBC 稀释，并于 2024 年发行了约 $2.3B 可转换票据 [VERIFY: 授权规模、FY2026 回购金额、可转债条款，需对照 10-K]。仅用于抵消稀释的回购，更应被视为薪酬的现金成本，而非资本回报。
+- **稀释与回购：** 自 2023 年以来，Snowflake 一直回购股票，主要用于抵消 SBC 稀释，授权额度为 $2.0B（2023 年 2 月）及追加的 $2.5B（2024 年 8 月），回购计划延长至 2027 年 3 月。[^sf-10k26] FY2026 公司以约 $177 的均价回购约 4.9M 股，约合 $0.87B（10-K；本书相乘得出）。此后回购放缓：FY2027 前九个月回购 $300M，Q3 未回购。[^sf-fin][^sf-q3] Snowflake 于 2024 年发行了 2027 年和 2029 年到期的 0% 可转换票据，合计约 $2.3B [VERIFY: 2024 年票据本金金额，需对照 10-K]。[^sf-10k26] 2026 年 9 月，公司又发行了 **$3.75B 的 0% 可转换票据**，分别于 2029 年（$2.0B）和 2031 年（$1.75B）到期，初始转股价约为每股 $500 和 $484。部分募集资金用于购买上限看涨期权（capped call，约 $384M），并以约 $548M 回购了本金 $261.8M 的 2027 年票据。[^sf-converts] 仅用于抵消稀释的回购，更应被视为薪酬的现金成本，而非资本回报。上限看涨期权的作用方向相反但逻辑相同：付出成本，以在股价升至转股价以上时限制稀释。
 
-> **类比：估值。** 按 **16.9x EV/未来 12 个月收入**（EV $106.31B ÷ $6.30B，2026-10-30，未来 12 个月收入以 FY2027 指引代替）计算，Snowflake 每个增长百分点的成本约为 0.48x（16.9 ÷ 35）。Databricks 的私募估值按其自身披露口径约为 0.34x（[第 25 章](ch25-databricks.md)），但该数字是投后*股权*价值除以未经审计、由公司自行定义的*年化运行率*，而 Snowflake 的是*企业价值*除以基于指引的 GAAP 收入，因此这一比较只是参考性的，并非同口径。此处的未来 12 个月分母是 FY2027 指引（2026 年 2 月–2027 年 1 月），这一替代值低估了真正的前瞻收入，因而略微高估了倍数。按 FCF 计，FY2027 指引（约 $6.3B 的 23% ≈ $1.45B）使 EV/FCF 接近 **73x**，若按 SBC 调整则为无穷大（作者估算）。[^comps-sf][^sf-q2] 因此，看多逻辑取决于 SBC 强度下降带来的利润率扩张。在 FY2027 规模下，SBC 每让出 5 个百分点的收入占比，每年价值约 $0.3B。
+> **类比：估值。** 按 **16.6x EV/未来 12 个月收入**（EV $106.66B ÷ $6.43B，2026-12-02 收盘，早于 Q3 财报发布，未来 12 个月收入以 FY2027 指引代替）计算，Snowflake 每个增长百分点的成本约为 0.39x（16.6 ÷ 43）。Databricks 8 月的估值按其自身披露口径约为 0.34x。按 12 月融资洽谈中报道的约 $225–232B 计算，则约为 0.40–0.41x（[第 25 章](ch25-databricks.md)）。[^db-talks] 该数字是投后*股权*价值除以未经审计、由公司自行定义的*年化运行率*，而 Snowflake 的是*企业价值*除以基于指引的 GAAP 收入，因此这一比较只是参考性的，并非同口径。此处的未来 12 个月分母是 FY2027 指引（2026 年 2 月–2027 年 1 月），只剩一个季度，因此低估了真正的前瞻收入、高估了倍数。若以 Q4 产品收入指引年化并加回服务收入（约 $7.1B）计算，倍数约为 15.0x（估算）。按 FCF 计，FY2027 指引（约 $6.4B 的 23% ≈ $1.48B）使 EV/FCF 接近 **72x**，若按 SBC 调整则为无穷大（作者估算）。[^comps-sf][^sf-q3] 因此，看多逻辑取决于 SBC 强度下降带来的利润率扩张。在 FY2027 规模下，SBC 每让出 5 个百分点的收入占比，每年价值约 $0.3B。
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入

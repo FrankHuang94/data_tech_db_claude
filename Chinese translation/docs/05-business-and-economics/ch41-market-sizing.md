@@ -1,5 +1,5 @@
 # 41. 市场规模与增长驱动因素
-> **深度：** L2 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 37 章 — 上市可比公司与估值](ch37-public-comps-valuation.md)
+> **深度：** L2 · **阅读时间：** 约 8 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 37 章 — 上市可比公司与估值](ch37-public-comps-valuation.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -8,14 +8,14 @@
 - 各家市场规模之所以相互矛盾，是因为它们衡量的是不同的东西：供应商收入、最终用户支出、公司自己声称的可服务市场，或方法未披露的第三方汇编估算。切勿将它们相加。同一笔 AI 支出可能同时出现在其中四个口径里。
 - 公司披露的[总可服务市场（total addressable market）](../glossary.md#total-addressable-market)（TAM）远高于分析师统计的市场。Snowflake 约 $225B 的"当前" TAM（来源较弱）比 Gartner 整个 2026 年 DBMS 预测还大。Confluent $100B+ 的流处理 TAM 约为 Gartner $5.9B 数据集成软件市场的 17 倍。[^sf-id26][^cflt-q1][^bf-di]
 - 增长驱动因素真实存在且可衡量：2025 年 $318B 的 AI 基础设施支出、云迁移、主权云（2026 年 $80B 的 IaaS）以及监管。[^idc-apr26][^g-sov] 阻力同样存在：成本优化、开放格式使存储层商品化、超大规模云厂商的捆绑销售，以及 AI 智能体（agent）取代 BI 席位。
-- 对 Everpure 而言，"向上层移动"的数据管理市场是真实的，但与存储相比规模较小。Everpure 自己的 FY2030 Modern Data Software TAM 为 $22B（公司估算，二手报道），而企业存储为 $79B。[^ep-fam]
+- 对 Everpure 而言，"向上层移动"的数据管理市场是真实的，但与存储相比规模较小。Everpure 自己的 Modern Data Software TAM 将从 2026 年的 $9B 增至 2030 日历年的 $22B（公司估算，来自其分析师日演示材料），而其核心企业存储板块为 $79B。[^ep-fam]
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
 
 [第 37 章](ch37-public-comps-valuation.md)中的每一个交易模型，以及[第 39 章](ch39-ma-history.md)中的每一条收购理由，都依赖于一张市场规模幻灯片。这些幻灯片是企业发展团队会看到的审计程度最低的数字。分析师摘要需付费才能阅读，公司 TAM 不经审计师审查，而第三方汇编报告之间常常相差四倍。一个无法拆解 TAM 的团队，会为增长故事支付过高的价格。
 
-对 Everpure 而言，这个问题很具体。公司于 2026 年 2 月更名，并以 $125.0M 收购 1touch，以进入数据发现与数据分类领域（[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）。其 2026 年 9 月的分析师会议为这一举措给出了数字：到 FY2030 Modern Data Software TAM 达 $22B。[^ep-fam] 这个数字能否实现，取决于哪些数据管理支出真正可以争夺，以及哪些已经被捆绑进超大规模云厂商和平台的账单之中。
+对 Everpure 而言，这个问题很具体。公司于 2026 年 2 月更名，并以 $125.0M 收购 1touch，以进入数据发现与数据分类领域（[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）。其 2026 年 9 月的分析师会议为这一举措给出了数字：2030 年 Modern Data Software TAM 达 $22B，并设定到 FY2030 约 20% 的收入来自其三个新增长方向的目标。[^ep-fam] 演示材料将该 TAM 定义为不含中国的全球市场、按产品收入口径、以日历年计，因此它与 Everpure 的财年并不完全对应。这个数字能否实现，取决于哪些数据管理支出真正可以争夺，以及哪些已经被捆绑进超大规模云厂商和平台的账单之中。
 
 <a id="how-it-works"></a>
 ## 工作原理
@@ -91,7 +91,7 @@ flowchart LR
 |---|---|---|---|---|
 | Snowflake | $170B（2024）→ $355B（2029），公司估算，Investor Day 2025[^sf-id25]；当前约 $225B → 五年后 >$460B，2026 年 6 月（**较弱**来源）[^sf-id26] | Gartner 数据与分析软件 $175.17B（2024），*包含*所有 DBMS 供应商[^g-da] | 产品收入 $3.46B，FY2025（2024 年 2 月–2025 年 1 月），GAAP[^sf-fy25] | 约为 2024 年 TAM 的 2.0% |
 | Confluent（2026 年 3 月起归属 IBM） | $100B+（公司披露，2025 年 4 月）；$60B（2023）；IPO 时约 $50B（2021）[^cflt-q1][^cflt-ipo] | Gartner 数据集成 $5.9B；广义集成软件 $34.8B（2024）[^bf-di][^g-int] | 总收入 $1.167B，FY2025（自然年），GAAP[^cflt-fy25] | 约 1.2% |
-| Everpure | $108B（FY2026）→ $207B（FY2030），公司估算，二手报道（**较弱**）[^ep-fam] | 企业存储 $79B（FY2030，Everpure 的划分口径） | 收入 $3.66B，FY2026（2025 年 2 月–2026 年 2 月 1 日），GAAP[^ep-fy26] | 约 3.4%（以 FY2026 的 $108B TAM 计） |
+| Everpure | $108B（2026）→ $207B（2030E），日历年，分析师日演示材料上的公司估算（2026-12-03 已核实）[^ep-fam] | Core 与 Core AI（企业存储）2030E 为 $79B，Everpure 的划分口径 | 收入 $3.66B，FY2026（2025 年 2 月–2026 年 2 月 1 日），GAAP[^ep-fy26] | 约 3.4%（FY2026 收入相对 2026 日历年 $108B TAM；口径略有差异） |
 | MongoDB | 其投资者日的公开摘要中未出现美元计的 TAM[^mdb] | Gartner DBMS $119.7B（2024） | — | — |
 | Databricks | 未公开（私营公司） | — | 年化收入运行率 >$7B，公司披露，2026 年 8 月[^dbx] | — |
 
@@ -162,7 +162,7 @@ flowchart LR
 - **2021：** 云已占 DBMS 支出的近一半，在约 $80B 的市场中云 DBMS 为 $39.2B（媒体报道的 Gartner 数字）。[^techrep] Confluent IPO 时的 TAM 约为 $50B。[^cflt-ipo]
 - **2024：** DBMS 达到 $119.7B，其中 64% 为云。数据与分析软件达到 $175.17B。[^g-dbms24][^g-da]
 - **2025：** Snowflake 的 TAM 为 $170B，预计到 2029 年达 $355B。[^sf-id25] Gartner 预测生成式 AI 支出为 $644B，其中约 80% 为硬件。[^g-genai] 公有云支出预测为 $723.4B。[^g-cloud]
-- **2026：** Gartner 的 2026 年 AI 支出预测在三个版本中逐次上调，从 $2.52T 升至 $2.67T。IDC 预计 2029 年 AI 基础设施将超过 $1T。Everpure 发布了其首个分部 TAM，其中 Modern Data Software 到 FY2030 为 $22B。[^g-ai26][^idc-apr26][^ep-fam] 发展轨迹：分析师统计的总数持续上升，也推动公司 TAM 随之上升。参见[第 44 章](../06-history-and-future/ch44-future-trends.md)。
+- **2026：** Gartner 的 2026 年 AI 支出预测在三个版本中逐次上调，从 $2.52T 升至 $2.67T。IDC 预计 2029 年 AI 基础设施将超过 $1T。Everpure 发布了其首个分部 TAM，其中 Modern Data Software 在 2030 年为 $22B。[^g-ai26][^idc-apr26][^ep-fam] 发展轨迹：分析师统计的总数持续上升，也推动公司 TAM 随之上升。参见[第 44 章](../06-history-and-future/ch44-future-trends.md)。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -185,7 +185,7 @@ flowchart LR
 <a id="storage-bridge"></a>
 ## 存储桥接
 
-> **存储桥接。** IDC 的追踪数据显示，2025 年 Q4 存储仅占 AI 基础设施支出的 2.4%。[^idc-apr26] 这一数字解释了向上层移动的逻辑：钱在阵列之上。Everpure 的划分口径将企业存储定为 $79B、Modern Data Software 定为到 FY2030 的 $22B（公司估算，二手报道）。其 $22B 的数字已约为 Gartner 整个 2023 年不含 DBMS 的数据管理市场（$11.1B）的两倍；即便按该市场 2023 年的增速（8.1%）复合增长，Gartner 的数字到 2030 年也只有约 $19B（我们的计算），因此该 TAM 必然依赖一个包括 Portworx、韧性和云在内的宽泛定义。[^ep-fam][^g-dm] 基于公开信息，战略团队可能评估的选项：(a) 围绕 1touch 的基础，为数据治理和数据发现构建插槽级的 SAM；(b) 将大型 AI 平台的 TAM 视为合作伙伴领地，而非可触达收入；(c) 依据对已安装存储基础的附加率而非品类 TAM 为数据管理交易估值。参见[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)及配套的 *Everpure Tech Atlas*。
+> **存储桥接。** IDC 的追踪数据显示，2025 年 Q4 存储仅占 AI 基础设施支出的 2.4%。[^idc-apr26] 这一数字解释了向上层移动的逻辑：钱在阵列之上。Everpure 的划分口径将其核心企业存储板块定为 $79B、Modern Data Software 定为 2030 年的 $22B（分析师日演示材料上的公司估算，日历年，不含中国的全球市场）。其 $22B 的数字已约为 Gartner 整个 2023 年不含 DBMS 的数据管理市场（$11.1B）的两倍；即便按该市场 2023 年的增速（8.1%）复合增长，Gartner 的数字到 2030 年也只有约 $19B（我们的计算），因此该 TAM 必然依赖一个包括 Portworx、韧性和云在内的宽泛定义。[^ep-fam][^g-dm] 基于公开信息，战略团队可能评估的选项：(a) 围绕 1touch 的基础，为数据治理和数据发现构建插槽级的 SAM；(b) 将大型 AI 平台的 TAM 视为合作伙伴领地，而非可触达收入；(c) 依据对已安装存储基础的附加率而非品类 TAM 为数据管理交易估值。参见[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)及配套的 *Everpure Tech Atlas*。
 
 <a id="conversation-playbook"></a>
 ## 对话手册
@@ -262,7 +262,7 @@ flowchart LR
 [^sf-id26]: Platform Aeronaut transcript summary, "Summit and welcome to Investor Day 2026," https://transcripts.platformaeronaut.com/summaries/summit-and-welcome-to-investor-day-2026-06-02-SNOW，发布 2026-06-02；检索 2026-11-01。AI 生成的摘要；来源较弱。[VERIFY: Snowflake 2026 年演示材料上的约 $225B 和 >$460B]
 [^sf-fool]: The Motley Fool, "Could Snowflake stock help you become a millionaire?"（引用 2026 年 TAM $248B），https://www.fool.com/investing/2023/02/10/could-snowflake-stock-help-you-become-millionaire，发布 2023-02-10；检索 2026-11-01。较弱，二手来源。
 [^sf-fy25]: Snowflake, Q4 and FY2025 earnings release（产品收入 $3,462.4M，GAAP），https://www.sec.gov/Archives/edgar/data/1640147/000164014725000016/fy2025q4earnings.htm，发布 2025-02-26；检索 2026-11-01。
-[^ep-fam]: NAND Research, "Everpure 2026 Investor Day: Pure's four-vector push beyond enterprise storage," https://nand-research.com/everpure-investor-day-pures-four-vector-push-beyond-enterprise-storage/，发布 2026-09；Blocks & Files, https://www.blocksandfiles.com/flash/2026/09/25/everpures-head-turning-fiscal-2028-guidance/5299205，发布 2026-09-25；StorageNewsletter, https://www.storagenewsletter.com/2026/10/01/everpures-expanding-business-model-fuels-new-long-term-outlook/，发布 2026-10-01；演示材料：https://s21.q4cdn.com/687136699/files/content_files/Financial-Analyst-Meeting-Slide-Deck.pdf（会议于 2026-09-23 举行）；检索 2026-11-01。公司估算，二手报道。[VERIFY: 演示材料上的 $108B/$207B 总数及分部 TAM]
+[^ep-fam]: Everpure, Financial Analyst Day slide deck, https://s21.q4cdn.com/687136699/files/content_files/Financial-Analyst-Meeting-Slide-Deck.pdf（会议于 2026-09-23 举行），TAM 与 SAM 页及长期模型页；2026-12-03 检索并阅读。TAM $108B（2026）→ $207B（2030E），CAGR 18%+；各分部 2026 → 2030E：Core & Core AI $51B → $79B（12%+），Hyperscale Solutions $44B → $97B（22%+），Modern Data Software $9B → $22B（26%+），Scale AI $5B → $9B；SAM $34B → $69B。演示材料注释：不含中国的全球市场，CY2026 与 CY2030，产品收入口径，Everpure 基于第三方研究和内部分析的估算；因四舍五入，各项之和可能不等于总数。长期模型：到 FY30 新收入约占总收入的 20%。Everpure 新闻稿，"Everpure's Expanding Business Model Fuels New Long-Term Outlook," https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html，发布 2026-09-23（新闻稿中无 TAM 数字）。此前的二手报道：NAND Research, https://nand-research.com/everpure-investor-day-pures-four-vector-push-beyond-enterprise-storage/，2026-09；Blocks & Files, https://www.blocksandfiles.com/flash/2026/09/25/everpures-head-turning-fiscal-2028-guidance/5299205，2026-09-25。公司估算。
 [^ep-fy26]: Everpure, Q4 FY2026 earnings press release (8-K Ex. 99.1), https://www.sec.gov/Archives/edgar/data/1474432/000147443226000015/pstg-ex991q4fy2026.htm，发布 2026-03；检索 2026-11-01。GAAP；FY2026 ≈ 2025 年 2 月–2026 年 2 月 1 日。
 [^mdb]: Quartr, "MongoDB (MDB) investor presentation summary," https://quartr.com/events/mongodb-inc-mdb-investor-presentation_3eHbKyfi，发布 2026-09；检索 2026-11-01。摘要中未给出美元计的 TAM。
 [^dbx]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13；检索 2026-11-01（经 `meta/research-briefing.md`）。公司披露的年化运行率。

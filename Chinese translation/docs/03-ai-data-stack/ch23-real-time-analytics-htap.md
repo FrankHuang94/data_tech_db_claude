@@ -1,5 +1,5 @@
 # 23. 实时分析与 HTAP
-> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 5 章 — 分析引擎](../01-data-systems-foundations/ch05-analytical-engines.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 5 章 — 分析引擎](../01-data-systems-foundations/ch05-analytical-engines.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,7 +7,7 @@
 - **[实时分析（real-time analytics）](../glossary.md#real-time-analytics)** 指的是对仅产生数秒的数据执行亚秒级查询，并同时服务数千个并发调用方。这些调用方包括面向客户的仪表盘、可观测性控制台、广告技术竞价系统，以及越来越多的 AI 智能体（agent）。而数据仓库上的一条商业智能（BI）查询需要数秒到数分钟，服务的是数十名分析师。工作不同，引擎也不同。
 - 领先的引擎（ClickHouse、Apache Druid、Apache Pinot）之所以快，是因为**在写入时完成工作**：数据落地时即进行排序、预聚合和建立索引，使每次读取只需触及几 KB 到几 MB 的数据。ClickHouse 披露其 **ARR 超过 $250M**（公司披露，2026 年 5 月），估值为 **$15B**（媒体报道，2026 年 1 月）。[^ch-arr][^ch-seriesd]
 - **[HTAP](../glossary.md#htap)**（混合事务分析处理，hybrid transactional/analytical processing）将事务和分析放进同一系统，通常的做法是用行存储承接写入，再用一个持续复制的列存储承接扫描，两者共用一个 SQL 前端。SingleStore、TiDB、Oracle Database In-Memory、SAP HANA、AlloyDB、Snowflake Hybrid Tables，以及如今的"Postgres 内嵌 DuckDB"，都采用了这一思路的不同版本。
-- **大多数查询都很小。** MotherDuck 对 Amazon 公开的 Redshift 集群数据进行解读后发现，只有约 0.03% 的查询扫描超过 10 TB。[^md-redshift][^redset] 这正是 DuckDB 这类进程内引擎的立论依据；2026 年 8 月，AWS 同意收购 DuckDB 的母公司 DuckLabs（条款未披露）。[^aws-duck]
+- **大多数查询都很小。** MotherDuck 对 Amazon 公开的 Redshift 集群数据进行解读后发现，只有约 0.03% 的查询扫描超过 10 TB。[^md-redshift][^redset] 这正是 DuckDB 这类进程内引擎的立论依据；2026 年 8 月，AWS 收购了 DuckDB 的母公司 DuckLabs（条款未披露）。2026 年 12 月，AWS 推出了由 DuckDB 驱动的 Athena 版本的公开预览。[^aws-duck][^athena-duckdb]
 - 智能体让延迟和单次查询成本变得更加重要。一个发出八条相互依赖查询的智能体，要承受八次引擎延迟；而且智能体以机器速率产生流量。这有利于那些为"大量低成本查询"而定价和设计的引擎，而不是为"少量昂贵查询"设计的引擎。
 
 <a id="why-this-matters-business--everpure-lens"></a>
@@ -142,7 +142,7 @@ DuckDB 是一个 **[进程内数据库（in-process database）](../glossary.md#
 
 证据比轶事更有说服力。Amazon 关于 Redshift 集群的 VLDB 2024 论文发布了"Redset"，即来自 200 个预置集群和 200 个无服务器集群的三个月查询统计。论文发现，查询高度重复，其属性遵循长尾分布，涉及的表也少于 TPC-DS 的假设。[^redset] MotherDuck 对 Redset 的分析发现，只有约 0.03% 的查询扫描超过 10 TB。即使针对大于 10 TB 的表，平均每条查询也只读取了表的约 0.5%。[^md-redshift] 需要注意几点保留意见。Redset 只是一家厂商的集群群，字节数是剪枝之后的扫描量，而且少数大查询仍然消耗了不成比例的计算资源。MotherDuck 自己的解读认为大查询约占执行时间的 6%，而这个结论出自一家与答案有利害关系的厂商。即便如此，**"[小数据（small data）](../glossary.md#small-data)"描述的是中位数查询**，而中位数查询正是智能体和仪表盘所产生的查询。
 
-在商业上，DuckDB 生态发展迅速。托管 DuckDB 服务 MotherDuck 于 2023 年 9 月完成 $52.5M 的 B 轮融资，据报道投后估值为 $400M。[^motherduck] DuckLake 是一种把湖元数据保存在 SQL 数据库中的表格式，于 2026 年 4 月发布 1.0 版。[^ducklake] 随后在 2026 年 8 月 26 日，Amazon 签署了收购 DuckDB 背后公司 DuckLabs 的最终协议（条款未披露）。该项目本身在独立的 DuckDB Foundation 下继续采用 MIT 许可证。[^aws-duck]
+在商业上，DuckDB 生态发展迅速。托管 DuckDB 服务 MotherDuck 于 2023 年 9 月完成 $52.5M 的 B 轮融资，据报道投后估值为 $400M。[^motherduck] DuckLake 是一种把湖元数据保存在 SQL 数据库中的表格式，于 2026 年 4 月发布 1.0 版。[^ducklake] 随后在 2026 年 8 月 26 日，Amazon 签署了收购 DuckDB 背后公司 DuckLabs 的最终协议（条款未披露）。该项目本身在独立的 DuckDB Foundation 下继续采用 MIT 许可证。[^aws-duck] AWS 于 2026-08-31 欢迎 DuckLabs 团队加入，因此本书视该交易于当日完成；AWS 未发布正式的交割公告。首批产品很快问世。Aurora PostgreSQL 新增了由 DuckDB 驱动、直接查询 S3 中 Iceberg 和 Parquet 数据的能力。[^aurora-duck] 2026-12-01，AWS 推出了由 DuckDB 驱动的 Athena 公开预览版，并表示 DuckDB 还将在 2027 年内陆续登陆 EMR 和 Redshift。媒体报道援引 AWS 的说法称，在 100 GB 及以上的扫描中，其查询速度最高可比 Athena 引擎 v3 快 2 倍，成本最高可降低 50%。GA 目标定于 2027 年，AWS 建议在此之前生产环境继续使用引擎 v3。[^athena-duckdb] 大多数查询都很小（见下文的 Redset 数据），而 AWS 正把自己的无服务器 SQL 服务押注在这一事实上。
 
 > **类比：嵌入式加速器。** 数据仓库是一台独立的设备：数据经过链路传到一个大型共享引擎，结果再传回来。DuckDB 则是集成在晶粒上的加速模块：更小，但传输成本为零，前面也没有排队。对于能放进本地内存的工作负载，片上模块胜过总线另一端更快的芯片，因为互联和调度延迟占了主导。
 
@@ -199,7 +199,7 @@ xychart-beta
 | SingleStore | HTAP：内存行存储加列式通用存储 | ms（OLTP）到亚秒级（OLAP） | 高 | 完整的事务更新 | 否（工具为源码可用） | Vector Capital 成长型收购（2025 年 9 月）[^singlestore] |
 | TiDB | HTAP：TiKV 行存储加 TiFlash Raft-learner 列式副本 | ms（OLTP），秒级（OLAP） | 高 | 完整 ACID | 是，Apache 2.0 | PingCAP [VERIFY: 最新融资] |
 | Snowflake Hybrid Tables | 数据仓库内部的行存储 | 点查为 ms 级；扫描走数据仓库 | 中等 | 带索引的完整 ACID | 否 | Snowflake（上市公司）；2024 年 11 月在 AWS 上正式发布[^sf-hybrid] |
-| DuckDB / MotherDuck | 进程内向量化列式；MotherDuck 将其作为服务运行 | ms 到秒级，单节点 | 按进程（一个应用或一个用户） | 单个数据库文件内完整 ACID | 是，MIT（DuckDB Foundation） | DuckLabs 将被 AWS 收购（2026 年 8 月）；MotherDuck 投后 $400M（2023 年）[^aws-duck][^motherduck] |
+| DuckDB / MotherDuck | 进程内向量化列式；MotherDuck 将其作为服务运行 | ms 到秒级，单节点 | 按进程（一个应用或一个用户） | 单个数据库文件内完整 ACID | 是，MIT（DuckDB Foundation） | DuckLabs 已被 AWS 收购（2026 年 8 月）；基于 DuckDB 的 Athena 处于预览阶段（2026 年 12 月）；MotherDuck 投后 $400M（2023 年）[^aws-duck][^athena-duckdb][^motherduck] |
 
 *图 23.6 — 实时引擎用写入时索引换取速度；HTAP 引擎用双格式换取新鲜度；DuckDB 通过去掉服务器换取简单性。*
 
@@ -232,11 +232,11 @@ quadrantChart
 <a id="whos-who"></a>
 ## 主要参与者
 
-- **实时 OLAP：** ClickHouse 是规模领先者。它正通过收购构建一个更广泛的平台：PeerDB 用于 Postgres CDC（2024 年 7 月），HyperDX 用于其 ClickStack 可观测性界面（2025 年 3 月），Langfuse 用于 LLM 可观测性（2026 年 1 月）。[^ch-peerdb][^ch-hyperdx][^ch-langfuse] 一些信息汇总网站还列出了 LibreChat（2025 年 11 月）和 RunReveal（2026 年 9 月）[VERIFY: ClickHouse 收购 LibreChat 和 RunReveal 的交易]。Imply（Druid）和 StarTree（Pinot）是规模较小的专业厂商。Tinybird 销售面向开发者的 API 层。Firebolt 以自研引擎瞄准低延迟分析（见[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）。
+- **实时 OLAP：** ClickHouse 是规模领先者。它正通过收购构建一个更广泛的平台：PeerDB 用于 Postgres CDC（2024 年 7 月），HyperDX 用于其 ClickStack 可观测性界面（2025 年 3 月），Langfuse 用于 LLM 可观测性（2026 年 1 月）。[^ch-peerdb][^ch-hyperdx][^ch-langfuse] 2026 年 11 月，它收购了面向智能体的 Postgres 平台 Xata，并在同一天将自家的 Managed Postgres 推至 GA。它还与 AWS 签署了一项五年期框架协议，计划据此在 AWS 上的软件、服务和解决方案方面投入超过 $1.5B（公司披露；并非承诺消费额度）。[^ch-xata][^ch-aws] 一些信息汇总网站还列出了 LibreChat（2025 年 11 月）和 RunReveal（2026 年 9 月）[VERIFY: ClickHouse 收购 LibreChat 和 RunReveal 的交易]。Imply（Druid）和 StarTree（Pinot）是规模较小的专业厂商。Tinybird 销售面向开发者的 API 层。以自研低延迟分析引擎起家的 Firebolt 于 2026 年 11 月被 MongoDB 收购（条款未披露；据 Calcalist 报道，价格远低于 Firebolt 2022 年 $1.4B 的估值，媒体报道）。MongoDB 计划将其与自身的运营型数据库并列运行，作为自动同步的内置实时分析功能，客户无需自建数据管道（见[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）。[^mdb-firebolt]
 - **搜索型分析：** Elastic 和 OpenSearch 主导日志和安全分析，但如今正受到列式引擎（ClickStack、Imply Lumi）的挑战，后者认为日志不过是宽表而已。
-- **HTAP：** SingleStore（自 2025 年起由私募股权持有）、PingCAP/TiDB、Oracle、SAP、Google AlloyDB、Snowflake Unistore。
-- **以 Postgres 为中心的分析：** Databricks Lakebase 与 Mooncake、Snowflake Postgres（Crunchy Data）、内嵌 DuckDB 的 AWS Aurora、pg_duckdb。[^mooncake][^aurora-duck][^pgduckdb]
-- **进程内：** DuckDB（DuckDB Foundation；DuckLabs 即将归入 AWS）、MotherDuck，以及基于 DataFusion 和 Polars 的替代方案。
+- **HTAP：** SingleStore（自 2025 年起由私募股权持有）、PingCAP/TiDB、Oracle、SAP、Google AlloyDB、Snowflake Unistore、MongoDB 与 Firebolt（集成分析功能开放候补名单，自 2026 年 11 月起"在未来几个月内"推出），以及 Microsoft 的 Fabric HorizonDB（预览，2026 年 11 月）——一种自动镜像到 OneLake 并支持事务分析一体化（translytical）查询的无服务器 Postgres。[^ignite26]
+- **以 Postgres 为中心的分析：** Databricks Lakebase 与 Mooncake、Snowflake Postgres（Crunchy Data）、ClickHouse Managed Postgres（含 Xata）、内嵌 DuckDB 的 AWS Aurora、pg_duckdb。[^mooncake][^ch-xata][^aurora-duck][^pgduckdb]
+- **进程内：** DuckDB（DuckDB Foundation；DuckLabs 已归入 AWS）、MotherDuck，以及基于 DataFusion 和 Polars 的替代方案。
 - **已退出：** Rockset（2024 年归入 OpenAI）。[^rockset]
 
 <a id="history-and-trajectory"></a>
@@ -254,12 +254,12 @@ timeline
     2022 : SingleStore 发表 SIGMOD 论文
     2024 : OpenAI 收购 Rockset : Snowflake Hybrid Tables 正式发布 : Redset 集群数据发布
     2025 : ClickHouse 收购 HyperDX : SingleStore 被私募股权收购 : Databricks 收购 Mooncake
-    2026 : ClickHouse 估值达 15 billion（150 亿美元） : DuckLake 1.0 : AWS 将收购 DuckLabs
+    2026 : ClickHouse 估值达 15 billion（150 亿美元） : DuckLake 1.0 : AWS 收购 DuckLabs : ClickHouse 收购 Xata : MongoDB 收购 Firebolt : 基于 DuckDB 的 Athena 预览
 ```
 
 *图 23.8 — 发展脉络从内存 HTAP 一体机，到开源实时引擎，再到 2025–26 年的整合期，各平台纷纷收购嵌入式分析和 Postgres 资产。*
 
-有三个阶段尤为突出。**2010–2015 年：** HTAP 是老牌厂商的故事，SAP 和 Oracle 利用大容量 DRAM 在事务数据上运行分析，Gartner 为其命名。[^htap-gartner] **2015–2022 年：** 互联网公司开源了它们为面向用户的分析而构建的引擎（Druid、Pinot、ClickHouse），风险投资支持的厂商围绕这些引擎成立。[^druid-paper][^pinot-tlp][^ch-paper] **2023–2026 年：** 整合与融合。Rockset 被吸收，SingleStore 归入私募股权，ClickHouse 以成长型估值倍数融资，超大规模云厂商和湖仓一体（lakehouse）厂商则通过收购进入嵌入式分析领域。[^rockset][^singlestore][^ch-seriesd][^aws-duck]
+有三个阶段尤为突出。**2010–2015 年：** HTAP 是老牌厂商的故事，SAP 和 Oracle 利用大容量 DRAM 在事务数据上运行分析，Gartner 为其命名。[^htap-gartner] **2015–2022 年：** 互联网公司开源了它们为面向用户的分析而构建的引擎（Druid、Pinot、ClickHouse），风险投资支持的厂商围绕这些引擎成立。[^druid-paper][^pinot-tlp][^ch-paper] **2023–2026 年：** 整合与融合。Rockset 被吸收，SingleStore 归入私募股权，ClickHouse 以成长型估值倍数融资，超大规模云厂商和湖仓一体（lakehouse）厂商则通过收购进入嵌入式分析领域。[^rockset][^singlestore][^ch-seriesd][^aws-duck] 2026 年 11 月，收购方向开始逆转。在此之前，是分析平台收购 Postgres 资产（Databricks–Neon、Snowflake–Crunchy Data、ClickHouse–Xata）。而运营型数据库厂商 MongoDB 则反过来收购了一个分析引擎（Firebolt）。[^ch-xata][^mdb-firebolt]
 
 发展轨迹指向**分析成为每个业务数据库的一项功能**：一个嵌入 Postgres 的列式引擎，镜像到对象存储上的开放表格式（open table format）。对独立实时厂商的看空逻辑是：Postgres 和湖仓内部"够用"的分析能力覆盖了大多数需求。看多逻辑则是：智能体流量恰恰是高并发、对延迟要求苛刻的工作负载，而在这类负载上，专业厂商在成本上仍能领先 10 倍甚至更多。
 
@@ -275,6 +275,7 @@ timeline
 | Redset 中扫描 >10 TB 的查询 | 约 0.03% | 厂商对公开数据集的分析 | MotherDuck，2024[^md-redshift] |
 | Redset 范围 | 200 个预置 + 200 个无服务器集群，3 个月 | 论文（Amazon 作者） | PVLDB 17(11)，2024[^redset] |
 | MotherDuck B 轮 | $52.5M，投后估值约 $400M | 媒体报道 | The Register，2023-09-21[^motherduck] |
+| 由 DuckDB 驱动的 Athena 对比引擎 v3 | 在 ≥100 GB 的扫描中最高快 2 倍、成本最高低 50%（公开预览） | 公司声称，媒体报道 | GeekWire，2026-12-01[^athena-duckdb] |
 | AlloyDB 列式提速 | 分析查询最高比标准 Postgres 快 100 倍 | 厂商声明的基准测试 | Google Cloud，2022[^alloydb] |
 | Rockset 迁出截止日 | 按月付费客户为 2024-09-30 | 公司披露 | Rockset，2024-06-21[^rockset] |
 | 示意性智能体循环 SQL 等待时间 | 32 s（冷数据仓库）对 0.8 s（实时引擎），8 步 | 估算（作者假设） | 本章，图 23.4 |
@@ -308,7 +309,7 @@ timeline
 - "HTAP 意味着数据只有一份。" 几乎每个生产环境中的 HTAP 系统都保留一份行副本和一份列副本；产品只是把复制隐藏了起来。
 - "列存储做不了更新。" 它们可以，通过读时合并、轻量删除和行存储侧表实现，但更新的代价高于追加，而且最新结果可能出现重复。
 - "Rockset 证明了实时分析是条死胡同。" 它证明的是：一家闭源厂商可能被收购，从而让客户失去依托。这个品类仍在增长（ClickHouse 的 ARR）。[^ch-arr]
-- "DuckDB 只是笔记本电脑上的玩具。" 它是一个嵌入式引擎，如今已进入多个 Postgres 服务，并有 AWS 收购协议作为背书。[^aws-duck][^aurora-duck]
+- "DuckDB 只是笔记本电脑上的玩具。" 它是一个嵌入式引擎，如今已进入多个 Postgres 服务，而收购了 DuckLabs 的 AWS 正在以它为基础重建 Athena。[^aws-duck][^aurora-duck][^athena-duckdb]
 
 <a id="going-deeper"></a>
 ## 深入阅读
@@ -369,8 +370,13 @@ timeline
 [^pgduckdb]: BigDATAwire, "MotherDuck Launches Beta Extension to Enhance PostgreSQL with DuckDB Analytics," https://www.hpcwire.com/bigdatawire/2024/10/28/motherduck-launches-beta-extension-to-enhance-postgresql-with-duckdb-analytics/，发布 2024-10-28；检索 2026-11-01。据报道 1.0 版于 2025 年 9 月前后发布 [VERIFY: 通过 github.com/duckdb/pg_duckdb releases 核实日期]。
 [^mooncake]: Databricks blog, "Mooncake Labs joins Databricks to accelerate the vision of Lakebase," https://www.databricks.com/blog/mooncake-labs-joins-databricks-accelerate-vision-lakebase，发布 2025-10-01；检索 2026-11-01（经由 `data/ma_deals.csv`）。
 [^aurora-duck]: AWS documentation, "How Aurora PostgreSQL analytics works," https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html，日期不详；AWS News Blog, "Amazon Aurora PostgreSQL now supports direct querying of Apache Iceberg and Parquet data in your data lake," https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/，2026 [VERIFY: 日期]；SiliconANGLE 报道，https://siliconangle.com/?p=848849，2026-09-30；检索 2026-11-01。
-[^aws-duck]: Amazon, "AWS to acquire DuckLabs, the Amsterdam-based company behind DuckDB," https://www.aboutamazon.com/news/company-news/aws-ducklabs，发布 2026-08-26；The Register, "AWS buys DuckLabs, the people behind the popular in-process OLAP database," https://www.theregister.com/databases/2026/08/26/aws-buys-ducklabs-the-people-behind-the-popular-in-process-olap-database/5292590，2026-08-26；检索 2026-11-01。条款未披露；交割状态尚未得到一手来源确认 [VERIFY]。
+[^aws-duck]: Amazon, "AWS to acquire DuckLabs, the Amsterdam-based company behind DuckDB," https://www.aboutamazon.com/news/company-news/aws-ducklabs，发布 2026-08-26；The Register, "AWS buys DuckLabs, the people behind the popular in-process OLAP database," https://www.theregister.com/databases/2026/08/26/aws-buys-ducklabs-the-people-behind-the-popular-in-process-olap-database/5292590，2026-08-26；检索 2026-11-01。条款未披露。AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/，发布 2026-08-31；检索 2026-12-03。未找到正式的交割公告；本书视该交易于 2026 年 8 月底前后完成。
 [^ducklake]: DuckDB blog, "DuckLake 1.0," https://duckdb.org/2026/04/13/ducklake-10.html，发布 2026-04-13；检索 2026-11-01（经由 `meta/research-briefing.md`）。
 [^motherduck]: The Register, "MotherDuck funding," https://theregister.com/2023/09/21/motherduck_funding/，发布 2023-09-21；检索 2026-11-01。$400M 投后估值为媒体报道。
 [^redset]: A. van Renen, D. Horn, P. Pfeil et al., "Why TPC Is Not Enough: An Analysis of the Amazon Redshift Fleet," PVLDB 17(11), https://vldb.org/pvldb/vol17/p3694-saxena.pdf，发布 2024；数据集见 https://github.com/amazon-science/redset；检索 2026-11-01。
 [^md-redshift]: MotherDuck blog, "Redshift Files: The Hunt for Big Data," https://motherduck.com/blog/redshift-files-hunt-for-big-data/，发布 2024 [VERIFY: 确切日期]；检索 2026-11-01。厂商对公开 Redset 数据的分析；数字依据搜索结果中的概述。
+[^athena-duckdb]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates，发布 2026-11-30（2026-12-02 更新；Athena 条目日期为 2026-12-01，"available in preview"）；GeekWire, "Amazon's DuckDB bet takes shape as AWS rebuilds Athena data service around the popular database," https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/，发布 2026-12-01；检索 2026-12-03。速度和成本数字为媒体转述的 AWS 声明。
+[^ch-xata]: ITPro, "ClickHouse expands enterprise platform with Xata acquisition," https://www.itpro.com/business/acquisition/clickhouse-expands-enterprise-platform-with-xata-acquisition，发布约 2026-11-09；Runtime Wire, https://runtimewire.com/article/clickhouse-acquires-xata-and-ships-managed-postgres-as-it-builds-beyond，发布约 2026-11-09；检索 2026-12-03。条款未披露。
+[^ch-aws]: ClickHouse, "ClickHouse expands AWS strategic collaboration to scale unified enterprise AI data stack," 博客, https://clickhouse.com/blog/clickhouse-expands-aws-strategic-collaboration-scale-unified-enterprise-ai-data-stack，发布 2026-11-23；检索 2026-12-03。公司披露的框架协议，并非已披露的承诺消费额度。
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," 公司博客, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布 2026-11-17；MongoDB 截至 2026-10-31 季度的 Form 10-Q（2026-11-16 完成交割）, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm；Calcalist, https://www.calcalistech.com/ctechnews/article/anq8b3yg3，发布 2026-11-17；检索 2026-12-03。对价未披露；价格估计为媒体报道。
+[^ignite26]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/，发布 2026-11-17；检索 2026-12-03。Fabric HorizonDB 处于预览阶段。

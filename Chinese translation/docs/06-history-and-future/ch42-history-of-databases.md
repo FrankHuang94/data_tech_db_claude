@@ -1,5 +1,5 @@
 # 42. 数据库简史，1960 年代–2026 年
-> **深度：** L2 · **阅读时间：** 约 20 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 1 章 — 数据栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)
+> **深度：** L2 · **阅读时间：** 约 21 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 1 章 — 数据栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -178,9 +178,9 @@ Apache [Spark](../glossary.md#apache-spark) 于 2009 年诞生于 UC Berkeley，
 <a id="era-9-ai-and-agents-20212026"></a>
 ### 时代 9：AI 与智能体（2021–2026）
 
-大语言模型带来了对嵌入（向量）（embedding）进行相似性检索的需求。Pinecone、Weaviate、Qdrant 和 Milvus 等专用[向量数据库](../glossary.md#vector-database)（vector database）迅速融资。Pinecone 在 2023 年 4 月完成的 $100M 融资使其估值达到约 $750M（媒体报道）。[^pinecone-b] 随后，吸收循环以前所未有的速度运转。[pgvector](../glossary.md#pgvector) 把向量检索带进了 Postgres。[^pgvector] MongoDB Atlas Vector Search 于 2023 年 12 月正式可用。[^mdb-vs] Oracle 在其 AI Database 26ai 中推出了向量检索。[^oracle] AWS 于 2025 年 12 月让 S3 Vectors 正式可用。[^s3v] 在大约三年之内，向量检索就成了现有数据库的一项功能，正如 Stonebraker 和 Pavlo 在 2024 年所预言的那样。[^wgaca24]
+大语言模型带来了对嵌入（向量）（embedding）进行相似性检索的需求。Pinecone、Weaviate、Qdrant 和 Milvus 等专用[向量数据库](../glossary.md#vector-database)（vector database）迅速融资。Pinecone 在 2023 年 4 月完成的 $100M 融资使其估值达到约 $750M（媒体报道）。[^pinecone-b] 随后，吸收循环以前所未有的速度运转。[pgvector](../glossary.md#pgvector) 把向量检索带进了 Postgres。[^pgvector] MongoDB Atlas Vector Search 于 2023 年 12 月正式可用。[^mdb-vs] Oracle 在其 AI Database 26ai 中推出了向量检索。[^oracle] AWS 于 2025 年 12 月让 S3 Vectors 正式可用。[^s3v] 在大约三年之内，向量检索就成了现有数据库的一项功能，正如 Stonebraker 和 Pavlo 在 2024 年所预言的那样。[^wgaca24] 2022–23 年那批向量数据库中的首个退出案例印证了这一点。2026 年 10 月，Chroma 同意加入 AI 应用构建平台 Replit，成为其智能体的"上下文层"；Chroma 的托管云服务被给予 60 天关停期，而开源数据库仍采用 Apache 2.0。[^replit-chroma]
 
-AI 时代的第二个转变，是 **Postgres 复兴**以及**智能体成为数据库的使用者**。Databricks 于 2025 年 5 月以约 $1B（媒体报道）收购了 Neon（无服务器 Postgres）。当时 Neon 表示，其平台上超过 80% 的数据库是由 AI 智能体创建的（公司披露）。[^neon-deal] Snowflake 以 $164.5M 现金收购了 Crunchy Data。[^crunchy] 深受 AI 编程工具欢迎的 Postgres 平台 Supabase 于 2026 年 6 月以 $10.5B 估值完成融资（媒体报道）。[^supabase-f] 模型上下文协议（MCP）是智能体调用包括数据库在内的各种工具时所用的标准接口，已于 2025 年 12 月捐赠给 Agentic AI Foundation。[^mcp] [第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)介绍了相关架构，[第 44 章](ch44-future-trends.md)则探讨接下来可能发生什么。
+AI 时代的第二个转变，是 **Postgres 复兴**以及**智能体成为数据库的使用者**。Databricks 于 2025 年 5 月以约 $1B（媒体报道）收购了 Neon（无服务器 Postgres）。当时 Neon 表示，其平台上超过 80% 的数据库是由 AI 智能体创建的（公司披露）。[^neon-deal] Snowflake 以 $164.5M 现金收购了 Crunchy Data。[^crunchy] 深受 AI 编程工具欢迎的 Postgres 平台 Supabase 于 2026 年 6 月以 $10.5B 估值完成融资（媒体报道）。[^supabase-f] 模型上下文协议（MCP）是智能体调用包括数据库在内的各种工具时所用的标准接口，已于 2025 年 12 月捐赠给 Agentic AI Foundation。[^mcp] 2026 年 11 月，运营型与分析型两条谱系开始通过并购融合：MongoDB 收购了 Firebolt 分析引擎，而分析引擎 ClickHouse 收购了 Postgres 公司 Xata。[^mdb-firebolt][^ch-xata] [第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)介绍了相关架构，[第 44 章](ch44-future-trends.md)则探讨接下来可能发生什么。
 
 *教训：* 在 AI 时代，稀缺的投入是关于数据的可信上下文：数据意味着什么、谁可以看、是否是最新的。向量的原始存储并不稀缺。商业模式仍然是按用量计费，但使用者越来越多地是机器，它们在没有人参与的情况下创建数据库、运行查询并消耗积分。这有利于具备计量、治理和极低成本资源开通能力的平台。
 
@@ -252,13 +252,13 @@ flowchart LR
 | Oracle | 2 | 上市公司；FY2027 收入指引至少 $90B | 维护费年金为 Exadata、Autonomous DB 和 OCI 提供了资金；其数据库如今也在 Azure 和 Google Cloud 数据中心内销售[^comps-orcl][^oracle-dbazure] |
 | Microsoft SQL Server | 2 | 隶属 Microsoft | 与 Windows Server 和 Azure 生态捆绑 |
 | Sybase | 2 | 2010 年以 $5.8B 被 SAP 收购 | 在客户端-服务器之战中输给 Microsoft；价值在于其装机基础[^ma-sybase] |
-| Teradata | 3 | 上市公司；市值约 $3.19B | 一体机模式向云迁移迟缓；如今是一只价值股[^comps-tdc] |
+| Teradata | 3 | 上市公司；市值约 $3.24B | 一体机模式向云迁移迟缓；如今是一只价值股[^comps-tdc] |
 | PostgreSQL | 2（Postgres 1986） | 开源，新应用的默认选择 | 许可证足够宽松，所有云厂商都能托管；扩展机制吸收新的数据类型[^postgres][^pgvector] |
 | MongoDB | 4 | 上市公司；FY2026 收入约 $2.46B | 转向 Atlas 托管服务和 SSPL 许可证[^mdb-q4][^mdb-sspl] |
 | Cloudera / Hortonworks / MapR | 5 | 合并、被私有化或资产被出售 | 基于共享免费代码的本地部署订阅[^ma-hortonworks][^ma-mapr][^ma-cloudera] |
-| Databricks | 6 | 私营公司；年化运行率 >$7B，估值 $190B | 从第一天起就只做云上交付[^constellation] |
+| Databricks | 6 | 私营公司；年化运行率 >$7B，估值 $190B（媒体报道其正以约 $232B 估值洽谈融资，2026 年 12 月） | 从第一天起就只做云上交付[^constellation][^db-talks] |
 | Snowflake | 7 | 上市公司；FY2026 产品收入 $4.47B | 存算分离加按用量计费[^sf-fy26] |
-| Pinecone 及同类公司 | 9 | 私营公司；据报道 2025 年曾探讨出售 | 品类在大约三年内被在位者吸收[^pinecone-b][^pinecone-sale] |
+| Pinecone 及同类公司 | 9 | 私营公司；据报道 Pinecone 于 2025 年曾探讨出售；Chroma 于 2026 年加入 Replit 并关闭其云服务 | 品类在大约三年内被在位者吸收[^pinecone-b][^pinecone-sale][^replit-chroma] |
 
 *图 42.6 — 幸存者与出局者。每一个长寿的业务，要么拥有接口（SQL、Postgres），要么拥有一项正在运行的服务和计费关系。*
 
@@ -281,14 +281,14 @@ flowchart LR
 | 2024 年全球 DBMS 市场 | $119.7B，同比 +13.4% | 分析师估算（Gartner） | Gartner 摘要，2025[^gartner-dbms] |
 | Oracle FY2027 收入指引（Jun 2026–May 2027） | 至少 $90B | 公司指引 | Sep 2026，来自 `data/public_comps.csv`[^comps-orcl] |
 | Oracle Q1 FY2027 收入（Jun–Aug 2026） | 约 $19.35B | GAAP，媒体报道 | StorageNewsletter，2026-09-23[^orcl-q1] |
-| Oracle 市值 | $382.45B | 市场数据 | 2026-10-23[^comps-orcl] |
-| Teradata 过去十二个月收入 | 约 $1.69B（同比约 +1%） | GAAP，TTM | stockanalysis，2026-10-23[^fin-tdc] |
-| Teradata 市值 / EV | $3.19B / $2.88B（EV/收入约 1.7x） | 市场数据 | 2026-10-28[^comps-tdc] |
+| Oracle 市值 | $334.19B（2026-10-23 为 $382.45B） | 市场数据 | 2026-12-02[^comps-orcl] |
+| Teradata 过去十二个月收入 | 约 $1.67B；2026 年 Q3 收入 $399M，同比 −4% | GAAP，TTM 及最近一季 | stockanalysis 及 Teradata 8-K，2026-11-05[^fin-tdc] |
+| Teradata 市值 / EV | $3.24B / $2.90B（EV/收入约 1.7x） | 市场数据 | 2026-12-02[^comps-tdc] |
 | Cloudera–Hortonworks 合并 | 合并后股权价值 $5.2B | 公开披露，全股票 | 2018-10-03 宣布[^ma-hortonworks] |
 | Cloudera 私有化 | 约 $5.3B（每股 $16） | 公开披露 | 2021-06-01 宣布，Oct 2021 完成[^ma-cloudera] |
 | Snowflake IPO | 每股 $120，募资约 $3.4B | 招股说明书 | 2020-09-15 定价，2020-09-16 上市交易[^sf-ipo] |
 | Snowflake FY2026 产品收入（Feb 2025–Jan 2026） | $4,472.3M | GAAP | 2026-02-25[^sf-fy26] |
-| Snowflake 市值 | $107.88B | 市场数据 | 2026-10-30[^comps-snow] |
+| Snowflake 市值 | $105.30B（其 Q3 FY2027 业绩发布前的收盘值） | 市场数据 | 2026-12-02[^comps-snow] |
 | Databricks 收入年化运行率 / 估值 | >$7B / $190B | 公司披露 | 2026-08-13[^constellation] |
 | MongoDB FY2026 收入（Feb 2025–Jan 2026） | 约 $2.46B，+23% | GAAP | 2026-03-02[^mdb-q4] |
 | Pinecone B 轮估值 | 约 $750M | 媒体报道 | 2023-04-27[^pinecone-b] |
@@ -413,9 +413,9 @@ flowchart LR
 [^ra3-launch]: AWS What's New, "Amazon Redshift introduces RA3 nodes with managed storage enabling independent compute and storage scaling," https://aws.amazon.com/about-aws/whats-new/2019/12/amazon-redshift-announces-ra3-nodes-managed-storage/，发布于 2019-12；检索于 2026-11-01。
 [^sf-ipo]: Snowflake Inc., Prospectus (Form 424B4) and Form S-1, SEC EDGAR filing index, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001640147&type=424B4，发布于 2020-09-16；检索于 2026-11-01。IPO 价格（$120）和募资总额（约 $3.4B，28M 股）为确定的公开记录；本次会话未重新打开该申报文件（审阅者已核定，2026-11-01）。
 [^sf-fy26]: Snowflake Inc., Q4 and FY2026 earnings release (Form 8-K exhibit), https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm，发布于 2026-02-25；检索于 2026-11-01（来自 `data/company_financials.csv`）。GAAP；FY2026 = Feb 2025–Jan 2026。
-[^comps-snow]: stockanalysis.com, "Snowflake statistics," https://stockanalysis.com/stocks/snow/statistics/，数据截至 2026-10-30；检索于 2026-11-01（来自 `data/public_comps.csv`）。
-[^fin-tdc]: stockanalysis.com, "Teradata revenue," https://stockanalysis.com/stocks/tdc/revenue/，数据截至 2026-10-23；检索于 2026-11-01（来自 `data/company_financials.csv`）。TTM GAAP 收入。
-[^comps-tdc]: stockanalysis.com, "Teradata statistics," https://stockanalysis.com/stocks/tdc/statistics/，数据截至 2026-10-28；检索于 2026-11-01（来自 `data/public_comps.csv`）。市值 $3.19B，EV $2.88B，TTM 收入 $1.69B。
+[^comps-snow]: stockanalysis.com, "Snowflake statistics," https://stockanalysis.com/stocks/snow/statistics/，数据截至 2026-12-02 收盘；检索于 2026-12-03（来自 `data/public_comps.csv`）。2026 年 11 月版使用的是 $107.88B（2026-10-30）。
+[^fin-tdc]: stockanalysis.com, "Teradata statistics," https://stockanalysis.com/stocks/tdc/statistics/（TTM 收入约 $1.67B，数据截至 2026-12-02）；Teradata Form 8-K Ex. 99.1（Q3 2026 results），https://www.sec.gov/Archives/edgar/data/0000816761/000162828026071034/tdc09302026exhibit991.htm，发布于 2026-11-05；检索于 2026-12-03（来自 `data/public_comps.csv`）。GAAP；Teradata 财年 = 日历年。
+[^comps-tdc]: stockanalysis.com, "Teradata statistics," https://stockanalysis.com/stocks/tdc/statistics/，数据截至 2026-12-02；检索于 2026-12-03（来自 `data/public_comps.csv`）。市值 $3.24B，EV $2.90B，TTM 收入约 $1.67B。2026 年 11 月版使用的是 $3.19B / $2.88B（2026-10-28）。
 [^fivetran-dbt]: Fivetran press release, "Fivetran and dbt Labs complete merger to create the data infrastructure for trusted AI agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents，发布于 2026-06-01（完成日期，同第 43 章所引）；TechTarget, https://www.techtarget.com/data-technologies/news/366643590/Fivetran-DBT-Labs-complete-merger-to-form-data-layer-for-AI；检索于 2026-11-01（来自 `meta/sources.md`）。
 [^delta-vldb]: M. Armbrust et al., "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores," PVLDB 13(12), https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf，发布于 2020-08；检索于 2026-11-01。
 [^ice-spec]: Apache Iceberg, "Iceberg Table Spec," https://iceberg.apache.org/spec/，持续更新文档；检索于 2026-11-01。Netflix 起源和 2018 年进入 Apache 孵化，同第 7 章。
@@ -437,7 +437,7 @@ flowchart LR
 [^ma-confluent]: Stock Titan (IBM press release), "IBM completes acquisition of Confluent," https://www.stocktitan.net/news/IBM/ibm-completes-acquisition-of-confluent-making-real-time-data-the-lbuwdbharsqe.html，发布于 2026-03-17；检索于 2026-11-01（来自 `data/ma_deals.csv`）。企业价值约 $11B，每股 $31 现金。
 [^ma-datastax]: DBTA, "IBM Officially Closes Acquisition of DataStax," https://www.dbta.com/Editorial/News-Flashes/IBM-Officially-Closes-Acquisition-of-DataStax-169711.aspx，发布于 2025-05；检索于 2026-11-01（来自 `data/ma_deals.csv`；交易条款未披露）。
 [^ma-informatica]: Bloomberg Law, "Salesforce Agrees to Buy Informatica in Deal Worth $8 Billion," https://news.bloomberglaw.com/tech-and-telecom-law/salesforce-agrees-to-buy-informatica-in-deal-worth-8-billion，发布于 2025-05-27；检索于 2026-11-01（来自 `data/ma_deals.csv`；2025-11-18 完成）。
-[^comps-orcl]: stockanalysis.com, "Oracle market cap," https://stockanalysis.com/stocks/orcl/market-cap/，数据截至 2026-10-23；FY2027 指引来自 StorageNewsletter, https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results，发布于 2026-09-23；检索于 2026-11-01（来自 `data/public_comps.csv`）。Oracle 财年截至 5 月 31 日。
+[^comps-orcl]: stockanalysis.com, "Oracle statistics," https://stockanalysis.com/stocks/orcl/statistics/，数据截至 2026-12-02（市值 $334.19B）；FY2027 指引来自 StorageNewsletter, https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results，发布于 2026-09-23；检索于 2026-12-03（来自 `data/public_comps.csv`）。Oracle 财年截至 5 月 31 日。
 [^orcl-q1]: StorageNewsletter, "Oracle fiscal 1Q27 financial results," https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results，发布于 2026-09-23；检索于 2026-11-01（来自 `data/company_financials.csv`）。媒体对 Oracle 新闻稿的报道摘要；Q1 FY2027 = Jun–Aug 2026。
 [^oracle-dbazure]: Oracle, "Oracle Database@Azure powers cloud migrations for organizations across the world," https://www.oracle.com/news/announcement/ai-world-oracle-database-at-azure-powers-cloud-migrations-for-organizations-across-the-world-2025-10-14/，发布于 2025-10-14；检索于 2026-11-01。
 [^gartner-dbms]: Gartner, DBMS market-share abstract, https://www.gartner.com/en/documents/6494271，发布于 2025-05；检索于 2026-11-01（来自 `data/market_sizes.csv`）。分析师估算；完整报告需付费。
@@ -445,3 +445,7 @@ flowchart LR
 [^bi-2007]: Oracle, "Oracle Buys Hyperion"（2007-03-01 宣布，约 $3.3B）；SAP 对 Business Objects 的收购要约（2007-10-07 宣布，约 €4.8B）；IBM, "IBM to Acquire Cognos"（2007-11-12 宣布，约 $5B）；公司新闻稿，本次会话未重新打开 URL；宣布的交易金额为确定的公开记录（审阅者已核定，2026-11-01）。尚未列入 `data/ma_deals.csv`（已暂存于 `data/staging/review-part-6-ma_deals.csv`）。
 [^newsql]: A. Pavlo and M. Aslett, "What's Really New with NewSQL?," *ACM SIGMOD Record* 45(2), https://doi.org/10.1145/3003665.3003674，发布于 2016-06；检索于 2026-11-01（经典引用，未实时抓取）。该文将这一术语的创造归功于 Aslett 2011 年的 451 Group 报告。
 [^hadoop-capital]: Intel 对 Cloudera 的投资（2014-03-31 宣布；约 $740M 换取约 18% 股份，媒体报道），以及 Hortonworks（2014-12-12，Nasdaq）和 Cloudera（2017-04-28，NYSE）的 IPO；来自当时公司新闻稿和媒体报道的确定公开记录，本次会话未重新打开（审阅者已核定，2026-11-01）。
+[^replit-chroma]: Runtime Wire, "Chroma joins Replit to build a context layer for company agents," https://runtimewire.com/article/chroma-joins-replit-agent-context，发布于 2026-10-23；Dealroom, https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/，发布于 2026-10-28；检索于 2026-12-03。交易条款未披露。
+[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。交易条款未披露。
+[^ch-xata]: ClickHouse blog, "Managed Postgres GA and the Xata acquisition," https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition，发布于 2026-11-09；检索于 2026-12-03。交易条款未披露。
+[^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding，发布于 2026-12-02（付费墙；经由 `meta/refresh-2026-12/r2-private-findings.md`）；检索于 2026-12-03。媒体报道的洽谈，并非已完成的融资轮；$190B（2026 年 8 月）仍是最近一次已完成融资的估值。

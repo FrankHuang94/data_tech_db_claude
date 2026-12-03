@@ -309,7 +309,7 @@ Everpure announced the 1touch acquisition on the day it renamed itself (February
 - "Databricks paid $2B for Tabular." *The price is press-reported (WSJ $1–2B; TechCrunch ~$2B); Databricks never disclosed it.*
 - "Meta bought Scale AI." *Meta bought a 49% non-voting stake and hired the CEO. It is not a control acquisition.*
 - "Snowflake paid $250M for Crunchy Data." *The 10-Q shows $164.5M cash. $250M was press-reported.*
-- "The median data deal is about $800M." *That is the median of deals with a disclosed or reported value. Most small deals never disclose.*
+- "The median data deal is about $880M." *That is the median of deals with a disclosed or reported value. Most small deals never disclose.*
 - "Storage companies buying software always fails." *Engine buys (Greenplum, Pentaho) mostly did. Data-services buys (Portworx) did not.*
 - "Cloudera–Hortonworks was a $5.2B acquisition." *$5.2B was the combined equity value of an all-stock merger, not a price paid.*
 - "CrowdStrike paid $43.9B for Zscaler." *It agreed an all-stock deal valued at ~$43.9B of enterprise value at CrowdStrike's pre-announcement price. Nothing is paid until closing, expected in 2H of CrowdStrike's FY2028, and the value moves with CrowdStrike's shares.*

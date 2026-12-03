@@ -7,23 +7,24 @@
 ## 要点速览（TL;DR）
 
 - **核心论点。** 智能体（agent）需要两样仅靠数据仓库无法提供的东西：跨系统的上下文，以及*回写*到记录系统（system of record）的权限。应用软件厂商掌握着写入路径和业务语义（"商机"、"事件单"或"成本中心"究竟意味着什么）。如今每家厂商都在构建一个数据层，好让它自己的智能体，而不是 Databricks 或 Snowflake 的智能体，成为"智能系统（system of intelligence）"。
-- **防守。** 如果智能体接手了过去由人完成的工作，按席位定价就会暴露于风险之下。市场已经下调了席位模式的估值：Salesforce 市值同比下跌约 21%，Workday 下跌约 27%，而作为本体（ontology）与智能体厂商的 Palantir，交易价格接近 **70 倍 EV/过去 12 个月收入**（按 `data/public_comps.csv` 中的 FY2026 指引口径约为 53 倍 EV/未来 12 个月收入）。[^comps-crm][^comps-wday][^comps-pltr] 掌握数据层可以让厂商围绕用量和智能体动作重新定价。
-- **交易。** Salesforce 以约 $8B 收购 Informatica（2025 年 11 月完成），此前已收购 MuleSoft（$6.5B）、Tableau（$15.7B）和 Own（$1.9B）。ServiceNow 收购了 Moveworks（$2.85B，2025 年 12 月完成），并同意收购 data.world（2025 年 5 月；未找到完成日期）。SAP 收购了 Dremio（2026 年，金额未披露）。[^ma-csv][^dremio][^now-ir]
-- **零拷贝是休战，而非合并。** 应用软件厂商与数据平台如今原地向对方开放数据表，而不是导出数据。Salesforce 与 Snowflake、Databricks、BigQuery 和 Redshift 进行双向共享。SAP 把 Databricks 嵌入 Business Data Cloud，并在 2025 年底加入了 BigQuery 和 Snowflake。Workday 推出了 Data Cloud，与 Databricks、Salesforce、Snowflake 和 BigQuery 建立零拷贝连接。各方仍都希望成为智能体运行的地方。[^zcpn][^sf-snow][^sap-snow][^wday-dc]
-- **Everpure 视角。** 这些数据云几乎完全运行在超大规模云厂商之上。本地部署的机会较窄但真实存在：SAP 如今拥有 Dremio，而后者本就是 FlashBlade 的合作伙伴；主权部署（SAP、Palantir、Oracle）需要本地基础设施；SaaS 数据的副本仍然需要数据发现和保护。[^briefing-a]
+- **防守。** 如果智能体接手了过去由人完成的工作，按席位定价就会暴露于风险之下。2026 年下半年，市场继续下调席位模式的估值。从 10 月的快照到 2026-12-02 收盘，ServiceNow 市值下跌约 34%，SAP 下跌约 14%，Salesforce 下跌约 16%（其第三季度业绩公布后盘后又下跌约 11%），Workday 下跌约 9%（我们的算术推算）。作为本体（ontology）与智能体厂商的 Palantir 则守住了市值，交易价格接近 **51 倍 EV/未来 12 个月收入**（按过去 12 个月计为 59 倍）。[^comps-crm][^comps-now][^comps-sap][^comps-wday][^comps-pltr] 掌握数据层可以让厂商围绕用量和智能体动作重新定价。
+- **交易。** Salesforce 以约 $8B 收购 Informatica（2025 年 11 月完成），此前已收购 MuleSoft（$6.5B）、Tableau（$15.7B）和 Own（$1.9B）。ServiceNow 收购了 Moveworks（$2.85B，2025 年 12 月完成）、data.world（2025 年第三季度完成）和 Pyramid Analytics（2026 年 3 月完成）。Workday 收购了 Paradox 和 Sana（各约 $1B，2025 年底完成）。SAP 的半年报为其 2026 年的数据类收购给出了金额：**Reltio**（主数据，总对价 €1,076M）、**Dremio**（现金约 €0.5B）和 **Prior Labs**（表格基础模型，现金约 €0.4B），合计约 €2.0B（我们的加总）。[^ma-csv][^now-ir][^now-dw-close][^wday-paradox][^wday-sana][^sap-hy]
+- **零拷贝是休战，而非合并。** 应用软件厂商与数据平台如今原地向对方开放数据表，而不是导出数据。Salesforce 与 Snowflake、Databricks、BigQuery 和 Redshift 进行双向共享，2026 年 11 月其与 Microsoft OneLake 的联邦查询也已 GA。SAP 把 Databricks 嵌入 Business Data Cloud；其与 Snowflake 的零拷贝连接器于 2026 年 5 月 GA，并在 TechEd（2026 年 10 月）上将 Databricks、Snowflake、Google、AWS 和 Microsoft 列为 BDC Connect 合作伙伴。Workday 与 Snowflake 的零拷贝连接于 2026 年 10 月 GA。各方仍都希望成为智能体运行的地方。[^zcpn][^sf-snow][^ignite26][^snow-sapzc][^sap-teched][^wday-snow-ga]
+- **记分方式变了。** 在 Q3 FY2027（2026 年 8–10 月），Salesforce 收入增长 13%（GAAP），剔除 Informatica 后约为 9%（估算）。它不再披露 Q2 时报告的 Agentforce + Data 360 ARR 数字（约 $3.9B），转而推出一条"Data 360, Platform & Other"收入线（$3.70B，按固定汇率计 +26%），把 Informatica、MuleSoft 和 Tableau 捆绑在内，并改为披露用量数字（7.2B 个 Agentic Work Units）。[^crm-q3fy27] 恰在 Informatica 的贡献变得可见之际，投资者失去了观察数据云内生增长最清晰的窗口。
+- **Everpure 视角。** 这些数据云几乎完全运行在超大规模云厂商之上。本地部署的机会较窄但真实存在：SAP 如今拥有 Dremio，而后者本就是 FlashBlade 的合作伙伴，SAP 还正在让 BDC 原生支持 Iceberg；主权部署（SAP、Palantir、Oracle）需要本地基础设施；SaaS 数据的副本仍然需要数据发现和保护。[^briefing-a][^sap-teched]
 
 <a id="snapshot-table"></a>
 ## 概览表
 
 | 公司 | 财年 | 市值 / EV | 所用收入口径 | EV/收入 | 增长（口径） | 数据与智能体产品 |
 |---|---|---|---|---|---|---|
-| Salesforce（CRM） | 截至 1 月 31 日（FY2027 = 2026 年 2 月至 2027 年 1 月） | $188.6B / $219.6B | 过去 12 个月 $43.94B | 5.0 倍（过去 12 个月） | 过去 12 个月 11.2%（GAAP） | Data 360（原 Data Cloud）、Agentforce、Informatica、MuleSoft、Tableau |
-| ServiceNow（NOW） | 日历年 | $142.4B / $144.2B | 过去 12 个月 $14.73B | 9.8 倍（过去 12 个月） | Q2 2026 为 24.0%（GAAP） | Workflow Data Fabric、RaptorDB Pro、data.world（已达成协议）、Moveworks、AI Control Tower |
-| SAP（SAP） | 日历年 | $273.8B / $273.9B | 过去 12 个月约 $43.3B（由 €38.19B 换算） | 6.3 倍（过去 12 个月） | Q3 2026 总收入 +13%；云业务 +26%（IFRS） | Business Data Cloud、Datasphere、SAP Databricks、SAP Snowflake、Dremio、Joule |
-| Workday（WDAY） | 截至 1 月 31 日（FY2027 = 2026 年 2 月至 2027 年 1 月） | $46.0B / $46.4B | FY2027 指引中值 $10.655B | 4.4 倍（未来 12 个月代理值） | Q2 FY2027 订阅收入 +13.9%（GAAP） | Prism Analytics、Workday Data Cloud、Illuminate 智能体 |
-| Palantir（PLTR） | 日历年 | $442.4B / $433.2B | 过去 12 个月 $6.16B | 70.3 倍（过去 12 个月） | 过去 12 个月 79%（GAAP）；毛利率 84.8% | Foundry、Ontology、AIP |
+| Salesforce（CRM） | 截至 1 月 31 日（FY2027 = 2026 年 2 月至 2027 年 1 月） | $158.3B / $192.7B | FY2027 指引中值 $46.33B | 4.2 倍（未来 12 个月代理值）（过去 12 个月 4.25 倍） | Q3 FY2027 +13%（GAAP；剔除 Informatica 约 9%，估算） | Data 360（原 Data Cloud）、Agentforce、Informatica、MuleSoft、Tableau |
+| ServiceNow（NOW） | 日历年 | $93.5B / $94.9B | 过去 12 个月 $15.43B | 6.2 倍（过去 12 个月） | Q3 2026 +20.5%（GAAP） | Workflow Data Fabric、RaptorDB Pro、data.world、Pyramid Analytics、Moveworks、Super Intelligence Control Tower |
+| SAP（SAP） | 日历年 | $236.6B / $236.7B | 过去 12 个月 $44.73B | 5.3 倍（过去 12 个月） | Q3 2026 总收入 +13%；云业务 +26%（IFRS） | Business Data Cloud、Datasphere、SAP Databricks、SAP Snowflake、Reltio、Dremio、Prior Labs、Joule |
+| Workday（WDAY） | 截至 1 月 31 日（FY2027 = 2026 年 2 月至 2027 年 1 月） | $41.9B / $42.5B | FY2027 估算 $10.67B（订阅收入指引加服务收入） | 4.0 倍（未来 12 个月代理值） | Q3 FY2027 订阅收入 +12.8%（GAAP） | Prism Analytics、Workday Data Cloud、Illuminate 智能体、Paradox、Sana |
+| Palantir（PLTR） | 日历年 | $443.0B / $432.6B | FY2026 指引中值 $8.53B | 50.7 倍（未来 12 个月代理值）（过去 12 个月 59.4 倍） | Q3 2026 +96%（GAAP）；过去 12 个月毛利率 84.7% | Foundry、Ontology、AIP |
 
-*图 34.1 — 概览。市场数据来自 stockanalysis.com，日期见 `data/public_comps.csv`（CRM、PLTR 为 2026-10-30；SAP 为 2026-10-30；WDAY 为 2026-10-16；NOW 为 2026-10-01）。收入口径不同（过去 12 个月与指引），因此倍数仅供参考。[^comps-crm][^comps-now][^comps-sap][^comps-wday][^comps-pltr]*
+*图 34.1 — 概览。市场数据来自 stockanalysis.com，为 2026-12-02 收盘数据，见 `data/public_comps.csv`。Salesforce 的收盘价早于其盘后发布的第三季度业绩；此后股价下跌约 11%，对应市值约 $141B（估算）。收入口径不同（过去 12 个月、指引，以及 Workday 基于订阅收入指引构建的估算），因此倍数仅供参考。[^comps-crm][^comps-now][^comps-sap][^comps-wday][^comps-pltr]*
 
 <a id="origin-story-and-strategic-arc"></a>
 ## 起源与战略演进
@@ -45,7 +46,7 @@
 <a id="the-arc-20182026"></a>
 ### 演进轨迹，2018–2026 年
 
-这一转变分三波展开。2018 至 2019 年，厂商收购集成与 BI：MuleSoft、Datorama 和 Tableau。2022 至 2025 年，它们在此之上构建数据云：Salesforce 的客户数据平台变成了 Data Cloud（2025 年 10 月更名为 Data 360），ServiceNow 推出 Workflow Data Fabric（2024 年 10 月），SAP 先后推出 Datasphere 和 Business Data Cloud（2025 年 2 月），Workday 推出 Workday Data Cloud（2025 年 9 月）。2025 和 2026 年，它们直接收购数据管理和智能体前端：Informatica、Moveworks、data.world 和 Dremio。
+这一转变分三波展开。2018 至 2019 年，厂商收购集成与 BI：MuleSoft、Datorama 和 Tableau。2022 至 2025 年，它们在此之上构建数据云：Salesforce 的客户数据平台变成了 Data Cloud（2025 年 10 月更名为 Data 360），ServiceNow 推出 Workflow Data Fabric（2024 年 10 月），SAP 先后推出 Datasphere 和 Business Data Cloud（2025 年 2 月），Workday 推出 Workday Data Cloud（2025 年 9 月）。2025 和 2026 年，它们直接收购数据管理和智能体前端：Informatica、Moveworks、data.world、Paradox、Sana、Reltio、Dremio 和 Prior Labs。
 
 ```mermaid
 timeline
@@ -54,11 +55,11 @@ timeline
     2019 : Salesforce 以 157 亿美元收购 Tableau
     2022 : Salesforce 推出 Genie 客户数据平台，后更名 Data Cloud（现为 Data 360）
     2024 : Workday 收购 HiredScore 与 Evisort : Salesforce 以 19 亿美元收购 Own : Agentforce 发布 : ServiceNow 发布 Workflow Data Fabric
-    2025 : SAP 携手 Databricks 推出 Business Data Cloud : ServiceNow 收购 Moveworks 并同意收购 data.world : Salesforce 以约 80 亿美元收购 Informatica : Workday 收购 Paradox 与 Sana : Workday Data Cloud 发布 : SAP 加入 BigQuery 与 Snowflake : Data Cloud 更名为 Data 360
-    2026 : SAP 收购 Dremio : Salesforce 披露 Data 360 ARR 达 24 亿美元
+    2025 : SAP 携手 Databricks 推出 Business Data Cloud : ServiceNow 收购 Moveworks 与 data.world : Salesforce 以约 80 亿美元收购 Informatica : Workday 收购 Paradox 与 Sana : Workday Data Cloud 发布 : SAP 加入 BigQuery 与 Snowflake : Data Cloud 更名为 Data 360
+    2026 : ServiceNow 收购 Pyramid Analytics : SAP 收购 Reltio、Dremio 与 Prior Labs : Salesforce 披露 Data 360 ARR 达 24 亿美元，随后停止披露 : Workday 与 Snowflake 零拷贝 GA
 ```
 
-*图 34.2 — 收购顺序沿技术栈向下推进，从 BI 与集成（2018–19 年）到数据目录、主数据和智能体前端（2024–26 年）。数值来自 `data/ma_deals.csv`；2025 年 Workday Data Cloud、SAP 合作伙伴和 Data 360 条目来自 `meta/verified-facts.md`；Paradox 与 Sana 交易在下文中仍标注为 [VERIFY]。[^ma-csv][^wday-dc][^sap-snow]*
+*图 34.2 — 收购顺序沿技术栈向下推进，从 BI 与集成（2018–19 年）到数据目录、主数据、表格模型和智能体前端（2024–26 年）。数值来自 `data/ma_deals.csv`；2025 年 Workday Data Cloud、SAP 合作伙伴和 Data 360 条目来自 `meta/verified-facts.md`；Paradox 与 Sana 的完成情况来自 Workday 的新闻稿。[^ma-csv][^wday-dc][^sap-snow][^wday-paradox][^wday-sana][^sap-hy][^crm-q3fy27][^wday-snow-ga]*
 
 <a id="product-and-technology"></a>
 ## 产品与技术
@@ -112,32 +113,63 @@ Salesforce 的数据层起初是一个面向营销的客户数据平台。它在
 
 有两项功能最为重要。第一，**Zero Copy Partner Network**（2024 年 4 月）让 Data 360（当时为 Data Cloud）可以原地查询 Snowflake、Databricks、BigQuery 和 Redshift 的表，并把自己的对象反向开放给它们。[^zcpn] Snowflake 称与 Snowflake 的连接是双向的且已全面可用（GA）。[^sf-snow] 第二，**Informatica**（2025-11-18 完成，约 $8B 股权价值）带来了企业级数据目录、主数据管理（MDM）、数据质量以及跨非 Salesforce 系统的集成能力。[^infa] 加上 MuleSoft，Salesforce 如今拥有三大企业集成业务中的两个（[第 10 章](../02-pipelines-and-governance/ch10-ingestion-and-integration.md)）。2024 年 9 月发布的 **Agentforce** 是智能体层。它基于 Data 360 的上下文进行推理，通过 CRM 流程和 API 采取行动，并配有一个对数据脱敏并记录提示词的"信任层"。[^af-launch]
 
-公司披露的规模指标是 FY2025（2024 年 2 月至 2025 年 1 月）末约 **$900M、增长约 120%** 的 **"Data Cloud and AI" 年度经常性收入（ARR）**。[^sf-q4fy25] 到 **Q2 FY2027**（2026 年 5–7 月；2026-08-26 公布），Salesforce 披露 **Agentforce + Data 360 ARR 约 $3.9B（增长超过 210%）**，其中 Agentforce ARR 超过 $1.5B（增长 >240%），**Data 360 ARR 为 $2.4B（增长 >200%），其中包含 $1.1B 的 Informatica Cloud ARR**。它还披露该季度"Agentic Work Units"达 32 亿个（环比 +97%）。Q2 总收入为 $11.345B（+11%，GAAP），FY2027 收入指引为 $46.10–46.40B。[^crm-q2fy27] 有三点需要注意。所有 ARR 数字均为公司披露，并非 GAAP 收入。剔除 Informatica 后，Data 360 ARR 约为 $1.3B（我们的算术推算），因此三位数增长中有很大一部分来自收购。另外，Q2 中 Agentforce ARR 的定义被扩大，纳入了 Slackbot 和"Headless 360"，因此增长率并非同口径比较。Salesforce 还在 2025 年 9 月与 Snowflake 共同牵头发起了 Open Semantic Interchange（OSI），这表明它宁愿共享语义，也不愿为之争夺。[^osi]
+公司披露的规模指标是 FY2025（2024 年 2 月至 2025 年 1 月）末约 **$900M、增长约 120%** 的 **"Data Cloud and AI" 年度经常性收入（ARR）**。[^sf-q4fy25] 到 **Q2 FY2027**（2026 年 5–7 月；2026-08-26 公布），Salesforce 披露 **Agentforce + Data 360 ARR 约 $3.9B（增长超过 210%）**，其中 Agentforce ARR 超过 $1.5B（增长 >240%），**Data 360 ARR 为 $2.4B（增长 >200%），其中包含 $1.1B 的 Informatica Cloud ARR**。它还披露该季度"Agentic Work Units"达 32 亿个（环比 +97%）。Q2 总收入为 $11.345B（+11%，GAAP），当时的 FY2027 收入指引为 $46.10–46.40B。[^crm-q2fy27] 有三点需要注意。所有 ARR 数字均为公司披露，并非 GAAP 收入。剔除 Informatica 后，Data 360 ARR 约为 $1.3B（我们的算术推算），因此三位数增长中有很大一部分来自收购。另外，Q2 中 Agentforce ARR 的定义被扩大，纳入了 Slackbot 和"Headless 360"，因此增长率并非同口径比较。Salesforce 还在 2025 年 9 月与 Snowflake 共同牵头发起了 Open Semantic Interchange（OSI），这表明它宁愿共享语义，也不愿为之争夺。[^osi]
+
+**Q3 FY2027 改变了投资者能看到的东西。** 在截至 2026 年 10 月的季度（2026-12-02 公布），收入为 **$11.63B，增长 13%**（GAAP），其中 **$470M 来自 Informatica**。剔除 Informatica 后，增长约为 9%（估算，我们的算术推算）。Salesforce 没有再次披露 Agentforce + Data 360 ARR 数字，而是推出了一种 GAAP 收入拆分：
+
+- **Apps：** $7.40B，按固定汇率计 +9%。
+- **"Data 360, Platform & Other"：** $3.70B，按固定汇率计 +26%。这条收入线把 Data 360 与 Informatica、MuleSoft 和 Tableau 捆绑在一起。
+
+用量指标改为披露规模：
+
+- **Agentic Work Units：** 本季度 7.2B 个，Q2 重述为 4.0B 个。
+- **Data 360 数据摄取：** 177 万亿条记录（+461%），其中 146 万亿条通过 Zero Copy 接入。
+
+当前剩余履约义务（cRPO）为 $33.6B，增长 14%。Salesforce 将 FY2027 收入指引微调至 $46.25–46.40B，其中 Informatica 贡献略高于 3 个百分点，并指引 Q4 收入增长 8–10%。股价盘后下跌约 11%。[^crm-q3fy27] 由此可得出两种解读。
+
+- **看多解读：** 零拷贝的规模表明，数据层在不被复制的情况下得到了大量使用，这正是本章所描述的架构。
+- **看空解读：** 剔除 Informatica 后，核心业务仅以高个位数增长。反映数据云势头的最佳单一披露（ARR）已被一个混合了四项业务的分部所取代。
+
+产品方面，Dreamforce 2026（2026-09-15 至 17 日）推出了 AIforce（一个把 Salesforce 带到其他 AI 界面的交互层），以及 **Agent Context Engine**（一个跨智能体共享的上下文层）。我们未能从 Salesforce 自己的页面确认其 GA 日期。开放约 200 个 Data 360 API（公司披露）的 Data 360 MCP Server 已于 8 月 GA。[^sf-df26] 在 2026 年 11 月的 Microsoft Ignite 上，Data 360 与 OneLake 的联邦查询已 GA，Data 360 指向 OneLake 的快捷方式（shortcut）则进入预览。[^ignite26]
 
 ### ServiceNow
 
-ServiceNow 于 2024-10-23 推出 **Workflow Data Fabric**。它运行在 ServiceNow 的高性能数据库 **RaptorDB Pro** 之上（源自 Postgres，ServiceNow 宣传其在自家平台上速度更快），并增加了连接外部平台的零拷贝连接器和一个数据目录。2025 年 5 月（Knowledge 2025 大会），ServiceNow 推出了拥有 100 多家数据合作伙伴的"Workflow Data Network"。[^now-ir][^now-wdf] **data.world** 协议（2025 年 5 月宣布，条款未披露）增加了一个知识图谱（knowledge graph）目录；它是独立于 RaptorDB Pro 的另一项资产。我们未找到明确的完成日期，但后来的行业报道称之为一笔近期完成的收购。[^dataworld][^now-ir] **Moveworks**（$2.85B，在美国司法部提出第二次信息请求后于 2025-12-15 完成）增加了一个企业搜索与智能体入口，供 IT、人力资源和财务等部门的员工使用。[^moveworks] 在 Knowledge 2025 上推出的 **AI Control Tower** 可以在一个控制台中治理 ServiceNow 和第三方智能体 [VERIFY: 产品状态]。[^now-act]
+ServiceNow 于 2024-10-23 推出 **Workflow Data Fabric**。它运行在 ServiceNow 的高性能数据库 **RaptorDB Pro** 之上（源自 Postgres，ServiceNow 宣传其在自家平台上速度更快），并增加了连接外部平台的零拷贝连接器和一个数据目录。2025 年 5 月（Knowledge 2025 大会），ServiceNow 推出了拥有 100 多家数据合作伙伴的"Workflow Data Network"。[^now-ir][^now-wdf] **data.world** 收购（2025 年 5 月宣布，条款未披露）增加了一个知识图谱（knowledge graph）目录；它是独立于 RaptorDB Pro 的另一项资产。ServiceNow 新闻室的一个页面称该交易已于 2025 年第三季度完成（未找到具体日期）[VERIFY: data.world 完成的具体日期]。[^dataworld][^now-dw-close] 2026 年 2 月，ServiceNow 宣布收购 **Pyramid Analytics**，这是一个 AI 分析、数据科学与数据准备平台，将作为 Workflow Data Fabric 之上的分析层。该交易于 2026-03-10 完成，条款未披露。[^now-dw-close] **Moveworks**（$2.85B，在美国司法部提出第二次信息请求后于 2025-12-15 完成）增加了一个企业搜索与智能体入口，供 IT、人力资源和财务等部门的员工使用。[^moveworks] 在 Knowledge 2025 上推出、用于在一个控制台中治理 ServiceNow 和第三方智能体的 **AI Control Tower**，如今已是正式发售的产品，并更名为 **Super Intelligence Control Tower**。Q3 2026 的新闻稿称，来自 Armis 和 Veza 收购的能力为其提供支持；管理层在电话会上表示，Control Tower 的净新增 ACV 同比增长超过六倍（媒体报道的电话会记录）。[^now-act][^now-q3]
 
-ServiceNow 的切入点是工作流。它的记录是工单、审批和变更请求，也就是智能体采取行动时必须遵循的步骤。Q2 2026 GAAP 收入为 $3.99B，增长 24%，其中部分增长可能来自收购。[^now-fin]
+ServiceNow 的切入点是工作流。它的记录是工单、审批和变更请求，也就是智能体采取行动时必须遵循的步骤。Q2 2026 GAAP 收入为 $3.99B，增长 24%，其中部分增长可能来自收购。[^now-fin] 在 Q3 2026（7–9 月），收入为 **$4,106M，增长 20.5%**（GAAP），订阅收入为 $3,988M（+21%），cRPO 为 $13.65B（+20.5%）。ServiceNow 将其 2026 年 AI 年度合同价值（ACV）目标从年初的 $1B 上调至 **$1.7B**（公司披露），并将 FY2026 订阅收入指引定为 $15.78–15.79B（+22.5%）。[^now-q3] AI 数字并未阻止估值下调。ServiceNow 市值在 2026-10-01 至 2026-12-02 之间下跌约三分之一，是本章各厂商中跌幅最大的。我们无法把公司自身的原因与席位制软件全行业的抛售区分开来。[^comps-now]
 
 ### SAP
 
-SAP 于 2025 年 2 月宣布推出 **Business Data Cloud（BDC）**，合作伙伴为 Databricks。[^sap-bdc] BDC 把 SAP 应用数据打包成精选的"数据产品"，并完整保留 SAP 语义。它整合了 **Datasphere**（SAP 早先的数据仓库服务）和 SAP Analytics Cloud。它还嵌入了 **SAP Databricks**，即由 SAP 销售的 Databricks 环境，两者之间通过 Delta Sharing 实现零拷贝共享。随后，SAP 加入了 Google BigQuery（2025 年 10 月），并于 2025-11-04 在 TechEd 上把 Snowflake 作为 BDC 解决方案扩展加入：**SAP Snowflake**（BDC 内由 SAP 托管的 Snowflake，计划 2026 年第一季度 GA）和 **SAP BDC Connect for Snowflake**（零拷贝共享，计划 2026 年上半年推出）。Snowflake 是继 SAP Databricks 和 BigQuery 之后的第三笔此类合作 [VERIFY: SAP Snowflake 与 BDC Connect 在 2026 年的上线状态]。[^sap-snow] SAP 的助手 **Joule** 如今承载着在 S/4HANA 和 SuccessFactors 内部采取行动的智能体。
+SAP 于 2025 年 2 月宣布推出 **Business Data Cloud（BDC）**，合作伙伴为 Databricks。[^sap-bdc] BDC 把 SAP 应用数据打包成精选的"数据产品"，并完整保留 SAP 语义。它整合了 **Datasphere**（SAP 早先的数据仓库服务）和 SAP Analytics Cloud。它还嵌入了 **SAP Databricks**，即由 SAP 销售的 Databricks 环境，两者之间通过 Delta Sharing 实现零拷贝共享。随后，SAP 加入了 Google BigQuery（2025 年 10 月），并于 2025-11-04 在 TechEd 上把 Snowflake 作为 BDC 解决方案扩展加入：**SAP Snowflake**（BDC 内由 SAP 托管的 Snowflake，计划 2026 年第一季度 GA）和 **SAP BDC Connect for Snowflake**（零拷贝共享，计划 2026 年上半年推出）。Snowflake 是继 SAP Databricks 和 BigQuery 之后的第三笔此类合作。[^sap-snow] 零拷贝部分如期上线：Snowflake 的发布说明显示，SAP BDC Zerocopy Connector 于 2026-05-04 全面可用。我们未找到由 SAP 托管的"SAP Snowflake"版本带日期的 GA 公告 [VERIFY: SAP Snowflake 的 GA 日期]。[^snow-sapzc] SAP 的助手 **Joule** 如今承载着在 S/4HANA 和 SuccessFactors 内部采取行动的智能体。
 
-**Dremio** 收购（2026-05-04 与 Prior Labs 一同宣布，约 2026 年 7 月完成，条款未披露）增加了一个原生支持 Iceberg 的湖仓引擎和数据目录。SAP 表示它将为智能体式 AI 统一 SAP 与非 SAP 数据。[^dremio] 对 Everpure 而言，这是本章最相关的一笔交易，因为 Dremio 此前已与 FlashBlade 推出了联合的混合湖仓解决方案（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)）。[^briefing-a] SAP 披露 Q3 2026 IFRS 收入为 €10.27B，云收入增长 26%，当前云积压订单为 €24.14B（+28%）。[^sap-q3]
+在 **TechEd Berlin（2026-10-27 至 29 日）**上，SAP 推动 BDC 走向开放格式。[^sap-teched]
+
+- **开放格式：** 原生支持 Apache Iceberg，以及基于 Apache Polaris 构建的通用目录。
+- **BDC 内的 Dremio：** 跨 SQL Server、MongoDB、Oracle 和 Postgres 的 Dremio 联邦查询，外加 Dremio 的 Reflections 加速。
+- **五家零拷贝合作伙伴：** BDC Connect 现已列出 Databricks、Snowflake、Google、AWS 和 Microsoft。一篇德国行业报道（heise，媒体报道）称与 Microsoft Fabric 的连接将于 2027 年第一季度末推出；SAP 自己的新闻稿未给出日期 [VERIFY: BDC Connect for Fabric 的推出时间]。
+- **主数据与语义：** SAP Reltio 在 BDC 内全面可用，SAP 还推出了 BDC Ontology Manager。
+- **SAP Databricks：** 将加入 Lakeflow、Agent Bricks、Unity Gateway 和 Lakebase，未给出日期。
+
+**SAP 付了多少钱。** SAP 在 2026 年进行了三笔数据与 AI 收购，其 2026 年半年报（IFRS）披露了价格。[^sap-hy]
+
+- **Reltio**（云端主数据管理）：2026-03-27 宣布，2026-05-07 完成，总对价 **€1,076M**。其中包括 €979M 现金、€96M 替代股权奖励和 €1M 其他对价，另加重新计量的此前所持 3% 股权，价值 €56M。初步商誉为 €701M。
+- **Dremio**（Iceberg 湖仓引擎与数据目录）：2026-05-04 与 Prior Labs 一同宣布，2026-07-06 完成，现金对价 **约 €0.5B**。
+- **Prior Labs**（表格基础模型，可直接基于业务表格做预测）：2026-07-16 完成，现金对价 **约 €0.4B**。
+
+SAP 预计 Dremio 和 Prior Labs 合计将使 2026 年非 IFRS 营业利润减少超过 €100M。按欧洲央行 1.1770 的汇率，三笔交易分别约合 $1.27B、$0.59B 和 $0.47B（估算；未核对 Dremio 和 Prior Labs 完成日的汇率）。与 Dremio 2022 年 1 月 E 轮 $2B 的估值（公司披露，`data/private_funding.csv`）相比，这一价格格外醒目。仅按现金对价计算，SAP 支付的约为该估值的 30%，不过待 SAP 完成购买价格分摊后，非现金部分可能会增加总额。这是本图谱中最清晰的已披露案例：一个过时的 2021–22 年数据基础设施估值，以远低于峰值的价格完成了交易。[^dremio][^sap-hy][^funding] 对 Everpure 而言，这是本章最相关的一笔交易，因为 Dremio 此前已与 FlashBlade 推出了联合的混合湖仓解决方案（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)）。[^briefing-a] SAP 披露 Q3 2026 IFRS 收入为 €10.27B，云收入增长 26%，当前云积压订单为 €24.14B（+28%）。[^sap-q3]
 
 ### Workday
 
-Workday 的数据历程始于 **Platfora**（2016 年），后者演变为 **Prism Analytics**，一款把外部数据与人力资源和财务记录融合的工具。[^ma-csv] 2025 年，它围绕智能体重新定位。它宣布推出 **"Agent System of Record"**，用于登记和治理自有及第三方智能体，并同意收购 **Paradox**（对话式招聘）和 **Sana**（AI 搜索与学习，约 $1.1B，媒体报道）[VERIFY: 日期与金额]。[^wday-agents] 此前它已收购 HiredScore（2024 年 2 月）和 Evisort（2024 年 9 月）。在 2025-09-16 的 Workday Rising 大会上，它宣布推出 **Workday Data Cloud**，零拷贝合作伙伴为 Databricks、Salesforce 和 Snowflake；Google BigQuery 于 2025-11-19 加入。Data Connect 通过 Apache Iceberg 进行双向数据共享，Prism Analytics 则接受入站的零拷贝查询。Snowflake 将这种连接描述为指向存放在 Workday Data Cloud 中 Parquet 文件的外部托管 Iceberg 表。[^wday-dc] [VERIFY: 各合作伙伴的 GA 状态] Q2 FY2027（2026 年 5–7 月）GAAP 收入为 $2.649B，订阅收入增长 13.9%。[^wday-q2]
+Workday 的数据历程始于 **Platfora**（2016 年），后者演变为 **Prism Analytics**，一款把外部数据与人力资源和财务记录融合的工具。[^ma-csv] 2025 年，它围绕智能体重新定位。它宣布推出 **"Agent System of Record"**，用于登记和治理自有及第三方智能体。[^wday-agents] 它收购了 **Paradox**（面向一线招聘的对话式招聘），交易于 2025-10-01 完成；Workday 的新闻稿未给出价格，但行业媒体援引一份 SEC 文件称其为 $1.0B 现金（媒体报道）。[^wday-paradox] 它还以约 $1.1B（签约时公司披露）收购了 **Sana**（AI 搜索、智能体与学习），交易于 2025-11-04 完成。[^wday-sana] 此前它已收购 HiredScore（2024 年 2 月）和 Evisort（2024 年 9 月）。在 2025-09-16 的 Workday Rising 大会上，它宣布推出 **Workday Data Cloud**，零拷贝合作伙伴为 Databricks、Salesforce 和 Snowflake；Google BigQuery 于 2025-11-19 加入。Data Connect 通过 Apache Iceberg 进行双向数据共享，Prism Analytics 则接受入站的零拷贝查询。Snowflake 将这种连接描述为指向存放在 Workday Data Cloud 中 Parquet 文件的外部托管 Iceberg 表。[^wday-dc] 与 Snowflake 的连接率先全面可用，时间为 2026-10-07。Snowflake 原地查询 Workday Data Cloud 的表，每次查询都会联系 Workday 以确保结果新鲜，首先提供精选的人力资源对象（员工、职位、薪酬），财务数据随后跟进。Workday 原计划在 2026 年上半年开放早期采用者访问，并在当年晚些时候 GA；我们未找到与 Databricks 或 Salesforce 连接的 GA 公告 [VERIFY: Workday Data Cloud 与 Databricks 和 Salesforce 连接的 GA 情况]。[^wday-snow-ga] Q2 FY2027（2026 年 5–7 月）GAAP 收入为 $2.649B，订阅收入增长 13.9%。[^wday-q2] 在 Q3 FY2027（2026 年 8–10 月），收入为 **$2.705B**（+11.2%），订阅收入为 $2.532B（+12.8%），均为 GAAP。12 个月订阅积压订单为 $9.216B（+12.3%）。Workday 将 FY2027 订阅收入指引定为 $9.958B（+13%），Q4 订阅收入增长指引为 +10%，呈放缓态势。它提到本季度新增 AI 年度合同价值约 $150M（公司披露）。[^wday-q3]
 
 ### Palantir
 
-Palantir 是个异类：一家应用与智能体公司，却没有自己的传统记录系统。它的 **Ontology（本体）** 把来自其他系统的数据映射为业务对象（一座"工厂"、一批"货运"、一份"理赔"），附带属性、关系和*动作*，即回写到源系统的受治理函数。**AIP**（Artificial Intelligence Platform，2023 年）让语言模型能够基于这些对象和动作运行。[^pltr-aip] 实际上，Palantir 是在其他厂商的记录之上构建了上文所述的语义层和回写层。这就是为什么市场给予它约 70 倍过去 12 个月收入的估值，而老牌厂商的交易倍数只有 4–10 倍。[^comps-pltr] Palantir 于 2025 年 3 月宣布与 Databricks 合作 [VERIFY: 范围与商业条款]。[第 31 章](ch31-analytical-engine-challengers-legacy.md)对 Ontology 有深入介绍。
+Palantir 是个异类：一家应用与智能体公司，却没有自己的传统记录系统。它的 **Ontology（本体）** 把来自其他系统的数据映射为业务对象（一座"工厂"、一批"货运"、一份"理赔"），附带属性、关系和*动作*，即回写到源系统的受治理函数。**AIP**（Artificial Intelligence Platform，2023 年）让语言模型能够基于这些对象和动作运行。[^pltr-aip] 实际上，Palantir 是在其他厂商的记录之上构建了上文所述的语义层和回写层。这就是为什么市场给予它约 59 倍过去 12 个月收入（按其 FY2026 指引为 51 倍）的估值，而老牌厂商的交易倍数只有 4–6 倍。[^comps-pltr] 其 Q3 2026 收入为 $2.31B，增长 96%（GAAP）。美国商业收入（$984M，+148%）首次超过美国政府收入（$953M）；这对本章很重要，因为正是商业客户在 Palantir 与应用软件厂商的智能体之间做选择。[^pltr-q3] 2025-03-13，Palantir 与 Databricks 宣布建立战略产品合作关系。该合作通过 Unity Catalog 和 Delta Sharing 把 Palantir 的 AIP 和 Ontology 连接到 Databricks Data Intelligence Platform，并列出了公共部门和私营部门的共同用户。商业条款未披露。[^pltr-dbx][第 31 章](ch31-analytical-engine-challengers-legacy.md)对 Ontology 有深入介绍。
 
 <a id="microsoft-dynamics-and-oracle-fusion-brief"></a>
 ### Microsoft Dynamics 与 Oracle Fusion（简述）
 
-**Microsoft** 的路径最简单，因为它同时拥有数据平台。Dataverse 中的 Dynamics 365 和 Power Platform 数据可以链接进 **Fabric** 的 OneLake，而 OneLake 可将 Snowflake、Azure SQL 和 Cosmos DB 镜像为 Delta 表。语义层 Fabric IQ 于 2025 年 11 月进入预览。[^fabric-mirror][^ignite] **Oracle** 提供 Fusion Data Intelligence（基于 Fusion ERP 和 HCM 的预置分析）以及面向 Fusion 应用的 AI Agent Studio [VERIFY: 当前名称]。它还在 Azure、Google Cloud 和 AWS 内提供其 Autonomous AI Lakehouse（2025 年 10 月 GA）和数据库服务。[^oracle-aiw] 两者都能把应用、数据平台和基础设施捆绑在一起，这是任何纯应用软件厂商都做不到的。
+**Microsoft** 的路径最简单，因为它同时拥有数据平台。Dataverse 中的 Dynamics 365 和 Power Platform 数据可以链接进 **Fabric** 的 OneLake，而 OneLake 可将 Snowflake、Azure SQL 和 Cosmos DB 镜像为 Delta 表。语义层 Fabric IQ 于 2025 年 11 月进入预览。在 2026 年 11 月的 Ignite 上，它与 Microsoft Copilot 和 Fabric 应用的集成已 GA，Microsoft 新的 PostgreSQL 服务 Azure HorizonDB 也已 GA。[^fabric-mirror][^ignite][^ignite26] **Oracle** 提供 Fusion Data Intelligence（基于 Fusion ERP 和 HCM 的预置分析）。在 2026-10-27 的 AI World 上，它加入了"Deep Insight"智能体，计划在 12 个月内全面可用。它的智能体构建工具是 **AI Agent Studio for Fusion Applications**：2025 年 3 月推出，2025 年 10 月增加了市场、多厂商模型支持和 MCP，2026 年 3 月又增加了智能体式应用构建器，Oracle 称这些均不额外收费。[^oracle-fdi][^oracle-aas] 它还提供 Autonomous AI Lakehouse（2025 年 10 月 GA），该产品在 2026 年 10 月获得了对 Iceberg 表的完整创建、更新和删除能力，并计划"在 12 个月内"推出业务语义层和 AI 数据目录。它还在 Azure、Google Cloud 和 AWS 内运行数据库服务，并计划将 Snowflake 作为 OCI 第一方服务提供。[^oracle-aiw][^oracle-lh26] 两者都能把应用、数据平台和基础设施捆绑在一起，这是任何纯应用软件厂商都做不到的。
 
 | 厂商 | 数据产品 | 数据目录 / 语义 | 零拷贝合作伙伴 | 智能体产品 | 定价模式（智能体） | 主要数据类收购 | 指标（已标注） |
 |---|---|---|---|---|---|---|---|
