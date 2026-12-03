@@ -127,11 +127,11 @@ flowchart TB
 
 这一类别起步于存储，如今将自己定位为 AI 工厂的数据层。存储机制见配套的 *Everpure Tech Atlas*；这里的战略问题是：每家公司要向技术栈上层延伸多远。
 
-- **VAST Data** 的存储基于**[分解式全共享（disaggregated shared-everything）](../glossary.md#disaggregated-shared-everything)**（DASE）架构：无状态服务器（"CNode"）通过 NVMe 网络访问全部 NVMe 闪存机柜，使容量与性能可独立扩展。在此基础上，VAST 增加了 **VAST DataBase**（同一系统内的表格存储）、用于事件触发器和函数的 **DataEngine**，以及与 NVIDIA 合作打造、在数据落地时即进行嵌入和建索引的 **InsightEngine**。2025 年，它开始将整个技术栈称为"AI 操作系统"。[^tk-vast-products] 它于 2023 年 12 月以 $9.1B 估值融资 $118M，又于 2026 年 4 月以 $30B 估值融资约 $1B（其中约一半为老股转让），NVIDIA 参与其中。[^vast-e][^vast-f] GPU 云是其标志性客户；据报道，2025 年末它与 CoreWeave 签订了一项大型多年期协议。[^tk-vast-cw]
+- **VAST Data** 的存储基于**[分解式全共享（disaggregated shared-everything）](../glossary.md#disaggregated-shared-everything)**（DASE）架构：无状态服务器（"CNode"）通过 NVMe 网络访问全部 NVMe 闪存机柜，使容量与性能可独立扩展。在此基础上，VAST 增加了 **VAST DataBase**（同一系统内的表格存储）、用于事件触发器和函数的 **DataEngine**，以及与 NVIDIA 合作打造、在数据落地时即进行嵌入和建索引的 **InsightEngine**。2025 年，它开始将整个技术栈称为"AI 操作系统"。[^tk-vast-products] 它于 2023 年 12 月以 $9.1B 估值融资 $118M，又于 2026 年 4 月以 $30B 估值融资约 $1B（其中约一半为老股转让），NVIDIA 参与其中。在 F 轮融资的同时，它披露截至 FY2026 末的**承诺 ARR 超过 $500M**、累计订单额超过 $4B，且自由现金流为正（均为公司披露，未经审计）。[^vast-e][^vast-f] GPU 云是其标志性客户；据报道，2025 年末它与 CoreWeave 签订了一项大型多年期协议。[^tk-vast-cw] 2026 年 2 月，VAST 推出 **CNode-X**——将 GPU 放入其存储集群内的服务器，首先通过 Cisco 和 Supermicro 销售，HPE 和 Lenovo 则在开发各自的 CNode。[^vast-oem] 在 10 月中旬至 2026-12-03 期间，我们未发现 VAST 有新的融资轮或 IPO 申报。[^pf]
 - **Hammerspace** 卖的是软件，而不是硬件盒子。其全球数据平台在现有存储孤岛和云之上呈现统一的[全局命名空间（global namespace）](../glossary.md#global-namespace)，并通过标准 Linux [并行 NFS（parallel NFS）](../glossary.md#parallel-nfs)客户端为 GPU 服务器提供数据，因此无需专有客户端。它于 2025 年 4 月完成由 Altimeter 领投的 $100M B 轮融资，公司称估值"超过 $500M"。[^hammerspace-b][^tk-hammerspace-tech]
-- **WEKA**（并行文件系统，2025 年围绕"NeuralMesh"重塑品牌）和 **DDN**（面向 HPC 的 EXAScaler、面向 AI 的 Infinia 对象存储）是另外两家非上市专业厂商。DDN 于 2025 年初获得 Blackstone 投资。[^tk-weka-ddn]
-- **NetApp** 于 2025 年发布了分解式全闪存系统（AFX）和"AI Data Engine"，并于 2026 年 7 月收购了 GPU 加速数据处理初创公司 DataPelago。[^tk-netapp-afx][^datapelago]
-- **Everpure** 推出了 Enterprise Data Cloud（2025 年 6 月），完成了 $125M 的 1touch 收购（2026 年 5 月）并将其更名为 Data Intelligence 重新推出，还发布了 **Data Stream**——该产品采用 NVIDIA AI Data Platform 参考设计，在 FlashBlade 和 NVIDIA GPU 上为 AI 数据管道将数据向量化（2026 年 6 月）。[^edc][^1touch][^everpure-ds]
+- **WEKA**（并行文件系统，2025 年围绕"NeuralMesh"重塑品牌）和 **DDN**（面向 HPC 的 EXAScaler、面向 AI 的 Infinia 对象存储）是另外两家非上市专业厂商。DDN 于 2025 年初获得 Blackstone 投资。[^tk-weka-ddn] 2026 年 7 月，WEKA 推出 NeuralMesh 6 及其首款 WEKA 品牌硬件，面向智能体式和推理工作负载，计划于 2026 年下半年正式发布（公司披露）。[^weka-nm6] 我们未发现 WEKA 在 2026 年有新的定价融资（最近一次估值为 $1.6B，2024 年 5 月），也未发现 Hammerspace 有经确认的新融资。[^pf]
+- **NetApp** 于 2025 年发布了分解式全闪存系统（AFX）和"AI Data Engine"，于 2026 年 7 月收购了 GPU 加速数据处理初创公司 DataPelago，并于 2026-11-02 前后完成了对 **PEAK:AIO** 的收购——这是一家致力于横向扩展元数据和并行 NFS 的英国软件定义 AI 存储公司（条款未披露）。[^tk-netapp-afx][^datapelago][^peakaio] 它公布的 Q2 FY2027 收入为 $2.30B，同比增长 35%（GAAP；截至 2026-10-30 的季度），并推出了面向 GPU 密集型 AI 基础设施提供商的 NetApp Novus。[^ntap-q2]
+- **Everpure** 推出了 Enterprise Data Cloud（2025 年 6 月），完成了 $125M 的 1touch 收购（2026 年 5 月）并将其更名为 Data Intelligence 重新推出，还发布了 **Data Stream**——该产品采用 NVIDIA AI Data Platform 参考设计，在 FlashBlade 和 NVIDIA GPU 上为 AI 数据管道将数据向量化（2026 年 6 月）。[^edc][^1touch][^everpure-ds] 2026-09-30 发布的一份新闻稿（称于 2026 年 10 月上市）为 Data Intelligence 增加了原生的 **[模型上下文协议（Model Context Protocol）](../glossary.md#model-context-protocol)**（MCP）接口，使智能体和安全工具能够查询实时数据目录，并查看每个数据集的敏感度分类。它还在 FlashBlade 上增加了 **PureKVA**，可将模型的 [KV 缓存（KV cache）](../glossary.md#kv-cache)（即其工作上下文）预置到 GPU 内存中；Everpure 称首个 token 生成时间最多可加快 20 倍（厂商说法）。[^ep-dm]
 
 > **类比：内存厂商进军存内计算。** Samsung 的 HBM-PIM 和 SK hynix 的 AiM 将简单的运算单元放在 DRAM 存储体旁边，因为把数据搬运到处理器所耗费的能量，比运算本身还多。这项技术可行，但普及缓慢：主机厂商（CPU 或 GPU）掌控编程模型，软件必须重写才能利用它。VAST 的 DataEngine 和 InsightEngine，以及 Everpure 的 Data Stream，是[存内计算（compute-in-memory）](../glossary.md#compute-in-memory)的存储版本：在数据所在之处运行嵌入、过滤和触发器。同样的约束依然适用。NVIDIA、Databricks 和 Snowflake 掌控着 AI 编程模型，因此存储侧计算要想成功，必须接入它们的框架（NVIDIA AI Data Platform、OpenSharing、Iceberg），而不是要求开发者采用一套新框架。
 
@@ -157,30 +157,45 @@ flowchart TB
 
 **开放核心与闭源无服务器。** 开放核心厂商（Weaviate、Qdrant、Zilliz、Chroma、LanceDB）以低成本赢得采用——开发者直接下载引擎即可——但只有一小部分用户会转化为付费云服务或企业版用户，而且超大规模云厂商也可以托管同一引擎（见[第 38 章](../05-business-and-economics/ch38-open-source-strategy.md)）。闭源无服务器厂商（Pinecone、turbopuffer）可以从每一次查询中获取收入，但在每个新项目上都必须击败一个免费的默认选项（pgvector）。
 
-**数据标注：服务型收入，软件式估值。** 数据标注公司的收入主要是其支付给专家的报酬再加上一部分利润。因此其毛利率看起来像人力派遣公司，而非软件公司 [VERIFY: Scale、Surge 或 Mercor 均未披露经审计的毛利率]。收入还高度集中：少数几家前沿实验室贡献了大部分支出，因此失去一家实验室就可能在一个季度内抹去很大一部分收入。其估值逻辑建立在增长之上，以及这样一种主张：数据、工具和评估方面的专业积累会不断复利，形成护城河。
+**数据标注：服务型收入，软件式估值。** 数据标注公司的收入主要是其支付给专家的报酬再加上一部分利润。因此其毛利率看起来像人力派遣公司，而非软件公司。这是根据商业模式作出的推断：Scale、Surge 和 Mercor 均为非上市公司，未公布经审计的毛利率，也没有一家在 2025–26 年的融资中披露过毛利率。收入还高度集中：少数几家前沿实验室贡献了大部分支出，因此失去一家实验室就可能在一个季度内抹去很大一部分收入。其估值逻辑建立在增长之上，以及这样一种主张：数据、工具和评估方面的专业积累会不断复利，形成护城河。
 
-**基础设施：运行在他人硬件上、以许可为主导的软件。** VAST 和 Hammerspace 销售运行在合作伙伴所造服务器上的软件，这使硬件转嫁收入不计入（或很少计入）其收入项，从而支撑软件式毛利率。在位者（Everpure、NetApp）销售带订阅的集成系统；Everpure 在 Q2 FY2027（截至 2026-08-02 的季度）的 GAAP 毛利率为 68.4%。[^everpure-comps]
+**基础设施：运行在他人硬件上、以许可为主导的软件。** VAST 和 Hammerspace 销售运行在合作伙伴所造服务器上的软件，这使硬件转嫁收入不计入（或很少计入）其收入项，从而支撑软件式毛利率。在位者（Everpure、NetApp）销售带订阅的集成系统。Everpure 在 Q2 FY2027（截至 2026-08-02 的季度）的 GAAP 毛利率为 68.4%，在 Q3 FY2027（截至 2026-11-01 的季度）为 68.0%（非 GAAP 为 69.2%），低于一年前 74.1% 的非 GAAP 毛利率。产品收入（+77%，非 GAAP 产品毛利率 67.3%）的增速超过了订阅服务（+19%，72.6%），因此收入结构向硬件倾斜（我们的解读）。NetApp 在其 10 月季度的非 GAAP 毛利率降至 66.5%。在这两家公司，AI 硬件需求推动收入的增速都快于毛利率。[^everpure-comps][^ep-q3][^ntap-q2]
 
 <a id="financials"></a>
 ## 财务数据
 
 本章所涉及的非上市公司均未公布经审计的财务报表。现有的只是一系列私募估值和公司披露的年化运行率，通常在融资时一并披露。下面两张图展示了数据集中的内容。
 
-![2022 至 2026 年向量数据库融资轮次柱状图：Zilliz 60M 美元（2022 年），Weaviate 50M 与 Pinecone 100M（2023 年），Qdrant 28M（2024 年），LanceDB 30M（2025 年），Qdrant 50M（2026 年）](../../../docs/assets/charts/vector_db_funding.png)
+![2022 至 2026 年向量数据库融资轮次柱状图：Zilliz 60M 美元（2022 年），Chroma 18M、Weaviate 50M 与 Pinecone 100M（2023 年），Qdrant 28M（2024 年），LanceDB 30M（2025 年），Qdrant 50M（2026 年）](../../../docs/assets/charts/vector_db_funding.png)
 
-*图 32.5 — 向量数据库的融资规模一直不大，介于 $28M 与 $100M 之间；在数据集中，没有任何一家纯业务公司以高于 Pinecone 2023 年 $750M 的估值完成上调估值的定价融资。资料来源：`data/private_funding.csv`。*
+*图 32.5 — 向量数据库的融资规模一直不大，介于 $18M 与 $100M 之间；在数据集中，没有任何一家纯业务公司以高于 Pinecone 2023 年 $750M 的估值完成上调估值的定价融资。图中七轮融资中有一轮（Chroma 2023 年的种子轮）此后以被 Replit 吸收告终。资料来源：`data/private_funding.csv`。*
 
-![数据与 AI 数据公司最新私募估值横向柱状图，VAST Data 以 30B 美元居首，其次为 Scale AI 29B 美元和 ClickHouse 15B 美元，Glean 为 7.2B 美元](../../../docs/assets/charts/private_marks_latest.png)
+![数据与 AI 数据公司最新私募估值横向柱状图，VAST Data 以 30B 美元居首，其次为 Scale AI 29B、Mercor 20B、Modal Labs 15.8B 和 ClickHouse 15B 美元，Cyera 为 12B 美元，Glean 为 7.2B 美元](../../../docs/assets/charts/private_marks_latest.png)
 
-*图 32.6 — 在剔除 Databricks 后的数据领域中，两个最高的私募估值都属于 AI 原生数据公司，且分处技术栈两端：VAST Data（基础设施）和 Scale AI（训练数据）。部分 2021–2022 年的估值（Fivetran、Collibra、Dremio）已经过时。资料来源：`data/private_funding.csv`。*
+*图 32.6 — 剔除 Databricks 后，数据领域最高的四个私募估值中有三个属于 AI 原生公司：VAST Data（基础设施）、Scale AI 和 Mercor（训练数据）。第四个是 Modal（AI 计算，$15.75B，图中四舍五入显示）。部分 2021–2022 年的估值（Fivetran、Collibra、Cockroach Labs）已经过时，而 Eon 的 $7B（2026 年 12 月）仅有二手报道作为依据 [VERIFY: Eon E 轮]。资料来源：`data/private_funding.csv`。*
 
 **解读这些估值。**
 
-- **VAST Data，$30B（2026 年 4 月，公司披露）。** 在这轮 $1B 的融资中，约一半是现有股东的老股转让，因此真正进入公司的新资金约为 $500M。[^vast-f] 与完全由新股构成的融资相比，以标题价格进行的[老股转让（secondary sale）](../glossary.md#secondary-sale)对一级市场需求的说明力更弱。我们未能实时重新核实 VAST 最新的收入或年化运行率说法 [VERIFY: VAST 在 F 轮时公司披露的 ARR 或订单额]。作为敏感性分析，该估值相当于假设 $1B 年化运行率的 30 倍、假设 $2B 年化运行率的 15 倍（仅为示意，并非报道数字）。作为参照，2026-10-01 时 Everpure 的市值约为 $43.8B，FY2027 收入指引为 $5.03–5.07B，EV/未来 12 个月收入约 8.5 倍。[^everpure-comps] 按标题数字计算，私募市场给 VAST 的估值约为 Everpure 公开市值的三分之二。但两者口径不同：VAST 的数字是部分由老股转让决定的优先股投后估值，Everpure 的则是交易中的普通股价值，且只有 Everpure 的收入经过审计。
+- **VAST Data，$30B（2026 年 4 月，公司披露）。** 在这轮 $1B 的融资中，约一半是现有股东的老股转让，因此真正进入公司的新资金约为 $500M。[^vast-f] 与完全由新股构成的融资相比，以标题价格进行的[老股转让（secondary sale）](../glossary.md#secondary-sale)对一级市场需求的说明力更弱。VAST 在本轮融资时自己给出的规模指标是承诺 ARR 超过 $500M（公司披露）。据此，该估值最高约为承诺 ARR 的 60 倍（我们的计算），而承诺 ARR 是一个合同指标，并非已确认收入。[^vast-f] 作为参照，2026-12-02 时 Everpure 的市值约为 $37.2B（低于 2026-10-01 的约 $43.8B），FY2027 收入指引为 $5.20–5.21B，按数据集的财年指引口径计算，EV/未来 12 个月收入约 7.0 倍。[^everpure-comps] 按标题数字计算，私募市场如今给 VAST 的估值约为 Everpure 公开市值的五分之四。但两者口径不同：VAST 的数字是部分由老股转让决定的优先股投后估值，Everpure 的则是交易中的普通股价值，且只有 Everpure 的收入经过审计。
+- **Mercor，$20B（2026 年 11 月，公司披露）。** 该估值在约 13 个月内翻倍，但并未附带任何收入数字。Mercor 没有说明 $20B 是投前还是投后估值，且本轮部分资金用于员工股份要约收购。[^mercor-d] 应将其视为实验室仍愿为专家数据支付高价的证据，而非一个有定价依据的倍数。
+- **Modal Labs，$15.75B（2026 年 10 月，媒体报道的投后估值）。** Modal 销售的是无服务器 GPU 计算、推理和沙箱，而非数据，但它是披露了年化运行率的 AI 基础设施可比公司中最清晰的一家。它称年化运行率已超过 $1B，高于 2026 年 5 月的约 $300M（公司披露），据此本轮估值约为年化运行率的 16 倍（我们的计算），仅为 VAST 基于承诺 ARR 倍数的四分之一。[^modal-d]
 - **Scale AI，隐含估值约 $29B（2025 年 6 月，媒体报道）。** Meta 的价格针对的是一笔无投票权的少数股权投资，同时还"买下"了一位 CEO。对于此后流失客户的剩余业务而言，这并不是一个干净的公平交易估值。[^meta-scale][^tk-scale-after]
 - **Glean，$7.2B（2025 年 6 月，媒体报道）。** 以 2026 年 5 月公司披露的约 $300M ARR 计算，2025 年 6 月的估值约为当前 ARR 的 24 倍（我们的计算，估算），若增长得以保持，这很可能低于 2026 年新一轮融资的定价。[^glean]
 - **Pinecone，$750M（2023 年 4 月，媒体报道）。** 此后三年多没有任何定价融资，而这段时间该类别的价格持续压缩。若以低于最近一轮优先股价格出售，[清算优先权（liquidation preference）](../glossary.md#liquidation-preference)的层级将排在普通股股东和员工之前。[^pinecone-b]
 - **Hammerspace，">$500M"（2025 年 4 月，公司披露）。** 这是一个下限，而非精确的投后估值。[^hammerspace-b]
+- **LangChain，$3B（2026 年 11 月，公司披露）。** 这家开发了 LangSmith 的智能体框架公司完成了由 CapitalG 领投的 $300M C 轮融资，新投资者包括 MongoDB Ventures 和 Salesforce Ventures。LangChain 称有超过 7,000 家组织使用 LangSmith，但未披露 ARR。[^langchain-c] 数据库厂商和应用厂商都在投资编排层——正是这一层决定智能体去查询哪个存储。
+
+**2026 年秋季的重新估值，并列对比。** 2026 年 10 月至 11 月中旬，三家 AI 基础设施公司的估值大幅重估，而向量数据库公司群体则完全没有定价融资。
+
+| 公司 | 所处层级 | 此前估值（日期） | 新估值（日期，口径） | 增幅 | 披露的规模指标（口径） |
+|---|---|---|---|---|---|
+| Modal Labs | AI 计算与推理 | $4.65B（2026 年 5 月） | $15.75B（2026 年 10 月，媒体报道的投后估值） | 约 5 个月内约 3.4 倍 | 年化运行率 >$1B（公司披露） |
+| Mercor | 专家训练数据 | $10B（2025 年 10 月） | $20B（2026 年 11 月，公司披露） | 约 13 个月内约 2.0 倍 | 未披露 |
+| LangChain | 智能体框架与 LLMOps | $1.25B（2025 年 10 月） | $3B（2026 年 11 月，公司披露） | 约 13 个月内约 2.4 倍 | LangSmith 组织用户 >7,000 家（公司披露） |
+| Cyera（作为对照，见[第 33 章](ch33-governance-catalog-security-companies.md)） | 数据安全 | $12B（2026 年 6 月） | "超过 $12B"（2026 年 9 月扩展融资，公司披露） | 持平 | 未披露 |
+| Pinecone（作为对照） | 向量数据库 | $750M（2023 年 4 月） | 此后无定价融资 | 不适用 | 10,000 多家客户（公司披露） |
+
+*图 32.7 — 2026 年 10–11 月的重新估值。资金流向了随智能体使用量一同增长的层级——计算、专家数据和智能体编排，而位于中间的检索存储没有重新定价。增幅为我们根据所示估值计算得出。资料来源：`data/private_funding.csv`。[^modal-d][^mercor-d][^langchain-c][^pinecone-2026][^pf]*
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
@@ -191,7 +206,7 @@ flowchart TB
 
 **数据标注公司**的严肃买家或许只有十家左右：前沿实验室、超大规模云厂商，以及少数大型企业和政府。合同金额大、以项目为基础，且可以迅速取消。信任就是产品：实验室会把尚未发布的模型输出和评估计划交给这些供应商，因此一旦出现被感知到的利益冲突（例如竞争对手持股 49%），这就是一个商业事件，而不仅仅是公司治理问题。[^tk-scale-after]
 
-**AI 数据基础设施**采用自上而下的方式，销往 AI 工厂、GPU 云、国家实验室和大型企业，通常与 NVIDIA 的参考设计一同出现。获得 NVIDIA 计划的认证、进入 GPU 云的建设方案，是主要渠道。VAST 也通过服务器 OEM 合作伙伴销售 [VERIFY: VAST 当前的 OEM 合作伙伴名单]。Databricks 在首发合作伙伴 Everpure、MinIO 和 Qumulo 之后，将 VAST Data 列为即将加入其 Storage Ecosystem 的存储厂商之一。[^storage-eco]
+**AI 数据基础设施**采用自上而下的方式，销往 AI 工厂、GPU 云、国家实验室和大型企业，通常与 NVIDIA 的参考设计一同出现。获得 NVIDIA 计划的认证、进入 GPU 云的建设方案，是主要渠道。VAST 也通过服务器 OEM 合作伙伴销售：Cisco 和 Supermicro 在 2026 年率先销售其 CNode-X GPU 服务器，HPE 和 Lenovo 则在开发各自的 CNode。[^vast-oem]Databricks 在首发合作伙伴 Everpure、MinIO 和 Qumulo 之后，将 VAST Data 列为即将加入其 Storage Ecosystem 的存储厂商之一。[^storage-eco]
 
 **Glean** 自上而下地向 CIO 按席位销售，与 Microsoft Copilot 和 Google 的企业智能体争夺同一预算科目。[^glean]
 

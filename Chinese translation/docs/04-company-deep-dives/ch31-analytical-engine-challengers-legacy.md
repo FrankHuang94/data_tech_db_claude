@@ -75,6 +75,8 @@ ClickHouse 是一个向量化列式存储，其核心表引擎 [MergeTree](../gl
 
 ClickHouse Cloud 运行一个名为 SharedMergeTree 的变体，它把全部表数据放在共享对象存储中，使计算副本无状态。[^ch-smt] 自管的 ClickHouse 在本地 NVMe 上依然运行良好，这也是它出现在本地可观测性技术栈中的原因。自 2024 年以来，其产品战略是补齐引擎周边的组件：Postgres 变更数据捕获（CDC）（PeerDB）、可观测性界面（HyperDX，现为 ClickStack）和 LLM 追踪（Langfuse）。[^ch-peerdb][^ch-hyperdx][^ch-langfuse] 其逻辑很简单：日志、追踪和智能体遥测都是宽表、以追加写入为主的事件表，而 ClickHouse 正是处理这类事件表最便宜的快速引擎。
 
+2026 年 11 月，其战略从分析扩展到操作型数据库。2026-11-09，ClickHouse 在 AWS 上正式推出（GA）**ClickHouse Managed Postgres**（Google Cloud 上为私有预览），并收购了 **Xata**——一家柏林公司，其面向智能体的 Postgres 服务提供即时分支（branching）和缩容至零（scale-to-zero）；条款未披露。Xata 的功能将在"未来几个月"并入 Managed Postgres。同一天，它还推出了公开测试版的 ClickHouse Observability 和私有预览的 ClickHouse Security。[^ch-xata] 两周后，ClickHouse 将与 AWS 的关系扩展为一份五年期框架协议：ClickHouse 称将在 AWS 上的软件、服务和解决方案方面投入超过 $1.5B，AWS 的市场进入资金提高到 2024 年 12 月水平的最多四倍，且其 AWS 客户数自那时以来已增至四倍（均为公司披露；这是一份框架协议，而非披露的承诺消费额度）。[^ch-aws] 这一模式与 Databricks 和 Snowflake 走过的路相同：为应用掌握 Postgres，并让其数据与分析引擎只隔一跳。
+
 <a id="duckdb-and-motherduck"></a>
 ### DuckDB 与 MotherDuck
 
@@ -82,33 +84,35 @@ DuckDB 是一个[进程内数据库（in-process database）](../glossary.md#in-
 
 其组织架构颇为特别。**DuckDB Foundation** 拥有知识产权，并使其保持 MIT 许可。**DuckLabs**（2026 年由 DuckDB Labs 更名）雇用核心工程师。**MotherDuck** 运营托管云服务，并根据 2022 年 11 月宣布的合作关系向 DuckLabs 采购工程服务。[^duck-history] DuckLake 是该团队推出的表格式，把湖的元数据保存在 SQL 数据库中，已于 2026 年 4 月发布 1.0 版（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)）。[^duck-history]
 
-2026 年 8 月 26 日，AWS 签署了收购 DuckLabs 的最终协议，条款未披露。团队留在 Amsterdam，DuckDB、DuckLake 和 Quack 在 Foundation 名下保持 MIT 许可，Foundation 还将设立技术咨询委员会。[^aws-duck][^duck-aws-blog] AWS 将 DuckDB 定位为对智能体友好、擅长在 S3 上原地分析数据的引擎。到 2026 年 9–10 月，它已在 Aurora PostgreSQL 中推出由 DuckDB 驱动的分析功能（据 `data/ma_deals.csv`）。[^aws-duck][^aurora-duck] [第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)介绍了技术层面的内容。
+2026 年 8 月 26 日，AWS 签署了收购 DuckLabs 的最终协议，条款未披露。团队留在 Amsterdam，DuckDB、DuckLake 和 Quack 在 Foundation 名下保持 MIT 许可，Foundation 还将设立技术咨询委员会。[^aws-duck][^duck-aws-blog] AWS 将 DuckDB 定位为对智能体友好、擅长在 S3 上原地分析数据的引擎。AWS 在 2026-08-31 的每周综述中欢迎了 DuckLabs 团队，因此这笔交易似乎已于 9 月初完成，但未公布正式完成日期 [VERIFY: 确切完成日期]。[^ducklabs-close] 到 2026 年 9–10 月，AWS 已在 Aurora PostgreSQL 中推出由 DuckDB 驱动的分析功能（据 `data/ma_deals.csv`）。[^aws-duck][^aurora-duck]
 
-**这对 MotherDuck 意味着什么。** 看多的解读是：MotherDuck 所依赖的引擎如今由云计算领域财力最雄厚的公司出资支持，而且许可证无法被收回。看空的解读是：MotherDuck 的工程合作伙伴现在为最有可能在 S3 上推出竞争性无服务器 DuckDB 服务的超大规模云厂商工作。自 2023 年 B 轮（投后估值约 $400M，媒体报道）以来，MotherDuck 没有公开披露过有定价的融资。[^motherduck] 值得追问的是：DuckLabs 的工程合同能否在交易后延续？在失去对核心团队的优先接触后，MotherDuck 的差异化（本地加云的混合执行、共享、托管目录）是否足够？
+**基于 DuckDB 的 Athena。** 第一款完整的 AWS 产品在 re:Invent 上亮相。2026-12-01，AWS 在五个区域推出公开预览版 **Amazon Athena powered by DuckDB**，宣称速度最高可达 Athena 引擎 v3 的 2 倍，对扫描 100 GB 及以上的查询成本最多降低 50%（公司声称）。一款名为 **DuckDB Scales** 的分布式附加组件可将大型查询拆分到多个节点上执行，AWS 称将于 2027 年将其开源。AWS 还表示 DuckDB 将于 2027 年进入 EMR 和 Redshift；基于 DuckDB 的 Athena 目标于 2027 年 GA，AWS 建议在此之前生产环境继续使用引擎 v3。[^athena-duck] 按项目的发布日历，DuckDB 2.0.1 LTS 于 2026-11-20 随后推出。[^duck-cal] [第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)介绍了技术层面的内容。
+
+**这对 MotherDuck 意味着什么。** 看多的解读是：MotherDuck 所依赖的引擎如今由云计算领域财力最雄厚的公司出资支持，而且许可证无法被收回。看空的解读是：MotherDuck 的工程合作伙伴现在为最有可能在 S3 上推出竞争性无服务器 DuckDB 服务的超大规模云厂商工作，而随着基于 DuckDB 的 Athena 推出，AWS 如今已预览了正是这样一项服务。自 2023 年 B 轮（投后估值约 $400M，媒体报道）以来，MotherDuck 没有公开披露过有定价的融资。[^motherduck] 值得追问的是：DuckLabs 的工程合同能否在交易后延续？在失去对核心团队的优先接触后，MotherDuck 的差异化（本地加云的混合执行、共享、托管目录）是否足够？
 
 <a id="trino-and-starburst"></a>
 ### Trino 与 Starburst
 
-Trino 是一个**本身不带存储**的分布式 SQL 引擎。协调节点负责规划查询，工作节点通过连接器拉取数据：对象存储上的 Hive 和 Iceberg 表，以及关系型数据库、Kafka 等众多数据源。这使它成为[查询联邦（query federation）](../glossary.md#query-federation)的标准引擎——即用一条 SQL 语句跨系统关联数据，而无需先把数据复制进数据仓库。Starburst 由曾在 Teradata 维护 Presto 的前 Teradata 工程师创立，销售 Starburst Enterprise（自管）和 Starburst Galaxy（SaaS）。它推广"Icehouse"模式（这是它对"Trino 加对象存储上的 Iceberg"的叫法），并推出 Warp Speed，在工作节点 SSD 上缓存和索引列数据（加速效果为厂商宣称）。[^warp] Dell 的 Data Lakehouse 一体机（2024 年推出）以 OEM 方式基于 Starburst 引擎构建 [VERIFY: Dell–Starburst OEM 产品的当前状态]。Everpure 发布了基于 FlashBlade、Iceberg 和 Starburst 的"Scalable Lakehouse Analytics"参考架构。[^starburst-ep]
+Trino 是一个**本身不带存储**的分布式 SQL 引擎。协调节点负责规划查询，工作节点通过连接器拉取数据：对象存储上的 Hive 和 Iceberg 表，以及关系型数据库、Kafka 等众多数据源。这使它成为[查询联邦（query federation）](../glossary.md#query-federation)的标准引擎——即用一条 SQL 语句跨系统关联数据，而无需先把数据复制进数据仓库。Starburst 由曾在 Teradata 维护 Presto 的前 Teradata 工程师创立，销售 Starburst Enterprise（自管）和 Starburst Galaxy（SaaS）。它推广"Icehouse"模式（这是它对"Trino 加对象存储上的 Iceberg"的叫法），并推出 Warp Speed，在工作节点 SSD 上缓存和索引列数据（加速效果为厂商宣称）。[^warp] Dell 的 Data Lakehouse（2024 年春季 GA）以 OEM 方式基于 Starburst 引擎构建，且这一关系仍在延续：Dell 的 AI Data Platform 以"powered by Starburst"为卖点，并在 Dell Technologies World 2026 上宣布了 GPU 加速查询和向量索引功能，目标在 2026–27 年推出（厂商声称）。[^dell-starburst] Starburst 自身则于 2026 年 5 月推出了面向智能体式 AI 的 Enterprise Intelligence Platform（分析师报道）。[^dell-starburst]Everpure 发布了基于 FlashBlade、Iceberg 和 Starburst 的"Scalable Lakehouse Analytics"参考架构。[^starburst-ep]
 
 ### Dremio
 
-Dremio 基于 [Apache Arrow](../glossary.md#apache-arrow)（它在 2016 年参与共同创建的内存列式标准）构建了一个 Iceberg 原生的湖仓引擎。[^arrow-tlp] 它增加了类 Git 的目录（Project Nessie，以 Arctic 名义销售），后来又支持 **Apache Polaris**——一个 Iceberg REST 目录，已于 2026 年毕业成为 Apache 顶级项目。[^polaris] 它的卖点是在数据湖上提供自助式 SQL，用 reflections（物化加速结构）替代数据副本，且可部署在任何云或本地环境。正是这种本地部署能力，促使 Everpure 为混合 Iceberg 湖仓打造了 FlashBlade–Dremio 联合解决方案。[^dremio-pure] SAP 收购 Dremio，是为了在其 Business Data Cloud 内把非 SAP 数据与 SAP 数据一并查询，所宣称的目标是智能体式 AI。[^sap-dremio]
+Dremio 基于 [Apache Arrow](../glossary.md#apache-arrow)（它在 2016 年参与共同创建的内存列式标准）构建了一个 Iceberg 原生的湖仓引擎。[^arrow-tlp] 它增加了类 Git 的目录（Project Nessie，以 Arctic 名义销售），后来又支持 **Apache Polaris**——一个 Iceberg REST 目录，已于 2026 年毕业成为 Apache 顶级项目。[^polaris] 它的卖点是在数据湖上提供自助式 SQL，用 reflections（物化加速结构）替代数据副本，且可部署在任何云或本地环境。正是这种本地部署能力，促使 Everpure 为混合 Iceberg 湖仓打造了 FlashBlade–Dremio 联合解决方案。[^dremio-pure] SAP 收购 Dremio，是为了在其 Business Data Cloud 内把非 SAP 数据与 SAP 数据一并查询，所宣称的目标是智能体式 AI。[^sap-dremio] SAP 半年报显示，现金对价约为 **€0.5B**（2026-07-06 完成），此外 Prior Labs 约 €0.4B、Reltio 总对价 €1,076M；SAP 预计 Dremio 和 Prior Labs 将合计摊薄 2026 年非 IFRS 营业利润超过 €100M。[^sap-h1] 到 SAP TechEd（2026 年 10 月），成果已可见：Business Data Cloud 获得了原生 Apache Iceberg 支持和基于 Apache Polaris 构建的通用目录，以及横跨 SQL Server、MongoDB、Oracle 和 Postgres 的 Dremio 查询联邦和 Dremio 的 reflections。[^sap-teched26]
 
 <a id="real-time-and-other-challengers-brief"></a>
 ### 实时及其他挑战者（简述）
 
-- **Firebolt** 于 2020 年推出，是一款基于稀疏索引、面向低延迟和高并发分析的云数据仓库。我们能确认的最近一轮有定价融资是 2022 年 1 月的 $100M C 轮，报道估值约 $1.4B [VERIFY: 之后是否有新一轮融资、产品或所有权变化]。[^firebolt]
+- **Firebolt** 于 2020 年推出，是一款基于稀疏索引、面向低延迟和高并发分析的云数据仓库。其最近一轮有定价融资是 2022 年 1 月的 $100M C 轮，报道估值约 $1.4B。[^firebolt] **MongoDB 于 2026-11-16 收购了它**，扣除所获约 $85M 现金后的现金对价约 $164M（MongoDB 10-Q），即股权价值约 $249M，约为 2022 年估值的五分之一（我们的计算）。Firebolt 累计融资约 $270M（媒体报道）。[^mdb-10q][^mdb-firebolt] 其引擎将作为自动同步的"实时分析"与 MongoDB 并行运行，Firebolt 目前仍继续服务现有客户。参见[第 29 章](ch29-operational-database-vendors.md)。
 - **Imply**（Apache Druid）和 **StarTree**（Apache Pinot）销售基于数据段（segment）的引擎，用于面向用户的亚秒级仪表盘。Imply 于 2025 年 9 月围绕"可观测性数据仓库"Lumi 重新定位。StarTree 最近一次披露的融资是 2022 年的 $47M B 轮。[^imply-lumi][^startree][^druid-paper]
 
 <a id="legacy-platforms"></a>
 ### 传统平台
 
 - **Teradata Vantage** 是无共享 MPP 数据仓库，目前以本地部署、超大规模云上的 VantageCloud Enterprise 以及基于对象存储的 VantageCloud Lake 等形式销售 [VERIFY: 当前产品命名]。ClearScape Analytics 提供库内分析和机器学习。其强项是在大型银行和电信企业中为数千个并发查询提供混合工作负载管理。
-- **Cloudera** 销售混合数据平台：将 Hadoop 时代的老技术栈（Spark、Hive、Impala、NiFi、Kafka）重新以 Iceberg 表为中心组织，同一套软件既可本地部署也可运行在公有云上，再加上在受监管数据旁运行模型的"私有 AI"卖点。私有化以来，它收购了 Verta（模型管理，2024 年）、Octopai（数据血缘，2024 年）和 Taikun（Kubernetes 管理，2025 年）[VERIFY: 三笔交易的日期与条款]。
-- **SAP** 在 S/4HANA 之下运行其内存列式存储 **HANA**。Datasphere 是其数据仓库服务；**Business Data Cloud**（BDC）于 2025 年 2 月推出，并与 Databricks 合作（"SAP Databricks"），是将 SAP 应用数据作为受治理数据产品对外开放的总体框架 [VERIFY: Databricks 合作的商业条款]。[^sap-bdc] 随后 SAP 加入了 Google BigQuery（2025 年 10 月），并在 2025 年 11 月 4 日加入 Snowflake：**SAP Snowflake**（BDC 内由 SAP 托管的 Snowflake，计划于 Q1 2026 正式可用）和 **SAP BDC Connect for Snowflake**（零拷贝共享，计划于 H1 2026 推出）[VERIFY: 两者在 2026 年的交付状态]。[^sap-snow] 如今，Dremio 成为 SAP 在这一框架内处理非 SAP 数据的自有引擎，与三家合作伙伴平台并列。
+- **Cloudera** 销售混合数据平台：将 Hadoop 时代的老技术栈（Spark、Hive、Impala、NiFi、Kafka）重新以 Iceberg 表为中心组织，同一套软件既可本地部署也可运行在公有云上，再加上在受监管数据旁运行模型的"私有 AI"卖点。私有化以来，它收购了 Verta（模型管理，2024 年）和 Octopai（数据血缘，2024 年）[VERIFY: 两笔交易的日期与条款]，以及捷克 Kubernetes 与多云管理公司 Taikun（2025-08-04 宣布；条款未披露），以便在任何云或数据中心运行其平台。[^cloudera-taikun]
+- **SAP** 在 S/4HANA 之下运行其内存列式存储 **HANA**。Datasphere 是其数据仓库服务；**Business Data Cloud**（BDC）于 2025 年 2 月推出，并与 Databricks 合作（"SAP Databricks"），是将 SAP 应用数据作为受治理数据产品对外开放的总体框架 [VERIFY: Databricks 合作的商业条款]。[^sap-bdc] 随后 SAP 加入了 Google BigQuery（2025 年 10 月），并在 2025 年 11 月 4 日加入 Snowflake：**SAP Snowflake**（BDC 内由 SAP 托管的 Snowflake，计划于 Q1 2026 正式可用）和 **SAP BDC Connect for Snowflake**（零拷贝共享，计划于 H1 2026 推出）。[^sap-snow] 到 2026 年 10 月的 TechEd，SAP 已将 Databricks、Snowflake、Google、AWS 和 Microsoft 列为 BDC Connect 零拷贝合作伙伴 [VERIFY: SAP Snowflake 及各连接器的 GA 状态]。[^sap-teched26] 如今，Dremio 是 SAP 在这一框架内处理非 SAP 数据的自有引擎，与各合作伙伴平台并列。
 - **IBM** 销售 Db2、Netezza Performance Server（复活的一体机）和 **watsonx.data**——一个于 2023 年推出、基于 Iceberg 之上的 Presto 和 Spark 的湖仓 [VERIFY: 当前引擎组合]。IBM 在 2025–26 年对 DataStax 和 Confluent 的收购表明，它是在为 watsonx 买入数据层，而不是自建。[^ibm-datastax][^ibm-confluent]
-- **Vertica** 是源自 C-Store 研究脉络的列式存储，先后从 HP 转到 HPE、Micro Focus（2017 年），并随 OpenText 收购 Micro Focus（2023 年 1 月完成）归入 OpenText [VERIFY: 2025–26 年是否有剥离]。[^ma-vertica]
+- **Vertica** 是源自 C-Store 研究脉络的列式存储，先后从 HP 转到 HPE、Micro Focus（2017 年），并随 OpenText 收购 Micro Focus（2023 年 1 月完成）归入 OpenText。[^ma-vertica] 随后 OpenText 将其列为非核心业务，以 **$150M 现金**出售给 Bain Capital 旗下投资组合公司 **Rocket Software**（2026-02-02 宣布，2026-05-11 完成）。OpenText 称，Vertica 在其截至 2025 年 6 月的财年中带来约 $80M 收入，因此售价不到收入的 2 倍（我们的计算）。[^vertica-sale] HP 2011 年的这笔收购，最终落到了许多传统引擎的归宿：一家大型机与传统软件整合商。
 
 <a id="palantirs-ontology"></a>
 ### Palantir 的本体

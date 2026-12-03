@@ -33,7 +33,7 @@ Three properties of the file matter for any analysis built on it:
 
 *Figure 39.1 — Deal count by announcement year in this curated file, so read it as a pattern, not a census. Activity was flat through the 2010s, thinned during the 2020–2022 valuation boom (sellers preferred venture rounds to exits), then rose sharply from 2023 as AI repriced every data asset. 2026 is already the busiest year in the file (44 deals through November). Source: `data/ma_deals.csv`, retrieved 2026-12-03.*
 
-![Bar chart of the sum of disclosed or press-reported deal value by announcement year from 2007, with peaks of about $47B in 2018, $43B in 2023, $48B in 2025 and $63B in 2026](../assets/charts/ma_value_per_year.png)
+![Bar chart of the sum of disclosed or press-reported deal value by announcement year from 2007, with peaks of about $47B in 2018, $43B in 2023, $50B in 2025 and $63B in 2026](../assets/charts/ma_value_per_year.png)
 
 *Figure 39.2 — Value comes in spikes set by one or two mega-deals: Red Hat and MuleSoft in 2018, Splunk in 2023, Scale AI, Confluent and Informatica in 2025, and CrowdStrike–Zscaler in 2026. That one pending all-stock deal is about 70% of the 2026 total (~$43.9B of ~$63B, our arithmetic). Without it, 2026 would be a year of many undisclosed tuck-ins and a handful of $0.4–6.3B deals.*
 

@@ -1,5 +1,5 @@
 # 14. 语义层与商业智能（BI）
-> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 12 章 — 数据转换与编排](ch12-transformation-and-orchestration.md)
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 12 章 — 数据转换与编排](ch12-transformation-and-orchestration.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -156,7 +156,7 @@ sequenceDiagram
 | Omni | 私有（估值 $1.5B，2026 年 4 月）[^omni-c] | 按用户，需询价 | Omni AI | 内置语义模型，可与 dbt 同步 | 兼具 Looker 式治理与电子表格的速度 |
 | Superset / Preset | Apache（开源）/ Preset（商业） | 开源免费；Preset 按用户收费 | Preset AI 辅助 | 轻量级数据集和指标 | 对成本敏感、由工程师主导的团队 |
 | Metabase | Metabase（开放核心） | 开源免费；云版按用户分层 | Metabot | 模型与指标 | 初创公司和内部工具 |
-| Databricks AI/BI | Databricks | 包含在内；消耗 SQL 计算 | Genie（2025 年 6 月正式可用；2026 年推出 Genie One）[^genie-ga] | Unity Catalog metric views | 湖仓原生的业务用户 |
+| Databricks AI/BI | Databricks | 包含在内；消耗 SQL 计算 | Genie（2025 年 6 月正式可用；2026 年推出 Genie One；常驻式第二代 Genie 与 Genie Ontology 于 2026 年 11 月正式可用）[^genie-ga][^genie-2026] | Unity Catalog metric views | 湖仓原生的业务用户 |
 
 *图 14.4 — 如今 BI 厂商之间的差异，更少体现在图表能力上，更多体现在计价单位（席位 vs 用量）、AI 助手，以及把谁的语义模型视为标准上。*
 
@@ -186,7 +186,9 @@ quadrantChart
 
 关于分析师观点：Gartner 2025 年 6 月的《分析与 BI 平台魔力象限》（Magic Quadrant for Analytics and BI Platforms）将 Microsoft、Salesforce（Tableau）、Google（Looker）、Qlik、Oracle 和 ThoughtSpot 列为领导者，Sigma 是唯一的新入选者。[^gartner-2025] 2026 年版的日期为 2026 年 6 月 29 日。厂商页面确认 Salesforce（第 14 年入选）、Google 和 Qlik 为领导者，完整的 2026 年名单为 [VERIFY: 2026 年 ABI 魔力象限完整领导者名单]。[^gartner-2026]
 
-对话式分析如今已是标配。Databricks 于 2025 年 6 月使 AI/BI Genie 正式可用。[^genie-ga] Snowflake 在 Summit 2026 上把 Snowflake Intelligence 更名为 **Snowflake CoWork**，并以 semantic views 作为其依据层。[^sf-cowork] Microsoft 把 Power BI Copilot 与"为 AI 准备好"的语义模型绑定。[^pbi-prep] Google 使以 LookML 为依据的 Looker Conversational Analytics 正式可用。[^looker-ca] Salesforce 的 Tableau Next 在 Tableau Semantics 上运行 Agentforce 智能体。[^tableau-next] 每家厂商对"为什么要信任聊天机器人？"的回答，最终都指向语义模型。Salesforce 和 Microsoft 如何利用 BI 加深应用锁定，见[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)。
+2026 年，BI 领域的整合仍在继续。ServiceNow 收购了 AI 分析与数据准备平台 Pyramid Analytics，作为其 Workflow Data Fabric 之上的分析层（2026-03-10 完成，条款未披露）。[^now-pyramid] Progress Software 于 2026-09-22 完成了以 $400M 收购 Domo 的 AI 与数据平台业务及约 2,400 家客户的资产交易，约为 Domo FY2026 收入的 1.3 倍（Domo 的 FY2026 = 2025 年 2 月–2026 年 1 月；估算）。Domo, Inc. 的剩余部分更名为 Huckleberry.ai（Nasdaq: HUCK），成为一家持有约 $221M 现金和超过 $900M 税收亏损结转的壳公司。[^progress-domo] 一家上市 BI 厂商仅以略高于一年收入的价格出售其经营业务，这表明独立的前端席位已被商品化到了何种程度。
+
+对话式分析如今已是标配。Databricks 于 2025 年 6 月使 AI/BI Genie 正式可用。[^genie-ga] Snowflake 在 Summit 2026 上把 Snowflake Intelligence 更名为 **Snowflake CoWork**，并以 semantic views 作为其依据层。[^sf-cowork] Microsoft 把 Power BI Copilot 与"为 AI 准备好"的语义模型绑定。[^pbi-prep] Google 使以 LookML 为依据的 Looker Conversational Analytics 正式可用。[^looker-ca] Salesforce 的 Tableau Next 在 Tableau Semantics 上运行 Agentforce 智能体。[^tableau-next] 每家厂商对"为什么要信任聊天机器人？"的回答，最终都指向语义模型。2026 年秋季的新品发布把这一回答又推高了一个层级：从指标上升到*本体*（ontology），即一张受治理的业务实体地图，记录这些实体的官方含义及其相互关系。Databricks 随第二代常驻式 Genie 一起使 Genie Ontology 正式可用（2026-11-11）。[^genie-2026] Snowflake 在 Horizon 内推出了处于私有预览的 Business Ontology（2026-11-03）；semantic views 负责计算官方定义，且只有经批准的定义才会提供给其 CoWork 和 CoCo 智能体。[^sf-ontology] Microsoft 在 Ignite 上使 Copilot 中的 Fabric IQ 集成以及 Copilot 中的 Power BI 语义模型正式可用。[^ignite26] Google 使 Knowledge Catalog 对 BigQuery、LookML、Databricks、Snowflake、dbt 和 SAP 模型的语义模型支持正式可用。[^gcp-adc] Oracle 承诺在 12 个月内为其 Autonomous AI Lakehouse 推出 Business Semantic Layer。[^oracle-bsl] Salesforce 和 Microsoft 如何利用 BI 加深应用锁定，见[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)。
 
 > **类比：EDA 许可（按席位定价）。** BI 席位类似于 Synopsys 和 Cadence 按席位计费的 EDA 许可：按具名工程师定价；由于工作流程和培训围绕工具不断积累而具有黏性；并通过捆绑销售来防守。与 EDA 一样，席位面临的压力来自无法对应到具体个人的使用量。EDA 厂商曾面对云端突发许可和基于令牌的许可池；BI 厂商则面对代表成千上万名无许可员工发起查询的 AI 智能体。预计 BI 定价将逐步转向按用量计费（Fabric 容量、Databricks 计算、Snowflake AI credits），就像 EDA 转向令牌和订阅池一样。
 
@@ -210,6 +212,8 @@ timeline
   2026 : OSI 规范 v1 发布
        : Snowflake CoWork、Unity Catalog 业务语义、Spotter Semantics
        : Fivetran 与 dbt Labs 完成合并
+       : OSI 进入 Apache 孵化器，成为 Apache Ossie
+       : Databricks、Snowflake 和 Google 推出本体
 ```
 
 *图 14.6 — 语义层已被发明了三次：在 cube 内部、在 BI 工具内部，以及如今在数据平台内部。每一次迁移，都把控制权转移给了掌握定义的一方。*
@@ -220,9 +224,9 @@ timeline
 
 **无头 BI（2020–2023）。** 随后，从业者主张指标不应被锁定在任何单一 BI 工具中。Cube、Transform（MetricFlow）以及 Google 由 Looker 创始人 Lloyd Tabb 创建的开源项目 Malloy，都在追求"无头"或通用语义。[^malloy] 整合随之而来。dbt Labs 于 2023 年 2 月收购 Transform 以构建 dbt Semantic Layer，[^transform] ThoughtSpot 于 2023 年 6 月以 $200M 现金加股票收购 Mode。[^mode] Cube 在 2024 年完成由 Databricks Ventures 领投的 $25M 融资，表明平台希望在其生态系统中拥有中立的语义能力。[^cube-25m]
 
-**平台原生语义与 OSI（2025–2026）。** 2025 年，数据平台把语义能力收归自身。Snowflake 在 Summit 2025 上使 semantic view 定义功能正式可用，[^sf-sv] Databricks 于 2025 年 5 月 29 日将 metric views 推入公开预览。[^dbx-mv] 2025 年 9 月，Snowflake 与 Salesforce、dbt Labs、BlackRock 和 RelationalAI 作为联合牵头方发起 OSI，合作伙伴包括 Cube、Hex、Omni、Sigma 和 ThoughtSpot 等。[^osi-launch] dbt 于 2025 年 10 月以 Apache 2.0 许可开源 MetricFlow，以支持这一倡议。[^metricflow-oss] OSI 于 2026 年 1 月在 GitHub 上发布其 v1.0 规范，Databricks、Qlik、AtScale 等加入了工作组，其治理计划移交给一个中立基金会。[^osi-v1] 与此同时，Fivetran 与 dbt Labs 于 2026 年 6 月 1 日完成合并，使使用最广泛的开放指标引擎归入一家"数据摄取加数据转换"厂商旗下（[第 12 章](ch12-transformation-and-orchestration.md)）。[^ma-csv]
+**平台原生语义与 OSI（2025–2026）。** 2025 年，数据平台把语义能力收归自身。Snowflake 在 Summit 2025 上使 semantic view 定义功能正式可用，[^sf-sv] Databricks 于 2025 年 5 月 29 日将 metric views 推入公开预览。[^dbx-mv] 2025 年 9 月，Snowflake 与 Salesforce、dbt Labs、BlackRock 和 RelationalAI 作为联合牵头方发起 OSI，合作伙伴包括 Cube、Hex、Omni、Sigma 和 ThoughtSpot 等。[^osi-launch] dbt 于 2025 年 10 月以 Apache 2.0 许可开源 MetricFlow，以支持这一倡议。[^metricflow-oss] OSI 于 2026 年 1 月在 GitHub 上发布其 v1.0 规范，Databricks、Qlik、AtScale 等加入了工作组。此后治理如承诺的那样移交给了中立基金会：Apache Software Foundation 于 2026-07-10 接纳 OSI 进入其孵化器，命名为 **Apache Ossie**，规范、社区和使命均保持不变；Kyvos 于 8 月加入。[^osi-v1][^ossie] 与此同时，Fivetran 与 dbt Labs 于 2026 年 6 月 1 日完成合并，使使用最广泛的开放指标引擎归入一家"数据摄取加数据转换"厂商旗下（[第 12 章](ch12-transformation-and-orchestration.md)）。[^ma-csv]
 
-**发展轨迹。** 有三个押注看起来是合理的。（1）定义将越来越多地只编写一次，并通过 OSI 式格式在各工具间*同步*，就像 Iceberg 让表格式变得可移植一样（目录方面的类比见[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。（2）语义层将与目录和数据治理层融合，因为智能体需要在一次调用中同时获得含义、权限和数据血缘。（3）BI 仪表板不会消失，但其在分析预算中的占比将相对于智能体和平台消耗而缩小。反方观点是：OSI 可能停滞为一份"最小公分母"式规范，而各平台继续把最丰富的功能保留为专有。由单一厂商召集的标准组织常常落得如此结局。预期情况会有所不同的主要理由是：Databricks 于 2026 年 1 月加入，把 Snowflake 的头号对手拉了进来；以及已公布的将治理移交中立基金会的计划。
+**发展轨迹。** 有三个押注看起来是合理的。（1）定义将越来越多地只编写一次，并通过 OSI 式格式在各工具间*同步*，就像 Iceberg 让表格式变得可移植一样（目录方面的类比见[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。（2）语义层将与目录和数据治理层融合，因为智能体需要在一次调用中同时获得含义、权限和数据血缘。（3）BI 仪表板不会消失，但其在分析预算中的占比将相对于智能体和平台消耗而缩小。反方观点是：OSI 可能停滞为一份"最小公分母"式规范，而各平台继续把最丰富的功能保留为专有。由单一厂商召集的标准组织常常落得如此结局。预期情况会有所不同的主要理由是：Databricks 于 2026 年 1 月加入，把 Snowflake 的头号对手拉了进来；以及 2026 年 7 月治理移交 Apache 孵化器、成为 Apache Ossie 一事。不过，孵化不等于毕业；需关注各平台新推出的本体功能是通过 Ossie 导出，还是继续保持专有。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -291,7 +295,7 @@ timeline
 - [MetricFlow](../glossary.md#metricflow) — dbt Semantic Layer 背后 dbt 的开源指标编译器。
 - [语义视图（Semantic view）](../glossary.md#semantic-view) — Snowflake 的模式级语义模型对象。
 - [指标视图（Metric view）](../glossary.md#metric-view) — Databricks Unity Catalog 中定义受治理指标的对象。
-- [开放语义交换（Open Semantic Interchange）](../glossary.md#open-semantic-interchange) — 旨在实现语义模型可移植的跨厂商倡议及规范。
+- [开放语义交换（Open Semantic Interchange）](../glossary.md#open-semantic-interchange) — 旨在实现语义模型可移植的跨厂商倡议及规范；自 2026 年 7 月起为 Apache Ossie（孵化中）。
 - [聚合感知（Aggregate awareness）](../glossary.md#aggregate-awareness) — 在预构建汇总表能够回答查询时，将查询路由到该汇总表。
 - [扇出（Fan-out）](../glossary.md#fan-out) — 一对多关联导致行数倍增，从而虚增求和结果。
 - [文本转 SQL（Text-to-SQL）](../glossary.md#text-to-sql) — 由 LLM 根据自然语言问题生成 SQL。
@@ -334,3 +338,11 @@ timeline
 [^gartner-2025]: CX Today, "Gartner Magic Quadrant for Analytics and Business Intelligence (ABI) Platforms 2025: The Rundown," https://www.cxtoday.com/customer-data-platform/gartner-magic-quadrant-for-analytics-and-business-intelligence-abi-platforms-2025-the-rundown/，2025-06 发布；Oracle 新闻稿，https://www.oracle.com/news/announcement/oracle-named-leader-in-2025-gartner-magic-quadrant-for-analytics-and-business-intelligence-platforms-2025-06-23/，2025-06-23 发布；2026-11-01 检索。付费报告的公开摘要。
 [^gartner-2026]: Tableau, "2026 Gartner Magic Quadrant for Analytics and Business Intelligence Platforms," https://www.tableau.com/asset/gartner-magic-quadrant；Qlik, https://www.qlik.com/us/gartner-magic-quadrant-business-intelligence；Google Cloud blog, "Looker in 2026 Gartner Analytics and BI Platforms MQ," https://cloud.google.com/blog/products/business-intelligence/looker-in-2026-gartner-analytics-and-bi-platforms-mq；报告日期 2026-06-29；2026-11-01 检索。
 [^fabric-cust]: Theobald Software, "SAP Meets Microsoft Fabric: Key Takeaways from FabCon 2025," https://theobald-software.com/en/blog/fabcon-2025，2025-04 发布；2026-11-01 检索。公司披露的数字，经二手回顾转引。
+[^genie-2026]: Databricks, "Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," press release, https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex，2026-11-11 发布；2026-12-03 检索。Genie 与 Genie Ontology 正式可用；Genie Search、Ontology Manager 和常驻模式处于预览或 beta 阶段。
+[^now-pyramid]: ServiceNow, "Pyramid Analytics: expanding data-driven AI," https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html，2026-02-12 发布（2026-03 更新，注明已于 2026-03-10 完成交割）；2026-12-03 检索。条款未披露。
+[^progress-domo]: Progress Software via GlobeNewswire, "Progress Software Completes Acquisition of Domo's AI and Data Platform Business," https://www.financialcontent.com/article/gnwcq-2026-9-22-progress-software-completes-acquisition-of-domos-ai-and-data-platform-business，2026-09-22 发布；Domo via Business Wire, "Domo Completes Sale to Progress Software; Huckleberry Begins the Next Chapter," https://secure.businesswire.com/news/home/20260922057952/en/Domo-Completes-Sale-to-Progress-Software-Huckleberry-Begins-the-Next-Chapter，2026-09-22 发布；Nasdaq Trader 通知 ECA2026-672（股票代码 DOMO → HUCK，2026-09-24 生效），https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-672；2026-12-03 检索。约 1.3 倍的倍数为本书估算（`data/ma_deals.csv`）。
+[^sf-ontology]: Snowflake, "Snowflake Helps Enterprises Deploy AI Agents with Trusted Business Context and Built-In Controls," press release, https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/，2026-11-03 发布；Snowflake blog, "Business Ontology: Governed Context for AI," https://www.snowflake.com/en/blog/business-ontology-context/，2026-11-03 发布；2026-12-03 通过搜索摘录检索（直接抓取返回 HTTP 403）。状态：私有预览，公开预览"即将推出"。
+[^ignite26]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/，2026-11-17 发布；2026-12-03 检索。
+[^gcp-adc]: Google Cloud, "What's new across Google's Agentic Data Cloud," https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud，2026-11-04 发布；2026-12-03 检索。
+[^oracle-bsl]: Oracle, "Oracle Advances Autonomous AI Lakehouse with Business Semantic Layer and Expanded Support for Iceberg Data," press release, https://www.oracle.com/news/announcement/ai-world-oracle-advances-autonomous-ai-lakehouse-with-business-semantic-layer-and-expanded-support-for-iceberg-data-2026-10-26/，2026-10-26 发布；2026-12-03 检索。"12 个月内"推出（尚未正式可用）。
+[^ossie]: Apache Ossie (incubating), "Updates," https://ossie.apache.org/updates/，条目日期为 2026-07-10（被接纳进入 Apache 孵化器）和 2026-08-12（Kyvos 加入）；2026-12-03 检索。

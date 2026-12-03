@@ -1,5 +1,5 @@
 # 19. 检索架构：RAG、混合检索、GraphRAG 与上下文工程
-> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 18 章 — 嵌入与向量检索](ch18-embeddings-and-vector-search.md)、[第 17 章 — 非结构化数据处理](ch17-unstructured-data-processing.md)
+> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 18 章 — 嵌入与向量检索](ch18-embeddings-and-vector-search.md)、[第 17 章 — 非结构化数据处理](ch17-unstructured-data-processing.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -256,7 +256,7 @@ RAG 的评估分两层。检索指标，如 recall@k、NDCG 和**上下文精确
 
 *图 19.9 — 检索正被平台吸收。独立厂商的生存之道在于：借助权限感知连接器横跨众多 SaaS 数据源（Glean），或掌握平台所缺乏的数据模型（Neo4j）。*
 
-2024 年以来的趋势是，检索技术栈向已持有受治理数据的平台集中。MongoDB 收购了 Voyage AI（$220M，2025 年），Elastic 收购了 Jina AI（据其 10-Q，收购对价为 $43.4M），各自将嵌入和重排序模型纳入内部。[^mongodb-voyage][^elastic-jina] 独立企业搜索厂商的立足点在于覆盖广度。一家公司的知识分散在 Slack、Jira、Salesforce、Google Drive 和 SharePoint 中，没有哪一家平台厂商会以完整的权限保真度为其竞争对手的应用建立索引。独立厂商的看空逻辑是：Microsoft 和 Google 会把"够用"的搜索捆绑进客户早已付费的席位中。
+2024 年以来的趋势是，检索技术栈向已持有受治理数据的平台集中。MongoDB 收购了 Voyage AI（$220M，2025 年），Elastic 收购了 Jina AI（据其 10-Q，收购对价为 $43.4M），各自将嵌入和重排序模型纳入内部。[^mongodb-voyage][^elastic-jina] 独立企业搜索厂商的立足点在于覆盖广度。一家公司的知识分散在 Slack、Jira、Salesforce、Google Drive 和 SharePoint 中，没有哪一家平台厂商会以完整的权限保真度为其竞争对手的应用建立索引。独立厂商的看空逻辑是：Microsoft 和 Google 会把"够用"的搜索捆绑进客户早已付费的席位中。2026 年下半年又增加了三个数据点。Microsoft 在 Ignite 大会上预览了 Foundry IQ 知识图谱及其自有检索模型 Microsoft-Retriever-1。[^ignite26] Databricks 预览了 Genie Search，可对结构化数据以及 Drive、Jira 和 Confluence 中的文档进行统一的、受治理的检索。[^genie-2026] Replit 则吸收了开源向量存储 Chroma，将其作为自家智能体的记忆层，并关闭了 Chroma Cloud（[第 18 章](ch18-embeddings-and-vector-search.md)）。[^replit-chroma]
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -270,7 +270,7 @@ timeline
     2023 : 中间迷失研究 : RAGAS 评估框架 : Neo4j 加入向量索引
     2024 : 百万 token 上下文预览 : GraphRAG 论文与开源发布 : 上下文检索文章 : LazyGraphRAG
     2025 : Bedrock GraphRAG GA : 上下文腐化研究 : 上下文工程得名 : Gemini Enterprise 取代 Agentspace : Elastic 收购 Jina AI : S3 Vectors GA
-    2026 : Foundry IQ 知识库 GA : Everpure Data Stream : 1M token 窗口成为前沿 API 标配
+    2026 : Foundry IQ 知识库 GA : Everpure Data Stream : 1M token 窗口成为前沿 API 标配 : Everpure 在 FlashBlade 上推出 PureKVA : Replit 吸收 Chroma
 ```
 
 *图 19.10 — 检索从研究附加项（2020）演变为平台功能（2025–26）。悬而未决的问题从"要不要 RAG"转向"窗口里放什么"。*
@@ -302,7 +302,7 @@ timeline
 <a id="storage-bridge"></a>
 ## 存储桥接
 
-> **存储桥接。** 检索创造了三类存储工作负载。(1) **索引服务：** 针对超出 DRAM 容量的向量索引和倒排索引的小块随机读取。DiskANN 等驻留闪存的 ANN 设计使延迟成为一个存储性能问题（[第 18 章](ch18-embeddings-and-vector-search.md)）。(2) **新鲜度：** 索引是派生数据，因此它的时效性取决于从主文件存储和对象存储出发的数据管道。存储层的变更通知、快照和权限元数据能缩短这一循环。这正是 Everpure 的 Data Stream 和 Data Intelligence（1touch）产品所占据的领域。[^everpure-datastream] (3) **KV 缓存卸载：** 70B 级模型上的 1M token 上下文约持有 330 GB 的 KV 状态（估算），超过单个 GPU 的显存。NVIDIA Dynamo 可以将 KV 块从 HBM 分层到 CPU 内存、本地 SSD 和网络存储，NVIDIA 基于 BlueField-4 的上下文内存层（CMX）则为此确立了一个 pod 级闪存层，Dell、IBM、VAST 和 WEKA 被列为支持方。[^dynamo-kv][^nvidia-cmx] Everpure 的 Key-Value Accelerator 与 Dynamo 集成，并通过 NFS 和 S3 将可复用前缀保存在 FlashBlade 上（厂商声明）。[^everpure-kva] 基于公开信息，战略团队可能评估的选项包括：从索引服务向上沿技术栈走多远、是否掌握检索数据管道的部分环节，以及如何在 NVIDIA CMX 合作伙伴生态中为 KVA 定位。闪存与协议细节请参阅姊妹篇 *Everpure Tech Atlas*。
+> **存储桥接。** 检索创造了三类存储工作负载。(1) **索引服务：** 针对超出 DRAM 容量的向量索引和倒排索引的小块随机读取。DiskANN 等驻留闪存的 ANN 设计使延迟成为一个存储性能问题（[第 18 章](ch18-embeddings-and-vector-search.md)）。(2) **新鲜度：** 索引是派生数据，因此它的时效性取决于从主文件存储和对象存储出发的数据管道。存储层的变更通知、快照和权限元数据能缩短这一循环。这正是 Everpure 的 Data Stream 和 Data Intelligence（1touch）产品所占据的领域。[^everpure-datastream] (3) **KV 缓存卸载：** 70B 级模型上的 1M token 上下文约持有 330 GB 的 KV 状态（估算），超过单个 GPU 的显存。NVIDIA Dynamo 可以将 KV 块从 HBM 分层到 CPU 内存、本地 SSD 和网络存储，NVIDIA 基于 BlueField-4 的上下文内存层（CMX）则为此确立了一个 pod 级闪存层，Dell、IBM、VAST 和 WEKA 被列为支持方。[^dynamo-kv][^nvidia-cmx] Everpure 的 Key-Value Accelerator 与 Dynamo 集成，并通过 NFS 和 S3 将可复用前缀保存在 FlashBlade 上（厂商声明）。[^everpure-kva] Everpure 于 2026-09-30 宣布 FlashBlade 上的 PureKVA 自 2026 年 10 月起可用。它把 KV 和上下文数据预置到 GPU 显存中，Everpure 称首 token 时间最多可加快 20 倍（厂商声明）。[^everpure-sep] 基于公开信息，战略团队可能评估的选项包括：从索引服务向上沿技术栈走多远、是否掌握检索数据管道的部分环节，以及如何在 NVIDIA CMX 合作伙伴生态中为 KVA 定位。闪存与协议细节请参阅姊妹篇 *Everpure Tech Atlas*。
 
 <a id="conversation-playbook"></a>
 ## 对话手册
@@ -407,6 +407,10 @@ timeline
 [^mongodb-voyage]: Seeking Alpha, "MongoDB acquires Voyage AI for $220M to boost AI search," https://seekingalpha.com/news/4412466-mongodb-acquires-voyage-ai-for-220m-to-boost-ai-search，发布于 2025-02-24；检索于 2026-11-01。按 `data/ma_deals.csv` 中的记录。
 [^dynamo-kv]: NVIDIA, "Dynamo Distributed KV Cache Manager," https://docs.nvidia.com/dynamo/latest/architecture/kv_cache_manager.html，持续更新文档；检索于 2026-11-01。
 [^nvidia-cmx]: NVIDIA, "CMX context memory storage platform," https://www.nvidia.com/en-us/data-center/ai-storage/cmx/，持续更新文档；Blocks & Files, "Nvidia standardizes GPU cluster KV cache offload to NVMe SSDs," https://blocksandfiles.com/2026/01/06/nvidia-standardizes-gpu-cluster-kv-cache-offload-to-nvme-ssds/，发布于 2026-01-06；检索于 2026-11-01。合作伙伴名单依据行业媒体报道。
-[^everpure-kva]: Everpure blog, "Pure KVA integrates NVIDIA Dynamo for scalable, low-latency LLM inference," https://blog.everpuredata.com/news-events/pure-kva-integrates-nvidia-dynamo-for-scalable-low-latency-llm-inference/，以及 "Everpure KVA Meets FlashBlade//EXA," https://blog.everpuredata.com/purely-technical/everpure-kva-meets-flashblade-exa-enterprise-kv-caching-at-neocloud-scale/，发布于 2025–2026；检索于 2026-11-01。厂商声明；[VERIFY: Dynamo 集成的 GA 日期，据报道为 2026 年 2–4 月]。
+[^everpure-kva]: Everpure blog, "Pure KVA integrates NVIDIA Dynamo for scalable, low-latency LLM inference," https://blog.everpuredata.com/news-events/pure-kva-integrates-nvidia-dynamo-for-scalable-low-latency-llm-inference/，以及 "Everpure KVA Meets FlashBlade//EXA," https://blog.everpuredata.com/purely-technical/everpure-kva-meets-flashblade-exa-enterprise-kv-caching-at-neocloud-scale/，发布于 2025–2026；检索于 2026-11-01。厂商声明。可用性：Everpure 2026-09-30 的新闻稿称 FlashBlade 上的 PureKVA 自 2026 年 10 月起可用（公司披露；见下方 PureKVA 脚注）；检索 2026-12-03。
 [^everpure-datastream]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布于 2026-06-17；检索于 2026-11-01。依据 `meta/research-briefing.md` A 节。
 [^llama3-config]: Meta, Llama 3 70B `config.json`（80 层，8 个键值头，头维度 128），https://huggingface.co/meta-llama/Meta-Llama-3-70B/blob/main/config.json，发布于 2024-04-18；检索于 2026-11-01。估算：80 × 8 × 128 × 2（K 和 V）× 2 字节 ≈ 每 token 0.33 MB，因此每 1M token 约 330 GB。
+[^everpure-sep]: Everpure，"Everpure Announces New Data Management Capabilities for Production AI at Scale," 新闻稿，https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（另见 PR Newswire，https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布 2026-09-30；检索 2026-12-03。"October 2026"可用时间为公司披露；20 倍为厂商声明。
+[^ignite26]: Microsoft，"Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/，发布 2026-11-17；检索 2026-12-03。Foundry IQ 知识图谱和 Microsoft-Retriever-1 处于预览阶段。
+[^genie-2026]: Databricks，"Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," 新闻稿，https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex，发布 2026-11-11；检索 2026-12-03。Genie Search 处于预览阶段。
+[^replit-chroma]: Dealroom，"Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/，发布 2026-10-28；检索 2026-12-03。约于 2026-10-23 宣布；条款未披露。

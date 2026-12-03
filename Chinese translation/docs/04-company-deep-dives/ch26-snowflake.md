@@ -1,12 +1,13 @@
 # 26. Snowflake
-> **状态：** 上市公司（NYSE: SNOW） · **总部：** 无正式总部；主要执行办公室位于蒙大拿州 Bozeman（据 SEC 文件）；主要工程中心位于旧金山湾区 · **成立：** 2012 · **最新估值/市值：** 市值约 $107.9B，企业价值约 $106.3B，**16.9x EV/未来 12 个月收入**（2026-10-30 收盘；未来 12 个月收入取自 FY2027 指引） · **最后核实：** 2026-11-01
+> **状态：** 上市公司（NYSE: SNOW） · **总部：** 无正式总部；主要执行办公室位于蒙大拿州 Bozeman（据 SEC 文件）；主要工程中心位于旧金山湾区 · **成立：** 2012 · **最新估值/市值：** 市值约 $105.3B，企业价值约 $106.7B，**16.6x EV/未来 12 个月收入**（2026-12-02 收盘，早于 Q3 FY2027 财报发布；未来 12 个月收入取自 FY2027 指引） · **最后核实：** 2026-12-03
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **公司是什么。** Snowflake 销售全托管的云数据平台。它起步于一款基于公有云对象存储（object storage）、实现存算分离（separation of storage and compute）的 SQL 数据仓库（data warehouse）。如今它自我定位为"AI Data Cloud"：数据仓库、数据共享与云市场、Python 与应用运行时、Iceberg 湖仓一体（lakehouse）、Postgres、数据摄取（ingestion）、可观测性（observability）以及 AI 智能体（agent），全部通过同一个按用量计费的计量单位——**credit（积分）**——结算。
-- **规模与增长势头。** **Q2 FY2027**（2026 年 5–7 月）产品收入约 **$1.49B**，**同比增长 37%**。这是连续第三个季度加速，FY2026 全年增速为 29%（GAAP）。净收入留存率（NRR）为 **126%**，年消费超过 $1M 的客户有 **828 家**（公司披露）。FY2027 产品收入指引已两次上调，至 **$6.07B（+36%）**。[^sf-q2][^sf-q1]
-- **盈利能力之争的焦点是股权激励。** Q2 FY2027 非 GAAP 营业利润率为 **15.3%**，但 GAAP 营业利润率为 **−17.0%**。股权激励费用（SBC）**在 FY2026 占收入的 34%**，超过当年约 $1.19B 的调整后自由现金流。[^sf-q2][^sf-10k26]
+- **规模与增长势头。** **Q3 FY2027**（2026 年 8–10 月）产品收入为 **$1.68B**，**同比增长 45%**（GAAP）。这是连续第四个季度加速：FY2026 全年增速为 29%，Q2 FY2027 为 37%。净收入留存率（NRR）升至 **129%**，年消费超过 $1M 的客户有 **906 家**（公司披露）。FY2027 产品收入指引现已三次上调，至 **$6,232M（+39%）**。[^sf-q3][^sf-q2]
+- **盈利能力之争的焦点是股权激励。** Q3 FY2027 非 GAAP 营业利润率为 **16.6%**，但 GAAP 营业利润率为 **−12.9%**。股权激励费用（SBC）**在 FY2026 占收入的 34%**，超过当年约 $1.19B 的调整后自由现金流；在 Q3 FY2027 约占 26%（本书根据财报新闻稿中的调节表计算）。[^sf-q3][^sf-10k26]
+- **2026 年末，分销渠道与管理层发生变化。** Oracle 表示 Snowflake 将成为 Oracle Cloud Infrastructure（OCI）上的第一方服务（2026-10-27 宣布；未给出上线日期）。Snowflake 披露了与 Microsoft 签订的一项数十亿美元、为期约五年的 Azure 消费承诺（2026-12-02）。CFO Brian Robins 于 2026-12-01 将职位交接给 Brad Floering，距其接替 Mike Scarpelli 仅约 14 个月。[^oci][^sf-q3][^sf-cfo26]
 - **战略转向：从"拥有存储"到"拥有计算与数据治理"。** Snowflake 最初的护城河是其专有托管存储。如今，Iceberg 表、其捐赠给 Apache 的 Polaris 目录（catalog），以及 Horizon 的 Iceberg REST 端点，使客户可以把数据保存在开放格式中。Snowflake 押注：赢得更多工作负载（尤其是 AI）所带来的收益，足以抵消其放弃的存储收入和锁定效应。[^polaris-tlp][^horizon-irc]
 - **Everpure 视角。** Snowflake 的计算只运行在公有云中，但它可以通过外部 stage 和 Iceberg 外部卷（external volume），读写 AWS、Azure、GCP 之外的 **S3 兼容存储**上的数据。这使本地部署的对象存储成为一个受支持、尽管相对小众的数据源。更具战略意义的交集在于元数据：Everpure 的 Data Intelligence（1touch）将 Snowflake 列为连接器目标，而 Snowflake 的 Horizon 目录希望成为分类标签的归属地。[^sf-s3compat][^1touch]
 
@@ -18,22 +19,22 @@
 | 创始人 | Benoît Dageville、Thierry Cruanes（均曾任职于 Oracle）、Marcin Żukowski（MonetDB/X100 论文合著者，Vectorwise 联合创始人） | 公开记录[^snowflake16][^x100] |
 | CEO | Sridhar Ramaswamy（自 2024 年 2 月起；此前在 Neeva 交易后领导 Snowflake AI；更早时执掌 Google 广告业务） | 公司披露[^sf-ceo] |
 | 历任 CEO | Mike Speiser（创始 CEO，Sutter Hill，2012–2014）；Bob Muglia（2014–2019）；Frank Slootman（2019–2024） | 公开记录[^sf-ceo] [VERIFY: 确切交接日期] |
-| CFO | Brian Robins 于 2025 年接替长期担任 CFO 的 Mike Scarpelli | [VERIFY: 任命日期及 Scarpelli 的顾问角色，需对照 8-K] |
-| 财年 | 截至 1 月 31 日。FY2027 = 2026 年 2 月–2027 年 1 月；Q2 FY2027 = 2026 年 5–7 月 | 公司文件[^sf-10k26] |
-| 最近一季 | 产品收入约 $1.49B（+37%）；总收入 $1,546.8M（+35%） | GAAP，Q2 FY2027[^sf-q2] |
+| CFO | Brad Floering（自 2026-12-01 起任 CFO；2017 年加入 Snowflake，组建了其财务规划与分析（FP&A）职能，自 2025 年 9 月起任财务高级副总裁）。前任 Brian Robins（前 GitLab CFO）自 2025-09-22 起任职，当时接替 Mike Scarpelli；Scarpelli 留任一段过渡期，之后担任为期 12 个月的顾问 | 8-K 文件，2025-09-03 和 2026-12-02[^sf-cfo25][^sf-cfo26] |
+| 财年 | 截至 1 月 31 日。FY2027 = 2026 年 2 月–2027 年 1 月；Q3 FY2027 = 2026 年 8–10 月 | 公司文件[^sf-10k26] |
+| 最近一季 | 产品收入 $1,681.7M（+45%）；总收入 $1,735.4M（+43%） | GAAP，Q3 FY2027[^sf-q3] |
 | 最近完整财年 | 产品收入 $4,472.3M（+29%）；总收入 $4,683.9M | GAAP，FY2026[^sf-q4] |
-| 指引 | FY2027 产品收入 $6.07B（+36%）；Q3 FY2027 $1,588–1,593M（+37–38%） | 公司指引，2026-09-02[^sf-q2] |
-| 净收入留存率 | 126%（过去 12 个月） | 公司披露 KPI，Q2 FY2027[^sf-q2] |
-| 过去 12 个月产品收入 >$1M 的客户 | 828（同比 +27%） | 公司披露 KPI，Q2 FY2027[^sf-q2] |
-| RPO | 约 $9.0B（低于 FY2026 年末的 $9.77B） | GAAP，Q2 FY2027[^sf-q2][^sf-q4] |
-| 产品毛利率 | 非 GAAP 74.7%；GAAP 70.9%；FY2027 非 GAAP 指引 74% | Q2 FY2027[^sf-q2] |
-| 营业利润率 | 非 GAAP 15.3%；GAAP −17.0% | Q2 FY2027[^sf-q2] |
-| 自由现金流 | FY2026 调整后 FCF 利润率 25.5%（约 $1.19B）；FY2027 指引 23% | 非 GAAP[^sf-q4][^comps-sf] |
+| 指引 | FY2027 产品收入 $6,232M（+39%），由 $6,070M 上调；Q4 FY2027 $1,719–1,724M（+40–41%） | 公司指引，2026-12-02[^sf-q3] |
+| 净收入留存率 | 129%（过去 12 个月；Q2 为 126%） | 公司披露 KPI，Q3 FY2027[^sf-q3] |
+| 过去 12 个月产品收入 >$1M 的客户 | 906（同比 +32%；本季度新增 78 家，创纪录）；福布斯全球 2000 强客户 841 家 | 公司披露 KPI，Q3 FY2027[^sf-q3] |
+| RPO | $9.57B（同比 +21%；约 55% 预计在 12 个月内确认），高于 Q2 的约 $9.0B，低于 FY2026 年末 $9.77B 的峰值 | GAAP，Q3 FY2027[^sf-q3][^sf-q4] |
+| 产品毛利率 | 非 GAAP 72.6%（上年同期 76%）；GAAP 69.2%；FY2027 非 GAAP 指引下调至 73.5% | Q3 FY2027[^sf-q3] |
+| 营业利润率 | 非 GAAP 16.6%；GAAP −12.9%；FY2027 非 GAAP 指引上调至 15.0% | Q3 FY2027[^sf-q3] |
+| 自由现金流 | FY2026 调整后 FCF 利润率 25.5%（约 $1.19B）；Q3 FY2027 为 10.5%（$181.8M）；FY2027 指引 23%（不变） | 非 GAAP[^sf-q4][^sf-q3] |
 | 股权激励费用 | FY2026 为 $1,599.5M（占收入 34%） | GAAP，10-K[^sf-10k26] |
-| 员工 | 截至 2025 年 1 月 31 日约 7,800 名全职员工 | 10-K FY2025 [VERIFY: FY2026 10-K 员工人数] |
+| 员工 | 截至 2026 年 1 月 31 日共 9,060 人，分布于 36 个国家（一年前约 7,800 名全职员工） | 10-K FY2026 及 FY2025[^sf-10k26] |
 | IPO 前融资 | A–G 轮合计约 $1.4B；最后一次私募估值 $12.4B（2020 年 2 月） | `data/private_funding.csv`[^funding] |
 | 主要投资者 | Sutter Hill（创始孵化）、Redpoint、Altimeter、ICONIQ、Madrona、Dragoneer、Salesforce Ventures；Berkshire Hathaway 与 Salesforce 在 IPO 同时认购股份 | `data/private_funding.csv`；IPO 招股书[^funding][^sf-ipo] |
-| 市值 | 市值约 $107.9B；EV 约 $106.3B；EV/未来 12 个月收入 16.9x | 2026-10-30 收盘，stockanalysis.com，经 `data/public_comps.csv`[^comps-sf] |
+| 市值 | 市值约 $105.3B；EV 约 $106.7B；EV/未来 12 个月收入 16.6x。该收盘价早于 Q3 财报发布；盘后交易（+7.3%）对应约 $113B（估算） | 2026-12-02 收盘，stockanalysis.com，经 `data/public_comps.csv`[^comps-sf] |
 
 *图 26.1 — 概览。与 Databricks 不同，Snowflake 几乎所有数字都是经审计的 GAAP 数据或有明确定义的 KPI。悬而未决的问题在于方向（开放格式、AI 毛利率、股权激励），而非数字本身的含义。*
 
@@ -48,7 +49,7 @@
 
 **第三幕：成为平台（2020–2023）。** 只能运行 SQL 的数据仓库，其在数据预算中的份额是有上限的。因此，Snowflake 推出了 **Snowpark**（2020 年；后来支持 Python），让数据工程师可以在 Snowflake 内运行 DataFrame 代码；随后收购 **Streamlit**（$800M，2022 年 3 月）用于 Python 数据应用；接着推出 **Native App Framework**，让第三方可以销售在客户账户内运行的应用。**Unistore / Hybrid Tables**（2022 年发布）增加了用于轻量事务处理的行存储。[^streamlit] 2022–2023 年的"优化"低谷考验了这一模式。客户在利率冲击期间削减用量，年度产品收入增速从 106%（FY2022）降至 38%（FY2024），NRR 从 178% 降至 131%。[^sf-10k-hist]
 
-**第四幕：AI Data Cloud 与开放格式（2023–2026）。** 2023 年 5 月，Snowflake 以 $185.4M 现金收购 AI 搜索初创公司 **Neeva**。2024 年 2 月，Neeva 创始人 **Sridhar Ramaswamy** 接替 Slootman 出任 CEO。[^neeva][^sf-ceo] 这次 CEO 更替表明 AI 将成为下一个增长引擎。在 Ramaswamy 领导下，Snowflake 推出了 **Cortex AI**（平台内的 LLM 函数、搜索与智能体），使 **Iceberg 表**正式可用，并发布了 **Polaris** 目录（2024 年 6 月）。随后它通过收购进入相邻工作负载：**Datavolo**（数据摄取，2024）、**Crunchy Data**（Postgres，2025）、**Select Star**（元数据，2025）、**Observe**（可观测性，2026）和 **Natoma**（智能体治理，2026）。[^sf-polaris][^datavolo][^crunchy][^sf-observe][^natoma] 在 2026-06-02 的 Summit 上，Snowflake 将其智能体产品 **Snowflake Intelligence** 更名为 **Snowflake CoWork**，将编码智能体 **Cortex Code** 更名为 **CoCo**。[^sf-cowork] 增长已连续三个季度重新加速，Q2 FY2027 达到 37%。[^sf-q2]
+**第四幕：AI Data Cloud 与开放格式（2023–2026）。** 2023 年 5 月，Snowflake 以 $185.4M 现金收购 AI 搜索初创公司 **Neeva**。2024 年 2 月，Neeva 创始人 **Sridhar Ramaswamy** 接替 Slootman 出任 CEO。[^neeva][^sf-ceo] 这次 CEO 更替表明 AI 将成为下一个增长引擎。在 Ramaswamy 领导下，Snowflake 推出了 **Cortex AI**（平台内的 LLM 函数、搜索与智能体），使 **Iceberg 表**正式可用，并发布了 **Polaris** 目录（2024 年 6 月）。随后它通过收购进入相邻工作负载：**Datavolo**（数据摄取，2024）、**Crunchy Data**（Postgres，2025）、**Select Star**（元数据，2025）、**Observe**（可观测性，2026）和 **Natoma**（智能体治理，2026）。[^sf-polaris][^datavolo][^crunchy][^sf-observe][^natoma] 在 2026-06-02 的 Summit 上，Snowflake 将其智能体产品 **Snowflake Intelligence** 更名为 **Snowflake CoWork**，将编码智能体 **Cortex Code** 更名为 **CoCo**。[^sf-cowork] 五个月后，更名后的智能体成为 **Expedition 2026**（11 月 3–6 日）的主角。这是一场取代 BUILD 开发者大会的全球线上活动，并新增了受治理的 **Business Ontology（业务本体）**。[^expedition][^ontology] 增长已连续四个季度重新加速，Q3 FY2027 达到 45%。[^sf-q3]
 
 ```mermaid
 timeline
@@ -61,7 +62,7 @@ timeline
     2023 : 优化低谷 : 收购 Neeva : 发布 Cortex AI
     2024 : Sridhar Ramaswamy 出任 CEO : Polaris 目录 : Iceberg 表 GA : 收购 Datavolo
     2025 : 收购 Crunchy Data : Openflow 与 Snowflake Intelligence（现 CoWork） : Gen2 与自适应仓库
-    2026 : Observe 与 Natoma : Polaris 从 Apache 孵化毕业 : CoWork 与 CoCo 更名 : 增长重新加速
+    2026 : Observe 与 Natoma : Polaris 从 Apache 孵化毕业 : CoWork 与 CoCo 更名 : Expedition 与 Business Ontology : OCI 与 Azure 协议 : 增长重新加速至百分之 45
 ```
 
 *图 26.2 — 每一幕都扩大了计量范围。Snowflake 从 SQL 分析扩展到共享、Python 与应用，再到 AI、Postgres、数据摄取和可观测性，全部以同样的 credit 计费。*
@@ -70,7 +71,7 @@ timeline
 
 *图 26.3 — 在 2020 年 9 月 IPO 前的最后两轮融资中，私募估值每轮大约翻了三倍。IPO 定价超过 G 轮估值的两倍，而首笔成交价约为 IPO 价格的两倍。来源：`data/private_funding.csv`。*
 
-> **类比：估值。** 这次 IPO 是关于入场价格的一课。以 $120 发行价买入并持有至 $306（2026-10-30）的投资者获得约 2.6 倍回报，年化约 17%（作者计算）。以首日约 $245 开盘价买入的投资者，六年获得约 1.25 倍回报，年化约 4%。FY2021 至 FY2026 间，公司产品收入增长约 8 倍。股价却横盘，因为 IPO 当日的估值倍数已经提前透支了大部分增长。[^sf-ipo][^comps-sf][^sf-10k-hist]
+> **类比：估值。** 这次 IPO 是关于入场价格的一课。以 $120 发行价买入并持有至 $298.75（2026-12-02 收盘，早于 Q3 财报发布）的投资者获得约 2.5 倍回报，年化约 16%（作者计算）。以首日约 $245 开盘价买入的投资者，六年获得约 1.2 倍回报，年化约 3%。FY2021 至 FY2026 间，公司产品收入增长约 8 倍。股价却横盘，因为 IPO 当日的估值倍数已经提前透支了大部分增长。[^sf-ipo][^comps-sf][^sf-10k-hist]
 
 <a id="product-and-technology"></a>
 ## 产品与技术

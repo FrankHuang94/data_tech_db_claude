@@ -1,5 +1,5 @@
 # 13. 数据质量、可观测性与数据血缘
-> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [12. 数据转换与编排](ch12-transformation-and-orchestration.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [12. 数据转换与编排](ch12-transformation-and-orchestration.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -208,7 +208,7 @@ sequenceDiagram
 
 **数据可观测性不等于 IT 可观测性。** IT 可观测性（Datadog、Observe、Chronosphere、Splunk）监控日志、指标和追踪，回答"系统是否在线、是否够快？"数据可观测性监控数据集，回答"这个数字对不对？"Snowflake–Observe 交易属于 IT 可观测性。Observe 使用 Apache Iceberg 和 OpenTelemetry 在 Snowflake 上存储遥测数据；Snowflake 的 FY2026 10-K 显示初步对价为 $596.2M，而媒体报道约为 $1B。[^sf-observe] 两个品类在数据管道健康状况上交汇，这一重叠正是 Datadog 收购 Metaplane 的原因。
 
-**整合为何正在发生。** 有四股力量。第一，平台现在免费提供新鲜度和数据量检查，抹去了独立厂商价值中最容易实现的那一半。第二，可观测性天然是某个更大产品的*模块*。Datadog 希望在 SRE 的席位旁边拿下数据工程师的席位。Boomi 和 Fivetran 希望把"可信数据"与集成和数据转换放在一起；Fivetran 现已整合了 dbt（合并于 2026 年 6 月完成）、SQLMesh 以及 GX Core 的管理权。[^fivetran-dbt] 第三，"遥测只是更多的数据"这一逻辑有利于已拥有廉价存储和计算的厂商，这正是 Palo Alto Networks–Chronosphere（$3.35B）和 Snowflake–Observe 背后的逻辑。[^chronosphere] 第四，2021–22 年那一批估值让独立融资变得困难。Monte Carlo 的 $1.6B 估值定于 2022 年 5 月，正值融资热潮的尾声，此后没有披露过新的定价融资。独立厂商的看多逻辑是跨平台中立性以及新出现的智能体信任预算；看空逻辑是两者都会被捆绑。公司层面的细节见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
+**整合为何正在发生。** 有四股力量。第一，平台现在免费提供新鲜度和数据量检查，抹去了独立厂商价值中最容易实现的那一半。第二，可观测性天然是某个更大产品的*模块*。Datadog 希望在 SRE 的席位旁边拿下数据工程师的席位。Boomi 和 Fivetran 希望把"可信数据"与集成和数据转换放在一起；Fivetran 现已整合了 dbt（合并于 2026 年 6 月完成）、SQLMesh 以及 GX Core 的管理权。[^fivetran-dbt] 第三，"遥测只是更多的数据"这一逻辑有利于已拥有廉价存储和计算的厂商，这正是 Palo Alto Networks–Chronosphere（$3.35B）和 Snowflake–Observe 背后的逻辑。[^chronosphere] 第四，2021–22 年那一批估值让独立融资变得困难。Monte Carlo 的 $1.6B 估值定于 2022 年 5 月，正值融资热潮的尾声，此后没有披露过新的定价融资。2026 年秋季，这一模式延伸到了遥测和 AI 可观测性领域。遥测管道厂商 Cribl 收购了 Tero，后者专门衡量被浪费和低价值的遥测数据（2026 年 11 月，条款未披露）。[^cribl-tero] 可观测性和安全平台纷纷收购监控 AI 智能体的工具：Dynatrace 于 2026-10-01 完成了以 $915M 收购 Arize 的交易，CrowdStrike 同意以 $400.0M 基础对价收购 Fiddler AI（2026-11-03 宣布，尚未完成），Elastic 同意收购 HoneyHive（条款未披露）。[^dt-arize][^crwd-fiddler][^elastic-hh] 因此，智能体可观测性——Monte Carlo 正在追逐的新预算——在该品类出现后不到一年内，就被定价为更大平台的一项功能。独立厂商的看多逻辑是跨平台中立性以及新出现的智能体信任预算；看空逻辑是两者都会被捆绑。公司层面的细节见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -224,7 +224,7 @@ timeline
     2023 : OpenLineage 与 Marquez 在 LF AI and Data 毕业
     2024 : dbt 1.8 新增单元测试 : Gartner 数据可观测性工具市场指南 : Datafold 停止维护开源 data-diff
     2025 : Datadog 收购 Metaplane : Monte Carlo Agent Observability
-    2026 : Snowflake 完成收购 Observe : FICO 收购 GX Cloud，Fivetran 管理 GX Core : Boomi 收购 Elementary
+    2026 : Snowflake 完成收购 Observe : FICO 收购 GX Cloud，Fivetran 管理 GX Core : Boomi 收购 Elementary : Dynatrace 完成收购 Arize : Cribl 收购 Tero
 ```
 
 *图 13.7 — 不到十年间，这一品类从开源测试（2017）发展为风投支持的品类（2019–2022），再被平台吸收（2025–2026）。*
@@ -333,3 +333,7 @@ Gartner 于 2024 年 6 月发布了首份《数据可观测性工具市场指南
 [^chronosphere]: SecurityWeek, "Palo Alto Networks to Acquire Observability Platform Chronosphere in $3.35 Billion Deal," https://securityweek.com/palo-alto-networks-to-acquire-observability-platform-chronosphere-in-3-35-billion-deal/，2025-11-19 发布；2026-11-01 检索。
 [^everpure-1touch]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03（1touch，$125.0M 现金对价），https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，2026-06 发布；Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，2026-06 发布；2026-11-01 检索。
 [^gartner-mg]: Gartner, "Market Guide for Data Observability Tools," 摘要，https://www.gartner.com/en/documents/5533895，2024-06-25 发布；Monte Carlo, "What the 2026 Gartner Market Guide for Data Observability Tools means for your data and AI team," https://www.montecarlodata.com/blog-what-2026-gartner-market-guide-for-data-observability-tools-means-for-your-data-and-ai-team-my-take/，2026-02 发布；2026-11-01 检索。
+[^cribl-tero]: Channel Insider, "Cribl Tero acquisition," https://www.channelinsider.com/channel-business/mergers-and-acquisitions/cribl-tero-acquisition-observability/，约 2026-11-10 发布；Unite.AI, "Cribl buys Tero to build observability for humans and AI agents," https://unite.ai/cribl-buys-tero-to-build-observability-for-humans-and-ai-agents，约 2026-11-10 发布；2026-12-03 检索。条款未披露；未找到 Cribl 自己的新闻稿。
+[^dt-arize]: Dynatrace, "Dynatrace completes acquisition of Arize," press release, https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize，2026-10-01 发布；宣布：https://www.dynatrace.com/news/press-release/dynatrace-intends-to-acquire-arize/，2026-08-13 发布；2026-12-03 检索。$915M，可予调整（约 $815M 现金，其余为替代股权）；已披露。
+[^crwd-fiddler]: CrowdStrike, "CrowdStrike to Acquire Fiddler to Deliver Agent Observability," press release, https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/，2026-11-03 发布；CrowdStrike 截至 2026-10-31 季度的 Form 10-Q（基础对价合计 $400.0M），https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000038/crwd-20261031.htm；2026-12-03 检索。预计于 CrowdStrike FY2027 第四季度（2026 年 11 月–2027 年 1 月）完成。
+[^elastic-hh]: Elastic, "Elastic Reports Second Quarter Fiscal 2027 Financial Results" (Business Wire via Finviz), https://finviz.com/news/425525/elastic-reports-second-quarter-fiscal-2027-financial-results，2026-11-19 发布；2026-12-03 检索。同意收购 HoneyHive；条款未披露。
