@@ -216,18 +216,21 @@ flowchart LR
 | 2024-06 | Databricks | Tabular | 格式/目录 | 约 $2B（媒体报道） | 化解 Iceberg 格式之争 | 争夺转向目录 |
 | 2025-03 | CoreWeave | Weights & Biases | AI 工具 | 约 $1.7B（媒体报道） | GPU 云增加 MLOps 软件 | 2025 年 5 月完成 |
 | 2025-05 | Databricks | Neon | Postgres | 约 $1B（媒体报道） | 面向智能体的 serverless Postgres | Lakebase，年化运行率 >$100M |
-| 2025-05 | Salesforce | Informatica | 应用厂商数据层 | 约 $8B 股权价值（公司披露） | 面向智能体的目录、MDM、集成 | 2025 年 11 月完成；Data 360 的 $2.4B 中含 $1.1B Informatica Cloud ARR（Q2 FY2027，公司披露） |
+| 2025-05 | Salesforce | Informatica | 应用厂商数据层 | 约 $8B 股权价值（公司披露） | 面向智能体的目录、MDM、集成 | 2025 年 11 月完成；Data 360 的 $2.4B 中含 $1.1B Informatica Cloud ARR（Q2 FY2027，公司披露）；Q3 FY2027 收入中贡献 $470M（GAAP） |
 | 2025-06 | Snowflake | Crunchy Data | Postgres | $164.5M（公司披露，10-Q） | 对 Neon 的回应 | Snowflake Postgres |
 | 2025-06 | Meta | Scale AI（49%） | AI 人才 | 约 $14.3B（媒体报道） | 非控制性持股加聘用 CEO | 投资式人才收购 |
 | 2025-10 | Fivetran | dbt Labs | 现代数据栈整合 | 未披露，全股票 | 数据摄取加数据转换 | 2026 年 6 月完成；ARR 接近 $600M |
 | 2025-10 | Veeam | Securiti AI | DSPM | $1.725B（公司披露） | 基于备份的 DSPM 和 AI 治理 | 2025 年 12 月完成 |
 | 2025-12 | IBM | Confluent | 流处理 | 约 $11B EV（公司披露） | 为 watsonx 和智能体提供实时数据 | 2026 年 3 月完成 |
 | 2026-02 | Everpure | 1touch | DSPM / 数据智能 | $125M 现金（公司披露，10-Q） | 数据发现、分类、语义上下文 | 2026 年 5 月完成；Data Intelligence |
-| 2026-05 | SAP | Dremio | 应用厂商数据层 | 未披露 | 为 Business Data Cloud 提供 Iceberg 湖仓 | 2026 年 7 月完成 |
-| 2026-08 | AWS | DuckLabs | 分析引擎 | 未披露 | 在 AWS 各处嵌入 OLAP | 已宣布；DuckDB 保持 MIT 许可 |
-| 2026-10 | Proofpoint | Varonis | DSPM | 约 $6.3B 交易价值；约 $5.71B 股权价值（公司披露） | 面向 AI 时代风险的数据访问治理 | 待完成；预计 2027 年上半年完成 |
+| 2026-05 | SAP | Dremio | 应用厂商数据层 | 约 €0.5B 现金（于 SAP 半年报中披露；约合 $590M，估算） | 为 Business Data Cloud 提供 Iceberg 湖仓 | 2026 年 7 月完成 |
+| 2026-08 | AWS | DuckLabs | 分析引擎 | 未披露 | 在 AWS 各处嵌入 OLAP | 约 2026 年 8 月底完成；DuckDB 保持 MIT 许可；基于 DuckDB 的 Athena 于 2026 年 12 月进入预览 |
+| 2026-10 | Proofpoint | Varonis | DSPM | 约 $6.3B 交易价值；约 $5.71B 股权价值（公司披露） | 面向 AI 时代风险的数据访问治理 | 待完成；股东投票 2026-12-22；预计 2027 年上半年完成 |
+| 2026-11 | MongoDB | Firebolt | 分析引擎 | 未披露（媒体：远低于 2022 年 $1.4B 的估值） | 在运营型数据库旁提供实时分析 | 2026 年 11 月完成；文件中首笔 OLTP 收购 OLAP 的交易 |
+| 2026-11 | Palo Alto Networks | Applied Compute | AI 后训练与推理 | $4.5B 全股票（公司披露） | 安全地训练和部署开放权重模型 | 待完成；预计 2027 年 2–4 月完成 |
+| 2026-11 | CrowdStrike | Zscaler | 安全平台 | 约 $43.9B EV，全股票（公司披露） | 将终端安全与网络安全合并为一个平台 | 待完成；文件中最大的交易 |
 
-*图 39.9 — 主交易表，取自 `data/ma_deals.csv`。日期为宣布日期（Veeam–Securiti：2025-10-21 宣布，2025-12-11 完成）。全部 143 笔交易的完整清单（每行均附逻辑、结果和来源）见仓库根目录下的 `data/ma_deals.csv`。*
+*图 39.9 — 主交易表，取自 `data/ma_deals.csv`。日期为宣布日期（Veeam–Securiti：2025-10-21 宣布，2025-12-11 完成）。全部 174 笔交易的完整清单（每行均附逻辑、结果和来源）见仓库根目录下的 `data/ma_deals.csv`。*
 
 <a id="outcomes-and-lessons"></a>
 ### 结果与教训
@@ -243,25 +246,25 @@ flowchart LR
 3. **存储买方收购元数据而非引擎时才会成功。** EMC–Greenplum 和 Hitachi–Pentaho 没有带动硬件销售。Portworx 做到了，因为它让存储本身对新的买家（平台工程师）更有用。
 4. **股票作为支付货币是战略武器，直到它不再是。** Databricks 用价值持续上涨的私有股票支付了大部分补强收购。Fivetran 与 dbt 以股票合并，这种结构完全无需公布价格。在下行市场中，同样的货币会变成负担，因为卖方会对无法出售的私有股票打折。
 
-**未披露金额如何限制分析。** 文件中近一半交易没有价格，而且这一缺口并非随机。未披露的交易大多是小型补强收购，因此任何中位数或平均数描述的都是大型交易。类别比较也有偏差：格式与目录在图 39.5 中显得便宜，部分原因是 Select Star、data.world 和 Dremio 从未披露价格。有两个实用的修正方法。第一，阅读收购方下一份 10-Q 或 10-K，其中常常披露宣布时"未披露"的交易对价（Crunchy、Observe、WarpStream、Neeva 和 1touch 都是这样变得可见的）。[^crunchy][^observe][^warpstream][^neeva][^1touch] 第二，将媒体报道的数字视为上限。
+**未披露金额如何限制分析。** 文件中近一半交易没有价格，而且这一缺口并非随机。未披露的交易大多是小型补强收购，因此任何中位数或平均数描述的都是大型交易。类别比较也有偏差：格式与目录在图 39.5 中显得便宜，部分原因是 Select Star、data.world 和 trail ML 从未披露价格。有两个实用的修正方法。第一，阅读收购方下一份 10-Q、10-K 或半年报，其中常常披露宣布时"未披露"的交易对价（Crunchy、Observe、WarpStream、Neeva、1touch、Natoma，以及 SAP 的 Dremio、Reltio 和 Prior Labs 都是这样变得可见的）。[^crunchy][^observe][^warpstream][^neeva][^1touch][^natoma][^sap-h1] 第二，将媒体报道的数字视为上限。
 
 <a id="everpure-lens-storage-and-data-protection-move-into-data-intelligence"></a>
 ### Everpure 视角：存储与数据保护进入数据智能
 
-第七种模式已有十年历史，但正在加速。2010 年代，存储厂商收购的是**引擎**：EMC–Greenplum、Hitachi–Pentaho、HPE–MapR。2020 年代，它们收购的是**数据服务和元数据**：Pure–Portworx（2020 年）、NetApp–Instaclustr（2022 年）、Rubrik–Laminar（DSPM，2023 年）、Cohesity–Veritas（2024 年）、Veeam–Securiti（$1.725B，2025 年 10 月宣布）、Everpure–1touch（$125M，2026 年）以及 NetApp–DataPelago（GPU 数据处理，2026 年）。[^ma-csv][^securiti][^datapelago] Salesforce–Own（$1.9B 现金，2024 年）则是镜像案例：一家应用厂商为自己的数据收购备份能力。[^own]
+第七种模式已有十年历史，但正在加速。2010 年代，存储厂商收购的是**引擎**：EMC–Greenplum、Hitachi–Pentaho、HPE–MapR。2020 年代，它们收购的是**数据服务和元数据**：Pure–Portworx（2020 年）、NetApp–Instaclustr（2022 年）、Rubrik–Laminar（DSPM，2023 年）、Cohesity–Veritas（2024 年）、Veeam–Securiti（$1.725B，2025 年 10 月宣布）、Everpure–1touch（$125M，2026 年）、NetApp–DataPelago（GPU 数据处理，2026 年）以及 NetApp–PEAK:AIO（面向 GPU 集群的元数据与并行文件软件，2026 年 11 月完成）。[^ma-csv][^securiti][^datapelago][^netapp-peak] Salesforce–Own（$1.9B 现金，2024 年）则是镜像案例：一家应用厂商为自己的数据收购备份能力。[^own]
 
-Everpure 在更名当天（2026 年 2 月 23 日）宣布收购 1touch，于 2026 年 5 月 7 日完成，并于 2026 年 6 月的 Accelerate 大会上将该技术以 **Data Intelligence** 之名重新发布。该产品可在 Everpure 阵列、第三方存储、云和 SaaS 应用中发现、分类数据并为其添加语义上下文，且无需复制数据。[^1touch][^everpure-di] 从交易角度看它规模很小：$125M，而 Veeam 收购 Securiti 花了 $1.725B。这一差距反映的是规模和发展阶段，而不仅仅是价格纪律。Securiti 是一个更广泛的 DSPM 和隐私平台，拥有约 600 名员工。[^securiti]
+Everpure 在更名当天（2026 年 2 月 23 日）宣布收购 1touch，于 2026 年 5 月 7 日完成，并于 2026 年 6 月的 Accelerate 大会上将该技术以 **Data Intelligence** 之名重新发布。该产品可在 Everpure 阵列、第三方存储、云和 SaaS 应用中发现、分类数据并为其添加语义上下文，且无需复制数据。[^1touch][^everpure-di] 从交易角度看它规模很小：$125M，而 Veeam 收购 Securiti 花了 $1.725B。这一差距反映的是规模和发展阶段，而不仅仅是价格纪律。Securiti 是一个更广泛的 DSPM 和隐私平台，拥有约 600 名员工。[^securiti] Everpure 的 Q3 FY2027 财报新闻稿（2026 年 11 月 18 日）将公司描述为一个"存储与数据管理平台"，其九个月现金流量表显示收购支付现金 $125.3M，与 1touch 的价格一致。公司未单独披露 1touch 或 Data Intelligence 的收入。[^ep-q3] 在 2026 年 9 月的分析师会议上，Everpure 将战略并购列为其资本配置优先事项之一（公司披露），因此公开记录支持将收购视为可用工具之一，但并未涉及任何具体标的。[^ep-fam]
 
 **"收购"一栏：基于公开信息，战略团队可能评估的选项。** 以下是公开交易模式显示一家存储公司可能评估的标的*类别*。它们不是关于 Everpure 计划的陈述。
 
 | 标的类别 | 公开先例 | 对存储厂商的逻辑 | 主要风险 |
 |---|---|---|---|
-| 数据访问治理与 DSPM 纵深 | Veeam–Securiti；Proofpoint–Varonis；Rubrik–Laminar；Cyera–Trail | 将分类延伸到"谁能访问什么"以及修复处置 | 安全平台出价激进；估值已重新定价（按 $6.3B 交易价值计，Varonis 约为其 2026 日历年收入指引的 8.5 倍，按约 $5.71B 股权价值计约为 7.7 倍，为我们的计算；一份媒体报道中约 8.4 倍的"LTM"数字口径未说明）[^varonis] |
+| 数据访问治理与 DSPM 纵深 | Veeam–Securiti；Proofpoint–Varonis；Rubrik–Laminar；Cyera–Trail 和 Oasis | 将分类延伸到"谁能访问什么"以及修复处置 | 安全平台出价激进；估值已重新定价（按 $6.3B 交易价值计，Varonis 约为其 2026 日历年收入指引的 8.5 倍，按约 $5.71B 股权价值计约为 7.7 倍，为我们的计算；一份媒体报道中约 8.4 倍的"LTM"数字口径未说明）[^varonis] |
 | 元数据目录与语义层 | Snowflake–Select Star；ServiceNow–data.world；Salesforce–Informatica | 让分类标签可被 Unity Catalog、Horizon 和智能体使用 | 平台希望自己拥有目录；存在与合作伙伴竞争的风险 |
 | 非结构化数据与 AI 摄取数据管道 | Snowflake–Datavolo；Databricks–Lilac；Elastic–Jina AI | 在文件所在位置旁边为检索做好准备 | 开源发展迅速；护城河薄 |
 | 存储层的 GPU 加速数据处理 | NetApp–DataPelago | 将过滤和转换下推到存储，以节省 GPU 时间 | 需求未经验证；NVIDIA 自身的软件路线图 |
 | Kubernetes 与云原生数据服务 | Pure–Portworx；NetApp–Instaclustr | 将现有业务扩展到数据库和流处理服务 | 超大规模云厂商的托管服务形成竞争 |
-| 开放湖仓引擎 | SAP–Dremio；AWS–DuckLabs | 在对象存储上就地查询数据 | 与 Databricks、Snowflake 和 Starburst 合作伙伴的渠道冲突；价格高 |
+| 开放湖仓引擎 | SAP–Dremio（约 €0.5B）；AWS–DuckLabs；MongoDB–Firebolt | 在对象存储上就地查询数据 | 与 Databricks、Snowflake 和 Starburst 合作伙伴的渠道冲突；价格高 |
 
 *图 39.10 — 按类别划分的"收购"选项，仅基于公开信息。前三行直接延伸了 1touch 的投资逻辑。最后一行若不以合作形式进行，就是 2010 年代错误的现代版。*
 
@@ -270,12 +273,14 @@ Everpure 在更名当天（2026 年 2 月 23 日）宣布收购 1touch，于 202
 
 | 指标 | 数值 | 口径 | 来源 / 日期 |
 |---|---|---|---|
-| 本书数据集中的交易数 | 143 笔（2010 年至 2026 年 10 月） | 精选，非穷尽 | `data/ma_deals.csv`，2026-11-01[^ma-csv] |
-| 有任何金额 / 有公司披露金额的占比 | 52% / 38% | 我们的计算 | 同上 |
-| 有金额交易中位数 / 公司披露交易中位数 | $825M / $1.05B | 我们的计算；偏高 | 同上 |
-| 2025–26 年交易数 / 有金额的占比 | 54 / 43% | 我们的计算 | 同上 |
-| 最活跃的收购方 | Databricks 16、Snowflake 12、IBM 7 | 数据集中的计数 | 同上 |
-| 文件中最大交易 | IBM–Red Hat $34B | 公司披露 | IBM 8-K，2019-07-09[^ma-csv] |
+| 本书数据集中的交易数 | 174 笔（2007 年至 2026 年 11 月） | 精选，非穷尽 | `data/ma_deals.csv`，2026-12-03[^ma-csv] |
+| 有任何金额 / 有公司披露金额的占比 | 53% / 41% | 我们的计算 | 同上 |
+| 有金额交易中位数 / 公司披露交易中位数 | $883M / $1.05B | 我们的计算；偏高 | 同上 |
+| 2025–26 年交易数 / 有金额的占比 | 82 / 46% | 我们的计算 | 同上 |
+| 2026-10-15 至 2026-12-03 宣布的交易数 / 已知金额 | 12 / 约 $55B | 我们的计算；约 80% 来自一笔交易 | 同上 |
+| 最活跃的收购方 | Databricks 16、Snowflake 14、IBM 8 | 数据集中的计数 | 同上 |
+| 文件中最大交易 | CrowdStrike–Zscaler 约 $43.9B EV（待完成，全股票） | 公司披露 | CrowdStrike/Zscaler 8-K，2026-11-23[^crwd-zs] |
+| 文件中已完成的最大交易 | IBM–Red Hat $34B | 公司披露 | IBM 8-K，2019-07-09[^ma-csv] |
 | 最大的纯数据基础设施交易 | Cisco–Splunk 约 $28B 股权价值 | 公司披露 | SecurityWeek，2024-03-18[^splunk] |
 | HP–Autonomy 减值 | $8.8B | 公司报告的减值（2012 年 11 月） | Computer Weekly，2012-11-20[^autonomy-wd] |
 | Meta–Scale AI | 约 $14.3B 换取 49% 无投票权股份 | 媒体报道 | TechCrunch，2025-06-13[^scale] |
@@ -284,8 +289,11 @@ Everpure 在更名当天（2026 年 2 月 23 日）宣布收购 1touch，于 202
 | Fivetran + dbt Labs 合并 ARR | 接近 $600M | 公司披露 | Fivetran，2026-06[^fivetran-dbt] |
 | Everpure–1touch | $125.0M 现金 | 公司披露（10-Q） | Everpure 10-Q，2026-06[^1touch] |
 | Veeam–Securiti | $1.725B | 公司披露 | Yahoo Finance/TechCrunch，2025-10-21[^securiti] |
-| Proofpoint–Varonis | 约 $6.3B 交易价值；约 $5.71B 股权价值 | 公司披露（8-K） | Varonis 8-K，2026-10-15[^varonis] |
-| 媒体报道价格与申报文件价格对比 | Crunchy 约 $250M 对 $164.5M；Observe 约 $1B 对 $596.2M | 媒体报道 对 10-Q/10-K | Snowflake 申报文件[^crunchy][^observe] |
+| Proofpoint–Varonis | 约 $6.3B 交易价值；约 $5.71B 股权价值；投票 2026-12-22 | 公司披露（8-K、DEFM14A） | Varonis 8-K，2026-10-15；委托书 2026-11-16[^varonis][^varonis-proxy] |
+| Palo Alto Networks–Applied Compute | $4.5B 全股票；约为所述约 $100M 年化运行率的 45 倍 | 公司披露；倍数为我们基于公司披露的年化运行率的估算 | PANW 8-K，2026-11-18[^panw-ac] |
+| Dynatrace–Arize | $915M（约 $815M 现金），2026-10-01 完成 | 公司披露 | Dynatrace，2026-10-01[^dt-arize] |
+| SAP–Reltio / Dremio / Prior Labs | €1,076M / 约 €0.5B / 约 €0.4B | 公司披露（IFRS，SAP 半年报） | SAP 6-K，2026-07-23[^sap-h1] |
+| 媒体报道价格与申报文件价格对比 | Crunchy 约 $250M 对 $164.5M；Observe 约 $1B 对 $596.2M；Dreadnode 约 $95M 对 $77.2M | 媒体报道 对 10-Q/10-K | Snowflake 和 CrowdStrike 申报文件[^crunchy][^observe][^crwd-fd] |
 
 *图 39.11 — 关键数字。*
 
@@ -316,9 +324,11 @@ Everpure 在更名当天（2026 年 2 月 23 日）宣布收购 1touch，于 202
 - "Databricks 花了 $2B 收购 Tabular。" *该价格为媒体报道（WSJ 称 $1–2B；TechCrunch 称约 $2B）；Databricks 从未披露。*
 - "Meta 收购了 Scale AI。" *Meta 买的是 49% 无投票权股份并聘用了其 CEO，这不是控制权收购。*
 - "Snowflake 花了 $250M 收购 Crunchy Data。" *10-Q 显示现金对价为 $164.5M，$250M 是媒体报道的数字。*
-- "数据交易的中位数大约是 $800M。" *那是有公司披露或媒体报道金额的交易的中位数。大多数小型交易从不披露。*
+- "数据交易的中位数大约是 $880M。" *那是有公司披露或媒体报道金额的交易的中位数。大多数小型交易从不披露。*
 - "存储公司收购软件总是失败。" *收购引擎（Greenplum、Pentaho）大多失败了，收购数据服务（Portworx）则没有。*
 - "Cloudera–Hortonworks 是一笔 $5.2B 的收购。" *$5.2B 是一笔全股票合并的合并股权价值，而不是支付的价格。*
+- "CrowdStrike 花了 $43.9B 收购 Zscaler。" *它同意的是一笔全股票交易，按 CrowdStrike 宣布前股价计算，对应企业价值约 $43.9B。在交易完成之前（预计在 CrowdStrike FY2028 下半年）不支付任何对价，且价值随 CrowdStrike 股价变动。*
+- "Firebolt 以其 $1.4B 的估值出售。" *价格未披露。以色列媒体报道称其远低于 2022 年的估值。*
 
 <a id="going-deeper"></a>
 ## 深入阅读

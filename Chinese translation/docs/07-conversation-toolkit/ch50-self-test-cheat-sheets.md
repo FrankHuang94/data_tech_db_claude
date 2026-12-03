@@ -488,7 +488,7 @@ mindmap
 <details markdown="1">
 <summary>Q52：哪些交易把目录和表格式纳入了更大的东家旗下？</summary>
 
-答：Databricks–Tabular（2024 年，媒体报道约 $2B）、Snowflake–Select Star（2025 年，金额未披露，用于 Horizon）以及 SAP–Dremio（2026 年 5 月宣布，金额未披露）。每个买方买的都是元数据控制权，而不是存储。[^ma]（→ [第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）
+答：Databricks–Tabular（2024 年，媒体报道约 $2B）、Snowflake–Select Star（2025 年，金额未披露，用于 Horizon）以及 SAP–Dremio（2026 年 7 月完成交割；约 €0.5B 现金，披露于 SAP 半年报）。每个买方买的都是元数据控制权，而不是存储。[^ma][^sap-dremio]（→ [第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）
 
 </details>
 
@@ -664,9 +664,9 @@ mindmap
 </details>
 
 <details markdown="1">
-<summary>Q75：Prefect 在 2026 年 7 月达成了什么协议？</summary>
+<summary>Q75：Prefect 在 2026 年对 Dagster 做了什么？</summary>
 
-答：收购 Dagster Labs（2026-07-13 宣布，条款未披露），整合了三大主要 Airflow 替代品中的两家。[^prefect-dagster]（→ [第 12 章](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)）
+答：它同意收购 Dagster Labs（2026-07-13 宣布，条款未披露），此后已完成交易；Dagster 官网现已注明其为 Prefect 旗下一部分。三大主要 Airflow 替代品中的两家如今已合为一家公司。[^prefect-dagster]（→ [第 12 章](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)）
 
 </details>
 
@@ -906,7 +906,7 @@ mindmap
 <details markdown="1">
 <summary>Q107：专用向量数据库与“向量作为功能”：各方阵营分别有谁？</summary>
 
-答：专用阵营：Pinecone、Weaviate、Qdrant、Milvus/Zilliz、Chroma、LanceDB、turbopuffer、Vespa。功能阵营：Postgres（pgvector）、MongoDB、Oracle、SQL Server、Elasticsearch、Redis、Databricks、Snowflake，以及自 2025 年 12 月起的 Amazon S3 本身（S3 Vectors 正式发布）。[^s3v]（→ [第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）
+答：专用阵营：Pinecone、Weaviate、Qdrant、Milvus/Zilliz、Chroma、LanceDB、turbopuffer、Vespa。功能阵营：Postgres（pgvector）、MongoDB、Oracle、SQL Server、Elasticsearch、Redis、Databricks、Snowflake，以及自 2025 年 12 月起的 Amazon S3 本身（S3 Vectors 正式发布）。[^s3v] 专用阵营正在缩小：Chroma 于 2026 年 10 月同意并入 Replit，Chroma Cloud 已于 2026-11-22 停止接受写入。[^chroma]（→ [第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）
 
 </details>
 
@@ -983,7 +983,7 @@ mindmap
 <details markdown="1">
 <summary>Q118：人工数据向高端市场移动了多远？</summary>
 
-答：专家网络如今处于领先地位：Mercor 的定价估值达到 $10B（2025 年 10 月，公司确认），Snorkel AI 达到 $3.5B（2026 年 9 月，公司披露），而依靠自有资金发展的 Surge AI 据报道 2024 年收入超过 $1B（媒体报道）。[^mercor-c][^snorkel-e][^surge-reuters]（→ [第 20 章](../03-ai-data-stack/ch20-training-data-supply-chain.md)）
+答：专家网络如今处于领先地位：Mercor 于 2026 年 11 月以 $20B 估值融资 $750M（公司披露，是其 2025 年 10 月 $10B 估值的两倍），Snorkel AI 达到 $3.5B（2026 年 9 月，公司披露），而依靠自有资金发展的 Surge AI 据报道 2024 年收入超过 $1B（媒体报道）。[^mercor-d][^mercor-c][^snorkel-e][^surge-reuters]（→ [第 20 章](../03-ai-data-stack/ch20-training-data-supply-chain.md)）
 
 </details>
 
@@ -1039,7 +1039,7 @@ mindmap
 <details markdown="1">
 <summary>Q126：独立的 MLOps 和 LLMOps 厂商被谁吸收了？</summary>
 
-答：数据平台（Databricks–Tecton）、GPU 云（CoreWeave–Weights & Biases，媒体报道约 $1.7B；Nscale–Anyscale，媒体报道约 $1.65B，2026 年 7 月宣布）以及安全或可观测性厂商（ClickHouse–Langfuse、Cisco–Galileo、Palo Alto–Portkey）。[^wandb][^nscale][^ma]（→ [第 21 章](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)）
+答：数据平台（Databricks–Tecton）、GPU 云（CoreWeave–Weights & Biases，媒体报道约 $1.7B；Nscale–Anyscale，据 Nscale 的 S-1 为价值 $1.65B 的 Nscale 股票，在 Nscale IPO 之前处于待完成状态）以及安全或可观测性厂商（ClickHouse–Langfuse、Cisco–Galileo、Palo Alto–Portkey、以 $915M 收购并于 2026 年 10 月完成交割的 Dynatrace–Arize，以及以 $400M 收购、尚待完成的 CrowdStrike–Fiddler）。[^wandb][^nscale][^ma]（→ [第 21 章](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)）
 
 </details>
 
@@ -1074,7 +1074,7 @@ mindmap
 <details markdown="1">
 <summary>Q131：Neon 的数据库中有多大比例由智能体创建，这为何重要？</summary>
 
-答：超过 80%（公司披露，2025 年 5 月）。这一说法助推了 Postgres 的“圈地运动”：Databricks–Neon（Lakebase）、Snowflake–Crunchy Data（Snowflake Postgres），以及估值 $10.5B 的 Supabase（媒体报道，2026 年 6 月）。[^neon-dbx][^supabase-f]（→ [第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）
+答：超过 80%（公司披露，2025 年 5 月）。这一说法助推了 Postgres 的“圈地运动”：Databricks–Neon（Lakebase）、Snowflake–Crunchy Data（Snowflake Postgres）、估值 $10.5B 的 Supabase（媒体报道，2026 年 6 月），以及 2026 年 11 月的 ClickHouse–Xata。[^neon-dbx][^supabase-f][^ma]（→ [第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)）
 
 </details>
 
@@ -1142,13 +1142,13 @@ mindmap
 | 公司 | 最新规模指标 | 口径 | 期间 |
 |---|---|---|---|
 | Databricks | 收入年化运行率 >$7B，增长 >80% | 公司披露，未经审计[^db-7b] | Q2，2026 年 5–7 月 |
-| Snowflake | 产品收入 $1.49B，+37% | GAAP[^sf-q2] | Q2 FY2027，2026 年 5–7 月 |
-| MongoDB | 收入 $771.8M，+30% | GAAP[^mdb-q2] | Q2 FY2027，2026 年 5–7 月 |
+| Snowflake | 产品收入 $1.68B，+45% | GAAP[^sf-q3] | Q3 FY2027，2026 年 8–10 月 |
+| MongoDB | 收入 $781.7M，+24% | GAAP[^mdb-q3] | Q3 FY2027，2026 年 8–10 月 |
 | Confluent | 收入 $1,166.7M，+21% | GAAP[^cflt-fin] | FY2025（自然年） |
 | ClickHouse | ARR >$250M | 公司披露[^ch-arr] | 2026 年 5 月 |
 | AWS | 分部销售额 $46.0B，+39% | GAAP 分部[^amzn-q3] | Q3 2026 |
 | Google Cloud | 收入 $30.7B，+103% | GAAP 分部[^goog-q3] | Q3 2026 |
-| Salesforce Data 360 | ARR $2.4B（含 Informatica $1.1B） | 公司披露[^crm-q2fy27] | Q2 FY2027，2026 年 5–7 月 |
+| Salesforce Data 360 | ARR $2.4B（含 Informatica $1.1B），为最近一次披露；Q3 “Data 360, Platform & Other”分部收入 $3.70B，按固定汇率 +26% | 公司披露 / GAAP 分部[^crm-q2fy27][^crm-q3] | Q2 / Q3 FY2027 |
 
 *图 50.7 — 不同口径下的规模指标。只有 GAAP 行可以直接相加或比较；年化运行率和 ARR 均由公司自行定义。*
 
@@ -1160,7 +1160,7 @@ xychart-beta
     bar [62, 100, 134, 190]
 ```
 
-*图 50.8 — Databricks 的估值在 20 个月内大约翻了三倍，从 $62B（J 轮）升至 $190B。这些是私募优先股融资轮的价格，而非市场价值。资料来源：`data/private_funding.csv`；Databricks 新闻稿。[^funding][^db-7b]*
+*图 50.8 — Databricks 的估值在 20 个月内大约翻了三倍，从 $62B（J 轮）升至 $190B。这些是私募优先股融资轮的价格，而非市场价值。2026 年 11–12 月媒体报道的约 $225–232B 融资洽谈未在图中标出，因为尚无任何一轮完成交割。资料来源：`data/private_funding.csv`；Databricks 新闻稿。[^funding][^db-7b]*
 
 <details markdown="1">
 <summary>Q140：Databricks 为其 2026 财年第二季度披露了怎样的年化运行率和增速？</summary>
@@ -1179,7 +1179,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q142：梳理 Databricks 从 J 轮到 2026 年 8 月的估值轨迹。</summary>
 
-答：$62B（J 轮，2024 年 12 月）→ $100B（K 轮，2025 年 8 月）→ $134B（L 轮，2025 年 12 月）→ 投后 $190B（$5B 融资于 2026-08-13 完成交割）。均为公司披露；20 个月内大约翻了三倍。[^funding][^db-7b]（→ [第 25 章](../04-company-deep-dives/ch25-databricks.md)）
+答：$62B（J 轮，2024 年 12 月）→ $100B（K 轮，2025 年 8 月）→ $134B（L 轮，2025 年 12 月）→ 投后 $190B（$5B 融资于 2026-08-13 完成交割）。均为公司披露；20 个月内大约翻了三倍。媒体报道了约 $225B（WSJ，2026-11-20）和 $232B（Bloomberg，2026-12-02）估值的融资洽谈，但截至 2026-12-03 均未完成交割。[^funding][^db-7b][^db-talks]（→ [第 25 章](../04-company-deep-dives/ch25-databricks.md)）
 
 </details>
 
@@ -1219,9 +1219,9 @@ xychart-beta
 </details>
 
 <details markdown="1">
-<summary>Q148：Snowflake 在 Q2 FY2027 报告了什么业绩？</summary>
+<summary>Q148：Snowflake 在 Q3 FY2027 报告了什么业绩？</summary>
 
-答：2026 年 5–7 月产品收入约 $1.49B（+37%），总收入 $1,546.8M（+35%），GAAP（FY2027 = 2026 年 2 月–2027 年 1 月）。[^sf-q2]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
+答：2026 年 8–10 月产品收入 $1,681.7M（+45%），总收入 $1,735.4M（+43%），GAAP（FY2027 = 2026 年 2 月–2027 年 1 月）：产品收入增速已连续第四个季度加快。[^sf-q3]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
 
 </details>
 
@@ -1235,21 +1235,21 @@ xychart-beta
 <details markdown="1">
 <summary>Q150：Snowflake 的 FY2027 产品收入指引是多少，增速走势如何？</summary>
 
-答：$6.07B（+36%），已两次上调。产品收入增速从 30%（Q4 FY2026）加速至 34%（Q1 FY2027），再到 37%（Q2 FY2027）。[^sf-q2][^sf-fin]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
+答：$6,232M（+39%），已三次上调（初始指引为 $5,660M）。产品收入增速从 30%（Q4 FY2026）加速至 34%（Q1 FY2027）、37%（Q2）和 45%（Q3 FY2027）。[^sf-q3][^sf-fin]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
 
 </details>
 
 <details markdown="1">
-<summary>Q151：Snowflake 在 Q2 FY2027 的 NRR 和 $1M 以上客户数是多少？</summary>
+<summary>Q151：Snowflake 在 Q3 FY2027 的 NRR 和 $1M 以上客户数是多少？</summary>
 
-答：净收入留存率（NRR）为 126%（过去 12 个月），过去 12 个月产品收入超过 $1M 的客户为 828 家（同比 +27%）。均为公司披露的 KPI。[^sf-q2]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
+答：净收入留存率（NRR）为 129%（过去 12 个月，高于 Q2 的 126%），过去 12 个月产品收入超过 $1M 的客户为 906 家（同比 +32%）。均为公司披露的 KPI。[^sf-q3]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
 
 </details>
 
 <details markdown="1">
-<summary>Q152：Snowflake 在 Q2 FY2027 的 GAAP 与非 GAAP 营业利润率分别是多少，差异的主要原因是什么？</summary>
+<summary>Q152：Snowflake 在 Q3 FY2027 的 GAAP 与非 GAAP 营业利润率分别是多少，差异的主要原因是什么？</summary>
 
-答：GAAP 为 −17.0%，非 GAAP 为 +15.3%。差异主要来自股权激励费用（SBC），FY2026 该项为 $1,599.5M，约占收入的 34%。[^sf-q2][^sf-fin]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
+答：GAAP 为 −12.9%，非 GAAP 为 +16.6%。差异主要来自股权激励费用（SBC），FY2026 该项为 $1,599.5M，约占收入的 34%。[^sf-q3][^sf-fin]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
 
 </details>
 
@@ -1270,14 +1270,14 @@ xychart-beta
 <details markdown="1">
 <summary>Q155：哪些人执掌过 Snowflake？</summary>
 
-答：Mike Speiser（创始 CEO，2012–2014）、Bob Muglia（2014–2019）、Frank Slootman（2019–2024），以及自 2024 年 2 月起的 Sridhar Ramaswamy，他是随 Neeva 收购案加入的。[^ceo-sf]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
+答：Mike Speiser（创始 CEO，2012–2014）、Bob Muglia（2014–2019）、Frank Slootman（2019–2024），以及自 2024 年 2 月起的 Sridhar Ramaswamy，他是随 Neeva 收购案加入的。Brad Floering 已于 2026-12-01 接替 Brian Robins 出任 CFO。[^ceo-sf][^sf-cfo]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
 
 </details>
 
 <details markdown="1">
-<summary>Q156：2026 年 10 月底，Snowflake 的市值、企业价值（EV）和 EV/未来 12 个月收入倍数分别是多少？</summary>
+<summary>Q156：2026 年 12 月初，Snowflake 的市值、企业价值（EV）和 EV/未来 12 个月收入倍数分别是多少？</summary>
 
-答：市值 $107.88B，EV $106.31B，EV/未来 12 个月收入为 16.9 倍（2026-10-30；未来 12 个月收入为基于指引推导的估算）。[^comps-sf]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
+答：市值 $105.30B，EV $106.66B，EV/未来 12 个月收入为 16.6 倍（2026-12-02 收盘，Q3 业绩发布之前；未来 12 个月收入为基于指引推导的估算）。2026-10-30 时为 16.9 倍。[^comps-sf]（→ [第 26 章](../04-company-deep-dives/ch26-snowflake.md)）
 
 </details>
 
@@ -1317,16 +1317,16 @@ xychart-beta
 </details>
 
 <details markdown="1">
-<summary>Q162：MongoDB 在 Q2 FY2027 报告了什么业绩？</summary>
+<summary>Q162：MongoDB 在 Q3 FY2027 报告了什么业绩？</summary>
 
-答：收入 $771.8M，增长 30%（GAAP，2026 年 5–7 月），从 Q3 FY2026 19% 的低谷重新加速。Atlas 约占收入的 73%。[^mdb-q2]（→ [第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）
+答：收入 $781.7M，增长 24%（GAAP，2026 年 8–10 月），低于 Q2 的 30%；此前公司曾从 Q3 FY2026 19% 的低谷重新加速。Atlas 增长 29%，约占收入的 77%（估算）。FY2027 指引：$3,055–3,060M。[^mdb-q3][^mdb-q2]（→ [第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）
 
 </details>
 
 <details markdown="1">
-<summary>Q163：截至 2026 年 11 月，谁在执掌 MongoDB？</summary>
+<summary>Q163：截至 2026 年 12 月，谁在执掌 MongoDB？</summary>
 
-答：Dev Ittycheria，担任临时 CEO。2025 年 11 月被任命为 CEO 的 CJ Desai 于 2026 年 9 月离职加盟 Meta，公司正在物色正式 CEO。[^mdb-ceo]（→ [第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）
+答：Dev Ittycheria，自 2026-09-28 起担任临时 CEO。2025 年 11 月被任命为 CEO 的 CJ Desai 已离职加盟 Meta，截至 2026-12-03 公司尚未任命正式 CEO。在 Ittycheria 任内，MongoDB 收购了分析引擎 Firebolt（2026-11-16 完成交割），现金对价约 $164M（扣除所获现金后的净额，披露于其 10-Q）。[^mdb-ceo][^mdb-q3][^ma]（→ [第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）
 
 </details>
 
@@ -1340,7 +1340,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q165：哪些独立的运营型数据库厂商被出售了？</summary>
 
-答：DataStax 卖给 IBM（2025 年），Couchbase 卖给 Haveli Investments（$1.5B，2025 年），SingleStore 卖给 Vector Capital（2025 年）。没有自有云的幸存者大多被出售。[^ma][^funding]（→ [第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）
+答：DataStax 卖给 IBM（2025 年），Couchbase 卖给 Haveli Investments（$1.5B，2025 年），SingleStore 卖给 Vector Capital（2025 年）；2026 年 11 月，面向智能体的 Postgres 公司 Xata 归入 ClickHouse。没有自有云的幸存者大多被出售。[^ma][^funding]（→ [第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)）
 
 </details>
 
@@ -1361,28 +1361,28 @@ xychart-beta
 <details markdown="1">
 <summary>Q168：ClickHouse 的规模和估值如何？</summary>
 
-答：ARR 超过 $250M，客户超过 4,000 家（2026 年 5 月，公司披露）；2026 年 1 月以 $400M 融资获得 $15B 估值（媒体报道），是其 2025 年 5 月 $6.35B 估值的 2.4 倍。[^ch-arr][^ch-seriesd][^funding]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
+答：ARR 超过 $250M，客户超过 4,000 家（2026 年 5 月，公司披露）；2026 年 1 月以 $400M 融资获得 $15B 估值（媒体报道），是其 2025 年 5 月 $6.35B 估值的 2.4 倍。2026 年 11 月，它收购了 Xata，并正式发布（GA）了自己的 Managed Postgres。[^ch-arr][^ch-seriesd][^funding][^ma]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q169：2026 年 DuckDB 背后的公司发生了什么？</summary>
 
-答：AWS 同意收购 DuckDB 背后的阿姆斯特丹公司 DuckLabs（2026-08-26 宣布，条款未披露）。DuckDB 本身仍在 DuckDB Foundation 名下保持 MIT 许可。[^aws-duck]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
+答：AWS 收购了 DuckDB 背后的阿姆斯特丹公司 DuckLabs（2026-08-26 宣布，约 9 月完成，条款未披露）。2026 年 12 月，基于 DuckDB 的 Amazon Athena 进入公开预览。DuckDB 本身仍在 DuckDB Foundation 名下保持 MIT 许可。[^aws-duck]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q170：SAP 在 2026 年收购了什么，Everpure 为何关心？</summary>
 
-答：Iceberg 湖仓引擎 Dremio（2026-05-04 宣布，2026-07-06 完成，条款未披露）。Dremio 原本是 FlashBlade 的参考合作伙伴，因此现在的交易对手方变成了 SAP。[^sap-dremio][^ma][^dremio-pure]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
+答：Iceberg 湖仓引擎 Dremio（2026-05-04 宣布，2026-07-06 完成），现金对价约 €0.5B（披露于 SAP 半年报；按本书换算约 $590M，估算）。Dremio 原本是 FlashBlade 的参考合作伙伴，因此现在的交易对手方变成了 SAP。[^sap-dremio][^ma][^dremio-pure]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q171：Teradata 与 Palantir：估值倍数相差多远？</summary>
 
-答：Teradata 的 EV/收入约为 1.7 倍，收入大致持平；Palantir 的 EV/未来 12 个月收入约为 53 倍（基于 FY2026 指引，依据 `data/public_comps.csv`），EV/过去 12 个月收入约为 70 倍（均截至 2026 年 10 月下旬）。传统厂商便宜是有原因的；Palantir 则处于完全不同的估值体系。[^comps]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
+答：Teradata 的 EV/收入约为 1.7 倍，2026 年第三季度收入下降 4%；Palantir 的 EV/未来 12 个月收入约为 51 倍（基于 FY2026 指引），增速为 96%（均截至 2026-12-02，依据 `data/public_comps.csv`）。传统厂商便宜是有原因的；Palantir 则处于完全不同的估值体系。[^comps]（→ [第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
 </details>
 
@@ -1410,7 +1410,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q175：什么是功能吸收（feature absorption）？</summary>
 
-答：独立产品的核心能力变成了更大平台的一项功能。向量检索已被 Postgres、MongoDB、Elastic、Databricks、Snowflake 和 S3 吸收；文档解析正在被数据平台以及能直接读取 PDF 的模型吸收。（→ [第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)）
+答：独立产品的核心能力变成了更大平台的一项功能。向量检索已被 Postgres、MongoDB、Elastic、Databricks、Snowflake 和 S3 吸收，2026 年末 Chroma 在同意并入 Replit 后关闭了其托管云服务；文档解析正在被数据平台以及能直接读取 PDF 的模型吸收。[^chroma]（→ [第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)）
 
 </details>
 
@@ -1424,14 +1424,14 @@ xychart-beta
 <details markdown="1">
 <summary>Q177：Cyera 的估值上涨有多快？</summary>
 
-答：从 $3B（2024 年 11 月）升至投后 $12B（2026 年 6 月），均为媒体报道：19 个月内约 4 倍，使其成为仅存的主要独立数据安全态势管理（DSPM）厂商。[^funding][^cyera-g]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
+答：从 $3B（2024 年 11 月，媒体报道）升至投后 $12B（2026 年 6 月），并于 2026 年 9 月随一笔 $400M 的追加融资被重申为“超过 $12B”（公司披露）：19 个月内约 4 倍，使其成为仅存的主要独立数据安全态势管理（DSPM）厂商。它还以约 $1B（媒体报道）收购了 Oasis Security。[^funding][^cyera-g][^ma]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q178：Proofpoint–Varonis 交易的条款是什么？</summary>
 
-答：每股 $49.75 现金：交易价值约 $6.3B，股权价值约 $5.71B，于 2026-10-15 宣布，预计 2027 年上半年完成交割。按交易价值计约为 2026 自然年收入指引的 8.5 倍，按股权价值计约 7.7 倍（估算）。[^varonis-8k]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
+答：每股 $49.75 现金：交易价值约 $6.3B，股权价值约 $5.71B，于 2026-10-15 宣布；Varonis 股东将于 2026-12-22 投票表决，预计 2027 年上半年完成交割。按交易价值计约为 2026 自然年收入指引的 8.5 倍，按股权价值计约 7.7 倍（估算）。[^varonis-8k]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
 
 </details>
 
@@ -1445,7 +1445,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q180：Salesforce 的 Data 360 业务有多大？</summary>
 
-答：Q2 FY2027（2026 年 5–7 月）Data 360 ARR 为 $2.4B（增长 >200%），其中包括 $1.1B 的 Informatica Cloud ARR，属于合计约 $3.9B 的 Agentforce + Data 360 ARR 的一部分。均为公司披露。[^crm-q2fy27]（→ [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）
+答：Q2 FY2027（2026 年 5–7 月）Data 360 ARR 为 $2.4B（增长 >200%），其中包括 $1.1B 的 Informatica Cloud ARR，属于合计约 $3.9B 的 Agentforce + Data 360 ARR 的一部分。均为公司披露。Q3 FY2027 未披露 ARR；其新设的“Data 360, Platform & Other”分部收入为 $3.70B，按固定汇率计算增长 26%（GAAP）。[^crm-q2fy27][^crm-q3]（→ [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）
 
 </details>
 
@@ -1466,7 +1466,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q183：ServiceNow 为其数据与智能体层收购了什么？</summary>
 
-答：Moveworks（披露金额 $2.85B，2025 年 12 月完成交割）和 data.world（2025 年 5 月宣布，条款未披露）。[^moveworks][^ma]（→ [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）
+答：Moveworks（披露金额 $2.85B，2025 年 12 月完成交割）、data.world（2025 年 5 月宣布，据 ServiceNow 于 2025 年第三季度完成交割，条款未披露）以及 Pyramid Analytics（2026 年 3 月完成交割，条款未披露）。[^moveworks][^ma]（→ [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）
 
 </details>
 
@@ -1490,9 +1490,9 @@ flowchart LR
 
 | 数字类型 | 卡组中的示例 | 陷阱 |
 |---|---|---|
-| GAAP 收入 | Snowflake 产品收入 $1.49B，Q2 FY2027 | 忘记其财年于 1 月 31 日结束 |
+| GAAP 收入 | Snowflake 产品收入 $1.68B，Q3 FY2027 | 忘记其财年于 1 月 31 日结束 |
 | 公司披露的年化运行率 | Databricks >$7B | 把它当作收入；计算方法未披露 |
-| 非 GAAP 利润率 | Snowflake 营业利润率 +15.3% | 忽视约 32 个百分点由 SBC 造成的差距 |
+| 非 GAAP 利润率 | Snowflake 营业利润率 +16.6%，Q3 FY2027 | 忽视约 30 个百分点由 SBC 造成的差距 |
 | 一级市场投后估值 | Databricks $190B | 拿它与上市公司的 EV 比较 |
 | 媒体报道的交易价值 | Tabular 约 $2B；Neon 约 $1B | 把它当作已披露数字 |
 | 分析机构估算 | Gartner DBMS $119.7B（2024 年） | 把它与其他市场规模相加 |
@@ -1501,13 +1501,13 @@ flowchart LR
 
 ```mermaid
 xychart-beta
-    title "部分上市可比公司 EV/未来 12 个月收入（估算，2026 年 10 月）"
-    x-axis ["Datadog", "Snowflake", "Rubrik", "MongoDB", "Everpure", "Oracle", "NetApp", "Teradata"]
-    y-axis "EV/未来 12 个月收入（倍）" 0 --> 25
-    bar [21.5, 16.9, 16.0, 9.0, 8.5, 5.7, 5.1, 1.7]
+    title "部分上市可比公司 EV/未来 12 个月收入（估算，2026 年 12 月 2 日）"
+    x-axis ["Snowflake", "Datadog", "Rubrik", "Everpure", "MongoDB", "Oracle", "NetApp", "Teradata"]
+    y-axis "EV/未来 12 个月收入（倍）" 0 --> 20
+    bar [16.6, 14.1, 12.1, 7.0, 6.4, 5.2, 3.5, 1.7]
 ```
 
-*图 50.11 — 可比公司的估值区间。Everpure（8.5 倍）介于重硬件的 NetApp（5.1 倍）与类软件的 Rubrik（16.0 倍）之间。市场数据日期为 2026-10-01 至 2026-10-30。资料来源：`data/public_comps.csv`。[^comps]*
+*图 50.11 — 可比公司的估值区间。Everpure（7.0 倍）介于重硬件的 NetApp（3.5 倍）与类软件的 Rubrik（12.1 倍）之间。从 10 月下旬到 2026-12-02，除 Teradata 外，所有公司的估值倍数都有所下调。资料来源：`data/public_comps.csv`，2026-12-02 收盘数据。[^comps]*
 
 <details markdown="1">
 <summary>Q184：数据基础设施的四种基本销售方式是什么？</summary>
@@ -1533,7 +1533,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q187：为什么毛利率取决于由谁支付云账单？</summary>
 
-答：如果客户直接向 AWS 付费（经典部署），厂商赚取的类似于软件利润率下的特许权使用费。如果由厂商付费（无服务器、托管），每个工作负载的收入会上升，但毛利率百分比下降。Snowflake 的非 GAAP 产品毛利率约为 75%；GitLab 约为 86%。[^sf-q2][^comps]（→ [第 35 章](../05-business-and-economics/ch35-business-models.md)）
+答：如果客户直接向 AWS 付费（经典部署），厂商赚取的类似于软件利润率下的特许权使用费。如果由厂商付费（无服务器、托管），每个工作负载的收入会上升，但毛利率百分比下降。Snowflake 的非 GAAP 产品毛利率约为 73%（Q3 FY2027 为 72.6%，全年指引为 73.5%）；GitLab 约为 86%。[^sf-q3][^comps]（→ [第 35 章](../05-business-and-economics/ch35-business-models.md)）
 
 </details>
 
@@ -1547,28 +1547,28 @@ xychart-beta
 <details markdown="1">
 <summary>Q189：在按用量计费模式中，哪个 KPI 主导增长方程？</summary>
 
-答：净收入留存率（NRR）。Snowflake 的 NRR 从 178%（FY2022）降至 126%（FY2025），产品收入增速随之下降；此后 NRR 稳定在 125–126%，而增速在 Q2 FY2027 重新加速至 37%。[^fin][^sf-q2]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+答：净收入留存率（NRR）。Snowflake 的 NRR 从 178%（FY2022）降至 126%（FY2025），产品收入增速随之下降；此后 NRR 稳定在 125–126%，而增速在 Q2 FY2027 重新加速至 37%；到 Q3，随着增速达到 45%，NRR 升至 129%。[^fin][^sf-q2][^sf-q3]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q190：RPO 衡量的是什么，Snowflake 的 RPO 在 2026 年如何变化？</summary>
 
-答：剩余履约义务（RPO）：已签约但尚未确认的积压订单，而非预测。在截至 2026 年 7 月的两个季度里，Snowflake 的 RPO 从 $9.77B 降至约 $9.0B，而同期收入在加速。部分原因是季节性：许多续约在财年第四季度签署，随后客户消耗预付容量的速度快于 Q1–Q2 新承诺的到来速度。Q2 数字中约 54% 预计将在 12 个月内确认（cRPO）。[^fin][^sf-q2]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+答：剩余履约义务（RPO）：已签约但尚未确认的积压订单，而非预测。在截至 2026 年 7 月的两个季度里，Snowflake 的 RPO 从 $9.77B 降至约 $9.0B，而同期收入在加速。部分原因是季节性：许多续约在财年第四季度签署，随后客户消耗预付容量的速度快于 Q1–Q2 新承诺的到来速度。Q2 数字中约 54% 当时预计将在 12 个月内确认（cRPO）。Q3 FY2027 的 RPO 回升至 $9.57B（同比 +21%），其中约 55% 为当期部分。[^fin][^sf-q2][^sf-q3]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q191：Snowflake 的 GAAP 与非 GAAP 差距有多大，驱动因素是什么？</summary>
 
-答：Q2 FY2027 营业利润率相差约 32 个百分点（−17.0% 对比 +15.3%），主要来自约 $424M 的股权激励费用，约占当季收入的 27%（媒体报道）。[^sf-q2][^secapi]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+答：Q3 FY2027 营业利润率相差约 30 个百分点（−12.9% 对比 +16.6%），低于 Q2 FY2027 的 32 个百分点。差距主要来自股权激励费用，Q2 该项约为 $424M，约占当季收入的 27%（媒体报道）。[^sf-q3][^sf-q2][^secapi]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q192：为什么说 40 法则（Rule of 40）是“一族公式”？</summary>
 
-答：它是增速加利润率，但用哪种利润率（GAAP 营业利润率、非 GAAP 营业利润率、FCF、经 SBC 调整的 FCF）会改变结果。对 Snowflake 而言，得分从约 18 到约 58 不等（本书自行计算）；经 SBC 调整的读数是最保守的。[^fin]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+答：它是增速加利润率，但用哪种利润率（GAAP 营业利润率、非 GAAP 营业利润率、FCF、经 SBC 调整的 FCF）会改变结果。按 Q2 FY2027 的数字，Snowflake 的得分从约 18 到约 58 不等（本书自行计算）；Q3 43% 的总收入增速把基于 FCF 指引的版本推高至约 66。经 SBC 调整的读数是最保守的。[^fin][^sf-q3]（→ [第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
 </details>
 
@@ -1582,14 +1582,14 @@ xychart-beta
 <details markdown="1">
 <summary>Q194：在上市数据类可比公司中，增速能解释多少估值差异？</summary>
 
-答：远不到一半。在 24 家可比公司中（不含 Palantir），EV/未来 12 个月收入对增速的回归斜率约为每个增速百分点 0.19 倍，R² 为 0.38（本书回归，市场数据为 2026 年 6 月–11 月）。[^comps]（→ [第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
+答：远不到一半。在 23 家可比公司中（不含 Palantir、Confluent 和 Domo），EV/未来 12 个月收入对增速的拟合约为 4.2 + 每个增速百分点 0.12 倍，R² 为 0.30（本书回归，市场数据截至 2026-12-02）。在 11 月版中，斜率为 0.19 倍，R² 为 0.38。[^comps]（→ [第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q195：谁位于增长回归线之上、谁位于其下，为什么？</summary>
 
-答：之上：Datadog（增速 36% 时 21.5 倍）和 Snowflake（增速 35% 时 16.9 倍）。之下：Everpure（增速 38% 时 8.5 倍）、NetApp（增速 30% 时 5.1 倍）和 Oracle（增速 30% 时 5.7 倍），它们的增长伴随着硬件占比、资本开支或价格顺风，而投资者预期这些因素会消退。[^comps]（→ [第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
+答：之上：Snowflake（增速 43% 时 16.6 倍）、Datadog（增速 35% 时 14.1 倍）和 Rubrik（增速 38% 时 12.1 倍）。之下：Everpure（增速 51% 时 7.0 倍，残差约 −3.3 倍）、NetApp（增速 35% 时 3.5 倍）和 Oracle（增速 30% 时 5.2 倍），它们的增长伴随着硬件占比、资本开支或价格顺风，而投资者预期这些因素会消退。[^comps]（→ [第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
 
 </details>
 
@@ -1617,14 +1617,14 @@ xychart-beta
 <details markdown="1">
 <summary>Q199：Databricks 与 Snowflake：经增速调整后哪个更便宜？</summary>
 
-答：按其自身数字，Databricks 更便宜：约 27 倍年化运行率 ÷ >80% 增速 ≈ 每个百分点 0.34 倍，而 Snowflake 为 16.9 倍 EV/未来 12 个月收入 ÷ 35% ≈ 0.48 倍。需要注意：Databricks 的分子是一级市场股权估值，分母则是未经审计的年化运行率。[^db-7b][^comps-sf]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
+答：按其自身数字，Databricks 更便宜：约 27 倍年化运行率 ÷ >80% 增速 ≈ 每个百分点 0.34 倍，而 Snowflake 为 16.6 倍 EV/未来 12 个月收入 ÷ 43% ≈ 0.39 倍（2026-12-02）。随着 Snowflake 增速加快，两者差距已收窄；若按媒体报道的 $232B 计算，Databricks 约为 0.41 倍。需要注意：Databricks 的分子是一级市场股权估值，分母则是未经审计的年化运行率。[^db-7b][^comps-sf][^db-talks]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q200：以 Snowflake 的上市倍数推算，Databricks 价值几何？</summary>
 
-答：取决于锚定方式，从约 $120B（按 Snowflake 约 17 倍年化运行率）到约 $270B（把 Snowflake 经增速调整后的 0.48 倍应用于 >80% 的增速）不等。此为第 27 章的示意性计算。[^comps-sf][^db-7b]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
+答：取决于锚定方式，从约 $115B（把 Snowflake 约 16.6 倍的倍数应用于 $7B 年化运行率）到约 $220B（把 Snowflake 经增速调整后的 0.39 倍应用于 >80% 的增速）不等。此为沿用第 27 章方法、并更新至 2026-12-02 市场数据的示意性计算；媒体报道的 $225–232B 融资洽谈略高于该区间上限。[^comps-sf][^db-7b][^db-talks]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
 
 </details>
 
@@ -1652,7 +1652,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q204：开源出身能带来估值溢价吗？</summary>
 
-答：看不出有。MongoDB、Elastic 和 GitLab 的 EV/未来 12 个月收入为 4.6–9.0 倍，而闭源的 Snowflake 和 Datadog 为 16.9–21.5 倍（2026 年 10 月市场数据）。增速只能解释差距的一小部分（按第 37 章的回归，Snowflake 与 MongoDB 之间约 8 倍的差距中，增速仅解释约 1 倍）；留存率、按用量计费的可见性和 AI 敞口解释得更多，而许可证则无法解释。[^comps]（→ [第 38 章](../05-business-and-economics/ch38-open-source-strategy.md)）
+答：看不出有。MongoDB、Elastic 和 GitLab 的 EV/未来 12 个月收入为 3.8–6.9 倍，而闭源的 Snowflake 和 Datadog 为 14.1–16.6 倍（2026-12-02 市场数据）。增速只能解释差距的一小部分（按第 37 章的回归，Snowflake 与 MongoDB 之间约 10 倍的差距中，增速仅解释约 2 倍）；留存率、按用量计费的可见性和 AI 敞口解释得更多，而许可证则无法解释。[^comps]（→ [第 38 章](../05-business-and-economics/ch38-open-source-strategy.md)）
 
 </details>
 
@@ -1722,10 +1722,10 @@ timeline
     title 2024 至 2026 年整合浪潮
     2024 : Databricks 收购 Tabular : Snowflake 发布 Polaris : Confluent 收购 WarpStream
     2025 : Databricks 收购 Neon : Snowflake 收购 Crunchy Data : Meta 入股 Scale AI 49% : Salesforce 完成收购 Informatica : Veeam 完成收购 Securiti
-    2026 : IBM 完成收购 Confluent : Everpure 完成收购 1touch : SAP 收购 Dremio : Fivetran 与 dbt Labs 合并 : AWS 同意收购 DuckLabs : Proofpoint 同意收购 Varonis
+    2026 : IBM 完成收购 Confluent : Everpure 完成收购 1touch : SAP 收购 Dremio : Fivetran 与 dbt Labs 合并 : AWS 收购 DuckLabs : Proofpoint 同意收购 Varonis : MongoDB 收购 Firebolt : CrowdStrike 同意收购 Zscaler
 ```
 
-*图 50.12 — 一张图看懂 2024–2026 年浪潮。买方先为格式和目录付费，然后是 Postgres，再后是上下文与数据治理。来源：`data/ma_deals.csv`。[^ma]*
+*图 50.12 — 一张图看懂 2024–2026 年浪潮。买方先为格式和目录付费，然后是 Postgres，再后是上下文与数据治理；到 2026 年底，安全平台成为规模最大的买方。来源：`data/ma_deals.csv`。[^ma]*
 
 | 交易 | 数字 A | 数字 B | 差异原因 |
 |---|---|---|---|
@@ -1734,6 +1734,8 @@ timeline
 | Proofpoint–Varonis | 约 $6.3B 交易价值 | 约 $5.71B 股权价值 | 口径不同：总交易价值 vs. 普通股股权价值 |
 | Databricks–Tabular | 约 $2B（媒体报道） | 未披露 | 私营买方，无申报文件 |
 | IBM–Confluent | 约 $11B 企业价值 | 约 9.4 倍 FY2025 GAAP 收入 | 同一交易以倍数表达 |
+| SAP–Dremio | 约 €0.5B 现金对价（IFRS，已披露） | 约 $590M（本书汇率换算，估算） | 币种与换算日期不同；购买价格分摊尚未最终确定 |
+| CrowdStrike–Zscaler | 约 $43.9B 企业价值（已披露） | 每股 Zscaler 约 $260.41，溢价约 34% | 全股票交易：交割前美元价值随 CrowdStrike 股价浮动 |
 
 *图 50.13 — 一笔交易，两个数字。务必追问所讨论的是哪种口径。来源：`data/ma_deals.csv`；`data/public_comps.csv`。[^ma][^comps-cflt]*
 
@@ -1747,7 +1749,7 @@ timeline
 <details markdown="1">
 <summary>Q214：本书并购数据集在统计上呈现什么特征？</summary>
 
-答：143 笔精选交易，时间跨度为 2010 年至 2026 年 10 月；52% 带有任何金额，38% 带有公司披露的金额；有金额交易的中位数为 $825M（偏高，因为小型补强型收购很少披露）；2025–26 年共 54 笔交易，仅 43% 有金额。[^ma]（→ [第 39 章](../05-business-and-economics/ch39-ma-history.md)）
+答：174 笔精选交易，时间跨度为 2007 年至 2026 年 11 月；53% 带有任何金额，41% 带有公司披露的金额；有金额交易的中位数为 $883M（偏高，因为小型补强型收购很少披露）；2025–26 年共 82 笔交易，仅 46% 有金额（本书对 2026 年 12 月版文件的统计）。[^ma]（→ [第 39 章](../05-business-and-economics/ch39-ma-history.md)）
 
 </details>
 
@@ -1775,14 +1777,14 @@ timeline
 <details markdown="1">
 <summary>Q218：数据集中 2010 年代最大的数据工具交易是哪一笔？</summary>
 
-答：Salesforce–Tableau，披露金额 $15.7B（2019 年 6 月宣布，2019 年 8 月完成）。IBM–Red Hat（$34B，2018）和 Cisco–Splunk（$28B，2023）规模更大，但处于数据类别的边缘。[^ma]（→ [第 39 章](../05-business-and-economics/ch39-ma-history.md)）
+答：Salesforce–Tableau，披露金额 $15.7B（2019 年 6 月宣布，2019 年 8 月完成）。IBM–Red Hat（$34B，2018）和 Cisco–Splunk（$28B，2023）规模更大，但处于数据类别的边缘；目前文件中最大的交易 CrowdStrike–Zscaler（EV 约 $43.9B，全股票交易，2026 年 11 月宣布，待完成）同样如此。[^ma]（→ [第 39 章](../05-business-and-economics/ch39-ma-history.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q219：Databricks 与 Snowflake 的收购预算如何比较？</summary>
 
-答：Databricks：在有金额的交易上花费约 $4.4B（MosaicML、Tabular、Neon、Arcion；其中两笔为媒体报道）。Snowflake：按申报数字约 $1.86B（Streamlit、Neeva、Crunchy Data、Observe、Natoma），若对 Crunchy 和 Observe 采用媒体数字则约 $2.35B。[^ma]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
+答：Databricks：在有金额的交易上花费约 $4.4B（MosaicML、Tabular、Neon、Arcion；其中两笔为媒体报道）。Snowflake：按申报数字约 $1.87B（Streamlit、Neeva、Crunchy Data、Observe，以及 $128.3M 的 Natoma），若对 Crunchy 和 Observe 采用媒体数字则约 $2.36B。[^ma]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
 
 </details>
 
@@ -1817,7 +1819,7 @@ timeline
 <details markdown="1">
 <summary>Q224：哪些存储与数据保护厂商收购过数据软件，教训是什么？</summary>
 
-答：EMC–Greenplum（2010）、Hitachi–Pentaho（2015）、NetApp–Instaclustr（2022）、Veeam–Securiti（2025）、Everpure–1touch（2026）以及 NetApp–DataPelago（2026）。收购数据引擎很少能带动硬件销售；收购元数据（数据发现、数据分类）是证据更充分的押注。[^ma]（→ [第 39 章](../05-business-and-economics/ch39-ma-history.md)）
+答：EMC–Greenplum（2010）、Hitachi–Pentaho（2015）、NetApp–Instaclustr（2022）、Veeam–Securiti（2025）、Everpure–1touch（2026）、NetApp–DataPelago（2026）以及 NetApp–PEAK:AIO（2026）。收购数据引擎很少能带动硬件销售；收购元数据（数据发现、数据分类）是证据更充分的押注。[^ma]（→ [第 39 章](../05-business-and-economics/ch39-ma-history.md)）
 
 </details>
 
@@ -1880,7 +1882,7 @@ timeline
 <details markdown="1">
 <summary>Q233：2025–26 年的"再整合"（rebundling）指什么？</summary>
 
-答：Fivetran 同意收购 Census（交割未单独确认）、收购了 Tobiko 并与 dbt Labs 合并；Datadog 收购 Metaplane；Snowflake 收购 Observe；Prefect 同意收购 Dagster；FICO 和 Boomi 收购了数据质量工具。价值向平台、整合者和元数据控制点集中。[^ma]（→ [第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）
+答：Fivetran 同意收购 Census（交割未单独确认）、收购了 Tobiko 并与 dbt Labs 合并；Datadog 收购 Metaplane；Snowflake 收购 Observe；Prefect 收购了 Dagster；FICO 和 Boomi 收购了数据质量工具。价值向平台、整合者和元数据控制点集中。[^ma]（→ [第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）
 
 </details>
 
@@ -1901,7 +1903,7 @@ timeline
     title Everpure 向上层延伸的公开举措
     2020 : Pure Storage 收购 Portworx
     2025 : 集成 NVIDIA AI Data Platform : 在 Accelerate 大会发布 Enterprise Data Cloud
-    2026 : 更名为 Everpure 并宣布收购 1touch : 股票代码变更为 P : 1touch 交易完成 : 发布 Data Intelligence 与 Data Stream : 成为 Databricks Storage Ecosystem 首发合作伙伴
+    2026 : 更名为 Everpure 并宣布收购 1touch : 股票代码变更为 P : 1touch 交易完成 : 发布 Data Intelligence 与 Data Stream : 成为 Databricks Storage Ecosystem 首发合作伙伴 : 分析师会议发布 FY2028 展望 : Data Intelligence 新增 MCP 支持
 ```
 
 *图 50.14 — 六年内从存储走向数据管理，其中大部分发生在 2025–2026 年。来源：`data/ma_deals.csv`；卡片中引用的 Everpure 申报文件与新闻稿。[^ma][^ep-10q][^ep-ticker][^storage-eco]*
@@ -1916,6 +1918,17 @@ timeline
 
 *图 50.15 — 按层级划分的 Everpure 公开举措。其模式是"自建加合作"，而非"收购一个平台"。来源：本卡组中的卡片；[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)。*
 
+| Everpure 指标 | Q2 FY2027（截至 2026-08-02 的季度） | Q3 FY2027（截至 2026-11-01 的季度） | 口径 |
+|---|---|---|---|
+| 总收入 | 约 $1.19B，+38% | $1,459.8M，+51% | GAAP |
+| 产品收入 | $687M，+54% | $947.8M，+77% | GAAP |
+| 订阅服务收入 | $499M，+20% | $512.0M，+19% | GAAP |
+| 订阅 ARR | $2.1B | $2.2B | 公司披露的 KPI |
+| 非 GAAP 毛利率 | 69.9% | 69.2% | 非 GAAP |
+| FY2027 收入指引 | $5.03–5.07B | $5.20–5.21B | 公司指引 |
+
+*图 50.15a — Everpure 两个季度的数字。推动增长加速的是产品收入，而订阅收入增速维持在 20% 左右，这正是软件收入占比下降的原因。来源：Q2 与 Q3 FY2027 业绩新闻稿。[^ep-q2][^ep-q3]*
+
 <details markdown="1">
 <summary>Q235：Pure Storage 何时更名为 Everpure，股票代码是什么？</summary>
 
@@ -1926,7 +1939,7 @@ timeline
 <details markdown="1">
 <summary>Q236：Everpure 为 1touch 付了多少钱，相对公司体量有多大？</summary>
 
-答：$125.0M 现金（GAAP，据 10-Q），2026-02-23 宣布，2026-05-07 完成：约占 Everpure $43.79B 市值的 0.3%（2026-10-01；该比例为估算）。[^ep-10q][^ep-comps]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
+答：$125.0M 现金（GAAP，据 10-Q），2026-02-23 宣布，2026-05-07 完成：约占 Everpure $37.19B 市值的 0.3%（2026-12-02；该比例为估算）。[^ep-10q][^ep-comps]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
 
 </details>
 
@@ -1954,21 +1967,21 @@ timeline
 <details markdown="1">
 <summary>Q240：根据公开信息，Everpure 与 Snowflake 是什么关系？</summary>
 
-答：没有具名的存储合作伙伴计划。Snowflake 通过外部 stage 和 Iceberg 外部卷读取 S3 兼容存储。其文档曾将 Pure Storage 列为 S3 兼容厂商之一，但 Snowflake 表示其本身不测试或验证第三方产品，现在要求供应商提供"Snowflake S3-compatible tested and compliant"（经 Snowflake S3 兼容测试且合规）的服务；FlashBlade 在这一新表述下的状态尚未确认 [VERIFY]。Pure Storage 与 Snowflake 于 2022 年 5 月宣布了基于 FlashBlade 的本地部署与托管机房联合解决方案。Data Intelligence 将 Snowflake 列为连接器目标之一。[^sf-s3compat][^pure-sf]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
+答：没有具名的存储合作伙伴计划。Snowflake 通过外部 stage 和 Iceberg 外部卷读取 S3 兼容存储。其文档列出了那些告知 Snowflake 已至少测试过部分产品的厂商，当前列表（2026-12-03 核查）仍包含“PureStorage”。Snowflake 表示其本身不测试这些产品，并要求供应商提供“Snowflake S3-compatible tested and compliant”（经 Snowflake S3 兼容测试且合规）的服务；目前没有公布针对 FlashBlade 的专门认证。Pure Storage 与 Snowflake 于 2022 年 5 月宣布了基于 FlashBlade 的本地部署与托管机房联合解决方案。Data Intelligence 将 Snowflake 列为连接器目标之一。[^sf-s3compat][^pure-sf]（→ [第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q241：Everpure 的估值倍数相对存储与数据保护同业处于什么位置？</summary>
 
-答：约 8.5 倍 EV/未来 12 个月收入（市值 $43.79B，EV $43.01B，2026-10-01），介于 NetApp 的约 5.1 倍与 Rubrik 的约 16 倍之间。缩小这一差距，正是"向上层延伸"叙事试图实现的目标。[^ep-comps][^comps]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
+答：约 7.0 倍 EV/未来 12 个月收入（市值 $37.19B，EV $36.31B，2026-12-02），介于 NetApp 的约 3.5 倍与 Rubrik 的约 12 倍之间。2026-10-01 时约为 8.5 倍，因此即便增速加快至 51%，倍数仍然下降。缩小与软件同业的差距，正是“向上层延伸”叙事试图实现的目标。[^ep-comps][^comps]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
 
 </details>
 
 <details markdown="1">
 <summary>Q242：Everpure 的核心财务指标有哪些？</summary>
 
-答：FY2026 收入超过 $3.6B（+16%，GAAP；FY2026 ≈ 2025 年 2 月至 2026 年 2 月 1 日），自由现金流（FCF）$616M（非 GAAP）；Q2 FY2027 订阅 ARR 为 $2.1B（+20%，公司披露）；FY2027 收入指引为 $5.03–5.07B。[^ep-q4][^ep-q2]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
+答：FY2026 收入超过 $3.6B（+16%，GAAP；FY2026 ≈ 2025 年 2 月至 2026 年 2 月 1 日），自由现金流（FCF）$616M（非 GAAP）；Q3 FY2027 收入 $1,459.8M（+51%，GAAP），订阅 ARR 为 $2.2B（+20%，公司披露）；FY2027 收入指引为 $5.20–5.21B（2026-11-18 上调）；初步 FY2028 展望为 $7.0–7.3B（公司展望，2026-09-23）。[^ep-q4][^ep-q3][^ep-fam26]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
 
 </details>
 
@@ -1989,7 +2002,7 @@ timeline
 <details markdown="1">
 <summary>Q245：存储同业如何向上层延伸？</summary>
 
-答：VAST 自建数据库和引擎；NetApp 打造了 AI Data Engine 并收购 DataPelago；Dell 内嵌 Starburst 和 Elastic；Hammerspace 在他人的存储之上销售元数据能力；Veeam 以 $1.725B 收购 Securiti。各条路线的区别在于愿意承受多大的渠道冲突。[^securiti]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
+答：VAST 自建数据库和引擎；NetApp 打造了 AI Data Engine，并收购了 DataPelago 和 PEAK:AIO；Dell 内嵌 Starburst 和 Elastic；Hammerspace 在他人的存储之上销售元数据能力；Veeam 以 $1.725B 收购 Securiti。各条路线的区别在于愿意承受多大的渠道冲突。[^securiti]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
 
 </details>
 
@@ -2017,7 +2030,7 @@ timeline
 <details markdown="1">
 <summary>Q249：什么是 Everpure 的 Key-Value Accelerator（KVA）？</summary>
 
-答：一个用于卸载 LLM 推理 KV 缓存的闪存层，与 NVIDIA Dynamo 集成，使长上下文推理可以复用已缓存的注意力状态，而无需重新计算。[^ep-kva]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
+答：一个用于卸载 LLM 推理 KV 缓存的闪存层，与 NVIDIA Dynamo 集成，使长上下文推理可以复用已缓存的注意力状态，而无需重新计算。FlashBlade 上的 PureKVA 于 2026-09-30 发布、10 月上市，厂商宣称首 token 时延（time-to-first-token）最多可缩短至原来的 1/20（即快 20 倍）。[^ep-kva][^ep-dm]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
 
 </details>
 
@@ -2045,7 +2058,7 @@ timeline
 <details markdown="1">
 <summary>Q253：投资者会关注哪个订阅占比数字？</summary>
 
-答：订阅服务约占 Q2 FY2027 收入的 42%（由约 $1.19B 中的约 $499M 估算），订阅 ARR 为 $2.1B。投资者将以软件占比而非口号来评判"向上层延伸"的叙事。[^ep-q2]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
+答：订阅服务约占 Q3 FY2027 收入的 35%（$1,459.8M 中的 $512.0M，估算），低于 Q2 的约 42%，原因是产品收入跃升了 77%；订阅 ARR 达到 $2.2B。投资者将以软件占比而非口号来评判“向上层延伸”的叙事。[^ep-q3][^ep-q2]（→ [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）
 
 </details>
 
@@ -2212,12 +2225,12 @@ flowchart TB
 
 *图 50.17 — 市场地图海报：八个层级，40 个名字。控制权正在向第 2 层（目录）和第 7 层（语义）转移，因为第 8 层的智能体同时需要这两者。存储（第 1 层）承载每一个字节，但除非它能贡献元数据，否则是可替代性最强的一层。来源：本书第 1–4 部分；所有权变更依据 `data/ma_deals.csv`。[^ma]*
 
-**如何阅读这张海报。** 箭头表示依赖顺序，而非资金流向。标签中反映了 2026 年的几项所有权变更：Confluent 现归 IBM 所有（2026-03-17 完成），Securiti 归 Veeam（2025 年 12 月），Varonis 被 Proofpoint 收购尚待完成（预计 2027 年上半年）。[^ibm-close][^securiti][^varonis-8k] dbt Labs 与 Fivetran 现已作为一家公司运营，DuckDB 背后的公司 DuckLabs 正被 AWS 收购。[^ft-dbt-close][^aws-duck] 有两个层级是刻意画得较薄的。第 6 层较薄，是因为向量检索正被第 3 层的引擎以及 S3 本身吸收。第 5 层较薄，是因为第 2 层的平台目录如今已捆绑了独立数据治理厂商所售的大部分功能。[^s3v]
+**如何阅读这张海报。** 箭头表示依赖顺序，而非资金流向。标签中反映了 2026 年的几项所有权变更：Confluent 现归 IBM 所有（2026-03-17 完成），Securiti 归 Veeam（2025 年 12 月），Varonis 被 Proofpoint 收购尚待完成（预计 2027 年上半年）。[^ibm-close][^securiti][^varonis-8k] dbt Labs 与 Fivetran 现已作为一家公司运营，DuckDB 背后的公司 DuckLabs 现已归 AWS 所有。[^ft-dbt-close][^aws-duck] 第 3 层中的 MongoDB 如今还拥有 Firebolt 分析引擎。[^ma] 有两个层级是刻意画得较薄的。第 6 层较薄，是因为向量检索正被第 3 层的引擎以及 S3 本身吸收；曾属于第 6 层的 Chroma 正被并入 Replit。[^chroma] 第 5 层较薄，是因为第 2 层的平台目录如今已捆绑了独立数据治理厂商所售的大部分功能。[^s3v]
 
 <a id="deal-table-poster"></a>
 ## 交易表海报
 
-以下 25 笔交易取自 `data/ma_deals.csv`，是在有关数据与 AI 基础设施的企业发展对话中最常被提及的先例。入选依据是其启示意义，而不仅仅是规模。该列表涵盖[第 39 章](../05-business-and-economics/ch39-ma-history.md)中的每一个时代、每一类买方（应用厂商、超大规模云厂商、数据平台、私募股权、安全、存储与数据保护），以及两种结果：创造价值与毁灭价值。金额与口径均取自该 CSV。"已披露"指公司在申报文件或新闻稿中披露。"媒体报道"指该数字依据新闻报道。有几家标的从未披露价格。
+以下 25 笔交易取自 `data/ma_deals.csv`，是在有关数据与 AI 基础设施的企业发展对话中最常被提及的先例。入选依据是其启示意义，而不仅仅是规模。2026 年 12 月更新时，Snowflake–Streamlit 被替换为 CrowdStrike–Zscaler，后者现为文件中规模最大的交易。该列表涵盖[第 39 章](../05-business-and-economics/ch39-ma-history.md)中的每一个时代、每一类买方（应用厂商、超大规模云厂商、数据平台、私募股权、安全、存储与数据保护），以及两种结果：创造价值与毁灭价值。金额与口径均取自该 CSV。"已披露"指公司在申报文件或新闻稿中披露。"媒体报道"指该数字依据新闻报道。有几家标的从未披露价格。
 
 | 日期 | 收购方 | 标的 | 金额（口径） | 意义 |
 |---|---|---|---|---|
@@ -2229,7 +2242,6 @@ flowchart TB
 | 2019-06-06 | Google | Looker | $2.6B（已披露） | 超大规模云厂商收购语义建模 BI 层（LookML），以把分析业务拉到自家云上。 |
 | 2019-06-10 | Salesforce | Tableau | $15.7B（已披露） | 2010 年代最大的数据工具交易；Salesforce 买下了分析师前端。 |
 | 2020-09-16 | Pure Storage（现 Everpure） | Portworx | $370M（已披露） | Pure Storage 首次向上层延伸，进入 Kubernetes 数据服务。 |
-| 2022-03-02 | Snowflake | Streamlit | $800M（已披露） | Snowflake 为 Python 开发者收购了一个应用层；现为 Streamlit in Snowflake。 |
 | 2023-06-26 | Databricks | MosaicML | $1.3B（已披露） | AI 训练平台加人才；现为 Mosaic AI，归入 Databricks 超过 $1.4B 的 AI 年化运行率。 |
 | 2023-09-21 | Cisco | Splunk | $28B（已披露） | 以约 7 倍过往收入收购机器数据平台；确立了可观测性数据的先例。 |
 | 2024-06-04 | Databricks | Tabular | $2B（媒体报道） | 收购了 Iceberg 的创建者，化解了表格式之争；控制权转向目录。 |
@@ -2242,14 +2254,15 @@ flowchart TB
 | 2025-12-08 | IBM | Confluent | $11B（已披露，企业价值） | 流处理领导者以约 9.4 倍过往收入归入 IBM；为企业智能体提供实时上下文。 |
 | 2026-01-08 | Snowflake | Observe | $596.2M（已披露，初步，10-K）；媒体报道约 $1B | Snowflake 进军可观测性与遥测数据；申报价格远低于媒体报道。 |
 | 2026-02-23 | Everpure | 1touch | $125.0M（已披露） | Everpure 收购数据发现与数据分类能力，以 Data Intelligence 重新发布；规模较小（约占市值 0.3%）。 |
-| 2026-05-04 | SAP | Dremio | 未披露 | 应用厂商收购 Iceberg 湖仓引擎，一家 FlashBlade 参考架构合作伙伴因此易主。 |
+| 2026-05-04 | SAP | Dremio | 约 €0.5B 现金（已披露；约 $590M 为估算） | 应用厂商收购 Iceberg 湖仓引擎，一家 FlashBlade 参考架构合作伙伴因此易主。 |
 | 2026-07-16 | NetApp | DataPelago | 未披露 | 一家存储同业收购加速数据处理计算能力，部署在其阵列旁。 |
-| 2026-08-26 | AWS | DuckLabs | 未披露；已宣布 | 超大规模云厂商同意收购这家进程内 OLAP 引擎公司，而 DuckDB 仍保持 MIT 许可。 |
-| 2026-10-15 | Proofpoint（Thoma Bravo） | Varonis | $6.3B（已披露，交易价值）；股权价值约 $5.71B；待完成 | 2026 年最大的数据安全交易；DSPM 正向安全平台整合，按交易价值约为 CY2026 收入指引的 8.5 倍（按股权价值约 7.7 倍）。 |
+| 2026-08-26 | AWS | DuckLabs | 未披露；约 2026 年 9 月完成 | 超大规模云厂商收购了这家进程内 OLAP 引擎公司，而 DuckDB 仍保持 MIT 许可；12 月随即推出基于 DuckDB 的 Athena。 |
+| 2026-10-15 | Proofpoint（Thoma Bravo） | Varonis | $6.3B（已披露，交易价值）；股权价值约 $5.71B；待完成，股东投票日为 2026-12-22 | DSPM 正向安全平台整合，按交易价值约为 CY2026 收入指引的 8.5 倍（按股权价值约 7.7 倍）。 |
+| 2026-11-23 | CrowdStrike | Zscaler | EV 约 $43.9B（已披露，全股票）；待完成 | 文件中规模最大的交易；一家安全平台收购零信任网络与数据保护能力，以打造统一的 AI 安全平台。与 Cisco–Splunk 一样，处于数据类别的边缘。 |
 
-*图 50.18 — 交易表海报。其模式从收购引擎（2010）演进到收购元数据、上下文和控制点（2024–2026）。存储与数据保护买方（EMC、Pure Storage、Veeam、Everpure、NetApp）出现在两端，而后期交易规模更小、更贴近数据的含义。日期为宣布日期。来源：`data/ma_deals.csv`。[^ma]*
+*图 50.18 — 交易表海报（截至 2026-12-03）。其模式从收购引擎（2010）演进到收购元数据、上下文和控制点（2024–2026），而安全平台在最后作为规模最大的买方登场。存储与数据保护买方（EMC、Pure Storage、Veeam、Everpure、NetApp）出现在两端，而后期交易规模更小、更贴近数据的含义。日期为宣布日期。来源：`data/ma_deals.csv`。[^ma]*
 
-**从这张表中要记住的三条教训。** 第一，*控制点胜过收入*。MuleSoft、Tabular 和 Neon 买下的是可被更大的分销引擎充分利用的层级；Autonomy 和 Hortonworks 买下的则是即将被替代的架构中的收入。第二，*申报价格与媒体价格存在分歧*。就 Crunchy Data 和 Observe 而言，Snowflake 申报文件显示的金额远低于媒体报道，因此务必追问所讨论的是哪个数字。第三，*存储厂商已从收购引擎转向收购元数据*。EMC–Greenplum（2010）买的是引擎；Veeam–Securiti、Everpure–1touch 和 NetApp–DataPelago（2025–2026）买的是贴近数据的数据发现、数据分类与处理能力。正如[第 39 章](../05-business-and-economics/ch39-ma-history.md)和[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)所论证的，这一转变是证据更充分的押注。[^ma]
+**从这张表中要记住的三条教训。** 第一，*控制点胜过收入*。MuleSoft、Tabular 和 Neon 买下的是可被更大的分销引擎充分利用的层级；Autonomy 和 Hortonworks 买下的则是即将被替代的架构中的收入。第二，*申报价格与媒体价格存在分歧*。就 Crunchy Data 和 Observe 而言，Snowflake 申报文件显示的金额远低于媒体报道，因此务必追问所讨论的是哪个数字。第三，*存储厂商已从收购引擎转向收购元数据*。EMC–Greenplum（2010）买的是引擎；Veeam–Securiti、Everpure–1touch 和 NetApp–DataPelago（2025–2026）买的是贴近数据的数据发现、数据分类与处理能力。正如[第 39 章](../05-business-and-economics/ch39-ma-history.md)和[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)所论证的，这一转变是证据更充分的押注。[^ma] 2026 年 11 月又出现了第四条教训：*安全平台如今决定了价格区间的上限*。CrowdStrike–Zscaler 是全股票交易，因此在交割前，其约 $43.9B 的标题金额会随 CrowdStrike 的股价变动。[^crwd-zs]
 
 <a id="databricks-vs-snowflake-one-pager"></a>
 ## Databricks 与 Snowflake 一页纸对比
