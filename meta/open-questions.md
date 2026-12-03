@@ -413,3 +413,11 @@ Every `[VERIFY: …]` left in the text is listed here with its chapter. Resolve 
 | e6 | ch12: Prefect–Dagster closing date — Dagster site says "now part of Prefect" (checked 2026-12-03) but no date is published. | open |
 | e6 | ch05/ch07/ch23: AWS–DuckLabs exact closing date — AWS News Blog welcomed the team on 2026-08-31; no formal closing release. | open |
 | e6 | ch20: Scale AI 2026 round at ~$20B — only one weak aggregator source found (search 2026-12-03); no closed 2026 round. | open |
+| e3 | ch32: turbopuffer run-rate and profitability (~$100M run-rate, profitable by 2026-03 per Sacra aggregator); BetaKit 2025-12-19 confirms only an undisclosed round and 10x 2025 sales growth. | open |
+| e3 | ch32/ch33: Eon $250M Series E at $7B (2026-12-01) — secondary outlets only (Beinsure); conflicting "$6B talks" report 2026-11-24. | open |
+| e3 | ch32: Replit–Chroma — first-party Chroma post ("Chroma is joining Replit", 2026-10-23) not retrieved; closing not confirmed. | open |
+| e3 | ch33: Cyera–Oasis Security closing date (completion reported 2026-09-08 by SecurityBrief UK; GS release 2026-09-22 says "acquired"). | open |
+| e3 | ch33/ch34: ServiceNow–data.world exact closing day (ServiceNow press room says Q3 2025; page 403 to direct fetch). | open |
+| e3 | ch34: SAP-managed "SAP Snowflake" edition GA date (zero-copy connector GA 2026-05-04 per Snowflake release notes; no dated GA notice found for the managed edition). | open |
+| e3 | ch34: SAP BDC Connect for Microsoft Fabric timing (heise: end Q1 2027; SAP release gives no date). | open |
+| e3 | ch34: Workday Data Cloud zero-copy GA for Databricks and Salesforce (Snowflake GA 2026-10-07; others not found). | open |

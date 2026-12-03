@@ -53,7 +53,7 @@
 
 Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + comparison tables (`scripts/qa_report.py`).
 
-**Totals:** 53/53 chapters drafted · 233,008 prose words · 502 visuals · 344 [VERIFY] markers.
+**Totals:** 53/53 chapters drafted · 233,017 prose words · 502 visuals · 344 [VERIFY] markers.
 
 | Ch | File | Status | Words | Budget | Visuals | VERIFY | Reviewed |
 |---|---|---|---|---|---|---|---|
@@ -92,7 +92,7 @@ Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + compa
 | 30 | ch30-data-movement-streaming-companies.md | reviewed | 5,046 | 3000 | 10 | 18 | yes |
 | 31 | ch31-analytical-engine-challengers-legacy.md | reviewed | 5,785 | 3000 | 9 | 16 | yes |
 | 32 | ch32-ai-native-data-companies.md | reviewed | 6,417 | 3500 | 12 | 15 | yes |
-| 33 | ch33-governance-catalog-security-companies.md | reviewed | 4,923 | 2500 | 10 | 9 | yes |
+| 33 | ch33-governance-catalog-security-companies.md | reviewed | 4,932 | 2500 | 10 | 9 | yes |
 | 34 | ch34-application-giants-data-platforms.md | reviewed | 5,553 | 2000 | 12 | 26 | yes |
 | 35 | ch35-business-models.md | reviewed | 4,360 | 2500 | 9 | 0 | yes |
 | 36 | ch36-unit-economics-kpis.md | reviewed | 4,793 | 2500 | 12 | 1 | yes |
