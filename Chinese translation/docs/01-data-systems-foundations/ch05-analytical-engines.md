@@ -1,5 +1,5 @@
 # 5. 分析引擎
-> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 3 章 — 数据库内部原理](ch03-database-internals.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 3 章 — 数据库内部原理](ch03-database-internals.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -216,8 +216,8 @@ xychart-beta
 
 - **云数据仓库：**Snowflake，存算分离的参考设计（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）；Google BigQuery（无服务器）；Amazon Redshift（MPP 传承，现为 RA3 和无服务器）；Microsoft Fabric/Synapse。
 - **湖仓引擎：**Databricks Photon 和 Spark SQL，在客户存储桶中的开放格式之上运行（[第 7 章](ch07-open-table-formats.md)）。
-- **挑战者与开放引擎：**ClickHouse，2026 年 1 月以 $15B 估值融资 $400M（媒体报道），[^clickhouse-val] 以及 DuckDB/MotherDuck（AWS 于 2026 年 8 月签署最终协议收购 DuckDB Labs，条款未披露；DuckDB 本身仍在 DuckDB Foundation 之下保持 MIT 许可），[^aws-ducklabs] Trino/Starburst、Dremio（2026 年被 SAP 收购）、Firebolt，以及实时引擎 Druid/Imply 和 Pinot/StarTree（[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)、[第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)）。
-- **传统 MPP：**Teradata、Netezza（IBM）、Greenplum（经由 VMware 归属 Broadcom）、Vertica（经由 Micro Focus 归属 OpenText）[VERIFY: Vertica 当前的所有者]。它们拥有庞大的装机基础，但正面临持续向云迁移的压力。
+- **挑战者与开放引擎：**ClickHouse，2026 年 1 月以 $15B 估值融资 $400M（媒体报道），[^clickhouse-val] 以及 DuckDB/MotherDuck（AWS 于 2026 年 8 月同意收购 DuckDB Labs，条款未披露，并于当月底欢迎该团队加入；DuckDB 本身仍在 DuckDB Foundation 之下保持 MIT 许可），[^aws-ducklabs] Trino/Starburst、Dremio（2026 年被 SAP 收购）、Firebolt（2026 年 11 月被 MongoDB 收购，条款未披露），[^mdb-firebolt] 以及实时引擎 Druid/Imply 和 Pinot/StarTree（[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)、[第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)）。
+- **传统 MPP：**Teradata、Netezza（IBM）、Greenplum（经由 VMware 归属 Broadcom）、Vertica（由 OpenText 以 $150M 现金出售给 Bain Capital 旗下投资组合公司 Rocket Software；2026 年 5 月完成交割）。[^vertica-rocket] 它们拥有庞大的装机基础，但正面临持续向云迁移的压力。Vertica 的成交价约为 OpenText 归属于它的约 $80M 年收入的 1.9 倍（我们自行计算），这显示了一款传统 MPP 引擎对财务买家的价值。
 - **组件：**Apache Arrow、Velox、DataFusion。它们位于上述许多系统之下，并日益成为共享的底层基座。
 
 <a id="history-and-trajectory"></a>
@@ -236,12 +236,12 @@ timeline
     2022 : Photon 与 Velox 论文
     2023 : 可组合数据管理宣言
     2024 : DuckDB 1.0 : DataFusion SIGMOD 论文
-    2026 : ClickHouse 估值达 150 亿美元
+    2026 : ClickHouse 估值达 150 亿美元 : AWS 收购 DuckLabs : 基于 DuckDB 的 Athena 预览
 ```
 
 *图 5.7 — 二十年引擎史：列存储和向量化思想出现于 2005 年；云在 2015 年带来了弹性；2020 年代的主题是开放、可组合的组件。*
 
-这条演进弧线分为三幕。**第一幕（2005–2012）：列式与向量化思想**源自学术界（C-Store、X100），并在一体机中实现商业化（Vertica、Vectorwise、Netezza），随后被既有巨头收购。[^cstore][^x100][^ma-netezza] **第二幕（2012–2020）：云实现存算分离。** Snowflake（2015 年 GA）、BigQuery 以及之后的 Redshift RA3（2019）把数据仓库变成了弹性服务。[^snowflake16][^ra3-launch] **第三幕（2020 至今）：开放与可组合。** Photon（2022）把数据仓库级的执行能力带到开放文件上，Velox 和 DataFusion 把执行器变成了库，DuckDB 于 2024 年 6 月发布 1.0。[^photon][^velox][^duckdb10] 这一轨迹指向的是：引擎成为对象存储上开放表的可互换消费者。价值随之流向目录（[第 8 章](ch08-catalogs-and-metastores.md)）、数据治理，以及为引擎供数的存储层和缓存层（[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)）。
+这条演进弧线分为三幕。**第一幕（2005–2012）：列式与向量化思想**源自学术界（C-Store、X100），并在一体机中实现商业化（Vertica、Vectorwise、Netezza），随后被既有巨头收购。[^cstore][^x100][^ma-netezza] **第二幕（2012–2020）：云实现存算分离。** Snowflake（2015 年 GA）、BigQuery 以及之后的 Redshift RA3（2019）把数据仓库变成了弹性服务。[^snowflake16][^ra3-launch] **第三幕（2020 至今）：开放与可组合。** Photon（2022）把数据仓库级的执行能力带到开放文件上，Velox 和 DataFusion 把执行器变成了库，DuckDB 于 2024 年 6 月发布 1.0。[^photon][^velox][^duckdb10] 执行器已成为可替换部件的最清晰信号出现在 2026 年 12 月 1 日：AWS 将其无服务器 SQL 服务 Athena 的一个由 DuckDB 驱动的版本推出公开预览。AWS 表示，DuckDB 还将在 2027 年内陆续进入 EMR 和 Redshift。[^athena-duckdb] 这一轨迹指向的是：引擎成为对象存储上开放表的可互换消费者。价值随之流向目录（[第 8 章](ch08-catalogs-and-metastores.md)）、数据治理，以及为引擎供数的存储层和缓存层（[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)）。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -258,6 +258,8 @@ timeline
 | Photon 客户加速 | 部分工作负载 >10× | 公司披露（论文） | SIGMOD 2022[^photon] |
 | IBM 收购 Netezza 价格 | $1.7B（2010） | 已披露 | WilmerHale，2010-09-22[^ma-netezza] |
 | ClickHouse 估值 | $15B（D 轮，$400M） | 媒体报道 | Bloomberg，2026-01-16[^clickhouse-val] |
+| 基于 DuckDB 的 Athena vs Athena 引擎 v3 | 最高快 2 倍；扫描 ≥100 GB 的查询成本最多降低 50%（公开预览） | 公司声称，媒体报道 | GeekWire，2026-12-01[^athena-duckdb] |
+| Rocket Software–Vertica 价格 | $150M 现金；OpenText FY2025（2024 年 7 月–2025 年 6 月）年收入约 $80M | 已披露 | OpenText，2026-02-02 及 2026-05-11[^vertica-rocket] |
 
 <a id="storage-bridge"></a>
 ## 存储桥接
@@ -345,5 +347,8 @@ timeline
 [^manifesto]: P. Pedreira, O. Erling, K. Karanasos, S. Schneider, W. McKinney, S. R. Valluri, M. Zait, J. Nadeau, "The Composable Data Management System Manifesto," PVLDB 16(10): 2679–2685, https://www.vldb.org/pvldb/vol16/p2679-pedreira.pdf ，发布 2023；检索 2026-11-01。
 [^duckdb10]: M. Raasveldt, H. Mühleisen, "Announcing DuckDB 1.0.0," DuckDB blog, https://duckdb.org/2024/06/03/announcing-duckdb-100.html ，发布 2024-06-03；检索 2026-11-01。
 [^clickhouse-val]: Bloomberg, "ClickHouse Lands $15 Billion Valuation in AI Database Race," https://bloomberg.com/news/articles/2026-01-16/clickhouse-lands-15-billion-valuation-in-ai-database-race ，发布 2026-01-16；检索 2026-11-01（经由 `data/private_funding.csv`）。
-[^aws-ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs ，发布约 2026-08-25/26；检索 2026-11-01（经由 `meta/verified-facts.md` 第 13 项及 `meta/research-briefing.md` 整合者备注）。条款未披露。
+[^aws-ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs ，发布约 2026-08-25/26；检索 2026-11-01（经由 `meta/verified-facts.md` 第 13 项及 `meta/research-briefing.md` 整合者备注）。条款未披露。AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/ ，发布 2026-08-31；检索 2026-12-03。未找到正式的交割公告；本书将该交易视为在 2026 年 8 月底前后完成。
 [^ep-starburst]: Everpure, "Technology Alliance Partners: Starburst," https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html ，无日期；检索 2026-11-01（经由 `meta/research-briefing.md`）。
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt ，发布 2026-11-17；MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm ；检索 2026-12-03（经由 `meta/verified-facts.md` 第 24 项）。对价未披露；Calcalist（2026-11-17）称估计价格远低于 Firebolt 2022 年 $1.4B 的估值（媒体报道）。
+[^vertica-rocket]: OpenText, "OpenText to divest Vertica for US$150 million," press release, https://www.opentext.com/au/about/press-releases/opentext-to-divest-vertica-for-us150-million ，发布 2026-02-02；OpenText, "OpenText completes US$150 million divestiture of Vertica to Rocket Software," https://www.opentext.com/uk/about/press-releases/opentext-completes-us-150-million-divestiture-of-vertica-to-rocket-software ，发布 2026-05-11；Rocket Software 新闻稿（经由 Nasdaq）, https://www.nasdaq.com/press-release/rocket-software-acquire-vertica-analytics-database-platform-opentext-2026-02-02 ，发布 2026-02-02；检索 2026-12-03。收入数字（约 $80M，OpenText 截至 2025-06-30 的财年）为公司披露；约 1.9 倍的倍数为我们的估算。
+[^athena-duckdb]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates ，发布 2026-11-30（更新于 2026-12-02；Athena 条目日期为 2026-12-01，"available in preview"）；GeekWire, "Amazon's DuckDB bet takes shape as AWS rebuilds Athena data service around the popular database," https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/ ，发布 2026-12-01；检索 2026-12-03。速度和成本数字为媒体转述的 AWS 声称；GA 目标为 2027 年。

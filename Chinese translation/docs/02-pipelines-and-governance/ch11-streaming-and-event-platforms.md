@@ -1,5 +1,5 @@
 # 11. 流处理与事件平台
-> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 9 章 — 数据管道模式](ch09-pipeline-patterns.md)
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 9 章 — 数据管道模式](ch09-pipeline-patterns.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -92,7 +92,7 @@ flowchart LR
 
 > **类比：数据中心基础设施。** ISR 的工作方式类似 RAID-1 镜像集。当所有健康的镜像都拿到数据时，写入即完成。落后的镜像会被移出集合（阵列以"降级"状态运行），并在重新同步后被重新纳入。
 
-> **类比：多核调度。** 消费者组看起来像跨核的工作窃取（work-stealing），但更接近*静态*分区。每个分区被固定给一个消费者，直到再平衡（rebalance）把它移走。真正的队列式共享——空闲消费者从繁忙分区中领取单条记录——直到"共享组"（share groups，KIP-932）才出现，该特性在 2026 年 2 月的 Kafka 4.2 中被宣布可用于生产。[^kafka42]
+> **类比：多核调度。** 消费者组看起来像跨核的工作窃取（work-stealing），但更接近*静态*分区。每个分区被固定给一个消费者，直到再平衡（rebalance）把它移走。真正的队列式共享——空闲消费者从繁忙分区中领取单条记录——直到"共享组"（share groups，KIP-932）才出现，该特性在 2026 年 2 月的 Kafka 4.2 中被宣布可用于生产。[^kafka42] Kafka 4.3.0（2026 年 5 月）新增了共享组配置控制，并加快了 follower 副本从分层存储引导（bootstrap）的速度。4.3 系列于 2026 年 10 月更新到 4.3.2，而无盘 topic（KIP-1150）仍未发布。[^kafka43]
 
 <a id="from-zookeeper-to-kraft"></a>
 ### 从 ZooKeeper 到 KRaft
@@ -239,7 +239,7 @@ xychart-beta
 | 平台 | 所有者 / 状态 | 协议 | 存储架构 | 延迟档位 | 部署方式 | Iceberg 路径 |
 |---|---|---|---|---|---|---|
 | Apache Kafka / Confluent | Apache 项目；Confluent 自 2026-03-17 起归 IBM 所有 | Kafka | broker 磁盘加分层存储；Confluent Cloud 中的 Kora 引擎；Freight（直写对象存储） | 低毫秒级（标准）；约 1–2 s（Freight） | 自托管、Confluent Cloud、Platform | Tableflow |
-| Redpanda | 私营（D 轮，2025 年 4 月） | Kafka API | C++ 每核一线程，每分区 Raft；分层存储；基于对象存储的 Cloud Topics | 低毫秒级（厂商） | 自托管、BYOC、无服务器 | Iceberg Topics（25.1 GA） |
+| Redpanda | 私营（D 轮，2025 年 4 月） | Kafka API | C++ 每核一线程，每分区 Raft；分层存储；基于对象存储的 Cloud Topics（26.1 GA，2026 年 3 月） | 低毫秒级（厂商）；Cloud Topics 约 1–2 秒 | 自托管、BYOC、无服务器 | Iceberg Topics（25.1 GA） |
 | WarpStream | Confluent（2024 年 9 月收购），现属 IBM | Kafka API | 无状态代理，仅用 S3 | 约 0.2–1 s | 自带云（BYOC） | Tableflow 式表输出（WarpStream Tableflow）[VERIFY: 产品状态] |
 | AutoMQ | 私营；开源 Kafka 分支 | Kafka（分支） | 基于 S3 的共享存储，配合预写日志（S3、EBS 或 FSx） | 数十毫秒到亚秒级（厂商） | 自托管、BYOC | Table topic [VERIFY: GA 状态] |
 | Apache Pulsar / StreamNative | Apache 项目；StreamNative 提供商业版 | Pulsar 加 Kafka API（Ursa） | broker 加 BookKeeper；Ursa 是基于对象存储的无 leader 架构 | 低毫秒级（经典）；更高（Ursa） | 自托管、云、BYOC | Ursa 写入 Iceberg/Delta |
@@ -254,9 +254,9 @@ xychart-beta
 定位简述：
 
 - **Confluent（IBM）** 拥有最广的产品组合：开源 Kafka 的主导维护、Confluent Cloud、用于 BYOC 的 WarpStream、通过 2023 年收购 Immerok 获得的 Flink（据其 10-Q 为 $54.9M 现金）以及 Tableflow。在 IBM 旗下，它将被拉向 watsonx、MQ、webMethods 和 IBM Z。[^cflt-10q][^ibm-close]
-- **Redpanda** 主打性能与简洁（无 JVM、单一二进制），并大力推进智能体工具和 Iceberg。其 Cloud Topics 层在 Streamfest 2025 上发布，GA 目标为 2026 年 3 月，在同一集群内引入了对象存储的经济性。[^rp-streamfest] `[VERIFY: Cloud Topics GA 日期]`
+- **Redpanda** 主打性能与简洁（无 JVM、单一二进制），并大力推进智能体工具和 Iceberg。其 Cloud Topics 层在 Streamfest 2025 上发布，并在 Redpanda Streaming 26.1（2026-03-31 宣布）中正式发布（GA）。它把消息数据直接写入对象存储，从而把对象存储的经济性带入同一集群；Redpanda 称，在公有云对象存储上端到端延迟预计为 1–2 秒，并宣称可节省超过 90% 的跨可用区（cross-AZ）网络费用（公司说法）。[^rp-streamfest][^rp-261]
 - **AutoMQ 和 Bufstream** 在价格上竞争。AutoMQ 保留 Kafka 自身的代码，底层改用 S3；Bufstream 在 broker 层增加了 Protobuf 模式校验，并通过了 Jepsen 测试。[^automq][^bufstream]
-- **超大规模云厂商**在各自云内凭默认地位取胜。MSK Express broker（2024 年 11 月 GA）宣称单 broker 吞吐量最高提升 3 倍，Google 在 Pub/Sub 之外运营一项托管 Kafka 服务，Event Hubs 则无需修改即可接入 Kafka 客户端。[^msk-express][^gcp-kafka][^eventhubs] Kinesis 仍然是 AWS 原生服务，每个分片按 1 MB/s 的写入能力预置。[^kinesis]
+- **超大规模云厂商**在各自云内凭默认地位取胜。MSK Express broker（2024 年 11 月 GA）宣称单 broker 吞吐量最高提升 3 倍，Google 在 Pub/Sub 之外运营一项托管 Kafka 服务，Event Hubs 则无需修改即可接入 Kafka 客户端。[^msk-express][^gcp-kafka][^eventhubs] Kinesis 仍然是 AWS 原生服务，每个分片按 1 MB/s 的写入能力预置。[^kinesis] AWS 还于 2026 年 11 月推出了 S3 Tables **PutRows** API，可把应用的数据行直接流式写入 Iceberg 表，约一分钟内即可查询（AWS 披露）。对于落入数据湖的简单仅追加（append-only）数据流，它把 broker 从路径中彻底移除。[^s3t-putrows]
 
 公司层面的经济性与交易历史见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
 
@@ -273,7 +273,7 @@ timeline
   2023 : Confluent 为 Flink 收购 Immerok : WarpStream 发布
   2024 : Confluent 收购 WarpStream : Kafka 3.9 分层存储可用于生产 : MSK Express broker GA
   2025 : Kafka 4.0 移除 ZooKeeper : Tableflow 与 Redpanda Iceberg Topics GA : Flink 2.0 : Redpanda D 轮估值 10 亿美元
-  2026 : KIP-1150 无盘 topic 获采纳 : Kafka 4.2 共享组可用于生产 : IBM 完成收购 Confluent
+  2026 : KIP-1150 无盘 topic 获采纳 : Kafka 4.2 共享组可用于生产 : IBM 完成收购 Confluent : Redpanda Cloud Topics GA : Kafka 4.3
 ```
 
 *图 11.9 — 十五年分为两个阶段：先是日志赢得了数据集成之争，然后其底层存储为适应云经济性而被重建。*
@@ -411,3 +411,6 @@ timeline
 [^streamdb]: Materialize, "Materialize Secures $60M Series C Funding," https://materialize.com/materialize-raises-a-series-c/, 发布 2021-09-30；TechTarget, "RisingWave Labs raises $36M for stream processing database," https://www.techtarget.com/searchdatamanagement/news/252526292/RisingWave-Labs-raises-36M-for-stream-processing-database, 发布 2022-10；检索 2026-11-01。
 [^confluent-intel]: Confluent, "Introducing Real-Time Context Engine," https://www.confluent.io/blog/introducing-real-time-context-engine-ai/, 发布 2025-10；检索 2026-11-01。
 [^everpure-ds]: Everpure, "Everpure Announces Data Stream," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-data-stream.html, 发布 2026-06-17；检索 2026-11-01。
+[^kafka43]: Apache Kafka, "Apache Kafka 4.3.0 Release Announcement," https://kafka.apache.org/blog/2026/05/22/apache-kafka-4.3.0-release-announcement/, 发布 2026-05-22；"Apache Kafka 4.3.2 Release Announcement," https://kafka.apache.org/blog/2026/10/23/apache-kafka-4.3.2-release-announcement/, 发布 2026-10-23；检索 2026-12-03。4.3.0 中引用的 KIP 包括 KIP-1023（follower 从分层存储引导）和 KIP-1240（共享组配置）。
+[^rp-261]: Redpanda, "Redpanda Streaming 26.1 Introduces Industry's First Adaptable Streaming Engine," press release, https://www.redpanda.com/press/redpanda-streaming-26-1-introduces-industrys-first-adaptable-streaming-engine（Business Wire, https://www.businesswire.com/news/home/20260331750230/en/）, 发布 2026-03-31；Redpanda docs, "Manage Cloud Topics," https://docs.redpanda.com/current/develop/manage-topics/cloud-topics/, 持续更新文档；检索 2026-12-03。Cloud Topics 需要企业版许可证；延迟和节省数字为公司披露。
+[^s3t-putrows]: AWS What's New, "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost," https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/, 发布 2026-11-29；检索 2026-12-03。公司说法。

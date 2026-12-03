@@ -1,24 +1,24 @@
 # 32. AI 原生数据公司
-> **状态：** 以非上市公司为主 · **总部：** 各不相同（美国、欧洲、以色列）· **成立：** 本章所介绍的公司大多成立于 2016–2023 年 · **最新估值/市值：** 从约 $0.5B（Hammerspace，2025 年 4 月）到 $30B（VAST Data，2026 年 4 月）不等，均为公司披露或媒体报道的投后估值 · **最后核实：** 2026-11-01
+> **状态：** 以非上市公司为主 · **总部：** 各不相同（美国、欧洲、以色列）· **成立：** 本章所介绍的公司大多成立于 2016–2023 年 · **最新估值/市值：** 从约 $0.5B（Hammerspace，2025 年 4 月）到 $30B（VAST Data，2026 年 4 月）不等，均为公司披露或媒体报道的投后估值；Mercor $20B（2026 年 11 月，公司披露）· **最后核实：** 2026-12-03
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **五个类别，五种截然不同的生意。** "AI 原生数据公司"涵盖：(A) [向量数据库（vector database）](../glossary.md#vector-database)厂商；(B) 文档解析与面向 AI 的 ETL 工具；(C) 训练数据与数据标注供应商；(D) 由存储起家的 AI 数据基础设施平台；(E) 企业级 AI 搜索。它们面对同一类买家——AI 团队——但毛利率、护城河和退出路径大相径庭。本章逐一剖析各类别；底层技术见[第 17 章](../03-ai-data-stack/ch17-unstructured-data-processing.md)、[第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)和[第 20 章](../03-ai-data-stack/ch20-training-data-supply-chain.md)。
-- **资金流向了技术栈的底层和顶层，而非中间层。** VAST Data 以 **$30B** 估值完成融资（2026 年 4 月，公司披露，约一半为老股转让），Meta 则以 **$14.3B 收购 Scale AI 49% 股权**（2025 年 6 月，媒体报道，隐含估值约 $29B）。纯向量数据库公司的融资轮次在 $28M–$100M 之间，而 Pinecone 最近一次定价融资（2023 年，投后估值 $750M）距今已超过三年。[^vast-f][^meta-scale][^pinecone-b]
-- **[功能吸收（feature absorption）](../glossary.md#feature-absorption)是决定性风险。** 向量检索已成为 Postgres、MongoDB、Elastic、Databricks、Snowflake 的一项功能，自 2025 年 12 月起更成为 Amazon S3 本身的功能（S3 Vectors 正式发布）。文档解析正被数据平台（Snowflake 收购了 Datavolo）以及能直接读取 PDF 的前沿模型所吸收。[^s3-vectors][^datavolo]
-- **中立性是一种只能卖一次的资产。** Meta 交易之后，Scale AI 的 CEO 转投 Meta，据报道多家主要 AI 实验室客户随之缩减合作。Surge AI、Mercor 等竞争对手的份额和估值随之上升。这一教训适用于任何在集中市场中接受单一客户入股的供应商。[^meta-scale][^tk-scale-after]
-- **Everpure 视角。** VAST Data 是"存储公司向技术栈上层延伸"最接近的可比对象：它如今在自家存储之上销售数据库、事件/函数引擎和检索引擎。Everpure 走的是一条平行但不同的路径（Enterprise Data Cloud、收购 1touch、基于 NVIDIA AI Data Platform 的 Data Stream）。对战略团队而言，待解的问题是：独自向上延伸到哪一层，以及在哪些环节寻求合作。[^everpure-ds][^1touch]
+- **资金流向了技术栈的底层和顶层，而非中间层。** VAST Data 以 **$30B** 估值完成融资（2026 年 4 月，公司披露，约一半为老股转让），Meta 以 **$14.3B 收购 Scale AI 49% 股权**（2025 年 6 月，媒体报道，隐含估值约 $29B），Mercor 则以 **$20B 估值完成 $750M D 轮融资**（2026 年 11 月，公司披露），估值较 2025 年 10 月翻倍。纯向量数据库公司的融资轮次在 $18M–$100M 之间，而 Pinecone 最近一次定价融资（2023 年，投后估值 $750M）距今已超过三年。[^vast-f][^meta-scale][^mercor-d][^pinecone-b]
+- **[功能吸收（feature absorption）](../glossary.md#feature-absorption)是决定性风险，而且它现在已经催生了一笔退出交易。** 向量检索已成为 Postgres、MongoDB、Elastic、Databricks、Snowflake 的一项功能，自 2025 年 12 月起更成为 Amazon S3 本身的功能（S3 Vectors 正式发布）。2026 年 10 月，2022–23 年那批向量数据库初创公司中出现了第一笔退出：**Chroma 同意加入 Replit**——一家 AI 应用构建平台（条款未披露），并正在关停其托管服务 Chroma Cloud（写入已于 2026-11-22 停止；读取将于 2026-12-22 停止）。文档解析正被数据平台（Snowflake 收购了 Datavolo）以及能直接读取 PDF 的前沿模型所吸收。[^s3-vectors][^chroma-replit][^datavolo]
+- **中立性是一种只能卖一次的资产。** Meta 交易之后，Scale AI 的 CEO 转投 Meta，据报道多家主要 AI 实验室客户随之缩减合作；Scale 任命 Francis deSouza 自 2026 年 8 月起出任 CEO。竞争对手的份额和估值随之上升：Mercor 的估值在约 13 个月内从 $10B 升至 $20B。这一教训适用于任何在集中市场中接受单一客户入股的供应商。[^meta-scale][^tk-scale-after][^scale-ceo][^mercor-d]
+- **Everpure 视角。** VAST Data 是"存储公司向技术栈上层延伸"最接近的可比对象：它如今在自家存储之上销售数据库、事件/函数引擎和检索引擎。Everpure 走的是一条平行但不同的路径（Enterprise Data Cloud、收购 1touch、基于 NVIDIA AI Data Platform 的 Data Stream，以及自 2026 年 9 月起面向 Data Intelligence 的 MCP 接口和用于推理上下文的 PureKVA）。在 2026 年 9 月的分析师会议上，Everpure 将"Modern Data Software"列为三个新增长方向之一。对战略团队而言，待解的问题是：独自向上延伸到哪一层，以及在哪些环节寻求合作。[^everpure-ds][^1touch][^ep-dm][^ep-fam]
 
 <a id="snapshot-table"></a>
 ## 概览表
 
 | 类别 | 代表公司 | 最新估值（口径，日期） | 规模指标（已标注口径） | 商业模式 | 类别现状 |
 |---|---|---|---|---|---|
-| (A) 向量数据库 | Pinecone、Weaviate、Qdrant、Zilliz/Milvus、Chroma、LanceDB、turbopuffer | Pinecone $750M（媒体报道，2023 年 4 月）；Qdrant $50M B 轮（2026 年 3 月，估值未披露）；LanceDB $30M A 轮（2025 年 6 月） | 无经审计收入；公开披露 ARR 的极少 | 按用量计费的无服务器模式；开放核心加托管云 | 正在整合；价格持续压缩 |
+| (A) 向量数据库 | Pinecone、Weaviate、Qdrant、Zilliz/Milvus、Chroma（正加入 Replit）、LanceDB、turbopuffer | Pinecone $750M（媒体报道，2023 年 4 月）；Qdrant $50M B 轮（2026 年 3 月，估值未披露）；LanceDB $30M A 轮（2025 年 6 月） | 无经审计收入；公开披露 ARR 的极少 | 按用量计费的无服务器模式；开放核心加托管云 | 首笔退出（Chroma 并入 Replit，2026 年 10 月，托管云关停）；价格持续压缩 |
 | (B) 非结构化数据 / 面向 AI 的 ETL | Unstructured、LlamaIndex、Reducto、Datavolo（现属 Snowflake）、Vectara、Contextual AI | Reducto $75M B 轮（2025 年 10 月）；Unstructured $40M B 轮（2024 年 3 月）；Datavolo 被收购（2024 年 11 月，金额未披露） | 无经审计收入 | 按页或按文档计费的 API；企业平台许可 | 早期阶段；平台吸收正在进行 |
-| (C) 训练数据 / 数据标注 | Scale AI、Surge AI、Mercor、Snorkel、Turing | Scale 隐含估值约 $29B（Meta，2025 年 6 月，媒体报道）；Surge 洽谈估值最高 $25B（2025 年 7 月，媒体报道，未确认完成）；Snorkel $3.5B（2026 年 9 月，公司披露） | 收入集中于少数几家前沿实验室；Snorkel 年化运行率约 $375M（公司披露，2026 年 9 月） | 服务模式：外包人员成本转嫁加利润；平台型市场抽取佣金 | 增长快、波动大、客户集中 |
-| (D) AI 数据基础设施 | VAST Data、Hammerspace、WEKA、DDN、NetApp、Everpure | VAST $30B（公司披露，2026 年 4 月）；Hammerspace >$0.5B（公司披露，2025 年 4 月） | VAST 的年化运行率说法未经重新核实；NetApp 与 Everpure 为上市公司 | 运行于通用或自有硬件之上的软件许可；订阅 | 资金充裕；竞相向上层延伸 |
+| (C) 训练数据 / 数据标注 | Scale AI、Surge AI、Mercor、Snorkel、Turing | Scale 隐含估值约 $29B（Meta，2025 年 6 月，媒体报道）；Mercor $20B（2026 年 11 月，公司披露）；Surge 洽谈估值最高 $25B（2025 年 7 月，媒体报道，未确认完成）；Snorkel $3.5B（2026 年 9 月，公司披露） | 收入集中于少数几家前沿实验室；Snorkel 年化运行率约 $375M（公司披露，2026 年 9 月） | 服务模式：外包人员成本转嫁加利润；平台型市场抽取佣金 | 增长快、波动大、客户集中 |
+| (D) AI 数据基础设施 | VAST Data、Hammerspace、WEKA、DDN、NetApp、Everpure | VAST $30B（公司披露，2026 年 4 月）；Hammerspace >$0.5B（公司披露，2025 年 4 月） | VAST 在 F 轮时承诺 ARR 超过 $500M（公司披露，未经审计）；NetApp 与 Everpure 为上市公司 | 运行于通用或自有硬件之上的软件许可；订阅 | 资金充裕；竞相向上层延伸 |
 | (E) 企业级 AI 搜索 / 上下文 | Glean | $7.2B（媒体报道，2025 年 6 月） | ARR 约 $300M（公司披露，2026 年 5 月） | 按席位计费的 SaaS | 增长中；受办公套件挤压 |
 
 *图 32.1 — 类别概览。估值均为私募估值，往往已过时，且由优先股定价；这些公司均未公布经审计的财务报表。资料来源：`data/private_funding.csv` 及正文脚注。[^pf]*
@@ -34,16 +34,18 @@ AI 原生数据这一类别分三波形成，每一波都由模型对数据需�
 
 **第三波：吸收与整合（2024–2026 年）。** 在位者开始收购或模仿。OpenAI 收购了 Rockset（2024 年）。Snowflake 收购了 Datavolo（2024 年）。MongoDB 以 $220M 收购 Voyage AI（2025 年）。IBM 收购了 DataStax（2025 年）。CoreWeave 以约 $1.7B 收购 Weights & Biases（媒体报道，2025 年）。[^rockset][^datavolo][^voyage][^datastax][^cw-wb] AWS 推出了 S3 Vectors。[^s3-vectors] Meta 对 Scale AI 的交易（2025 年 6 月）是单笔规模最大的交易。基础设施层的情况则恰恰相反：VAST Data 的估值增长三倍以上，达到 $30B；存储领域的在位者（Everpure、NetApp）则收购软件，向数据准备领域延伸。[^vast-f][^1touch][^datapelago]
 
+这一浪潮在 2026 年末波及向量数据库初创公司本身。2026-10-23，Chroma 宣布将加入 Replit；Replit 希望把 ChromaDB 作为其企业智能体的"上下文层"。买方是一家应用平台，而非数据库厂商；托管的 Chroma Cloud 将被关停而非继续发展，只有开源引擎（Apache 2.0）和团队得以延续。[^chroma-replit] 同一时期，资金继续流向其上方和下方的层级：Modal（无服务器 GPU 计算）于 10 月以 $15.75B 估值融资，Mercor 和 LangChain 则于 11 月分别以 $20B 和 $3B 估值融资。[^modal-d][^mercor-d][^langchain-c]
+
 ```mermaid
 timeline
     title 2023 至 2026 年 AI 原生数据领域的交易与融资
     2023 : Pinecone 以 750M 美元估值融资 100M 美元 : Weaviate B 轮 : VAST Data E 轮估值 9.1B 美元
     2024 : Qdrant A 轮 : Scale AI F 轮估值 13.8B 美元 : Databricks 收购 Lilac : OpenAI 收购 Rockset : Snowflake 收购 Datavolo
     2025 : MongoDB 收购 Voyage AI : IBM 收购 DataStax : CoreWeave 收购 Weights and Biases : NVIDIA 收购 Gretel : Hammerspace B 轮 : Meta 入股 Scale AI 百分之 49 : Pinecone 任命新 CEO : Reducto B 轮 : S3 Vectors 正式发布
-    2026 : Everpure 收购 1touch : Qdrant B 轮 : VAST Data F 轮估值 30B 美元 : NetApp 收购 DataPelago : Nscale 同意收购 Anyscale
+    2026 : Everpure 收购 1touch : Qdrant B 轮 : VAST Data F 轮估值 30B 美元 : NetApp 收购 DataPelago : Nscale 同意收购 Anyscale : Replit 同意收购 Chroma : Mercor D 轮估值 20B 美元
 ```
 
-*图 32.2 — 资金从独立的检索产品（2023 年）转向平台发起的收购（2024–2025 年），再转向基础设施级别的大额融资（2026 年）。资料来源：`data/private_funding.csv`、`data/ma_deals.csv`。[^pf][^ma]*
+*图 32.2 — 资金从独立的检索产品（2023 年）转向平台发起的收购（2024–2025 年），再转向基础设施级别和专家数据领域的大额融资（2026 年）。首笔向量数据库退出——Chroma 并入 Replit——以"被吸收"的方式为这一周期画上句号。资料来源：`data/private_funding.csv`、`data/ma_deals.csv`。[^pf][^ma]*
 
 <a id="product-and-technology"></a>
 ## 产品与技术
@@ -62,7 +64,7 @@ flowchart TB
     end
     subgraph RET["向量与检索"]
         V1["Pinecone、Weaviate、Qdrant"]
-        V2["Zilliz Milvus、Chroma"]
+        V2["Zilliz Milvus、<br/>Chroma（正加入 Replit）"]
         V3["turbopuffer、LanceDB<br/>对象存储原生"]
         V4["吸收者 pgvector、MongoDB、<br/>Elastic、S3 Vectors"]
     end
@@ -85,17 +87,17 @@ flowchart TB
     D3 -.->|"向上延伸至"| PROC
 ```
 
-*图 32.3 — AI 数据基础设施全景（作者绘制）。纯业务公司位于中间层；其下方和上方的平台正在向中间层扩张。*
+*图 32.3 — AI 数据基础设施全景（作者绘制）。纯业务公司位于中间层；其下方和上方的平台正在向中间层扩张。图中 Chroma 仍显示在其原有层级；自 2026 年末起，它将成为一家应用平台（Replit）的一部分。*
 
 <a id="a-vector-databases"></a>
 ### (A) 向量数据库
 
 向量数据库存储[嵌入（向量）（embedding）](../glossary.md#embedding)，并借助[近似最近邻（approximate nearest neighbor，ANN）](../glossary.md#approximate-nearest-neighbor)索引（HNSW 图、IVF 分区、DiskANN 式闪存图；见[第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md)）回答"找出最相似的 k 个条目"这类查询。工程上的竞争集中在三点：每个存储向量的内存成本、带过滤条件的检索质量（相似度加元数据谓词），以及持续写入下的数据新鲜度。
 
-- **Pinecone** 闭源且完全托管。其无服务器架构于 2024 年初推出，将存储（存放在云对象存储上的索引文件）与计算分离，并按读取单元、写入单元和存储 GB 数计费。[^tk-pinecone-serverless] 2025 年 9 月，曾创立 Actifio 并在 Google 担任高管的 Ash Ashutosh 出任 CEO；创始人 Edo Liberty 改任首席科学家。[^pinecone-ceo] 据媒体报道，公司在 2025 年曾探索出售；我们未发现任何已宣布的交易。[^tk-pinecone-sale]
+- **Pinecone** 闭源且完全托管。其无服务器架构于 2024 年初推出，将存储（存放在云对象存储上的索引文件）与计算分离，并按读取单元、写入单元和存储 GB 数计费。[^tk-pinecone-serverless] 2025 年 9 月，曾创立 Actifio 并在 Google 担任高管的 Ash Ashutosh 出任 CEO；创始人 Edo Liberty 改任首席科学家。[^pinecone-ceo] 据媒体报道，公司在 2025 年曾探索出售；截至 2026-12-03，我们未发现任何已宣布的交易或新的定价融资。[^tk-pinecone-sale] 其 2026 年的产品动作显示，公司正在摆脱"向量数据库"的定位：面向智能体的"知识引擎" **Nexus**（2026-08-06 正式发布）、自带云部署（2026-09-23 正式发布），以及开源扩展 **pg_pinecone**——将 Pinecone 检索能力带到 Postgres 数据上（2026-10-27）。在 Chroma 宣布消息三天后，Pinecone 发布了一份迁出 Chroma Cloud 的指南。其公司简介称拥有 10,000 多家客户（公司披露）。[^pinecone-2026]
 - **Weaviate、Qdrant 和 Zilliz** 采用开放核心（open core）模式：开发者可免费运行的 Apache 许可引擎，加上托管云、混合式"自带云"（[bring your own cloud，BYOC](../glossary.md#bring-your-own-cloud)）部署和企业级功能。Qdrant 于 2026 年 3 月完成由 AVP 领投的 $50M B 轮融资，累计融资额约 $88M。[^qdrant-b] Zilliz 将 Milvus 商业化，后者是在大规模场景中部署最广的开源引擎；其最近一次经确认的融资是 2022 年 $60M 的 B 轮扩展融资。[^zilliz-b]
-- **Chroma** 起初是一款嵌入式、以开发者为先的存储，后来增加了托管服务。[^tk-chroma]
-- **LanceDB 和 turbopuffer** 代表新一代设计。二者都将对象存储视为索引的主要存放地，并把热数据缓存在本地 NVMe 上。LanceDB 构建于开放的 [Lance](../glossary.md#lance) 列式格式之上，该格式面向多模态训练与检索数据的快速随机访问。[^lance-paper] 它于 2025 年 6 月完成 $30M A 轮融资。[^lancedb-a] 成立于 2023 年的 turbopuffer 销售一款以对象存储为先的搜索引擎，并称其用户中包括多家 AI 原生软件公司（公司披露）。[^tk-turbopuffer]
+- **Chroma** 起初是一款嵌入式、以开发者为先的存储，于 2023 年 4 月完成 $18M 种子轮融资，后来增加了构建在对象存储之上的托管服务 Chroma Cloud。[^tk-chroma] 2026-10-23，它宣布将加入 **Replit**（条款未披露）。Chroma Cloud 将在 60 天内逐步关停：写入已于 2026-11-22 停止，读取将于 2026-12-22 停止。自托管的 ChromaDB 仍采用 Apache 2.0 许可，Replit 表示将向上游贡献代码。[^chroma-replit] 这笔交易为本章的论点提供了佐证：RAG 时代下载量最大的原型存储，作为智能体构建平台中的一项功能，比作为一项独立的云业务更有价值，而且买方选择关掉这条收入线，而不是继续运营它。
+- **LanceDB 和 turbopuffer** 代表新一代设计。二者都将对象存储视为索引的主要存放地，并把热数据缓存在本地 NVMe 上。LanceDB 构建于开放的 [Lance](../glossary.md#lance) 列式格式之上，该格式面向多模态训练与检索数据的快速随机访问。[^lance-paper] 它于 2025 年 6 月完成 $30M A 轮融资。[^lancedb-a] 成立于 2023 年的 turbopuffer 销售一款以对象存储为先的搜索引擎。2025 年 12 月，它完成了一轮金额未披露的融资，参投方为现有投资者 Lachy Groom 和新投资者 Thrive Capital。相关报道列出的客户包括 Anthropic、Atlassian、Cursor 和 Notion，CEO 称其 2025 年销售额增长了十倍（媒体报道）。聚合网站关于其年化运行率约 $100M、并于 2026 年 3 月前实现盈利的说法未经证实 [VERIFY: turbopuffer 年化运行率]。[^tk-turbopuffer][^turbopuffer-25]
 
 > **类比：独立 DRAM 厂商与集成内存控制器。** 2000 年代初，内存控制器位于独立的北桥芯片上，芯片组厂商以此为生。AMD（2003 年）和随后的 Intel（2008 年）将控制器移入 CPU 裸片，大多数独立芯片组业务随之消失。DRAM 厂商之所以存活，是因为它们拥有 CPU 厂商无法集成的东西：存储器本身的制程技术和晶圆厂规模。向量检索就是 RAG 技术栈中的内存控制器。这项功能正被集成进每一个数据库，乃至 S3。独立厂商只有像 DRAM 厂商那样，掌握集成者无法复制的规模或成本优势，才能生存。对向量数据库而言，这意味着以最低成本存储和服务数十亿个向量，而不是更好的 API。
 
@@ -115,9 +117,9 @@ flowchart TB
 
 前沿实验室采购三类数据服务：用于 RLHF 的偏好判断，专家撰写的示范与推理轨迹（编程、数学、法律、医学），以及评估集。行业已从低成本的众包标注转向 **[专家数据（expert data）](../glossary.md#expert-data)**，其投入是按小时计酬的博士或资深工程师。第 20 章介绍供应链；本节聚焦于这些企业本身。
 
-- **Scale AI** 将庞大的外包人员队伍（Remotasks/Outlier）与工具链和政府业务结合在一起。Meta 于 2025 年 6 月投资约 $14.3B，获得 49% 的无投票权股份，并将创始人兼 CEO Alexandr Wang 招入 Meta 的超级智能项目；Jason Droege 出任临时 CEO。[^meta-scale] 媒体报道称，Google、OpenAI 等随后削减或终止了与 Scale 的合作；2025 年 7 月，Scale 裁员约 14%。[^tk-scale-after]
+- **Scale AI** 将庞大的外包人员队伍（Remotasks/Outlier）与工具链和政府业务结合在一起。Meta 于 2025 年 6 月投资约 $14.3B，获得 49% 的无投票权股份，并将创始人兼 CEO Alexandr Wang 招入 Meta 的超级智能项目；Jason Droege 出任临时 CEO。[^meta-scale] 媒体报道称，Google、OpenAI 等随后削减或终止了与 Scale 的合作；2025 年 7 月，Scale 裁员约 14%。[^tk-scale-after] 2026-07-30，Scale 任命曾任 Google Cloud COO 和 Illumina CEO 的 Francis deSouza 为正式 CEO，自 2026-08-10 起生效，Droege 在过渡期内留任。[^scale-ceo] 我们未发现 Scale 在 2026 年有新的定价融资或要约收购；二级市场聚合网站给出的隐含估值约为 $11–14B，远低于 Meta 交易隐含的 $29B，但这些只是可靠性较低的估算，而非正式估值。[^scale-secondary]
 - **Surge AI** 由 Edwin Chen 以自有资金创办，据媒体报道其 2024 年收入已超过 $1B，并于 2025 年 7 月洽谈以最高 $25B 的估值融资。[^surge-bbg][^tk-surge-rev]
-- **Mercor** 运营一个为实验室招募领域专家并支付报酬的平台型市场；它于 2025 年 2 月以 $2B 估值融资，据媒体报道 2025 年 10 月估值达 $10B。[^tk-mercor]
+- **Mercor** 运营一个为实验室招募领域专家并支付报酬的平台型市场。它于 2025 年 2 月以 $2B 估值融资，并于 2025 年 10 月以 $10B 估值完成 $350M C 轮融资（公司确认）。[^tk-mercor] 2026-11-10，它宣布以 **$20B 估值完成 $750M D 轮融资**（公司披露；Reuters 依据 Mercor 的声明报道了这些条款，投资方并未确认）。Reuters 列出的投资方包括 Benchmark、Felicis、Fundomo、Nvidia 以及 Apollo 旗下基金。本轮未指明领投方，也未说明是投前还是投后估值，且部分资金用于一次规模未披露的员工股份要约收购。Mercor 未披露新的收入数字。[^mercor-d]
 - **Snorkel AI** 从程序化标注软件转向专家数据服务。它于 2025 年 5 月以 $1.3B 估值融资 $100M，随后于 2026 年 9 月以 $3.5B 估值融资 $350M（Insight Partners 和 S32），并称收入年化运行率约 $375M（均为公司披露；Reuters 报道为 >$350M）。[^snorkel] 按约 9 倍年化运行率计，其定价远低于上文那些软件式估值，更接近服务型业务组合所能支撑的水平。**Turing** 则从开发者人力派遣转向为实验室提供编程与推理数据。[^tk-snorkel-turing]
 
 <a id="d-ai-data-infrastructure"></a>

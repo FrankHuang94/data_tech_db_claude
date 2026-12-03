@@ -1,5 +1,5 @@
 # 46. 与数据平台产品经理、工程师、合作伙伴和创始人对话
-> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 27 章 — Databricks 对比 Snowflake](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)，[第 36 章 — 单位经济与 KPI](../05-business-and-economics/ch36-unit-economics-kpis.md)，[第 40 章 — 市场进入与合作伙伴](../05-business-and-economics/ch40-gtm-partnerships.md)，[第 45 章 — 存储向上层软件栈延伸](../06-history-and-future/ch45-storage-moving-up-the-stack.md)
+> **深度：** L2 · **阅读时间：** 约 17 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 27 章 — Databricks 对比 Snowflake](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)，[第 36 章 — 单位经济与 KPI](../05-business-and-economics/ch36-unit-economics-kpis.md)，[第 40 章 — 市场进入与合作伙伴](../05-business-and-economics/ch40-gtm-partnerships.md)，[第 45 章 — 存储向上层软件栈延伸](../06-history-and-future/ch45-storage-moving-up-the-stack.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -15,9 +15,9 @@
 
 企业发展工作主要就是对话。一份合作条款书、一笔少数股权投资或一宗收购，都始于一连串会议，你在会上试图弄清三件事：这个团队真正相信什么？他们因做什么而拿报酬？当你们的利益与他们的利益出现分歧时，他们会怎么做？本章之前的 45 章为你提供了内容。本章讲的是：在对方比你更懂技术的会议室里，如何运用这些内容。
 
-利害关系很大，因为数据行业依赖的是没人审计的数字，以及每隔几个月就会变化的术语。Databricks 报告称其公司披露的收入年化运行率超过 $7B，同比增长超过 80%（2026 年 8 月）。[^db-7b] 其最近一次披露的全年收入约为 $2.6B，对应截至 2025 年 1 月的财年，该数字为媒体报道。[^cnbc-25] Snowflake 126% 的净收入留存率（net revenue retention，NRR）是一个过去 12 个月的客户群比率，而不是增长率。[^sf-q2] 产品名称可能在两次会议之间就变了：Snowflake Intelligence 于 2026 年 6 月更名为 Snowflake CoWork（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）。如果你引用了错误的口径或旧名称，对话就会悄然从同行对同行变成厂商对潜在客户，你也就再听不到有用的信息了。
+利害关系很大，因为数据行业依赖的是没人审计的数字，以及每隔几个月就会变化的术语。Databricks 报告称其公司披露的收入年化运行率超过 $7B，同比增长超过 80%（2026 年 8 月）。[^db-7b] 其最近一次披露的全年收入约为 $2.6B，对应截至 2025 年 1 月的财年，该数字为媒体报道。[^cnbc-25] Snowflake 129% 的净收入留存率（net revenue retention，NRR；Q3 FY2027，即 2026 年 8–10 月）是一个过去 12 个月的客户群比率，而不是增长率。[^sf-q3] 私募市场的估值变动比 KPI 还快：在本图谱第一版发布后的五周内，媒体报道称 Databricks 正以约 $225–232B 的估值洽谈融资，而其 8 月完成的那一轮估值为 $190B；截至 12 月初，这些洽谈均未完成。[^db-talks] 产品名称可能在两次会议之间就变了：Snowflake Intelligence 于 2026 年 6 月更名为 Snowflake CoWork（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）。如果你引用了错误的口径或旧名称，对话就会悄然从同行对同行变成厂商对潜在客户，你也就再听不到有用的信息了。
 
-对 Everpure 而言，这一视角十分具体。Pure Storage 于 2026 年 2 月 23 日更名为 Everpure，并于同日宣布收购 1touch。[^ep-wwt] 公司现以 NYSE: P 交易。[^ep-ticker] 1touch 于 2026 年 5 月 7 日以 $125.0M 现金完成交割（GAAP，依据 10-Q）。[^ep-10q] 2026 年 6 月 10 日，Everpure 被列为 Databricks Storage Ecosystem 的首发合作伙伴，其 OpenSharing 连接器处于私有预览阶段（厂商披露）。[^storage-eco][^everpure-os] 一家正向上层软件栈延伸的公司（[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）中的战略从业者，将不断与数据平台产品经理、联盟团队和创始人打交道。他们每个人都会掂量：一家存储公司究竟是合作伙伴、渠道，还是未来的竞争对手。你的用词和你的问题，就是他们做判断的依据。
+对 Everpure 而言，这一视角十分具体。Pure Storage 于 2026 年 2 月 23 日更名为 Everpure，并于同日宣布收购 1touch。[^ep-wwt] 公司现以 NYSE: P 交易。[^ep-ticker] 1touch 于 2026 年 5 月 7 日以 $125.0M 现金完成交割（GAAP，依据 10-Q）。[^ep-10q] 2026 年 6 月 10 日，Everpure 被列为 Databricks Storage Ecosystem 的首发合作伙伴，其 OpenSharing 连接器处于私有预览阶段（厂商披露）。[^storage-eco][^everpure-os] 一家正向上层软件栈延伸的公司（[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）中的战略从业者，将不断与数据平台产品经理、联盟团队和创始人打交道。他们每个人都会掂量：一家存储公司究竟是合作伙伴、渠道，还是未来的竞争对手。你的用词和你的问题，就是他们做判断的依据。既然 Everpure 自己的业绩公告（2026 年 11 月）已将公司描述为一个存储与数据管理平台，这个问题会被问得越来越频繁。[^ep-q3]
 
 <a id="how-each-persona-thinks"></a>
 ## 每类角色如何思考
@@ -61,7 +61,7 @@ mindmap
 
 **合作伙伴或联盟经理。** 联盟团队的考核指标包括伙伴来源的销售管道（由伙伴发起的交易）、伙伴影响的销售管道（伙伴参与过的交易）、联合销售登记、云市场（marketplace）交易、完成的认证以及可作参考的共同客户（[第 40 章](../05-business-and-economics/ch40-gtm-partnerships.md)）。他们的结构性问题在于，他们并不掌控一线销售。一个消耗工程时间、产出一篇新闻稿、却没有改变销售行为的合作，是他们的噩梦，也是你的噩梦。问一问什么能让他们的销售把你带进交易。答案通常是配额认定，而不是技术上的优雅。
 
-**创始人。** 数据基础设施创始人以 18 到 24 个月为周期思考，这个周期受资金跑道约束。其记分卡包括切入点（产品比任何人都做得更好的第一项细分工作）、ARR 及其增长、净收入留存率、烧钱速度与烧钱倍数（burn multiple），以及下一轮融资的故事。最根本的恐惧是被平台吸收：Databricks、Snowflake 或 AWS 把这一切入点作为免费功能推出。AWS 在 re:Invent 2025 上推出了 S3 Vectors，这正是那种会让一家向量数据库初创公司不得不重写融资叙事的事件。[^s3-vectors] 创始人通常是对战略最坦率、而对指标定义最不精确的角色。你的任务是在不破坏关系的前提下，让他们严守定义。
+**创始人。** 数据基础设施创始人以 18 到 24 个月为周期思考，这个周期受资金跑道约束。其记分卡包括切入点（产品比任何人都做得更好的第一项细分工作）、ARR 及其增长、净收入留存率、烧钱速度与烧钱倍数（burn multiple），以及下一轮融资的故事。最根本的恐惧是被平台吸收：Databricks、Snowflake 或 AWS 把这一切入点作为免费功能推出。AWS 在 re:Invent 2025 上推出了 S3 Vectors，这正是那种会让一家向量数据库初创公司不得不重写融资叙事的事件。[^s3-vectors] 随之而来的退出可能并不风光。2026 年 10 月，Chroma 同意并入 Replit，并开始关停其托管服务。11 月，MongoDB 以约 $164M 现金（公司披露）收购了分析数据库厂商 Firebolt，而 Firebolt 在 2022 年的估值为 $1.4B（媒体报道）。[^chroma][^firebolt] 创始人通常是对战略最坦率、而对指标定义最不精确的角色。你的任务是在不破坏关系的前提下，让他们严守定义。
 
 **超大规模云厂商的合作伙伴团队。** AWS、Microsoft 和 Google 的合作伙伴团队按云消费量拿报酬。云市场私有报价、联合销售赢单以及对客户承诺额度（[EDP](../glossary.md#edp)、[MACC](../glossary.md#macc)）的消耗是主要渠道（[第 28 章](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md)）。他们在 Databricks 与 Snowflake 之间比外人预想的更中立，因为无论哪个平台胜出，超大规模云厂商都能赚到基础设施收入和云市场费用。对于本地部署的存储厂商，他们的兴趣更窄。他们想要的是最终落到自家云上的混合和迁移工作负载，并对任何把数据留在云外的东西保持警惕。
 
@@ -159,7 +159,7 @@ flowchart LR
 - "你们是怎么采购的：直接、通过云市场，还是通过 SI？是否消耗了现有的云承诺额度？"这能检验 (a) 节中的 GTM 说法。
 - "头 90 天里出了什么故障，厂商是如何响应的？"事故故事的质量比没有事故更重要。
 - "上线以来你们的月度账单如何变化，为什么？"随价值增长的按用量账单是健康的。随低效增长的账单则是潜在的流失。
-- "如果这家厂商明天消失，你们需要多长时间才能迁走？"这是锁定问题，而且有现实先例。OpenAI 在 2024 年收购 Rockset 后，该托管服务被关停，其客户只得迁往别处。[^rockset]
+- "如果这家厂商明天消失，你们需要多长时间才能迁走？"这是锁定问题，而且有现实先例。OpenAI 在 2024 年收购 Rockset 后，该托管服务被关停，其客户只得迁往别处。[^rockset] Chroma Cloud 是一个更新的案例：Replit 交易之后，写入已于 2026-11-22 停止，读取将于 2026-12-22 停止，每个托管客户都只有 60 天的迁出窗口。[^chroma]
 - "按今天的价格，你们还会再买一次吗？"
 
 在这些电话中要严守商业纪律。除了已经商定的内容外，不要透露你所在公司的意图，也不要分享其他方在保密协议（NDA）下告诉你的任何信息。
@@ -243,7 +243,7 @@ flowchart LR
 
 本节的所有内容均基于公开信息。战略团队可能会在技术栈的每一层评估选项（[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）。但在对话中，你的任务是学习，而不是释放信号。
 
-**如何描述 Everpure。** 使用公司的公开定位。它提供带有智能控制平面的 Enterprise Data Cloud。它销售 Data Intelligence，该产品基于收购的 1touch 技术构建，能够在 Everpure 及第三方存储上发现数据、对数据进行分类并添加语义上下文。它提供面向 NVIDIA 上 AI 数据管道的 Data Stream。它是 Databricks Storage Ecosystem 的首发合作伙伴。[^storage-eco][^everpure-os] 它也位列 NVIDIA AI Data Platform 的合作伙伴名单。该名单在发布时有十家存储合作伙伴，[^aidp] 因此它是一张入场券，而不是差异化因素。
+**如何描述 Everpure。** 使用公司的公开定位。它提供带有智能控制平面的 Enterprise Data Cloud。它销售 Data Intelligence，该产品基于收购的 1touch 技术构建，能够在 Everpure 及第三方存储上发现数据、对数据进行分类并添加语义上下文。它提供面向 NVIDIA 上 AI 数据管道的 Data Stream。它是 Databricks Storage Ecosystem 的首发合作伙伴。[^storage-eco][^everpure-os] 2026 年 9 月，它为 Data Intelligence 增加了原生的 Model Context Protocol（MCP）访问能力，使 AI 智能体可以查询其目录；并在金融分析师大会（Financial Analyst Meeting）上将 "Modern Data Software" 列为四大增长方向之一（公司披露）。[^ep-dm][^ep-fam] 它也位列 NVIDIA AI Data Platform 的合作伙伴名单。该名单在发布时有十家存储合作伙伴，[^aidp] 因此它是一张入场券，而不是差异化因素。
 
 **不应暗示什么。** 不要暗示 Everpure 正在构建引擎或与 Databricks、Snowflake 竞争。它的公开举措止步于引擎层之下。不要在合作会议中暗示并购意向。不要引用内部的销售管道、定价或路线图。当对方问"Everpure 的方向是什么？"时，用已经宣布的内容回答，然后把问题抛回去："你们需要存储合作伙伴提供什么，才能让本地数据成为你们的一等数据源？"
 
@@ -306,7 +306,13 @@ flowchart LR
 
 [^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布于 2026-08-13; 检索于 2026-11-01. 公司披露的年化运行率，未经审计（来自第 25 章).
 [^cnbc-25]: CNBC（由 NBC San Diego 转载）, "Databricks says annualized revenue will reach $3.7 billion by next month," https://www.nbcsandiego.com/news/business/money-report/databricks-says-annualized-revenue-will-reach-3-7-billion-by-next-month/3845982/, 发布于 2025-06; 检索于 2026-11-01. 媒体报道的财年收入（约 $2.6B，截至 2025 年 1 月的财年）（来自第 25 章).
-[^sf-q2]: Snowflake via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, 发布于 2026-09-02; 检索于 2026-11-01. GAAP 与非 GAAP 利润率均按标注；NRR 为公司 KPI。FY2027 = 2026 年 2 月–2027 年 1 月（来自第 26 章).
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布于 2026-12-02; 检索于 2026-12-03. NRR 为公司披露的 KPI（过去 12 个月）。FY2027 = 2026 年 2 月–2027 年 1 月（来自第 26 章及第 0.3 章).
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布于 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布于 2026-12-02（付费墙）; 检索于 2026-12-03. 媒体报道的融资洽谈，并非已完成的融资轮（来自第 25 章).
+[^ep-q3]: Everpure, Inc., Form 8-K Exhibit 99.1, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," https://www.sec.gov/Archives/edgar/data/1474432/000147443226000110/everpure-ex991q3fy2027xpre.htm, 发布于 2026-11-18; 检索于 2026-12-03（来自第 45 章).
+[^ep-dm]: Everpure press release, "Everpure Announces New Data Management Capabilities for Production AI at Scale," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html, 发布于 2026-09-30; 检索于 2026-12-03. 公司披露。
+[^ep-fam]: Everpure press release, "Everpure's Expanding Business Model Fuels New Long-Term Outlook," https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html, 发布于 2026-09-23; 检索于 2026-12-03. 公司披露。
+[^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, 发布于 2026-10-28; 检索于 2026-12-03. 条款未披露；关停日期依据报道（来自 `data/ma_deals.csv`).
+[^firebolt]: MongoDB, Inc., Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm, 提交于 2026-12-01（期后事项附注：约 $164M 现金，已扣除所获约 $85M 现金，2026-11-16 完成交割）; MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, 发布于 2026-11-17; Calcalist, https://www.calcalistech.com/ctechnews/article/anq8b3yg3, 发布于 2026-11-17; 检索于 2026-12-03. 2022 年估值为媒体报道（来自 `data/ma_deals.csv`).
 [^ep-wwt]: World Wide Technology（转载 Pure Storage 新闻稿）, "Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch, 发布于 2026-02-23; 检索于 2026-11-01（来自第 33 章).
 [^ep-ticker]: Everpure press release, "Everpure to change ticker symbol," https://www.purestorage.com/company/newsroom/press-releases/everpure-to-change-ticker-symbol.html, 发布于 2026-04-07（2026-04-17 生效）; 检索于 2026-11-01（来自第 45 章).
 [^ep-10q]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03（1touch 于 2026-05-07 完成交割；所述现金对价 $125.0M，可能调整并受托管安排约束）, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm, 发布于 2026-06; Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch, 发布于 2026-05-11; 检索于 2026-11-01（来自第 33 章).

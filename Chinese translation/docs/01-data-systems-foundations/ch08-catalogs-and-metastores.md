@@ -1,5 +1,5 @@
 # 8. 目录与元数据存储：新的控制点
-> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 7 章 — 开放表格式](ch07-open-table-formats.md)
+> **深度：** L2 · **阅读时间：** 约 11 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 7 章 — 开放表格式](ch07-open-table-formats.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -149,6 +149,8 @@ sequenceDiagram
 
 **一句话定位。** *Databricks* 把 Unity Catalog 作为其平台的重心，并将其扩展到治理模型、AI 函数和智能体流量（Unity AI Gateway，2026）。[^uc-2026] *Snowflake* 分散押注：Horizon 是功能丰富的专有层，Polaris 是中立的开源层，让 Snowflake 可以宣称自己不锁定数据。*AWS* 把 Glue、Lake Formation 和 S3 Tables 捆绑进存储账单。*Google* 和 *Microsoft* 将目录与 BigQuery 和 Fabric 绑定。*Gravitino*、*Nessie* 和 *Lakekeeper* 是独立派：技术可信，商业包装单薄。
 
+**2026 年末更新：联邦走向双向，目录变成"上下文"。** 2026 年秋季的四项发布显示了控制点的走向。(1) *联邦现在双向运行。* 自 2026 年 11 月起，Unity Catalog 可以挂载 Google 托管的 Iceberg 表（GA），BigQuery 和其他引擎也可以无需复制即读取 Unity 托管的表。[^uc-gcp] Google 的 Knowledge Catalog 与 Snowflake、Unity Catalog、Oracle、Atlan 和 Collibra 进行元数据联邦，其对来自 BigQuery、LookML、Databricks、Snowflake、dbt 和 SAP 的语义模型的支持已 GA。[^gcp-adc] AWS 表示，其 Glue Data Catalog 现在可以发现 Horizon 和 Unity Catalog 中的对象。[^aws-context] (2) *目录加入业务含义。* Snowflake 在"Horizon Context"中推出了处于私有预览阶段的 Business Ontology（业务本体）；Horizon Context 是 Horizon Catalog 中为智能体保存受治理业务定义的部分。[^sf-ontology] Databricks 正式发布（GA）了 Genie Ontology，[^genie-2026] AWS 则在 re:Invent 上正式发布了 AWS Context：一张免费的图谱，描绘企业数据如何在其各个数据库和 S3 Tables 之间相互关联。[^aws-context] (3) *应用软件厂商以开放目录为标准。* SAP Business Data Cloud 现已拥有一个基于 Apache Polaris 构建的通用目录。[^sap-teched] (4) *业务目录收购 AI 治理能力。* Collibra 收购了 trail ML，后者对照欧盟《人工智能法案》（EU AI Act）、ISO 42001 和 NIST AI RMF 检查 AI 系统，并在智能体运行之处执行策略（条款未披露）。[^collibra-trail] 共同的主线是：谁掌握智能体读取的定义，谁就掌握下一个控制点。本体（ontology）功能大多仍处于预览阶段，因此应将其视为路标，而非收入。
+
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
 
@@ -170,6 +172,7 @@ timeline
   2026 : Polaris 毕业成为 Apache 顶级项目
        : Dataplex Universal Catalog 更名为 Knowledge Catalog
        : Unity AI Gateway 与目录即智能体上下文
+       : Unity Catalog 与 Google 双向联邦、本体，11 月
 ```
 
 *图 8.5 — 十五年间，目录从一个附属的关系型数据库演变为战略控制点；2024 年的"目录之夏"把大部分转变压缩进了 6 月的十天之内。*
@@ -296,3 +299,10 @@ timeline
 [^polaris-14]: Snowflake engineering blog, "What's New in Apache Polaris 1.4: Advanced Multi-Tenancy and Streamlined Deployment," https://www.snowflake.com/en/engineering-blog/apache-polaris-1-4-release/，发布 2026-04-23；检索 2026-11-01。
 [^polaris-18]: `meta/research-briefing.md`，来自第 7 章撰稿人的整合者注释（Apache Polaris 最新版本 1.8.0，日期 2026-09-28，依据 Apache Polaris 发布页面），2026-11-01；检索 2026-11-01。
 [^fivetran-polaris]: Fivetran blog, "The impact of Apache Polaris graduating to top-level Apache project," https://www.fivetran.com/blog/the-impact-of-apache-polaris-graduating-to-top-level-apache-project，发布 2026-02；检索 2026-11-01（第三方）。
+[^uc-gcp]: Databricks, "Advancing Catalog Interoperability with Unity Catalog and Google Cloud's Borderless Lakehouse," Databricks blog, https://www.databricks.com/blog/advancing-catalog-interoperability-unity-catalog-and-google-clouds-borderless-lakehouse，发布 2026-11-17；检索 2026-12-03。
+[^gcp-adc]: Google Cloud, "What's new across Google's Agentic Data Cloud," https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud，发布 2026-11-04；检索 2026-12-03。
+[^aws-context]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates，发布 2026-11-30（更新于 2026-12-02）；检索 2026-12-03。AWS Context 列为 GA，图谱创建免费；该简报列出了 Glue Data Catalog 对 Snowflake Horizon 和 Databricks Unity Catalog 的发现功能，但未标注状态 [VERIFY: GA 还是预览]。
+[^sf-ontology]: Snowflake, "Snowflake Helps Enterprises Deploy AI Agents with Trusted Business Context and Built-In Controls," press release, https://www.snowflake.com/en/news/press-releases/expedition-2026-business-ontology-ai-gateway/，发布 2026-11-03；Snowflake blog, "Business Ontology: Governed Context for AI," https://www.snowflake.com/en/blog/business-ontology-context/，发布 2026-11-03；检索 2026-12-03，经由搜索摘录（直接抓取返回 HTTP 403）。状态：私有预览。
+[^genie-2026]: Databricks, "Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," press release, https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex，发布 2026-11-11；检索 2026-12-03。Genie 和 Genie Ontology 已 GA；Ontology Manager 处于预览阶段。
+[^sap-teched]: SAP News, "Advancing SAP Lakehouse and New Data Fabric Innovations in SAP Business Data Cloud…," https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/，发布 2026-10-29；检索 2026-12-03。
+[^collibra-trail]: Collibra, "Collibra acquires trail ML to automate AI governance from policy to production," press release, https://www.collibra.com/company/newsroom/press-releases/collibra-acquires-trail-ml-to-automate-ai-governance-from-policy-to-production，发布 2026-10-05；检索 2026-12-03。条款未披露。

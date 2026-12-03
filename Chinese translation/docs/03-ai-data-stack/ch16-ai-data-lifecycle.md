@@ -1,5 +1,5 @@
 # 16. AI 数据生命周期
-> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 1 章 — 数据栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)
+> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 1 章 — 数据栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -201,15 +201,17 @@ flowchart LR
 | 1. 原始数据 | Common Crawl、自有爬虫、出版商授权协议、合成数据生成器 | WARC/HTML、PDF、代码仓库 | 批量顺序摄取；冷对象存储 |
 | 2. 数据整理 | datatrove、NVIDIA NeMo Curator、Spark、Ray、Databricks、Lilac（Databricks） | Parquet 文本分片、MinHash 签名 | 高吞吐扫描；重度 shuffle 的去重 |
 | 3. 预训练 | PyTorch、Megatron、自建技术栈；Tectonic 级文件系统 | 分词后的二进制分片；Safetensors 检查点 | 顺序读取加随机 shuffle；检查点突发写入 |
-| 4. 后训练 | Scale AI、Surge AI、Mercor、Snorkel；RL 环境初创公司 | 提示词/回答对、排序、环境规格 | 小数据集；沙箱虚拟机；追踪日志 |
+| 4. 后训练 | Scale AI、Surge AI、Mercor、Snorkel；RL 环境初创公司；Applied Compute（被 Palo Alto Networks 收购） | 提示词/回答对、排序、环境规格 | 小数据集；沙箱虚拟机；追踪日志 |
 | 5. 评估 | 开放基准套件、Weights & Biases、MLflow、Braintrust、Agent Bricks 评估 | 题集、评审评分标准、分数 | 小规模、版本化、访问受限 |
 | 6. 部署上下文 | Databricks Vector Search（其文档中现称"AI Search"）、Snowflake Cortex Search、Bedrock Knowledge Bases + S3 Vectors、Gemini Enterprise Agent Platform、Pinecone、Elasticsearch、pgvector | 分块、嵌入、元数据 | 低延迟随机读取；频繁的索引刷新 |
 | 7. 智能体 | MCP 服务器、Agent Bricks、Snowflake CoWork 与 Cortex Agents、Bedrock agents、LangGraph | 工具调用、记忆记录 | 小型事务性读写（通常为 Postgres） |
-| 8. 反馈 | LangSmith、Arize、W&B Weave、湖仓表、lakeFS | 追踪、评分、偏好对 | 以追加为主的日志；长期保留 |
+| 8. 反馈 | LangSmith、Arize（自 2026 年 10 月起归属 Dynatrace）、W&B Weave、湖仓表、lakeFS | 追踪、评分、偏好对 | 以追加为主的日志；长期保留 |
 
 *图 16.4 — 各阶段工具。前沿实验室在第 1–4 行的大部分内容上自建。企业市场是第 5–8 行加上非结构化数据的整理，这正是数据平台、向量厂商和存储厂商重叠之处。供应商列表仅为示例，并非详尽；产品状态见脚注。*[^dbx-dais25][^sf-summit26][^s3v-bedrock][^gemini-ap]
 
 **数据平台适合在哪里，不适合在哪里。** Databricks（Mosaic AI、Agent Bricks、Vector Search、Unity Catalog）、Snowflake（Cortex AI、Cortex Search、CoWork）、AWS（SageMaker Unified Studio、Bedrock）和 Google（Vertex AI，已于 2026 年 4 月更名为 Gemini Enterprise Agent Platform）[^gemini-ap] 都覆盖了阶段 5–8 以及企业规模的阶段 2。它们的卖点是：数据治理、数据血缘和访问控制已经存在于平台中，因此上下文和反馈也应该放在平台上（[第 21 章](ch21-ml-platforms-feature-stores-llmops.md)；[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。它们在前沿预训练中基本缺席。实验室不会从数据仓库中运行 16,000 块 GPU 的作业，其整理技术栈也是量身定制的。Databricks 以 $1.3B 收购 MosaicML（2023 年），是押注中等规模的定制预训练会成为一个企业市场。后来这项业务被并入 Agent Bricks，表明市场转而选择了 RAG 和智能体。[^mosaic]
+
+**2026 年下半年市场如何为阶段 4 和阶段 8 定价。** 后训练数据和反馈工具领域的专业公司以更高的估值完成了融资。与此同时，更大的平台把其中几家作为功能收入囊中。为后训练数据提供专家网络的 Mercor 于 2026-11-10 完成 $750M D 轮融资，估值 $20B，是其 2025 年 10 月估值的两倍（公司披露，经 Reuters 报道）。[^mercor-d] 旗下 LangSmith 产品承载智能体追踪与评估数据的 LangChain 于 2026-11-13 以 $3B 估值融资 $300M（公司披露）。[^langchain-c] 收购方面，Dynatrace 于 2026-10-01 完成了以 $915M 收购 Arize 的交易（已披露）。[^dt-arize] Palo Alto Networks 于 2026-11-18 同意以 $4.5B 股票收购 Applied Compute，这是一个面向开放权重模型的后训练与推理平台（已披露；尚待完成）。该价格约为 Applied Compute 两周前所披露的 $100M 年化运行率的 45 倍（我们的估算）。[^panw-ac] 对图 16.4 的启示是：企业真正采购的那些阶段，正同时吸引风险投资和战略收购方，而收购方既可能是数据平台，也同样常常是可观测性和安全公司。
 
 **版本管理**是横向贯穿的一层。lakeFS 在对象存储之上增加了 Git 风格的分支、提交与合并，使训练运行可以锁定某个精确的数据集提交。lakeFS 于 2025 年 11 月接管了 DVC 开源项目的维护工作。[^lakefs] Iceberg 和 Delta 的时间旅行为表提供同样的锁定能力（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)）。向量索引是薄弱环节：很少有团队能说清某个答案是由哪个索引版本产生的。
 
@@ -224,7 +226,7 @@ timeline
     2023 : DPO 去掉奖励模型 : Databricks 收购 MosaicML
     2024 : Llama 3 在 15T token 上训练 : FineWeb 开放 15T token 语料 : RAG 在企业采用中领先
     2025 : DeepSeek-R1 推广可验证奖励 : Llama 4 与 Qwen3 超过 30T token : RL 环境支出激增 : 上下文工程得名 : MCP 捐赠给 Linux Foundation
-    2026 : Bartz 案 1.5B 美元和解获批 : Vertex AI 更名为 Gemini Enterprise Agent Platform : 推出 Cortex Training
+    2026 : Bartz 案 1.5B 美元和解获批 : Vertex AI 更名为 Gemini Enterprise Agent Platform : 推出 Cortex Training : Mercor 估值达 20B 美元 : Dynatrace 完成收购 Arize
 ```
 
 *图 16.5 — 重心从预训练规模（2020–2024 年）转向后训练和上下文（2025–2026 年）。每一次转移都把价值推向更稀缺、治理更完善的数据。*
@@ -366,3 +368,7 @@ timeline
 [^lakefs]: lakeFS (Treeverse)，"lakeFS Acquires DVC," https://lakefs.io/blog/lakefs-acquires-dvc/，发布 2025-11-18；lakeFS 文档，https://docs.lakefs.io/，持续更新文档；检索 2026-11-01。
 [^scale]: TechCrunch，"Scale AI confirms 'significant' investment from Meta, says CEO Alexandr Wang is leaving," https://techcrunch.com/2025/06/13/scale-ai-confirms-significant-investment-from-meta-says-ceo-alexandr-wang-is-leaving/，发布 2025-06-13；检索 2026-11-01。以 $14.3B 购入 49%（媒体报道），与 `data/private_funding.csv` 一致。
 [^everpure-ds]: Everpure 经 PR Newswire 发布，"Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布 2026-06-17；Computer Weekly，"Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，2026-06；检索 2026-11-01。
+[^mercor-d]: Reuters 经 Investing.com 发布，"AI training startup Mercor valued at $20 billion in latest funding round," https://www.investing.com/news/stock-market-news/ai-training-startup-mercor-valued-at-20-billion-in-latest-funding-round-5016179，发布 2026-11-10；检索 2026-12-03。条款取自 Mercor 自身声明；未说明是投前还是投后估值；未披露领投方。
+[^langchain-c]: LangChain，"Series C," 公司博客，https://www.langchain.com/blog/series-c，发布 2026-11-13；检索 2026-12-03。由 CapitalG 领投；公司披露。
+[^dt-arize]: Dynatrace，"Dynatrace completes acquisition of Arize," 新闻稿，https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize，发布 2026-10-01；检索 2026-12-03。$915M 可能经调整（约 $815M 现金，其余为替代股权）。
+[^panw-ac]: Palo Alto Networks，Form 8-K 附件 99.2（关于 Applied Compute 的新闻稿），https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm，发布 2026-11-18；CSO Online，"Palo Alto Networks bets $4.5B on enterprise AI with Applied Compute acquisition," https://csoonline.com/article/4250669/palo-alto-networks-bets-4-5b-on-enterprise-ai-with-applied-compute-acquisition.html，发布 2026-11-18；检索 2026-12-03。预计在 PANW 2027 财年第三季度（2027 年 2 月–4 月）交割。$100M 年化运行率以及 Applied Compute 2026-11-02 融资时的 $3.25B 估值，据媒体汇总为公司披露。

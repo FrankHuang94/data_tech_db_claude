@@ -1,14 +1,15 @@
 # 40. 市场进入与合作伙伴关系
-> **深度：** L2 · **阅读时间：** 约 13 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 35 章 — 商业模式](ch35-business-models.md)、[第 24 章 — 数据栈与计算和存储的交汇](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 35 章 — 商业模式](ch35-business-models.md)、[第 24 章 — 数据栈与计算和存储的交汇](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
-- **超大规模云厂商的云市场（marketplace）如今是数据平台的主要销售渠道，而为其买单的是承诺的云消费额度（committed spend）。** 企业与 AWS、Microsoft 或 Google 签订多年期承诺。通过该云的云市场购买的 Databricks 或 Snowflake 合同计入这份承诺，因此客户用的是早已承诺出去的预算。Snowflake 报告称，2025 日历年 AWS Marketplace 销售额超过 $2B，上架以来累计超过 $7B（公司披露）。[^sf-aws-2b][^sf-aws-6b]
+- **超大规模云厂商的云市场（marketplace）如今是数据平台的主要销售渠道，而为其买单的是承诺的云消费额度（committed spend）。** 企业与 AWS、Microsoft 或 Google 签订多年期承诺。通过该云的云市场购买的 Databricks 或 Snowflake 合同计入这份承诺，因此客户用的是早已承诺出去的预算。Snowflake 报告称，2025 日历年 AWS Marketplace 销售额超过 $2B；截至 2026 年 12 月，AWS Marketplace 年交易额超过 $3B，累计合同总额（TCV）超过 $8.6B（公司披露）。[^sf-aws-2b][^sf-q3]
 - **费用很低，激励很大。** AWS 根据合同规模对私有报价收取 3% / 2% / 1.5% 的费用。Google 采用相同的档位。Microsoft 报价为 3%。[^aws-fees][^gcp-vrs][^ms-fee] 厂商为这笔费用换来的是云厂商自己的销售人员：在 AWS ISV Accelerate 和 Microsoft 的 IP 联合销售（co-sell）计划下，这些销售人员促成厂商交易后可获得配额抵扣。[^isva][^ms-cosell]
+- **承诺如今是双向的。** Snowflake 已承诺在五年内向 AWS 投入 $6B（2026 年 5 月），并承诺在约五年内向 Azure 投入数十亿美元（2026 年 12 月）；Oracle 计划将 Snowflake 作为 OCI 第一方服务提供（2026 年 10 月宣布）。ClickHouse 于 2026 年 11 月与 AWS 签署了为期五年、金额超过 $1.5B 的投资框架协议。以上均为公司披露。[^sf-aws-6b][^sf-q3][^sf-oci][^ch-aws] 平台购买云厂商的容量，作为回报，云厂商的销售人员销售该平台。
 - **系统集成商创造需求。** Accenture 为 Snowflake（2025 年 12 月，超过 5,000 名 SnowPro 认证人员）和 Databricks（2026 年 3 月，超过 25,000 名接受过 Databricks 培训的人员）分别设立了专门的业务集团。迁移和 AI 项目正是通过这类业务团队落到平台上的。[^acn-sf][^acn-dbx]
 - **存储厂商通过一套认证阶梯与数据平台合作。** 各级台阶依次为：S3 兼容性测试、验证设计、联合参考架构、联合销售，最后是云市场或 OEM 上架。公开可见的大多数存储–平台关系停留在前两级。Databricks Storage Ecosystem（2026 年 6 月）和 NVIDIA AI Data Platform（2025 年 3 月）是首批将存储厂商列入官方平台名录的计划。[^storage-eco][^aidp]
-- **Everpure 视角。** Pure Storage 曾出现在 Snowflake 由厂商自报的 S3 兼容存储厂商名单上（Snowflake 不对其进行验证；FlashBlade 在较新的"tested and compliant"措辞下的状态尚未确认），并位列 NVIDIA AI Data Platform 名录。它拥有 Dremio 和 Starburst 参考架构，也是 Databricks Storage Ecosystem 的首发合作伙伴。[^sf-s3compat][^aidp][^storage-eco] 其下一步的合作选项是将这些上架资质转化为联合销售、可计入 MACC/EDP 的云市场报价以及联合销售管道。
+- **Everpure 视角。** Pure Storage 曾出现在 Snowflake 由厂商自报的 S3 兼容存储厂商名单上（Snowflake 不对其进行验证；FlashBlade 在较新的"tested and compliant"措辞下的状态尚未确认），并位列 NVIDIA AI Data Platform 名录。它拥有 Dremio 和 Starburst 参考架构，也是 Databricks Storage Ecosystem 的首发合作伙伴。[^sf-s3compat][^aidp][^storage-eco] 在 2026 年 10 月–11 月期间，未发现 Everpure 与 Databricks、Snowflake 或 NVIDIA 之间有新的公开合作，且截至 2026-12-03，OpenSharing 连接器仍处于私有预览阶段。[^everpure-os] 其下一步的合作选项是将这些上架资质转化为联合销售、可计入 MACC/EDP 的云市场报价以及联合销售管道。
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
@@ -80,6 +81,22 @@ sequenceDiagram
 
 结构性风险在于：一个承诺额度几近耗尽的客户，或一个改变销售激励的超大规模云厂商，可以在需求没有任何明显变化的情况下拖慢厂商的销售管道。这正是[第 25 章](../04-company-deep-dives/ch25-databricks.md)将 Databricks 通过 Azure 销售的收入占比列为待解问题的原因。
 
+### 互惠承诺：平台购买云，云销售平台
+
+最大的数据平台如今会与转售其产品的云厂商签订消费承诺。云厂商得到一个有保障的基础设施客户，平台则得到云厂商的销售队伍，并在其客户的承诺预算中占据一席之地。截至 2026 年 12 月，Snowflake 已与四大云厂商中的三家达成此类安排。
+
+| 平台与云厂商 | 承诺或结构（最新公开信息） | 日期 | 双方各得到什么 | 依据 |
+|---|---|---|---|---|
+| Snowflake 与 AWS | 五年内 $6B 基础设施支出；AWS Marketplace 年交易额超过 $3B，累计合同总额超过 $8.6B | 2026 年 5 月；2026 年 12 月 | AWS 获得承诺的 Graviton 和 AI 工作负载；Snowflake 获得联合销售和承诺额度消耗 | 公司披露[^sf-aws-6b][^sf-q3] |
+| Snowflake 与 Microsoft Azure | 在扩大的合作框架内，约五年的"数十亿美元"Azure 消费承诺 | 2026 年 12 月 | 在 Azure 上的同类交换；未披露具体金额 | 公司披露[^sf-q3] |
+| Snowflake 与 Oracle OCI | Oracle 将以 OCI 第一方服务形式提供 Snowflake，由 Oracle 定价和计费，并适用 Universal Credits；处于计划阶段，尚无上线日期 | 2026 年 10 月 | Oracle 以一个数据平台充实 OCI；Snowflake 触达 Oracle 客户的承诺预算 | 公司披露[^sf-oci] |
+| ClickHouse 与 AWS | 五年框架协议，ClickHouse 将在 AWS 上的软件、服务和解决方案方面投入超过 $1.5B；AWS 市场进入资金最高可达 2024 年 12 月水平的 4 倍 | 2026 年 11 月 | AWS 获得承诺消费；ClickHouse 表示其 AWS Marketplace 年化运行率自 2024 年 12 月以来增长了 10 倍以上 | 公司披露的框架协议，并非已披露的承诺消费额[^ch-aws] |
+| Databricks 与 Microsoft Azure | 自 2017 年起为 Azure 第一方服务；Unity Catalog 托管表现可原生存储在 OneLake 中（2026 年 11 月 GA） | 2017 年；2026 年 11 月 | Microsoft 计费并销售 Databricks，同时通过 Fabric 与之竞争 | 公司披露[^azure-dbx][^onelake-dbx] |
+
+*图 40.3 — 互惠承诺。Snowflake 如今与 AWS、Azure 和 Oracle 都有消费承诺或第一方服务计划，ClickHouse 则复制了 AWS 的结构。正是这些承诺为平台赢得了云厂商的联合销售关注。*
+
+Oracle 的安排最值得关注。Oracle 用自家的 Autonomous AI Lakehouse 与 Snowflake 竞争，却仍选择让 Snowflake 成为 OCI 第一方服务。一个缺少数据平台工作负载的云厂商，宁愿"租用"竞争对手的需求，也不愿把客户的基础设施支出拱手让人。同样的逻辑也解释了 2017 年的 Azure Databricks。对存储厂商而言，启示在于：超大规模云厂商以承诺消费为这些交易定价。能带来基础设施支出的合作伙伴会获得销售关注，只能带来一个集成的合作伙伴只能获得一个上架席位。
+
 <a id="systems-integrators-the-demand-engine-nobody-reports"></a>
 ### 系统集成商：无人报告的需求引擎
 
@@ -111,7 +128,7 @@ flowchart LR
     J --> A
 ```
 
-*图 40.3 — SI 在采购开始之前就塑造了平台选择，随后创造推动合同增长的用量消耗。厂商计划以业绩抵扣、级别资格和激励回报它们，这些回报又用于雇用更多持证人员，从而形成闭环。*
+*图 40.4 — SI 在采购开始之前就塑造了平台选择，随后创造推动合同增长的用量消耗。厂商计划以业绩抵扣、级别资格和激励回报它们，这些回报又用于雇用更多持证人员，从而形成闭环。*
 
 厂商计划将这一闭环制度化。2026 年 2 月，Databricks 将其合作伙伴计划整合为单一的 **Brickbuilder Partner Network**。它设有 Bronze、Silver、Gold 和 Platinum 四个级别、专业化徽章，以及与客户用量挂钩的"Velocity"激励。[^dbx-bpn] Snowflake 的 Partner Network 设有免费的 Registered 级别和三个付费级别：Select、Premier 和 Elite。级别评定取决于认证、已成交的销售管道、交易登记和客户案例。[^spn]
 
@@ -143,7 +160,7 @@ flowchart LR
     E -. "客户赢单带来新的测试" .-> A
 ```
 
-*图 40.4 — 存储合作伙伴认证路径。每上一级台阶都需要更多的工程和营销投入，也能赢得平台更多的销售关注。大多数存储合作关系止步于第 2 级。*
+*图 40.5 — 存储合作伙伴认证路径。每上一级台阶都需要更多的工程和营销投入，也能赢得平台更多的销售关注。大多数存储合作关系止步于第 2 级。*
 
 **第 1–2 级：兼容性。** Snowflake 可以通过外部 stage 和外部表读写 S3 兼容存储。其文档列出了已告知 Snowflake 对自家产品做过测试的厂商，包括 Cloudian、Dell、MinIO、NetApp StorageGRID、Pure Storage 和 Scality。文档明确表示 Snowflake 本身不对其进行测试、验证或认证，而且当前版本要求存储提供商提供"Snowflake S3-compatible tested and compliant"服务；它引导客户使用可在自己设备上运行的公开测试。FlashBlade 是否满足这一较新措辞尚未确认 [VERIFY]。[^sf-s3compat] 在 Databricks 中，对应的对象是[外部位置（external location）](../glossary.md#external-location)。官方支持历来只覆盖云对象存储，因此本地 S3 在 2026 年之前一直处于灰色地带（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。
 
@@ -172,9 +189,11 @@ flowchart LR
 | Qumulo | Databricks | ISV 合作；OpenSharing 集成处于预览 | 2026 年 7 月 | [^qumulo] |
 | Everpure（FlashBlade + Data Stream） | NVIDIA AI Data Platform | 基于参考设计构建的向量化数据管道 | 2026 年 6 月 | [^data-stream] |
 
-*图 40.5 — 公开的存储–数据平台合作关系。其模式从"我们的阵列可以存放你的外部表"（2022 年）转向 2025–26 年由平台运营的名录（Databricks Storage Ecosystem、NVIDIA AI Data Platform）。名录正是联合销售注意力流向的地方。*
+*图 40.6 — 公开的存储–数据平台合作关系。其模式从"我们的阵列可以存放你的外部表"（2022 年）转向 2025–26 年由平台运营的名录（Databricks Storage Ecosystem、NVIDIA AI Data Platform）。名录正是联合销售注意力流向的地方。*
 
-**双方各得到什么，代价是什么。** 数据平台获得了原本无法触达的本地数据和主权数据，外加一支把客户引向其产品的存储厂商销售队伍。存储厂商获得了在数据架构讨论中的话语权、一个上架席位、联合营销，有时还有交易登记。代价包括：测试套件和连接器的工程投入、每次平台发布时的重新认证、用于联合推广活动的市场开发基金（[MDF](../glossary.md#market-development-funds)），以及一线销售赋能。一个拥有十家存储合作伙伴的平台几乎没有理由偏爱其中任何一家，因此差异化必须来自性能证明、支持能力和客户案例。
+**双方各得到什么，代价是什么。** 数据平台获得了原本无法触达的本地数据和主权数据，外加一支把客户引向其产品的存储厂商销售队伍。存储厂商获得了在数据架构讨论中的话语权、一个上架席位、联合营销，有时还有交易登记。代价包括：测试套件和连接器的工程投入、每次平台发布时的重新认证、用于联合推广活动的市场开发基金（[MDF](../glossary.md#market-development-funds)），以及一线销售赋能。一个拥有十家存储合作伙伴的平台几乎没有理由偏爱其中任何一家，因此差异化必须来自性能证明、支持能力和客户案例。公开发布的基准测试就是这样一种证明。例如，Everpure 表示，FlashBlade//EXA 在 MLPerf Storage v3.0 封闭组的每一项检查点和 KV 缓存指标上均排名第一（公司披露，2026 年 11 月）。[^ep-q3]
+
+存储厂商还会在第二条战线上以供应商身份与超大规模云厂商打交道。Everpure 报告称，其 DirectFlash 技术在 Q3 FY2027 赢得了第二家前五大超大规模云厂商的设计订单（design win），预计在 2027 年年中前后出货（公司披露；时间来自财报电话会议，媒体报道）。[^ep-q3] 这种关系经由超大规模云厂商的基础设施采购部门，而不是其云市场或联合销售团队。Snowflake 的互惠交易（图 40.3）表明，与超大规模云厂商关系的这两面可以在商业上挂钩。存储供应商能否做到同样的事，从公开记录中看不出来。
 
 <a id="design-choices-and-trade-offs"></a>
 ## 设计选择与权衡
@@ -188,7 +207,7 @@ flowchart LR
 | 经销商或 CPPO | 客户 → 经销商 → 厂商 | 经销商利润 + AWS CPPO 的 0.5 个百分点[^aws-fees] | 覆盖中端市场和公共部门 | 利润层层叠加；渠道冲突 |
 | OEM 或捆绑（如 Dell Data Lakehouse） | 客户 → OEM；向 ISV 支付版税或许可费 | 单位价格较低；依赖对方路线图 | 借助 OEM 的装机基础[^dell-dl] | OEM 控制定价和支持 |
 
-*图 40.6 — 每条路径都是以利润换覆盖。云市场已成为大型云交易的默认选择，因为费用低，而且消耗承诺额度对买方有利。*
+*图 40.7 — 每条路径都是以利润换覆盖。云市场已成为大型云交易的默认选择，因为费用低，而且消耗承诺额度对买方有利。*
 
 反对过度依赖云市场的最有力论点是集中度。超大规模云厂商能看到交易、客户和价格，同时还在销售一项与之竞争的自有服务。反对 SI 渠道的最有力论点是 SI 对平台不持立场：同一个 Accenture 同时运营着 Snowflake 和 Databricks 两个业务集团。[^acn-sf][^acn-dbx]
 
@@ -204,7 +223,7 @@ flowchart LR
 | Google Cloud Partner Advantage 与 Marketplace | 合作伙伴级别 [VERIFY: Partner Advantage 当前级别名称] | 可变收入分成低至 1.5%；承诺额度消耗 | Marketplace 上架；交易规模、续约或迁移属性[^gcp-vrs] |
 | NVIDIA AI Data Platform 与 Certified Storage | Certified Storage：Foundation、Enterprise、NCP | 纳入 NVIDIA 企业参考架构和 GTC 发布 | 通过 NVIDIA 测试套件；集成参考设计软件[^nv-cert][^aidp] |
 
-*图 40.7 — 合作伙伴计划对比。平台计划奖励合作伙伴所影响的用量。超大规模云厂商计划奖励云市场交易。NVIDIA 的计划奖励验证设计。存储厂商必须三者兼顾。*
+*图 40.8 — 合作伙伴计划对比。平台计划奖励合作伙伴所影响的用量。超大规模云厂商计划奖励云市场交易。NVIDIA 的计划奖励验证设计。存储厂商必须三者兼顾。*
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -218,12 +237,12 @@ timeline
     2022 : Snowflake 与 Pure、Dell 和 MinIO 推出本地 S3 表
     2024 : AWS 分档私有报价费用 : Dell Data Lakehouse 联合 Starburst
     2025 : NVIDIA AI Data Platform : Google 可变收入分成 : Accenture Snowflake Business Group
-    2026 : Brickbuilder Partner Network : Accenture Databricks Business Group : Snowflake 对 AWS 的 60 亿美元承诺 : Databricks Storage Ecosystem
+    2026 : Brickbuilder Partner Network : Accenture Databricks Business Group : Snowflake 对 AWS 的 60 亿美元承诺 : Databricks Storage Ecosystem : Snowflake 的 OCI 计划与 Azure 承诺 : ClickHouse 的 AWS 框架协议
 ```
 
-*图 40.8 — 五年内，云市场费用从约 20% 降至 1.5–3%，而联合销售激励不断增加。合作伙伴关系从集成清单转变为可交易、有激励支撑的渠道。*
+*图 40.9 — 五年内，云市场费用从约 20% 降至 1.5–3%，而联合销售激励不断增加。合作伙伴关系从集成清单转变为可交易、有激励支撑的渠道。*
 
-如今商业关系是双向的。2026 年 5 月，Snowflake 承诺在五年内向 AWS 基础设施投入 $6B，同时报告 AWS Marketplace 累计销售额超过 $7B。这是一种互惠安排：平台购买云容量，云厂商销售平台。[^sf-aws-6b] 下一步很可能是更多可交易的合作伙伴捆绑方案，例如多厂商私有报价和"存储 + 平台"报价，以及更多像 Storage Ecosystem 这样由平台运营的名录。待解问题是，超大规模云厂商是否会继续为那些同时与其竞争的数据平台补贴联合销售。
+如今商业关系是双向的。2026 年 5 月，Snowflake 承诺在五年内向 AWS 基础设施投入 $6B，同时报告 AWS Marketplace 累计销售额超过 $7B；到 12 月，累计数字已超过 $8.6B，Snowflake 还新增了 Azure 承诺和 OCI 第一方服务计划（图 40.3）。这是一种互惠安排：平台购买云容量，云厂商销售平台。[^sf-aws-6b][^sf-q3][^sf-oci] 下一步很可能是更多可交易的合作伙伴捆绑方案，例如多厂商私有报价和"存储 + 平台"报价，以及更多像 Storage Ecosystem 这样由平台运营的名录。待解问题是，超大规模云厂商是否会继续为那些同时与其竞争的数据平台补贴联合销售。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -235,20 +254,22 @@ timeline
 | Microsoft 云市场交易费 | 3%（由 20% 下调） | 公司披露 | Microsoft ISV 页面，未注明日期[^ms-fee] |
 | 符合条件报价对 MACC 的贡献 | 税前金额的 100% | Microsoft 政策 | Microsoft Learn[^macc] |
 | AWS EDP 云市场上限 | 默认约为承诺额的 25%；可谈判 | 估算（咨询机构） | Redress Compliance，未注明日期[^edp-cap] |
-| Snowflake AWS Marketplace 销售额 | CY2025 >$2B；累计 >$7B | 公司披露（销售额，非收入） | Snowflake，2025-12-03 及 2026-05-27[^sf-aws-2b][^sf-aws-6b] |
+| Snowflake AWS Marketplace 销售额 | CY2025 >$2B；截至 2026 年 12 月年交易额 >$3B、累计 TCV >$8.6B（2026 年 5 月累计 >$7B） | 公司披露（销售额，非收入） | Snowflake，2025-12-03、2026-05-27 及 2026-12-02[^sf-aws-2b][^sf-aws-6b][^sf-q3] |
 | Snowflake 总收入，FY2026 | $4,683.9M（2025 年 2 月–2026 年 1 月） | GAAP | Snowflake 10-K[^sf-10k] |
 | Snowflake 对 AWS 的承诺 | 五年 $6B | 公司披露 | Snowflake，2026-05-27[^sf-aws-6b] |
+| Snowflake 对 Azure 的承诺 | 约五年内"数十亿美元"（未披露具体金额） | 公司披露 | Snowflake Q3 FY2027 公告，2026-12-02[^sf-q3] |
+| ClickHouse–AWS 框架协议 | 五年内 >$1.5B；AWS GTM 资金最高达 2024 年 12 月水平的 4 倍 | 公司披露的框架协议 | ClickHouse，2026-11-23[^ch-aws] |
 | Accenture 持证/受训人员 | >5,000 名 SnowPro 认证；>25,000 名接受 Databricks 培训 | 公司披露 | 2025-12-03；2026-03-17[^acn-sf][^acn-dbx] |
 | Snowflake Marketplace | 3,000+ 上架项，750+ 提供商 | 公司披露 | Snowflake 页面，未注明日期[^sf-mkt] |
 | Databricks Marketplace / Delta Sharing | >2,000 上架项；>16,000 接收方 | 公司披露 | Databricks，2024-06[^ds-stats] |
 | NVIDIA AI Data Platform 存储合作伙伴 | 发布时 10 家 | 公司披露 | NVIDIA，2025-03[^aidp] |
 
-*图 40.9 — 云市场销售额是成交的合同总额，往往为多年期，因此不能用收入去除。它们显示的是规模，而非占比。*
+*图 40.10 — 云市场销售额是成交的合同总额，往往为多年期，因此不能用收入去除。它们显示的是规模，而非占比。*
 
 <a id="storage-bridge"></a>
 ## 存储桥接
 
-> **存储桥接。** 认证阶梯的每一级都依赖于[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)和配套的 *Everpure Tech Atlas* 中讨论的存储语义：S3 条件写入、LIST 行为、凭证下发和小对象延迟。兼容性测试失败通常归结为其中某一项，而不是原始吞吐量。基于公开信息，战略团队可能评估的选项：(1) 将 Databricks OpenSharing 连接器从预览推进到 GA，并登记为联合销售；[^everpure-os] (2) 发布与 Starburst 以及 Dremio/SAP 的 Iceberg/Delta 和 Iceberg REST 目录兼容性结果，以便平台团队可以引用；[^starburst-ep][^dremio-pure] (3) 让 Everpure 现有的云上架产品（Cloud Block Store 多年来一直通过 AWS 和 Azure 云市场销售；Azure 自 2021 年 3 月起）可计入承诺额度，并与数据平台私有报价捆绑；[^pcbs] (4) 将 NVIDIA AI Data Platform 和 Data Stream 的工作转化为一份联合参考架构，其中除 GPU 栈外还点名一个数据平台。[^data-stream][^aidp]
+> **存储桥接。** 认证阶梯的每一级都依赖于[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)和配套的 *Everpure Tech Atlas* 中讨论的存储语义：S3 条件写入、LIST 行为、凭证下发和小对象延迟。兼容性测试失败通常归结为其中某一项，而不是原始吞吐量。基于公开信息，战略团队可能评估的选项：(1) 将 Databricks OpenSharing 连接器从预览推进到 GA，并登记为联合销售；[^everpure-os] (2) 发布与 Starburst 以及 Dremio/SAP 的 Iceberg/Delta 和 Iceberg REST 目录兼容性结果，以便平台团队可以引用；[^starburst-ep][^dremio-pure] (3) 让 Everpure 现有的云上架产品（Cloud Block Store 多年来一直通过 AWS 和 Azure 云市场销售；Azure 自 2021 年 3 月起）可计入承诺额度，并与数据平台私有报价捆绑；[^pcbs] (4) 将 NVIDIA AI Data Platform 和 Data Stream 的工作转化为一份联合参考架构，其中除 GPU 栈外还点名一个数据平台；[^data-stream][^aidp] (5) 以公开发布、合作伙伴可核验的基准测试（如 MLPerf Storage 结果）作为平台一线团队可引用的证据。[^ep-q3]
 
 <a id="conversation-playbook"></a>
 ## 对话手册
@@ -274,6 +295,7 @@ timeline
 - "Snowflake 认证了我们的存储。" Snowflake 的名单是厂商自报的，Snowflake 表示它不认证第三方产品。[^sf-s3compat]
 - "联合销售意味着 AWS 替我们卖产品。" 它意味着 AWS 销售人员会因帮助促成交易而获得报酬。交易仍由厂商主导。
 - "进入 NVIDIA 名录就是差异化。" 发布时就有十家存储合作伙伴。进入名录只是入场券。
+- "Oracle 已经在 OCI 上销售 Snowflake。" Oracle 于 2026 年 10 月宣布了一项计划，尚无上线日期或定价。[^sf-oci]
 
 <a id="going-deeper"></a>
 ## 深入阅读
@@ -350,7 +372,7 @@ timeline
 [^weka-aidp]: WEKA press release, "WEKA Expands NVIDIA Integrations and Certifications, Unveils Augmented Memory Grid at GTC 2025," https://www.weka.io/news/weka-unveils-nvidia-integrations-and-certifications-at-gtc-2025，发布于 2025-03-18；检索于 2026-11-01。
 [^nv-cert]: NVIDIA documentation, "NVIDIA-Certified Storage," https://docs.nvidia.com/certification-programs/certified-storage/latest/nvidia-certified-storage.html，持续更新的文档；NVIDIA blog, "NVIDIA-Certified Program Expands to Enterprise Storage," https://blogs.nvidia.com/blog/nvidia-certified-enterprise-storage/，2025；检索于 2026-11-01。
 [^storage-eco]: Databricks blog, "Announcing the Databricks Storage Ecosystem: Governing the Enterprise Data Estate Wherever It Lives," https://www.databricks.com/blog/announcing-databricks-storage-ecosystem-governing-enterprise-data-estate-wherever-it-lives，发布于 2026-06-10；StorageNewsletter, https://www.storagenewsletter.com/2026/06/24/announcing-the-databricks-storage-ecosystem-governing-the-enterprise-data-estate-wherever-it-lives/，2026-06-24；检索于 2026-11-01（引用方式同第 25 章）。
-[^everpure-os]: Everpure blog, "Everpure OpenSharing Connector," https://blog.everpuredata.com/products/everpure-opensharing-connector/，发布于 2026-06；检索于 2026-11-01。厂商披露；自 2026-06-09 起进入私有预览。
+[^everpure-os]: Everpure blog, "Everpure OpenSharing Connector," https://blog.everpuredata.com/products/everpure-opensharing-connector/，发布于 2026-06；检索于 2026-11-01。厂商披露；自 2026-06-09 起进入私有预览。2026-12-03 的检索未发现 GA 公告。
 [^minio-poy]: MinIO press release, "MinIO Awarded 2026 Databricks ISV Storage Partner of the Year at Data + AI Summit," https://www.min.io/press/minio-awarded-2026-databricks-isv-storage-partner-of-the-year-at-data-ai-summit，发布于 2026-06-15；检索于 2026-11-01。
 [^qumulo]: Blocks & Files, "Qumulo pals up with Databricks," https://blocksandfiles.com/data-management/2026/07/17/qumulo-pals-up-with-databricks/5274406，发布于 2026-07-17；StorageNewsletter, "Qumulo Announces NeuralSearch and ISV Partnership with Databricks," https://www.storagenewsletter.com/2026/07/24/qumulo-announces-neuralsearch-and-isv-partnership-with-databricks/，2026-07-24；检索于 2026-11-01。
 [^data-stream]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布于 2026-06-17；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
@@ -358,3 +380,8 @@ timeline
 [^sap-dremio]: Dremio newsroom, "SAP to Acquire Dremio…," https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/，发布于 2026-05-04；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
 [^starburst-ep]: Everpure partner page, "Starburst," https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html，未注明日期；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
 [^pcbs]: Blocks & Files, "Hello Azure, Pure Cloud Block Store is here," https://www.blocksandfiles.com/block/2021/03/16/hello-azure-pure-cloud-block-store-is-here/1607078，发布于 2021-03-16；Everpure AWS partner page, https://www.everpuredata.com/kr/partners/technology-alliance-partners/aws.html，未注明日期；检索于 2026-11-01。[VERIFY: Everpure 当前的上架产品是否可计入 MACC/EDP]
+[^sf-q3]: Snowflake Inc., Form 8-K exhibit, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布于 2026-12-02；全文转载见 https://www.stocktitan.net/news/SNOW/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-ddl6hqg15r56.html；检索于 2026-12-03。Q3 FY2027 = 2026 年 8 月–10 月。公司披露：扩大与 Microsoft 的合作，包括约五年内数十亿美元的 Azure 消费承诺；Oracle 将成为首家以 OCI 第一方服务形式提供 Snowflake 的超大规模云厂商；AWS Marketplace 年交易额超过 $3B，累计合同总额超过 $8.6B。
+[^sf-oci]: Oracle press release, "Oracle Expands Native AI and Data Services on OCI with Snowflake," https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/，发布于 2026-10-27（镜像见 https://www.snowflake.com/en/news/press-releases/oracle-expands-native-ai-and-data-services-on-oci-with-snowflake/）；检索于 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）。计划阶段；尚无上线日期或定价。
+[^ch-aws]: ClickHouse blog, "ClickHouse expands AWS strategic collaboration…," https://clickhouse.com/blog/clickhouse-expands-aws-strategic-collaboration-scale-unified-enterprise-ai-data-stack，发布于 2026-11-23；检索于 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）。公司披露的框架协议；并非已披露的承诺消费额。
+[^onelake-dbx]: Microsoft Fabric blog, "OneLake: The unified foundation for data, context, governance, and AI," https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-the-unified-foundation-for-data-context-governance-and-ai/5423035，发布于 2026-11-17；检索于 2026-12-03（搜索摘要；页面抓取被阻止，依据 `meta/refresh-2026-12/r4-product-findings.md`）。Azure Databricks 在 OneLake 中的原生存储已 GA。
+[^ep-q3]: Everpure, Form 8-K Ex. 99.1, "Everpure Announces Third Quarter Fiscal 2027 Financial Results," https://www.sec.gov/Archives/edgar/data/1474432/000147443226000110/everpure-ex991q3fy2027xpre.htm，发布于 2026-11-18；Motley Fool, "Everpure (P) Q3 2027 Earnings Call Transcript," https://www.fool.com/earnings/call-transcripts/2026/11/19/everpure-p-q3-2027-earnings-call-transcript/，发布于 2026-11-19；检索于 2026-12-03。第二家前五大超大规模云厂商的设计订单以及 MLPerf Storage v3.0 排名为公司披露；2027 年年中出货时间来自电话会议（媒体报道的文字记录）。未披露客户名称。

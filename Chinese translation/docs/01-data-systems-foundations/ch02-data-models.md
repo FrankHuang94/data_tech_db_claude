@@ -1,5 +1,5 @@
 # 2. 数据模型
-> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 1 章 — 数据技术栈全景图](ch01-data-stack-map.md)
+> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 1 章 — 数据技术栈全景图](ch01-data-stack-map.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -17,7 +17,7 @@
 
 AI 改变了每种模型的价值。在大语言模型出现之前，钱都在结构化的行里：订单、账簿、库存。合同、工单、通话记录、图像等非结构化内容以低成本存储，却很少被查询。[嵌入（向量）](../glossary.md#embedding)把这些内容转换为可按语义检索的向量，非结构化数据因此第一次变得可查询。图模型的价值也在上升，因为 GraphRAG 之类的检索系统利用实体关系为模型提供更好的上下文（[第 19 章](../03-ai-data-stack/ch19-retrieval-architectures.md)）。
 
-对 Everpure 而言，这种联系是具体的。Everpure 于 2026 年 5 月 7 日完成对 1touch 的收购，并把这项技术重新推出为 **Data Intelligence**，用于发现和分类结构化与非结构化数据。2026 年 6 月 17 日，它宣布推出 **Data Stream**，在 FlashBlade 上借助 NVIDIA GPU 为 AI 数据管道对选定数据进行向量化。[^ep-1touch][^ep-ds] 这两款产品都位于数据模型与存储交汇之处。一个战略团队应当了解客户的数据最终会落入哪种模型，以及该模型会产生什么样的 I/O。
+对 Everpure 而言，这种联系是具体的。Everpure 于 2026 年 5 月 7 日完成对 1touch 的收购，并把这项技术重新推出为 **Data Intelligence**，用于发现和分类结构化与非结构化数据。2026 年 6 月 17 日，它宣布推出 **Data Stream**，在 FlashBlade 上借助 NVIDIA GPU 为 AI 数据管道对选定数据进行向量化。[^ep-1touch][^ep-ds] 2026 年 9 月发布、10 月起可用（公司披露）的一个版本为 Data Intelligence 增加了原生 MCP 集成，让 AI 智能体和安全工具能够用自然语言查询其目录，并看到每个数据集的敏感度等级。[^ep-dm-sep] 这两款产品都位于数据模型与存储交汇之处。一个战略团队应当了解客户的数据最终会落入哪种模型，以及该模型会产生什么样的 I/O。
 
 <a id="how-it-works"></a>
 ## 工作原理
@@ -261,11 +261,11 @@ flowchart LR
 ## 主要参与者
 
 - **关系型：**Oracle、Microsoft SQL Server、MySQL、PostgreSQL 及其众多托管变体，以及 [第 4 章](ch04-distributed-databases.md) 介绍的分布式 SQL 引擎。
-- **文档：**MongoDB 是该品类的领导者，现已成为多模型数据库。其 Atlas Vector Search 于 2023 年 12 月正式发布（GA），自管理 Community Edition 的向量检索于 2026 年 6 月 30 日正式发布。[^mdb-vs]
+- **文档：**MongoDB 是该品类的领导者，现已成为多模型数据库。其 Atlas Vector Search 于 2023 年 12 月正式发布（GA），自管理 Community Edition 的向量检索于 2026 年 6 月 30 日正式发布。[^mdb-vs] 2026 年 11 月，MongoDB 还收购了分析引擎 Firebolt，以便在其运营数据旁边运行实时分析，而无需单独的数据管道（条款未披露）。[^mdb-firebolt]
 - **键值：**Redis Inc. 与由 Linux Foundation 支持的 Valkey 分叉、Amazon DynamoDB，以及 Memcached。[^redis]
 - **宽列：**Apache Cassandra（以及 DataStax，IBM 对其的收购于 2025 年 5 月 28 日完成交割）、[^datastax] ScyllaDB、Google Bigtable、Apache HBase。
 - **图：**Neo4j、Amazon Neptune、TigerGraph；以及 Stardog、Ontotext GraphDB 等 RDF 存储。
-- **时间序列：**InfluxData（InfluxDB）、Timescale（TimescaleDB）[VERIFY: Timescale 于 2025 年更名为 TigerData]，以及隶属 CNCF 的 Prometheus。
+- **时间序列：**InfluxData（InfluxDB）、Tiger Data（TimescaleDB；该公司于 2025 年 6 月由 Timescale 更名而来，扩展沿用原名），[^tigerdata] 以及隶属 CNCF 的 Prometheus。
 - **搜索：**Elastic（Elasticsearch）、隶属 Linux Foundation 的 OpenSearch、Apache Solr。三者都运行在 Lucene 之上。[^bm25]
 - **向量：**纯向量厂商 Pinecone、Milvus/Zilliz、Weaviate 和 Qdrant，以及上述几乎所有引擎内置的向量功能。参见 [第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md) 和 [第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)。
 
@@ -285,7 +285,7 @@ timeline
   2023 : MongoDB Atlas Vector Search 正式发布
   2024 : ISO 发布 GQL，Redis 变更许可证
   2025 : Redis 8 增加 AGPLv3 选项
-  2026 : MongoDB Community Edition 向量检索正式发布
+  2026 : MongoDB Community Edition 向量检索正式发布 : MongoDB 收购 Firebolt 分析引擎
 ```
 
 *图 2.6 — 这条弧线从一种模型（1970）走向众多专业模型（2006–2016），再回到多模型引擎（2014 年起），而 AI 正在加速这种融合。*
@@ -396,3 +396,6 @@ timeline
 [^hnsw]: Y. Malkov and D. Yashunin, "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs," arXiv:1603.09320, https://arxiv.org/abs/1603.09320，发布于 2016-03；检索于 2026-11-01（经典引用）。
 [^ep-ds]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布于 2026-06-17；Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，发布于 2026-06；检索于 2026-11-01。
 [^ep-1touch]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，发布于 2026-06；Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch，发布于 2026-05-11；检索于 2026-11-01。
+[^ep-dm-sep]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," press release, https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（另见 PR Newswire, https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布于 2026-09-30；检索于 2026-12-03。"2026 年 10 月"可用为公司披露。
+[^tigerdata]: Tiger Data, "Timescale becomes Tiger Data…," newsroom, https://www.tigerdata.com/newsroom/timescale-becomes-tiger-data-defining-a-new-standard-as-the-fastest-postgresql-platform-for-modern-applications，发布于 2025-06-17；以及博客, https://tigerdata.com/blog/timescale-becomes-tigerdata；检索于 2026-12-03。
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。对价未披露；于 2026-11-16 完成交割。

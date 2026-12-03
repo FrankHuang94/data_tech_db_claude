@@ -1,5 +1,5 @@
 # 1. 数据技术栈全景图
-> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** 无（第一章）
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** 无（第一章）
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -194,7 +194,7 @@ sequenceDiagram
 
 1. **湖仓一体。** CIDR 2021 的湖仓论文提出，把数据仓库的功能（ACID 事务、模式、索引）直接构建在廉价对象存储中的开放文件之上，这样一份副本就能同时服务 BI、数据科学和机器学习。[^lakehouse] 开放表格式让这一做法可以跨引擎工作，从而把第 4–5 跳中数据湖加数据仓库的两份独立副本合而为一。
 2. **HTAP 与零 ETL。** Gartner 在 2014 年创造了混合事务分析处理（[HTAP](../glossary.md#htap)）一词，用来指在新鲜数据上同时运行两类工作负载的系统。[^htap] 如今的实现形式大多是隐藏第 2–4 跳的托管复制：Aurora 零 ETL 到 Redshift、BigQuery 从 Spanner 和 AlloyDB 复制、Snowflake 的 Postgres 镜像。参见 [第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)。
-3. **Postgres 加扩展。** Postgres 已成为默认的通用数据库。据报道，2025 年 Stack Overflow 调查发现 55.6% 的全体受访者和 58.2% 的专业开发者在使用它（二手报道；参见 [第 2 章](ch02-data-models.md)）。[^so2025] pgvector（向量）、TimescaleDB（时间序列）和列式插件等扩展，让一个引擎就能覆盖过去需要多个独立系统的工作负载。两家湖仓龙头都在 2025 年收购了 Postgres 公司。Databricks 收购了 Neon（约 $1B，媒体报道），现在报告 Lakebase 的收入年化运行率超过 $100M（公司披露）。Snowflake 收购了 Crunchy Data。[^databricks-lakebase][^crunchy]
+3. **Postgres 加扩展。** Postgres 已成为默认的通用数据库。据报道，2025 年 Stack Overflow 调查发现 55.6% 的全体受访者和 58.2% 的专业开发者在使用它（二手报道；参见 [第 2 章](ch02-data-models.md)）。[^so2025] pgvector（向量）、TimescaleDB（时间序列）和列式插件等扩展，让一个引擎就能覆盖过去需要多个独立系统的工作负载。两家湖仓龙头都在 2025 年收购了 Postgres 公司。Databricks 收购了 Neon（约 $1B，媒体报道），现在报告 Lakebase 的收入年化运行率超过 $100M（公司披露）。Snowflake 收购了 Crunchy Data。[^databricks-lakebase][^crunchy] 到 2026 年末，收购已在两个方向上同时发生。2026 年 11 月，分析引擎 ClickHouse 收购了 Postgres 开发者平台 Xata；运营型数据库 MongoDB 则收购了分析引擎 Firebolt，使分析能够在实时应用数据旁边运行，而无需客户自建数据管道（两笔交易的条款均未披露）。[^ch-xata][^mdb-firebolt]
 4. **智能体。** 一个要回答"我的订单在哪里，我的客户终身价值是多少？"的智能体，需要在同一轮对话中同时获取实时运营状态和受治理的历史数据。这有利于那些在同一个访问控制模型下同时持有两者的平台。MCP 由 Anthropic 于 2024 年 11 月推出，并于 2025 年 12 月捐赠给 Linux Foundation 旗下的一个基金，它为每一层提供了一个统一的、供智能体调用的接口。[^mcp]
 
 | 设计选择 | 专业化的最佳组合技术栈 | 融合平台 | 谁应该偏好哪一种 |
@@ -219,7 +219,7 @@ sequenceDiagram
 | CDC 与数据摄取 | Debezium（开源）、Fivetran（现已与 dbt Labs 合并）、Airbyte、Qlik/Striim、云原生零 ETL | 正被平台吸收，并与数据转换合并 |
 | 流处理 | Apache Kafka、Confluent（自 2026 年 3 月起属于 IBM）、Redpanda、Amazon Kinesis、Apache Flink | 正迁移到对象存储上；向大厂商产品组合整合 |
 | 湖仓与数据仓库 | Databricks、Snowflake、BigQuery、Redshift、Microsoft Fabric、ClickHouse、Starburst/Trino | 分析支出、并日益成为 AI 支出的引力中心 |
-| 数据转换与编排 | dbt、SQLMesh、Apache Airflow、Dagster | 核心逻辑层；dbt 现已并入 Fivetran 合并体 |
+| 数据转换与编排 | dbt、SQLMesh、Apache Airflow、Dagster（2026 年起归属 Prefect）、Prefect | 核心逻辑层；dbt 现已并入 Fivetran 合并体 |
 | 语义层与 BI | Power BI、Tableau、Looker、dbt Semantic Layer、Cube、AtScale | 语义层被重新定位为"智能体的上下文" |
 | 向量与检索 | Pinecone、Weaviate、Qdrant、Milvus/Zilliz、Elasticsearch、pgvector、S3 Vectors、LanceDB | 被夹在平台与对象存储向量层之间 |
 | 智能体与 MCP | 模型提供商、智能体框架、数据厂商提供的 MCP 服务器 | 所有其他层的最新消费者 |
@@ -241,7 +241,7 @@ timeline
     2020 : a16z 现代数据栈参考架构 : 大量专用方框
     2021 : 湖仓论文发表于 CIDR : 开放表格式势头渐起
     2024 to 2025 : MCP 推出 : 平台收购 Postgres 公司
-    2026 : IBM 完成收购 Confluent : Fivetran 与 dbt Labs 合并 : 存储厂商进军数据智能
+    2026 : IBM 完成收购 Confluent : Fivetran 与 dbt Labs 合并 : 存储厂商进军数据智能 : MongoDB 收购 Firebolt
 ```
 
 *图 1.8 — 技术栈大约在 2005 年至 2020 年间走向分化，此后一直在重新聚合；2026 年的交易都是聚合型交易。*
@@ -363,3 +363,5 @@ timeline
 [^everpure-1touch]: World Wide Technology（转载 Pure Storage 新闻稿）, "Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch，发布于 2026-02-23；Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，发布于 2026-06；检索于 2026-11-01。
 [^everpure-datastream]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布于 2026-06-17；检索于 2026-11-01。
 [^mccrory]: InfoQ (Japan), "Data Gravity formula"（关于 Dave McCrory 2010 年提出的概念及其 2012 年的公式化）, https://www.infoq.com/jp/news/2012/07/datagravity-formula，发布于 2012-07；检索于 2026-11-01。二手来源。
+[^ch-xata]: ITPro, "ClickHouse expands enterprise platform with Xata acquisition," https://www.itpro.com/business/acquisition/clickhouse-expands-enterprise-platform-with-xata-acquisition，发布于 ~2026-11-09；检索于 2026-12-03。条款未披露；ClickHouse Managed Postgres 于同日正式发布（GA）。
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；MongoDB Form 10-Q for the quarter ended 2026-10-31（期后事项中披露于 2026-11-16 完成交割）, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。对价未披露。

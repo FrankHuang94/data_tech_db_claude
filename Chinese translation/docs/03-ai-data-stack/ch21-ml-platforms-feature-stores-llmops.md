@@ -1,5 +1,5 @@
 # 21. 机器学习平台、特征存储与 LLMOps
-> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 16 章 — AI 数据生命周期](ch16-ai-data-lifecycle.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 16 章 — AI 数据生命周期](ch16-ai-data-lifecycle.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,8 +7,8 @@
 - 生产环境中的机器学习，本质上主要是数据工程，模型只是处于中间的一环。经典生命周期依次为：数据 → 特征 → 训练 → 注册表 → 服务 → 监控，而 [MLOps](../glossary.md#mlops) 就是让这一闭环可重复运行的方法论。Databricks 于 2018 年开源的 MLflow 已成为这一闭环事实上的默认记录系统。Databricks 表示，在 2025 年 6 月 MLflow 3 发布前后，MLflow 月下载量已超过 30M（公司披露）。[^mlflow3]
 - [特征存储（feature store）](../glossary.md#feature-store)解决的是一个代价高昂的问题：确保模型在训练时看到的特征值，与其在生产环境中将看到的特征值一致。它将离线存储（历史数据，位于湖仓一体之上）与在线存储（最新值，位于键值数据库中）配对，并通过[时点关联（point-in-time join）](../glossary.md#point-in-time-join)生成训练集，从而避免未来数据泄漏到过去。
 - [LLMOps](../glossary.md#llmops) 是面向生成式 AI 的同一闭环，只是名词变了：提示词取代特征，[追踪（trace）](../glossary.md#llm-trace)取代预测日志，[评估（eval）](../glossary.md#llm-evaluation)和 [LLM 作为评判者（LLM-as-judge）](../glossary.md#llm-as-judge)取代准确率指标，此外请求路径中还加入了护栏和网关。
-- 独立的 MLOps 品类已被吸收。CoreWeave 收购 Weights & Biases（约 $1.7B，媒体报道，2025 年 5 月完成交割）；Databricks 收购 Tecton 的资产（2025 年 8 月）；OpenAI 同意收购 Neptune（2025 年 12 月）；ClickHouse 收购 Langfuse（2026 年 1 月）；Cisco 正在收购 Galileo，Palo Alto Networks 正在收购 Portkey（均于 2026 年 4 月宣布）；Nscale 同意以媒体报道的约 $1.65B 收购 Anyscale（2026 年 7 月）。[^wandb][^tecton-dbx][^neptune][^langfuse][^galileo][^portkey][^nscale]
-- 收购方可分为三类：数据平台（模型需要数据）、GPU 云（向技术栈上层延伸），以及安全或可观测性厂商（LLM 请求路径是一个新的控制点）。仍保持独立的公司，是那些拥有开源切入点并处于全新生成式 AI 品类中的企业，例如 LangChain、Braintrust、Arize 和 Inferact（vLLM）。
+- 独立的 MLOps 品类已被吸收。CoreWeave 收购 Weights & Biases（约 $1.7B，媒体报道，2025 年 5 月完成交割）；Databricks 收购 Tecton 的资产（2025 年 8 月）；OpenAI 同意收购 Neptune（2025 年 12 月）；ClickHouse 收购 Langfuse（2026 年 1 月）；Cisco 正在收购 Galileo，Palo Alto Networks 正在收购 Portkey（均于 2026 年 4 月宣布）；Nscale 同意以价值 $1.65B 的 Nscale 股权收购 Anyscale（2026 年 7 月；在 Nscale 的 S-1 中披露，交割与其 IPO 挂钩）。[^wandb][^tecton-dbx][^neptune][^langfuse][^galileo][^portkey][^nscale][^nscale-s1] 2026 年下半年又新增了 Dynatrace–Arize（$915M，2026 年 10 月完成交割）、CrowdStrike–Fiddler AI（$400M，尚未完成）、Elastic–HoneyHive 以及 Palo Alto Networks–Applied Compute（$4.5B 股票对价，尚未完成）。[^dt-arize][^crwd-fiddler][^elastic-hh][^panw-ac]
+- 收购方可分为三类：数据平台（模型需要数据）、GPU 云（向技术栈上层延伸），以及安全或可观测性厂商（LLM 请求路径是一个新的控制点）。仍保持独立的公司，是那些拥有开源切入点并处于全新生成式 AI 品类中的企业，例如 LangChain（2026 年 11 月估值 $3B）、Braintrust 和 Inferact（vLLM）。[^langchain-c] Arize 曾在这份名单上，如今已归 Dynatrace 所有。
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
@@ -159,14 +159,14 @@ Feast 的文档准确描述了这一行为：对每个实体行，它从该行�
 - **护栏和网关位于请求路径之中。** [护栏（guardrails）](../glossary.md#guardrails)检查输入和输出中是否存在提示词注入、数据泄漏、有害内容或违反策略的回答。[AI 网关（AI gateway）](../glossary.md#ai-gateway)是位于多个模型提供商之前的代理，负责路由、故障转移、限流、凭证、缓存和支出上限。
 - **模型服务变成 GPU 效率问题。** 开放权重模型运行在 vLLM 等推理引擎上，其 PagedAttention 设计以分页方式管理键值缓存，就像操作系统管理虚拟内存一样。[^vllm-paper] NVIDIA 将引擎打包为 NIM 微服务。托管 API（Bedrock、Microsoft Foundry、Databricks Model Serving）则将引擎完全隐藏。
 
-| 品类 | 功能 | 代表性工具 | 现状 / 归属（2026 年 11 月） |
+| 品类 | 功能 | 代表性工具 | 现状 / 归属（2026 年 12 月） |
 |---|---|---|---|
 | 实验追踪 | 记录运行、参数、指标、制品 | MLflow；Weights & Biases；Comet（Opik）；Neptune | MLflow 开源（由 Databricks 主导）；W&B 自 2025 年 5 月起归 CoreWeave 所有[^wandb]；Neptune 于 2025 年 12 月同意被 OpenAI 收购，对外服务逐步关停[^neptune] |
-| 追踪与可观测性 | 采集 LLM 与智能体追踪、成本、延迟 | LangSmith；Langfuse；Arize Phoenix；Datadog LLM Observability；Galileo；TruLens；MLflow Tracing | LangChain 保持独立（$1.25B，2025 年 10 月）[^langchain]；Langfuse 归 ClickHouse 所有（2026 年 1 月）[^langfuse]；Arize 保持独立（$70M C 轮，2025 年 2 月）[^arize]；Galileo 归入 Cisco/Splunk（2026 年）[^galileo]；TruLens 经由 TruEra 归入 Snowflake（2024 年）[^truera] |
+| 追踪与可观测性 | 采集 LLM 与智能体追踪、成本、延迟 | LangSmith；Langfuse；Arize Phoenix；Datadog LLM Observability；Galileo；Fiddler；TruLens；MLflow Tracing | LangChain 保持独立（$300M C 轮，估值 $3B，2026 年 11 月；此前为 $1.25B，2025 年 10 月）[^langchain-c][^langchain]；Langfuse 归 ClickHouse 所有（2026 年 1 月）[^langfuse]；Arize 归 Dynatrace 所有（$915M，2026-10-01 完成交割；最后一轮私募融资为 $70M C 轮，2025 年 2 月）[^dt-arize][^arize]；Fiddler 归入 CrowdStrike（基础对价 $400.0M，尚未完成）[^crwd-fiddler]；Galileo 归入 Cisco/Splunk（2026 年）[^galileo]；TruLens 经由 TruEra 归入 Snowflake（2024 年）[^truera] |
 | 评估 | 黄金数据集、LLM 作为评判者、回归测试 | Braintrust；MLflow evaluation；LangSmith；Arize；Agent Bricks | Braintrust 保持独立（$80M B 轮，媒体报道估值 $800M，2026 年 2 月）[^braintrust] |
-| 护栏与 AI 安全 | 拦截注入、泄漏、不安全输出 | NeMo Guardrails；Guardrails AI；Lakera；Protect AI | NeMo Guardrails 开源（NVIDIA）[^tool-docs]；Lakera 归 Check Point 所有（媒体报道约 $300M，2025 年）[^lakera]；Protect AI 归 Palo Alto Networks 所有（收购对价 $634.5M，2025 年 7 月完成交割）[^protectai] |
+| 护栏与 AI 安全 | 拦截注入、泄漏、不安全输出 | NeMo Guardrails；Guardrails AI；Lakera；Protect AI | NeMo Guardrails 开源（NVIDIA）[^tool-docs]；Lakera 归 Check Point 所有（媒体报道约 $300M，2025 年）[^lakera]；Protect AI 归 Palo Alto Networks 所有（收购对价 $634.5M，2025 年 7 月完成交割）[^protectai]；Dreadnode（AI 红队测试）归 CrowdStrike 所有（$77.2M，2026 年 11 月完成交割）[^crwd-fiddler] |
 | AI 网关 | 路由、故障转移、密钥、支出上限 | LiteLLM；Portkey；Databricks Unity AI Gateway；云原生网关 | LiteLLM 开源[^tool-docs]；Portkey 归入 Palo Alto Networks（2026 年 4 月宣布）[^portkey]；Unity AI Gateway 于 DAIS 2026 发布[^unity-gw] |
-| 模型服务 | 在 GPU 上高效运行模型 | vLLM；SGLang；NVIDIA NIM 与 Triton；TGI；Databricks Model Serving；Bedrock | vLLM 由 PyTorch Foundation 托管，由 Inferact 商业化（$150M 种子轮，2026 年 1 月）[^ray-pt][^inferact]；Hugging Face TGI 进入维护模式[^tgi] |
+| 模型服务 | 在 GPU 上高效运行模型 | vLLM；SGLang；NVIDIA NIM 与 Triton；TGI；Databricks Model Serving；Bedrock；Modal（无服务器 GPU） | vLLM 由 PyTorch Foundation 托管，由 Inferact 商业化（$150M 种子轮，2026 年 1 月）[^ray-pt][^inferact]；Hugging Face TGI 进入维护模式[^tgi]；Modal 为私营公司（$750M D 轮，投后估值 $15.75B，2026 年 10 月；年化运行率超过 $1B，公司披露）[^modal-d] |
 | 微调 | 用领域数据适配开放权重模型 | Mosaic AI；Snowflake Cortex Training；Bedrock 自定义模型；超大规模云厂商调优服务 | 已捆绑进数据平台和云；Cortex Training 于 Summit 2026 发布[^sf-summit] |
 
 *图 21.5 — 每个 LLMOps 品类都有一个开源锚点；在七个品类中至少有四个（实验追踪、追踪、护栏、网关），领先的独立公司在 2024 年至 2026 年间被收购。*
@@ -203,14 +203,14 @@ Feast 的文档准确描述了这一行为：对每个实体行，它从该行�
 <a id="whos-who"></a>
 ## 主要参与者
 
-| 参与者 | 在这一层中的角色 | 定位（2026 年 11 月） |
+| 参与者 | 在这一层中的角色 | 定位（2026 年 12 月） |
 |---|---|---|
 | Databricks | MLflow、Unity Catalog 特征与模型、Mosaic AI、Agent Bricks、Tecton | 自研生命周期最完整；MLflow 作为开放标准（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）[^mlflow3][^tecton-dbx] |
 | Snowflake | Snowflake ML（Feature Store、Model Registry、ML Observability）、Cortex | 生命周期位于治理边界之内；以 TruEra 提供评估（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）[^sf-ml][^truera] |
 | AWS / Google / Microsoft | SageMaker 与 Bedrock / Gemini Enterprise Agent Platform / Azure ML 与 Foundry | 与计算和模型捆绑；2025–2026 年间更名，转向"智能体平台"[^geap][^foundry] |
-| CoreWeave、Nscale | 收购了 W&B 和 Anyscale 的 GPU 云 | 新兴云厂商向技术栈上层延伸，以增加软件利润率和客户黏性[^wandb][^nscale] |
-| LangChain、Braintrust、Arize | 独立 LLMOps（追踪、评估） | 以开源或开发者为切入点；2025–2026 年融资充裕[^langchain][^braintrust][^arize] |
-| Palo Alto、Check Point、Cisco | 安全与可观测性领域的收购方 | 收购 Protect AI、Portkey、Lakera、Galileo，以掌控 AI 请求路径[^protectai][^portkey][^lakera][^galileo] |
+| CoreWeave、Nscale | 收购了 W&B 和（待 Nscale IPO 后完成）Anyscale 的 GPU 云 | 新兴云厂商向技术栈上层延伸，以增加软件利润率和客户黏性[^wandb][^nscale] |
+| LangChain、Braintrust | 独立 LLMOps（追踪、评估） | 以开源或开发者为切入点；2025–2026 年融资充裕；LangChain 于 2026 年 11 月以 $3B 估值融资 $300M，超过 7,000 家组织使用 LangSmith（公司披露）[^langchain-c][^braintrust] |
+| Palo Alto、Check Point、Cisco、CrowdStrike、Dynatrace、Elastic、Datadog | 安全与可观测性领域的收购方 | 已收购或同意收购 Protect AI、Portkey、Lakera、Galileo、Arize、Fiddler、Dreadnode、HoneyHive、Adaptive ML 和 Applied Compute，以掌控 AI 请求路径，并日益延伸至后训练[^protectai][^portkey][^lakera][^galileo][^dt-arize][^crwd-fiddler][^elastic-hh][^dd-adaptive][^panw-ac] |
 | Feast、Kubeflow、Ray、vLLM | 开源锚点 | 由基金会托管或社区治理；商业所有者会变，项目会延续[^ray-pt][^rh-feast] |
 
 *图 21.7 — MLOps 工具的所有权已转移到平台、GPU 云和安全厂商手中。开源项目是其中稳定的一层。*
@@ -229,7 +229,7 @@ timeline
     2023 : Databricks 收购 MosaicML : vLLM PagedAttention 论文
     2024 : Snowflake 收购 TruEra : Snowflake Feature Store 预览版
     2025 : CoreWeave 完成收购 W and B : 面向生成式 AI 的 MLflow 3 : Databricks 收购 Tecton 资产 : Check Point 收购 Lakera : Ray 加入 PyTorch Foundation : OpenAI 同意收购 Neptune
-    2026 : ClickHouse 收购 Langfuse : Cisco 拟收购 Galileo : Palo Alto 拟收购 Portkey : Nscale 拟收购 Anyscale : Vertex AI 更名
+    2026 : ClickHouse 收购 Langfuse : Cisco 拟收购 Galileo : Palo Alto 拟收购 Portkey : Nscale 拟收购 Anyscale : Vertex AI 更名 : Dynatrace 完成收购 Arize : CrowdStrike 拟收购 Fiddler : Palo Alto 拟收购 Applied Compute
 ```
 
 *图 21.8 — 日期依据本节所引资料及 [^history]。每一波工具都被不同类型的收购方买下：2023–2025 年是数据平台，2025–2026 年则是 GPU 云、安全厂商和可观测性厂商。*
@@ -238,11 +238,11 @@ timeline
 
 **第二阶段：单点工具热潮（2019–2022 年）。** 风险资本为每个环节资助一家公司。Weights & Biases 于 2023 年以 $1.25B 估值融资（媒体报道）。2022 年，Tecton 的媒体报道估值约为 $900M，Anyscale 的媒体报道估值约为 $1.4B。[^wandb-round][^tecton-dbx][^nscale] 超大规模云厂商在 2020–2021 年推出了特征存储和统一机器学习平台。[^history]
 
-**第三阶段：生成式 AI 重置与吸收（2023–2026 年）。** 大语言模型让许多经典 MLOps 不再那么核心（需要训练的定制模型变少），同时催生了新需求（追踪、评估、护栏、网关）。数据平台收购了最贴近数据的部分：MosaicML、TruEra、Tecton。GPU 云收购了面向开发者的部分：W&B 和 Anyscale。前沿实验室为内部使用收购工具并关停对外服务：OpenAI–Neptune。[^neptune] 安全和可观测性厂商收购了请求路径：Protect AI、Lakera、Portkey、Galileo。Langfuse 出售给 ClickHouse 表明，LLM 追踪不过是又一张高吞吐量的遥测表。[^langfuse]
+**第三阶段：生成式 AI 重置与吸收（2023–2026 年）。** 大语言模型让许多经典 MLOps 不再那么核心（需要训练的定制模型变少），同时催生了新需求（追踪、评估、护栏、网关）。数据平台收购了最贴近数据的部分：MosaicML、TruEra、Tecton。GPU 云收购了面向开发者的部分：W&B 和 Anyscale。前沿实验室为内部使用收购工具并关停对外服务：OpenAI–Neptune。[^neptune] 安全和可观测性厂商收购了请求路径：Protect AI、Lakera、Portkey、Galileo。Langfuse 出售给 ClickHouse 表明，LLM 追踪不过是又一张高吞吐量的遥测表。[^langfuse] 2026 年末，这轮整合延伸到了最后一批独立公司以及后训练领域。Dynatrace 完成了对 Arize 的收购；CrowdStrike 同意收购 Fiddler 以提供智能体可观测性，并收购了 Dreadnode 以开展 AI 红队测试；Elastic 同意收购 HoneyHive；Datadog 收购了强化学习运维初创公司 Adaptive ML（2026 年 6 月）。Palo Alto Networks 同意收购 Applied Compute，后者帮助企业对开放权重模型进行后训练并提供服务。[^dt-arize][^crwd-fiddler][^elastic-hh][^dd-adaptive][^panw-ac]
 
 **下一步走向。** LLMOps 各品类正沿着经典 MLOps 的老路前进，只是把七年压缩成了三年。预计评估和追踪将成为智能体平台的功能（[第 22 章](ch22-agents-and-data.md)），网关将与安全产品合并，而存活下来的独立公司将是那些掌握某项开源标准的企业。MLflow 的地位值得关注：如果它成为跨厂商默认的、兼容 OpenTelemetry 的追踪与评估格式，Databricks 就将掌握这一标准，正如它曾掌握 Delta Lake 一样。
 
-> **类比：金融。** 应将这些收购理解为**把功能整合进平台的"汇总式收购"（roll-up）**，其定价依据的是战略价值而非独立价值。W&B 的媒体报道价格约 $1.7B，约为其上一轮私募估值 $1.25B 的 1.4 倍；[^wandb][^wandb-round] Anyscale 的媒体报道价格约 $1.65B，比媒体报道的 2022 年 $1.38B 估值高出约 20%（本书自行计算）。[^nscale] 对品类领先者而言，这些溢价幅度并不大。其他标的，例如 Tecton（资产交易）和 Neptune（对外部客户停止服务），则体现了人才收购（acquihire）的经济逻辑。对尽职调查的启示是：一个建立在平台数据之上的工具，其潜在收购方可能只有五家左右，这就限制了退出倍数。
+> **类比：金融。** 应将这些收购理解为**把功能整合进平台的"汇总式收购"（roll-up）**，其定价依据的是战略价值而非独立价值。W&B 的媒体报道价格约 $1.7B，约为其上一轮私募估值 $1.25B 的 1.4 倍；[^wandb][^wandb-round] Anyscale 的 $1.65B 以 Nscale 股权支付（在 Nscale 的 S-1 中披露），比媒体报道的 2022 年 $1.38B 估值高出约 20%（本书自行计算）。[^nscale][^nscale-s1] Applied Compute 则代表了另一个极端。Palo Alto 支付的 $4.5B 全股票对价，约为 Applied Compute 于 2026-11-02 宣布的那轮融资 $3.25B 估值的 1.4 倍，约为其当时披露的 $100M 年化运行率的 45 倍（本书基于公司披露数据自行计算）。[^panw-ac] 对品类领先者而言，这些溢价幅度并不大。其他标的，例如 Tecton（资产交易）和 Neptune（对外部客户停止服务），则体现了人才收购（acquihire）的经济逻辑。对尽职调查的启示是：一个建立在平台数据之上的工具，其潜在收购方可能只有五家左右，这就限制了退出倍数。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -255,10 +255,15 @@ timeline
 | W&B 上一轮私募估值 | $1.25B（2023 年） | 媒体报道 | `data/private_funding.csv`[^wandb-round] |
 | Databricks–Tecton | 未披露金额的资产收购；2025-08-22 宣布 | 未披露 | Databricks 博客；Fenwick[^tecton-dbx] |
 | OpenAI–Neptune | <$400M，以股票支付 | 媒体报道（The Information） | VKTR / Reuters 报道，2025-12[^neptune] |
-| Nscale–Anyscale | 约 $1.65B；约 200 名员工 | 媒体报道（Bloomberg 消息源） | TechCrunch，2026-07-30[^nscale] |
+| Nscale–Anyscale | $1.65B，以 Nscale 股权支付；约 200 名员工；尚未完成，将随 Nscale IPO 交割 | 已披露（Nscale S-1/A，2026-11-12） | Nscale S-1/A；TechCrunch，2026-07-30[^nscale][^nscale-s1] |
+| Dynatrace–Arize | $915M（约 $815M 现金）；2026-10-01 完成交割 | 已披露 | Dynatrace，2026-10-01[^dt-arize] |
+| CrowdStrike–Fiddler AI | 基础对价 $400.0M；尚未完成 | 已披露（10-Q） | CrowdStrike，2026-11-03[^crwd-fiddler] |
+| Palo Alto Networks–Applied Compute | $4.5B 全股票对价；约为披露的 $100M 年化运行率的 45 倍（估算） | 已披露；倍数为本书估算 | PANW 8-K，2026-11-18[^panw-ac] |
 | Palo Alto–Protect AI | 总收购对价 $634.5M | GAAP（10-K，截至 2025-07-31 的财年） | PANW 10-K[^protectai] |
 | Check Point–Lakera | 约 $300M | 媒体报道 | SecurityWeek，2025-09[^lakera] |
 | LangChain B 轮 | $125M，投后估值 $1.25B | 公司宣布融资；估值为媒体报道 | SiliconANGLE，2025-10-20[^langchain] |
+| LangChain C 轮 | $300M，估值 $3B；CapitalG 领投 | 公司披露 | LangChain，2026-11-13[^langchain-c] |
+| Modal Labs D 轮 | $750M，投后估值 $15.75B；年化运行率超过 $1B（2026 年 5 月约为 $300M） | 估值为媒体报道；年化运行率为公司披露 | TheNextWeb，2026-10-14[^modal-d] |
 | Braintrust B 轮 | $80M，投后估值 $800M | 媒体报道（CEO 向 Axios 透露） | Axios Pro，2026-02-17[^braintrust] |
 | Inferact（vLLM）种子轮 | $150M，估值 $800M | 媒体报道 | TechCrunch，2026-01-22[^inferact] |
 | 训练检查点，使用 Adam 的 70B 参数模型 | 每个检查点约 1 TB | 估算（权重、fp32 主副本和优化器状态合计约 14 字节/参数） | 依据 ZeRO 论文的核算推导[^zero] |
@@ -363,3 +368,11 @@ timeline
 [^zero]: S. Rajbhandari et al., "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models," https://arxiv.org/abs/1910.02054，发布 2019-10-04；检索 2026-11-01。该论文按混合精度 Adam 每参数 16 字节计算（2 字节 fp16 权重、2 字节 fp16 梯度、12 字节 fp32 权重和动量）；不含梯度的检查点约为每参数 14 字节，因此 70B × 14 B ≈ 0.98 TB（估算）。
 [^tool-docs]: 产品与项目文档，均为持续更新文档，检索 2026-11-01：NVIDIA NeMo Guardrails, https://github.com/NVIDIA/NeMo-Guardrails；Guardrails AI, https://github.com/guardrails-ai/guardrails；LiteLLM, https://github.com/BerriAI/litellm；Amazon SageMaker Feature Store, https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html；Amazon Bedrock, https://aws.amazon.com/bedrock/；Vertex AI Feature Store, https://cloud.google.com/vertex-ai/docs/featurestore/latest/overview；NVIDIA NIM, https://docs.nvidia.com/nim/；Datadog LLM Observability, https://docs.datadoghq.com/llm_observability/；Comet Opik, https://github.com/comet-ml/opik。
 [^history]: 2025 年前的产品发布公告，本次未重新打开；检索 2026-11-01：Google Cloud, "Introducing Feast: an open source feature store for machine learning," https://cloud.google.com/blog/products/ai-machine-learning/introducing-feast-an-open-source-feature-store-for-machine-learning，发布 2019-01；AWS, "Introducing Amazon SageMaker Feature Store," https://aws.amazon.com/about-aws/whats-new/2020/12/introducing-amazon-sagemaker-feature-store/，发布 2020-12；Google Cloud, "Google Cloud launches Vertex AI, unified platform for MLOps," https://cloud.google.com/blog/products/ai-machine-learning/google-cloud-launches-vertex-ai-unified-platform-for-mlops，发布 2021-05-18。Databricks Feature Store（2021 年）和 Snowflake Feature Store 预览版（Summit 2024）依据 [^dbx-fs] 和 [^sf-ml] 中所引的厂商文档。
+[^nscale-s1]: Nscale, Form S-1/A (Amendment No. 1), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm，提交 2026-11-12；Form S-1, https://www.sec.gov/Archives/edgar/data/0002110365/000119312526395475/ck0002110365-20260918.htm，提交 2026-09-18；检索 2026-12-03。最终协议于 2026-07-28 签署；$1.65B 以 Nscale 股权结算；交割以 Nscale 的 IPO（NYSE: NSCL）为条件并预计与其同步进行，截至 2026-12-03 尚未定价。
+[^langchain-c]: LangChain, "Series C," 公司博客, https://www.langchain.com/blog/series-c，发布 2026-11-13；TheNextWeb, "LangChain raises $300M Series C at $3bn valuation," https://thenextweb.com/news/langchain-300m-series-c-3bn-valuation-capitalg-langsmith，发布 2026-11-16；检索 2026-12-03。公司披露；未披露 ARR。
+[^dt-arize]: Dynatrace, "Dynatrace completes acquisition of Arize," 新闻稿, https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize，发布 2026-10-01；收购公告 https://www.dynatrace.com/news/press-release/dynatrace-intends-to-acquire-arize/，发布 2026-08-13；检索 2026-12-03。$915M，可能调整。
+[^crwd-fiddler]: CrowdStrike, "CrowdStrike to Acquire Fiddler to Deliver Agent Observability," https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/，发布 2026-11-03；CrowdStrike, Dreadnode 新闻稿, https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-dreadnode-advance-ai-trust-and-deliver，发布 2026-11-03；CrowdStrike 截至 2026-10-31 季度的 Form 10-Q, https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000038/crwd-20261031.htm；检索 2026-12-03。Fiddler 预计在 CrowdStrike FY2027 第四季度（2026 年 11 月–2027 年 1 月）完成交割；Dreadnode 于 2026-11-20 完成交割（净现金 $74.6M 加 $2.6M 替代奖励）。
+[^elastic-hh]: Elastic, "Elastic Reports Second Quarter Fiscal 2027 Financial Results"（Business Wire，经 Finviz）, https://finviz.com/news/425525/elastic-reports-second-quarter-fiscal-2027-financial-results，发布 2026-11-19；检索 2026-12-03。同意收购 HoneyHive；条款未披露。
+[^dd-adaptive]: Datadog, "Datadog Acquires Adaptive ML to Accelerate Its Investment in AI Research and Development," 新闻稿, https://www.datadoghq.com/newsroom/press-releases/datadog-acquires-adaptive-ml-to-accelerate-its-investment-in-ai-research-and-development/，发布 2026-06-30；检索 2026-12-03。条款未披露。
+[^panw-ac]: Palo Alto Networks, Form 8-K Exhibit 99.2, https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm，发布 2026-11-18；CSO Online, "Palo Alto Networks bets $4.5B on enterprise AI with Applied Compute acquisition," https://csoonline.com/article/4250669/palo-alto-networks-bets-4-5b-on-enterprise-ai-with-applied-compute-acquisition.html，发布 2026-11-18；检索 2026-12-03。预计在 PANW 2027 财年第三季度（2027 年 2 月–4 月）完成交割。Applied Compute 以 $3.25B 估值融资 $350M 以及 $100M 年化运行率（2026-11-02）均为公司披露，依据媒体摘要。
+[^modal-d]: TheNextWeb, "Modal raises $750M at $15.75bn valuation as run rate tops $1bn," https://thenextweb.com/news/modal-750m-series-d-15-75bn-valuation，发布 2026-10-14；TechCrunch, "Source: Inference provider Modal Labs closing in on $750M round at $15.75B valuation," https://techcrunch.com/2026/09/28/source-inference-provider-modal-labs-closing-in-on-750m-round-at-15-75b-valuation/，发布 2026-09-28；检索 2026-12-03。Accel 领投；年化运行率为公司披露（CEO 博客，经媒体转述）；约为年化运行率的 16 倍（本书估算）。

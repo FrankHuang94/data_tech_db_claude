@@ -1,5 +1,5 @@
 # 48. 问题库：154 个问题
-> **深度：** L2 · **阅读时间：** 约 36 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 46 章 — 与数据从业者对话](ch46-talking-with-data-people.md)，[第 47 章 — 尽职调查清单](ch47-diligence-checklist.md)
+> **深度：** L2 · **阅读时间：** 约 36 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 46 章 — 与数据从业者对话](ch46-talking-with-data-people.md)，[第 47 章 — 尽职调查清单](ch47-diligence-checklist.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -265,7 +265,7 @@ flowchart TB
 
 **54.** 你们每分类 1 TB 数据的扫描成本是多少，抽样如何改变了毛利率（gross margin）？ *[Topic: governance · Audience: CFO/Finance, Engineer]* — *关注点：* 将首次扫描与增量扫描分开，并承认在准确率上的权衡。
 
-**55.** 买方是谁，首席数据官还是首席信息安全官？这如何改变销售周期和竞争对手组合？ *[Topic: governance · Audience: PM, Partner manager]* — *关注点：* 清楚地认识到态势管理工具卖给安全团队，而目录则向数据团队销售数据管理（stewardship）能力。
+**55.** 买方是谁，首席数据官还是首席信息安全官？这如何改变销售周期和竞争对手组合？ *[Topic: governance · Audience: PM, Partner manager]* — *关注点：* 清楚地认识到态势管理工具卖给安全团队，而目录则向数据团队销售数据管理（stewardship）能力。安全平台正在快速整合：Proofpoint 于 2026 年 10 月同意收购 Varonis，CrowdStrike 于 11 月同意以约 $43.9B 的企业价值收购 Zscaler（公司披露，尚待完成）。[^crwd-zs]
 
 **56.** 你们的产品在 GDPR 框架下如何对待经过令牌化（tokenization）或假名化的数据？ *[Topic: governance · Audience: Customer, Engineer]* — *关注点：* 认识到只要有人能够重新识别，假名化数据通常仍属于个人数据。
 
@@ -301,7 +301,7 @@ flowchart TB
 
 **64.** 你们的向量索引存放在哪里，DRAM、NVMe 还是对象存储？自 S3 Vectors 推出以来，你们每百万向量的成本如何变化？ *[Topic: AI data stack · Audience: PM, Engineer, CFO/Finance]* — *关注点：* 每一层中每个向量占用的字节数，例如在 RAM 中存放量化向量，在闪存中存放全精度向量用于重新打分。
 
-**65.** 在客户技术栈中已有 pgvector 或 S3 Vectors 的情况下，你们在新工作负载中的胜率是多少，依靠什么标准取胜？ *[Topic: AI data stack · Audience: Founder/CEO, PM]* — *关注点：* 一个可衡量的优势，例如在明确召回率下的每百万向量成本，而不是"我们是专门打造的"。
+**65.** 在客户技术栈中已有 pgvector 或 S3 Vectors 的情况下，你们在新工作负载中的胜率是多少，依靠什么标准取胜？ *[Topic: AI data stack · Audience: Founder/CEO, PM]* — *关注点：* 一个可衡量的优势，例如在明确召回率下的每百万向量成本，而不是"我们是专门打造的"。缺乏这种优势的代价在 2026 年底显现出来：Chroma 并入 Replit，其托管服务 Chroma Cloud 开始了为期 60 天的关停。[^chroma]
 
 **66.** 当客户更换嵌入（embedding）模型时，重新嵌入需要花费多少时间和资金，你们是否提供帮助？ *[Topic: AI data stack · Audience: Customer, PM]* — *关注点：* 一个算出来的估计值，以及一条不会让索引规模连续数周翻倍的迁移路径。
 
@@ -367,7 +367,7 @@ flowchart TB
 | 你可能听到的回答 | 为何应当警惕 | 追问 |
 |---|---|---|
 | "Databricks 的收入是 $7B。" | 这是公司披露的、未经审计的年化运行率，而不是 GAAP 收入。[^db-7b] | "年化运行率是如何计算的？" |
-| "Snowflake 已经盈利。" | 仅在非 GAAP 口径下成立；Q2 FY2027 的 GAAP 营业利润率为负。[^sf-q2] | "这一差距中有多少来自股权激励费用？" |
+| "Snowflake 已经盈利。" | 仅在非 GAAP 口径下成立；Q3 FY2027 的 GAAP 营业利润率为 −12.9%。[^sf-q3] | "这一差距中有多少来自股权激励费用？" |
 | "一个 DBU 比一个积分便宜。" | 这两个单位计量的工作量不同。 | "这个工作负载在两个平台上每个完成作业的成本分别是多少？" |
 
 *图 48.10 — 关于两大平台的常见错误表述，以及用来替代它们的问题。*
@@ -433,7 +433,7 @@ flowchart TB
 
 **106.** 如果我们按查询次数而不是按 TB 为这项功能定价，我们需要计量什么，又有什么能防止客户钻计费单位的空子？ *[Topic: business model · Audience: PM, Engineer]* — *关注点：* 一个与成本驱动因素挂钩的计量方式，以及对客户将如何针对它进行优化的判断。
 
-**107.** 你们如何定义净收入留存率：哪个客户队列、哪个时间窗口，是否包括经销商的终端客户？ *[Topic: business model · Audience: CFO/Finance]* — *关注点：* 客户队列的纳入规则、基于收入还是 ARR 的计量方式，以及滚动平滑处理。Snowflake 报告 Q2 FY2027（2026 年 5 月–7 月）的 NRR 为 126%，这与其他公司的 NRR 不能直接比较。[^sf-q2]
+**107.** 你们如何定义净收入留存率：哪个客户队列、哪个时间窗口，是否包括经销商的终端客户？ *[Topic: business model · Audience: CFO/Finance]* — *关注点：* 客户队列的纳入规则、基于收入还是 ARR 的计量方式，以及滚动平滑处理。Snowflake 报告 Q3 FY2027（2026 年 8 月–10 月）的 NRR 为 129%，高于上一季度的 126%，这与其他公司的 NRR 不能直接比较。[^sf-q3]
 
 **108.** 剩余履约义务中有多大比例会在未来十二个月内转化，当前收入中有多少是按需收入？ *[Topic: business model · Audience: CFO/Finance]* — *关注点：* 当期 RPO 对下一年收入的覆盖程度，以及结转条款。
 
@@ -443,7 +443,7 @@ flowchart TB
 
 **111.** 你们将哪些引擎效率提升以降低消耗的形式让利给了客户？ *[Topic: business model · Audience: PM, CFO/Finance]* — *关注点：* 具体的例子，以及承认收入会先下降，然后才由弹性带回增长。
 
-**112.** 你们如何调节 GAAP 与非 GAAP 营业利润率，这一差距中有多少来自股权激励费用（SBC）？ *[Topic: business model · Audience: CFO/Finance]* — *关注点：* 将股权激励费用视为真实成本。在 Q2 FY2027，Snowflake 的营业利润率为 15.3%（非 GAAP）和 −17.0%（GAAP）。[^sf-q2]
+**112.** 你们如何调节 GAAP 与非 GAAP 营业利润率，这一差距中有多少来自股权激励费用（SBC）？ *[Topic: business model · Audience: CFO/Finance]* — *关注点：* 将股权激励费用视为真实成本。在 Q3 FY2027（2026 年 8 月–10 月），Snowflake 的营业利润率为 16.6%（非 GAAP）和 −12.9%（GAAP）。[^sf-q3]
 
 **113.** 你们的总可服务市场（TAM）替代的是客户预算中的哪些项目？请说出具体的成本中心。 *[Topic: business model · Audience: Founder/CEO, CFO/Finance]* — *关注点：* 一个基于工作负载和价格点自下而上的测算，并注明基础和年份。
 
@@ -471,7 +471,7 @@ flowchart TB
 
 **117.** 今年的增长中哪部分来自价格，哪部分来自用量？ *[Topic: valuation & M&A · Audience: CFO/Finance]* — *关注点：* 将标价变动和成本转嫁与使用量增长区分开来。投资者资本化的是后者，而不是前者。
 
-**118.** 当你把一轮私募融资与一个公开市场倍数进行比较时，你如何针对优先权、年化运行率与 GAAP 的差异、股权价值与企业价值的差异以及流动性不足进行调整？ *[Topic: valuation & M&A · Audience: CFO/Finance]* — *关注点：* 全部四项调整。Databricks 的 $190B 是一个以公司披露的年化运行率为参照的优先股投后价格，而不是一个 EV/未来 12 个月收入倍数。[^db-7b]
+**118.** 当你把一轮私募融资与一个公开市场倍数进行比较时，你如何针对优先权、年化运行率与 GAAP 的差异、股权价值与企业价值的差异以及流动性不足进行调整？ *[Topic: valuation & M&A · Audience: CFO/Finance]* — *关注点：* 全部四项调整。Databricks 的 $190B 是一个以公司披露的年化运行率为参照的优先股投后价格，而不是一个 EV/未来 12 个月收入倍数。[^db-7b] 2026 年底关于以约 $225–232B 估值洽谈融资的消息属于媒体报道，在一轮融资完成交割之前，它们根本算不上一个价格。[^db-talks]
 
 **119.** 当你为一家态势管理或目录类标的公司做基准比较时，你使用哪些可比公司，为什么选它们？ *[Topic: valuation & M&A · Audience: CFO/Finance, Founder/CEO]* — *关注点：* 将平台型交易与能力补强型收购（tuck-in）区分开，并说明每笔交易的价值口径。
 
@@ -563,7 +563,7 @@ flowchart TB
 
 **146.** 你们的收入中有多少是建立在某个平台的消耗计量之上的，当客户削减该平台账单时你们怎么办？ *[Topic: founder diligence · Audience: Founder/CEO, CFO/Finance]* — *关注点：* 一个应对客户 FinOps 团队介入时刻的计划。
 
-**147.** 你们的产品在哪里读写元数据：自有存储、平台目录还是开放标准？ *[Topic: founder diligence · Audience: Engineer, Founder/CEO]* — *关注点：* 明确说出 Iceberg REST、OpenLineage 或 Open Semantic Interchange。私有 API 是不牢靠的根基。
+**147.** 你们的产品在哪里读写元数据：自有存储、平台目录还是开放标准？ *[Topic: founder diligence · Audience: Engineer, Founder/CEO]* — *关注点：* 明确说出 Iceberg REST、OpenLineage 或 Open Semantic Interchange（现为 Apache Ossie，自 2026 年 7 月起进入 Apache 孵化器）。[^ossie] 私有 API 是不牢靠的根基。
 
 **148.** 如果平台更改其 API 或捆绑了一个竞争功能，客户那边会有什么出问题？ *[Topic: founder diligence · Audience: Engineer, Customer]* — *关注点：* 一份具体的依赖清单，以及针对每一项的缓解措施。
 
@@ -621,7 +621,11 @@ flowchart TB
 
 [^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布 2026-08-13；与 IT Brief 交叉核对，https://itbrief.com.au/story/databricks-tops-usd-7-billion-run-rate-after-funding, 2026-08；检索 2026-11-01。公司披露的年化运行率，未经审计；投后估值 $190B（公司披露）。
 
-[^sf-q2]: Snowflake via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, 发布 2026-09-02；检索 2026-11-01（通过 `data/company_financials.csv`）。GAAP 营业利润率 −17.0%，非 GAAP 营业利润率 15.3%，与第 26 章和第 36 章所报告的一致；NRR 126% 为公司 KPI。FY2027 = 2026 年 2 月–2027 年 1 月。
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布 2026-12-02；检索 2026-12-03。GAAP 与非 GAAP 营业利润率均按标注；NRR 为公司披露的 KPI。Q3 FY2027 = 2026 年 8 月–10 月（来自第 26 章）。
+[^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布 2026-11-21；Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布 2026-12-02（付费墙）；检索 2026-12-03。媒体报道的融资洽谈（来自第 25 章）。
+[^crwd-zs]: CrowdStrike Holdings and Zscaler, 联合新闻稿, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, 发布 2026-11-23；检索 2026-12-03。公司披露，全股票交易，尚待完成；Proofpoint–Varonis 依据 `data/ma_deals.csv`（Varonis 8-K，2026-10-15）。
+[^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, 发布 2026-10-28；检索 2026-12-03。条款未披露。
+[^ossie]: Apache Ossie (incubating), "Updates," https://ossie.apache.org/updates/, 条目日期 2026-07-10；检索 2026-12-03。
 
 [^dbx-storage]: Databricks blog, "Announcing the Databricks Storage Ecosystem: Governing the Enterprise Data Estate Wherever It Lives," https://www.databricks.com/blog/announcing-databricks-storage-ecosystem-governing-enterprise-data-estate-wherever-it-lives, 发布 2026-06-10；检索 2026-11-01（第 25 章引用）。
 

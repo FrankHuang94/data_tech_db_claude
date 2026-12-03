@@ -1,5 +1,5 @@
 # 7. 开放表格式：Iceberg、Delta Lake 与 Hudi
-> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 6 章 — 文件格式](ch06-file-formats.md)、[第 5 章 — 分析引擎](ch05-analytical-engines.md)
+> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 6 章 — 文件格式](ch06-file-formats.md)、[第 5 章 — 分析引擎](ch05-analytical-engines.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -223,17 +223,17 @@ flowchart LR
 <a id="whos-who"></a>
 ## 主要参与者
 
-| 参与者 | 在这一层中的角色 | 定位（2026 年 11 月） |
+| 参与者 | 在这一层中的角色 | 定位（2026 年 12 月） |
 |---|---|---|
 | Apache Iceberg 社区 | 规范 + 参考库（Java、Python、Rust、Go、C++） | 事实上的交换格式；1.12.0 包含来自 142 位贡献者的 777 次提交[^ice-112] |
 | Databricks | 创建了 Delta；收购了 Tabular（Iceberg 的创始人团队） | 原生 Delta；Unity Catalog 同时治理 Delta 和 Iceberg；UniForm 写入 Iceberg 元数据[^ice-vendors][^delta-uniform] |
 | Snowflake | Iceberg 表（托管和外部）；创建了 Polaris | Horizon Catalog 暴露 Iceberg REST 端点；Polaris 于 2026 年初毕业成为 ASF 顶级项目（ASF 于 2026-03-05 宣布），截至 2026-09-28 已发布 1.8.0 版本[^ice-vendors][^polaris-tlp] |
-| AWS | S3 Tables、Glue、Athena、EMR、Redshift | 内置于存储的托管 Iceberg；自 2025 年 12 月起支持 v3[^s3tables][^aws-v3] |
-| Google Cloud | BigLake metastore、BigLake tables for Apache Iceberg | 跨 BigQuery 和 Spark 的 Iceberg REST 目录[^ice-vendors] |
+| AWS | S3 Tables、Glue、Athena、EMR、Redshift | 内置于存储的托管 Iceberg；自 2025 年 12 月起支持 v3，自 2026 年 9 月起支持全部 v3 数据类型；托管式 Hive 到 Iceberg 迁移，以及可将行直接流式写入 Iceberg 表的 PutRows API（2026 年 11 月）[^s3tables][^aws-v3][^s3t-2026] |
+| Google Cloud | BigLake metastore、BigLake tables for Apache Iceberg | 跨 BigQuery 和 Spark 的 Iceberg REST 目录；与 Unity Catalog、Horizon 和 Glue 的 Iceberg 目录联邦（2026 年 11 月）；称其管理的 Iceberg 数据量一年内增至原来的三倍以上（公司披露）[^ice-vendors][^gcp-adc] |
 | Microsoft | Fabric 中的 OneLake | 原生 Delta 存储，通过 REST 目录和 XTable 支持 Iceberg[^ice-vendors][^hudi-otf] |
 | Onehouse | 商业化 Hudi；XTable 联合创始方 | 多格式"一次写入、任意读取"叙事[^hudi-otf] |
-| DuckDB Labs / MotherDuck | DuckLake；DuckDB 读写 Iceberg 和 Delta | 中小规模数据，基于 SQL 目录的反向设计。AWS 签署了收购 DuckDB Labs 的最终协议（约 2026-08-25），条款未披露；DuckDB 和 DuckLake 在 DuckDB Foundation 下保持 MIT 许可[^ducklake-10][^duckdb-delta][^aws-ducklabs] |
-| Dremio（2026 年起归属 SAP）、Starburst、Cloudera | Iceberg 优先的引擎和目录 | SAP 对 Dremio 的收购（2026-05-04 宣布，约 2026 年 7 月完成，条款未披露）将一个领先的 Iceberg 引擎纳入了一家应用软件厂商[^sap-dremio] |
+| DuckDB Labs / MotherDuck | DuckLake；DuckDB 读写 Iceberg 和 Delta | 中小规模数据，基于 SQL 目录的反向设计。AWS 同意收购 DuckDB Labs（约 2026-08-25），条款未披露，并于 2026-08-31 欢迎该团队加入；基于 DuckDB 的 Athena 于 2026-12-01 进入公开预览。DuckDB 和 DuckLake 在 DuckDB Foundation 下保持 MIT 许可[^ducklake-10][^duckdb-delta][^aws-ducklabs][^athena-duckdb] |
+| Dremio（2026 年起归属 SAP）、Starburst、Cloudera | Iceberg 优先的引擎和目录 | SAP 对 Dremio 的收购（2026-05-04 宣布，2026-07-06 完成，据 SAP 半年报现金对价约 €0.5B）将一个领先的 Iceberg 引擎纳入了一家应用软件厂商[^sap-dremio][^sap-h1] |
 | ClickHouse、StarRocks、Doris | 读取湖表的实时引擎 | ClickHouse 于 2026 年集成了 Rust Delta Kernel[^delta-clickhouse] |
 
 *图 7.7 — 每个主要平台现在都能读取 Iceberg，大多数能原生写入。它们之间的区别在于各自围绕 Iceberg 包装的目录和维护服务。*
@@ -255,7 +255,7 @@ timeline
     2023 : Delta 3.0 推出 UniForm : XTable 进入 Apache 孵化器
     2024 : Snowflake 发布 Polaris : Databricks 收购 Tabular : Unity Catalog 开源 : AWS 推出 S3 Tables : Hudi 1.0
     2025 : 删除向量和行血缘在 Iceberg 1.8 至 1.10 中推出 : DuckLake 首次亮相 : Delta Lake 4.0 : AWS 增加 Iceberg v3
-    2026 : Polaris 毕业 : Delta 目录托管表 : DuckLake 1.0 : Snowflake Iceberg v3 正式发布 : Iceberg v4 开发中
+    2026 : Polaris 毕业 : Delta 目录托管表 : DuckLake 1.0 : Snowflake Iceberg v3 正式发布 : SAP BDC 采用 Iceberg 和 Polaris : S3 Tables PutRows : Iceberg v4 开发中
 ```
 
 *图 7.8 — 四年的竞争（2020–2024）之后是两年的趋同。和解是通过收购和转换层实现的，而不是由某一种格式击败其他格式。*
@@ -264,7 +264,7 @@ timeline
 
 **第二阶段：战争（2020 年–2024 年年中）。** 对于不想壮大 Databricks 的厂商来说，Iceberg 成了中立之选，包括 Tabular（由 Iceberg 在 Netflix 的创造者创立）、Snowflake、AWS 和 Dremio。Databricks 的回应是在 2022 年开源 Delta 的其余部分，[^delta-2] 并在 Delta 3.0（2023 年 10 月）中推出 UniForm，在 Delta 日志旁同时写入 Iceberg 元数据。[^delta-3] Onehouse、Microsoft 和 Google 支持 XTable，它可以在不复制数据的情况下在格式之间转换元数据。XTable 于 2023 年 12 月进入 Apache 孵化器，截至 2026 年 11 月仍在孵化中。[^delta-uniform][^xtable]
 
-**第三阶段：和解（2024 年 6 月起）。** 2024 年 6 月第一周，Snowflake 发布了开放的 Iceberg REST 目录 Polaris，[^sf-polaris] Databricks 同意收购 Tabular。[^tabular] Unity Catalog 于同月开源。[^uc-oss] AWS 于 2024 年 12 月推出 S3 Tables，声称与自管理表相比查询速度最高快 3 倍、每秒事务数最高多 10 倍（厂商声称）。[^s3tables] 随后各格式开始趋同。据 Databricks 自己的说法，其工程师与来自 Snowflake 和其他厂商的贡献者一起，帮助把 Delta 的删除向量、行跟踪和 variant 类型带入了 Iceberg v3，[^dbx-v3] Snowflake 于 2026 年 5 月将该规范版本正式发布（据二手来源）。Delta 4.0（2025）预览了目录托管表，Delta 4.1 则像 Iceberg 一样让目录成为提交的裁决者。[^delta-40][^delta-cmt] Iceberg 的 REST 目录于 2026 年 5 月开始在服务器端进行扫描规划。[^ice-111]
+**第三阶段：和解（2024 年 6 月起）。** 2024 年 6 月第一周，Snowflake 发布了开放的 Iceberg REST 目录 Polaris，[^sf-polaris] Databricks 同意收购 Tabular。[^tabular] Unity Catalog 于同月开源。[^uc-oss] AWS 于 2024 年 12 月推出 S3 Tables，声称与自管理表相比查询速度最高快 3 倍、每秒事务数最高多 10 倍（厂商声称）。[^s3tables] 随后各格式开始趋同。据 Databricks 自己的说法，其工程师与来自 Snowflake 和其他厂商的贡献者一起，帮助把 Delta 的删除向量、行跟踪和 variant 类型带入了 Iceberg v3，[^dbx-v3] Snowflake 于 2026 年 5 月将该规范版本正式发布（据二手来源）。Delta 4.0（2025）预览了目录托管表，Delta 4.1 则像 Iceberg 一样让目录成为提交的裁决者。[^delta-40][^delta-cmt] Iceberg 的 REST 目录于 2026 年 5 月开始在服务器端进行扫描规划。[^ice-111] 随后应用软件厂商也加入了这场和解：在 2026 年 10 月的 TechEd 大会上，SAP 表示 Business Data Cloud 现已支持原生 Iceberg 表，以及一个基于 Apache Polaris 构建的通用目录。[^sap-teched]
 
 > **类比：金融。** 表格式是一种行业标准，而谁控制标准，谁就控制**转换成本**。如果你的数据所在的格式只有你的引擎写得好，客户离开的成本就是一次完整迁移。如果数据处于中立格式，这一成本几乎降为零，引擎只能在价格和性能上竞争。Databricks 支付了约相当于 Tabular 约 $37M 实收资本 54 倍的价格（估算，基于媒体报道的约 $2B 价格），[^tabular] 以确保 Iceberg 无法成为其竞争对手的护城河。应当把这一价格理解为对其核心业务的保险费，而不是收入倍数。租金并没有消失，而是转移到了目录上——目录负责身份、权限、提交，如今还负责扫描规划。这正是[第 8 章](ch08-catalogs-and-metastores.md)作为本章续篇的原因。
 
@@ -285,6 +285,7 @@ timeline
 | S3 LIST 分页大小 | 每次调用 1,000 个键 | AWS API 限制 | AWS 文档[^s3-list] |
 | S3 每前缀请求速率 | 3,500 次写入/秒和 5,500 次读取/秒 | AWS 披露 | AWS 文档[^s3-perf] |
 | S3 Tables 对比自管理 Iceberg | 查询速度最高 3 倍，TPS 最高 10 倍 | 厂商声称 | AWS，2024-12-03[^s3tables] |
+| S3 Tables PutRows 流式摄取 | 行约 1 分钟内可查询；成本比自管理流式摄取最多低 80% | 厂商声称 | AWS，2026-11-29[^s3t-2026] |
 | Delta Lake 采用情况 | >10,000 家公司；>60% 的 Fortune 500 | 公司披露 | Delta 博客，2024-06-06[^delta-uniform] |
 | Iceberg 1.12.0 发布规模 | 777 次提交，142 位贡献者 | 项目披露 | Iceberg 博客，2026-10-05[^ice-112] |
 | DuckLake 内联阈值 | 默认 10 行 | 项目默认值 | DuckLake 1.0，2026-04-13[^ducklake-10] |
@@ -403,7 +404,7 @@ timeline
 [^sf-polaris]: Snowflake, "Snowflake Unveils Polaris Catalog and Emphasizes Commitment to Interoperability…," 新闻稿, https://www.snowflake.com/en/news/press-releases/snowflake-unveils-polaris-catalog-and-emphasizes-commitment-to-interoperability-with-aws-google-cloud-microsoft-azure-salesforce-and-more/，发布 2024-06-03；同一新闻稿经 Business Wire 转发，https://www.businesswire.com/news/home/20240603483144/en/（如第 8 章所引）；检索 2026-11-01。
 [^dbx-v3]: Databricks blog, "Iceberg v3: moving the ecosystem towards unification," https://www.databricks.com/en/blog/iceberg-v3-moving-ecosystem-towards-unification，发布 2025-06；检索 2026-11-01（经由 `meta/research-briefing.md`）。Snowflake 的 v3 正式发布（2026-05-07）依据二手来源：Atlan, https://atlan.com/know/snowflake/apache-iceberg-v3/，2026。
 [^everpure-lake]: Dremio 合作伙伴页面, https://www.dremio.com/partners/pure-storage/，以及 Pure/Dremio 解决方案简介, https://dremio.com/wp-content/uploads/2024/10/Dremio-Pure-Storage-Solutions-Brief-1.pdf，2024-10；Everpure Starburst 合作伙伴页面, https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html，日期不详；检索 2026-11-01（经由 `meta/research-briefing.md`）。
-[^aws-ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs，发布约 2026-08-25/26；检索 2026-11-01（经由 `meta/verified-facts.md` 第 13 项）。条款未披露。
+[^aws-ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs，发布约 2026-08-25/26；检索 2026-11-01（经由 `meta/verified-facts.md` 第 13 项）。条款未披露。AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/，发布 2026-08-31；检索 2026-12-03。未找到正式交割公告；视为约在 2026 年 8 月底完成。
 [^sap-dremio]: Dremio newsroom, "SAP to Acquire Dremio…," https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/，发布 2026-05-04；检索 2026-11-01（经由 `meta/research-briefing.md`）。
 [^s3-consistency]: AWS, "Amazon S3 now delivers strong read-after-write consistency automatically for all applications," https://aws.amazon.com/about-aws/whats-new/2020/12/amazon-s3-now-delivers-strong-read-after-write-consistency-automatically-for-all-applications/，发布 2020-12-01；检索 2026-11-01。
 [^uc-oss]: Unity Catalog OSS 代码仓库, https://github.com/unitycatalog/unitycatalog，检索 2026-11-01；于 2024 年 6 月在 LF AI & Data 下开源，依据 `meta/research-briefing.md`（Databricks blog, "What's new with Unity Catalog at Data + AI Summit 2026," https://www.databricks.com/blog/whats-new-unity-catalog-data-ai-summit-2026，2026-06）。
@@ -411,3 +412,8 @@ timeline
 [^iceberg-tlp]: The Apache Software Foundation, "The Apache Software Foundation Announces Apache Iceberg as a Top-Level Project," ASF 公告，发布 2020-05-19；检索 2026-11-01（审阅者对 2025 年以前既定事实的引用；页面未重新抓取）。
 [^hudi-tlp]: The Apache Software Foundation, "The Apache Software Foundation Announces Apache Hudi as a Top-Level Project," https://blogs.apache.org/foundation/entry/the-apache-software-foundation-announces64，发布 2020-06-04；检索 2026-11-01。
 [^delta-40]: C. Akerly, R. Pack, "Delta Lake 4.0," Delta Lake blog, https://github.com/delta-io/website/tree/main/src/content/blog/2025-09-25-Delta-Lake-4.0，发布 2025-10-20；检索 2026-11-01。
+[^s3t-2026]: AWS What's New, "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost," https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/，发布 2026-11-29；AWS What's New，S3 Tables 托管式 Hive 到 Iceberg 迁移, https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-managed-migration-hive-to-iceberg/，发布 2026-11-04；AWS What's New，S3 Tables 支持全部 Iceberg V3 数据类型, https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-s3-tables-iceberg-v3-data-types/，发布 2026-09-30；均检索于 2026-12-03。成本和延迟数字为公司声称。
+[^athena-duckdb]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates，发布 2026-11-30（更新于 2026-12-02；Athena 条目日期为 2026-12-01，"available in preview"）；检索 2026-12-03。
+[^sap-h1]: SAP SE, Half-Year Report 2026 (Form 6-K, Exhibit 99.2), https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_ex99-2.htm，发布 2026-07-23；检索 2026-12-03。Dremio 于 2026-07-06 完成交割；现金对价"约 €0.5B"（IFRS；已披露）。约 $590M 的美元数字为估算。
+[^gcp-adc]: Google Cloud, "What's new across Google's Agentic Data Cloud," https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud，发布 2026-11-04；检索 2026-12-03。增长数字为公司披露。
+[^sap-teched]: SAP News, "Advancing SAP Lakehouse and New Data Fabric Innovations in SAP Business Data Cloud…," https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/，发布 2026-10-29；检索 2026-12-03。

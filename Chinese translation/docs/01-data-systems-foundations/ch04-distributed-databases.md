@@ -1,5 +1,5 @@
 # 4. 分布式数据库
-> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 3 章 — 数据库内部机制](ch03-database-internals.md)
+> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 3 章 — 数据库内部机制](ch03-database-internals.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -269,24 +269,24 @@ flowchart LR
 
 | 系统（所有者） | 共识 | 时钟方法 | SQL 方言 | 许可证 | 部署方式 | 知名用户（公开） |
 |---|---|---|---|---|---|---|
-| Google Spanner | 每个 split 一个 Paxos 组 | TrueTime（GPS + 原子钟） | GoogleSQL；PostgreSQL 接口 `[VERIFY: 当前 PG 方言功能覆盖范围]` | 专有 | Google Cloud 托管 | Google 的 F1 广告后端[^spanner] |
+| Google Spanner | 每个 split 一个 Paxos 组 | TrueTime（GPS + 原子钟） | GoogleSQL；PostgreSQL 接口 `[VERIFY: 当前 PG 方言功能覆盖范围]` | 专有 | Google Cloud 托管；Spanner Omni 面向混合云、边缘和多云部署（2026 年 11 月 GA）[^spanner-omni] | Google 的 F1 广告后端[^spanner] |
 | CockroachDB（Cockroach Labs） | 每个 range 一个 Raft 组 | HLC，最大偏移界限 | 兼容 PostgreSQL 线协议 | CockroachDB Enterprise（源码可得）；自 2024 年 11 月起对收入低于 $10M 的公司提供免费层[^crdb-license] | 自托管；CockroachDB Cloud | Netflix（380+ 个集群，厂商披露）、Hard Rock Digital[^crdb-netflix] |
 | YugabyteDB（Yugabyte） | 每个 tablet 一个 Raft 组 | HLC | 兼容 PostgreSQL（YSQL），另有类 Cassandra 的 YCQL | 数据库自 2019 年起采用 Apache 2.0；管理工具采用 Polyform[^yb-license] | 自托管；托管云 | Kroger、Paramount+（厂商案例研究）[^yb-customers] |
 | TiDB（PingCAP） | 每个 region 一个 Raft 组（TiKV） | PD 中的中心化时间戳授时器（Percolator 模型） | 兼容 MySQL | Apache 2.0[^tikv-tso] | 自托管；TiDB Cloud | Pinterest（HBase 迁移，厂商案例研究）[^tidb-pinterest] |
 | Aurora DSQL（AWS） | 复制日志；乐观裁决 `[VERIFY: AWS 文档所述的复制协议]` | AWS Time Sync Service（微秒级） | 兼容 PostgreSQL 的子集 | 专有 | AWS 无服务器；2025 年 5 月 GA[^dsql-ga] | 未找到旗舰级公开参考客户 `[VERIFY]` |
 | Vitess / PlanetScale | 无全局共识；每个分片使用 MySQL 复制 | 无全局时钟（每分片 MySQL） | MySQL | Vitess 采用 Apache 2.0，已从 CNCF 毕业；PlanetScale 是商业服务[^vitess] | 自托管 Vitess；PlanetScale 云（自 2025 年起也支持 Postgres）[^planetscale] | YouTube（Vitess 的发源地）[^vitess] |
 
-*图 4.8 — NewSQL 领域沿两条轴线分化：用谁的时钟，上谁的云。Spanner 和 DSQL 只在超大规模云厂商上提供，而 CockroachDB、YugabyteDB 和 TiDB 可以在任何地方运行；与 Postgres 或 MySQL 的兼容性决定了大多数迁移。*
+*图 4.8 — NewSQL 领域沿两条轴线分化：用谁的时钟，上谁的云。Spanner 和 DSQL 起初只在超大规模云厂商上提供（Spanner Omni 自 2026 年 11 月 GA 起已可在 Google Cloud 之外运行），而 CockroachDB、YugabyteDB 和 TiDB 可以在任何地方运行；与 Postgres 或 MySQL 的兼容性决定了大多数迁移。*
 
 各家的定位如下：
 
-- **Spanner** 是参考设计，也是最早建立在硬件支撑的全球时间之上的数据库（Aurora DSQL 所依赖的 AWS Time Sync Service 是第二个超大规模云厂商的例子）。在 Google Cloud 内部它是自然之选，同时也把客户绑定在 Google Cloud 上。
+- **Spanner** 是参考设计，也是最早建立在硬件支撑的全球时间之上的数据库（Aurora DSQL 所依赖的 AWS Time Sync Service 是第二个超大规模云厂商的例子）。在 Google Cloud 内部它是自然之选，历来也把客户绑定在 Google Cloud 上。Google 于 2026 年 11 月正式发布（GA）了面向混合云、边缘和多云部署的版本 **Spanner Omni**，这放松了上述绑定，并让 Spanner 在"随处运行"类交易中与 CockroachDB 和 YugabyteDB 直接竞争。[^spanner-omni]
 - **CockroachDB** 是最成熟的云中立、Postgres 风格的分布式 SQL 数据库，具备强大的多区域放置功能。2024 年的许可证变更意味着大型自托管用户现在必须付费，公司认为这为研发提供了资金。[^crdb-license]
 - **YugabyteDB** 以更深的 Postgres 兼容性（它复用了 Postgres 的查询层）和宽松的许可证参与竞争。
 - **TiDB** 带来了 MySQL 生态，并增加了 TiFlash 列式副本，以支持混合事务分析处理（HTAP）查询（见[第 5 章](ch05-analytical-engines.md)）。它在亚洲和大型互联网公司中最为强势。
 - **Aurora DSQL** 是 AWS 的无服务器产品：无需规划服务器规模，采用乐观并发，具备多区域强一致性。AWS 将其宣传为"最快的分布式 SQL 数据库"；这是公司自己的说法。[^dsql-ga] AWS 还给出了单区域 99.99%、跨区域 99.999% 的可用性设计目标。[^dsql-ga] 它的隔离级别是快照隔离（AWS 称之为强快照隔离，相当于 PostgreSQL 的可重复读），而非可串行化，[^dsql-arch]因此对于跨行的不变量，写偏斜（[第 3 章](ch03-database-internals.md)）仍然可能发生。它的 Postgres 兼容性只是一个子集，因此在规划迁移之前要先核查功能差距。
 - **Vitess 和 PlanetScale** 是对 MySQL 做分片，而非取代它。PlanetScale 此后又推出了运行在本地 NVMe"Metal"节点上的 Postgres 服务，押注许多团队更想要一个快速的单写入者 Postgres，而不是分布式事务。[^planetscale]
-- **Neon 和 Aurora** 代表着解耦式单写入者这一替代路线。Neon 被 Databricks 以约 $1B 收购（媒体报道，2025 年 5 月宣布），现以 Lakebase 的名义提供。[^neon-deal] [Postgres 复兴](../03-ai-data-stack/ch22-agents-and-data.md)主要沿着这一分支展开，而不是通过分布式 SQL。
+- **Neon 和 Aurora** 代表着解耦式单写入者这一替代路线。Neon 被 Databricks 以约 $1B 收购（媒体报道，2025 年 5 月宣布），现以 Lakebase 的名义提供。[^neon-deal] Microsoft 的 Azure HorizonDB 是一项基于解耦存储、兼容 Postgres 的服务，于 2026 年 11 月的 Ignite 大会上从预览版转为正式发布（GA）。[^horizondb-ga] [Postgres 复兴](../03-ai-data-stack/ch22-agents-and-data.md)主要沿着这一分支展开，而不是通过分布式 SQL。
 
 **采用现实。** 开发者压倒性地选择普通的 Postgres。对 2025 年 Stack Overflow 开发者调查的二手解读显示，约 55.6% 的受访者使用 PostgreSQL，在所有数据库中最高。[^so2025] 分布式 SQL 在单一写入者确实无法应付、或区域性宕机不可接受的场景中胜出：支付、游戏、电信、超大型 SaaS。在其他场景中，团队会纵向扩展、增加只读副本，并尽量推迟分片。融资记录显示了这种压力。Cockroach Labs 最后一次确认定价的融资是以 $5B 估值融资 $278M（媒体报道，2021 年 12 月），此后未发现新的融资轮次。[^crdb-series-f] Fauna 的管理层表示，全球数据库服务的资本密集度太高，难以继续独立融资（媒体报道）。[^fauna]
 
@@ -301,6 +301,7 @@ timeline
     2014 到 2019 : 2014 Raft 论文 : 2017 Aurora SIGMOD 论文 : 2019 YugabyteDB 改用 Apache 2.0，Vitess 从 CNCF 毕业
     2024 : CockroachDB 停止免费 Core 版 : Aurora DSQL 在 reInvent 发布预览版
     2025 : Aurora DSQL 于 5 月 GA : Fauna 关闭 : Databricks 收购 Neon : PlanetScale 增加 Postgres
+    2026 : Spanner Omni 在 Google Cloud 之外 GA : Azure HorizonDB GA
 ```
 
 *图 4.9 — 理论在 2014 年前已经尘埃落定。此后的故事是商业性的：超大规模云厂商把这些思想产品化，而独立厂商则收紧许可证或退出市场。*
@@ -425,3 +426,5 @@ timeline
 [^so2025]: Stack Overflow 2025 开发者调查的二手解读：data-bene.io, "Most Desired Database Three Years Running," https://www.data-bene.io/en/blog/most-desired-database-three-years-running-postgresqls-developer-appeal/, 2025 年发布；Vonng, "PostgreSQL in the 2025 SO survey," https://blog.vonng.com/en/pg/so2025-pg/, 2025 年发布；2026-11-01 检索。未检索官方调查页面；各来源对 55.6% 指的是全部受访者还是专业开发者说法不一。
 [^crdb-series-f]: CNBC, "Software start-up Cockroach Labs doubles valuation in latest funding," https://www.cnbc.com/2021/12/16/software-start-up-cockroach-labs-doubles-valuation-in-latest-funding.html, 2021-12-16 发布；2026-11-01 检索（与 `data/private_funding.csv` 一致）。
 [^jepsen-tidb]: Jepsen (K. Kingsbury), "TiDB 2.1.7," https://jepsen.io/analyses/tidb-2.1.7, 2019 年发布；2026-11-01 检索。
+[^spanner-omni]: Google Cloud, "What's new across Google's Agentic Data Cloud," Google Cloud blog, https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud, 2026-11-04 发布；2026-12-03 检索。GA 为公司披露。
+[^horizondb-ga]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/, 2026-11-17 发布；2026-12-03 检索。HorizonDB 已 GA；其 AI 功能、Fabric 镜像和 DMS 迁移仍处于预览阶段。

@@ -1,12 +1,12 @@
 # 12. 数据转换与编排
-> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 9 章 — 数据管道模式](ch09-pipeline-patterns.md)
+> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 9 章 — 数据管道模式](ch09-pipeline-patterns.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **数据转换（transformation）是原始数据变成业务事实的地方。** 在 [ELT](../glossary.md#elt) 模式下，数据以原始形态落入数据仓库或湖仓一体（lakehouse）。随后由 SQL 模型对其进行清洗、连接和聚合，形成人们信任的表。[dbt](../glossary.md#dbt) 把这件事变成了一门软件工程学科：把版本控制、测试和依赖图应用到 SQL 上。
 - **编排（orchestration）决定工作何时运行、按什么顺序运行，以及失败时如何处理。** Apache Airflow 是在位者。它于 2014 年起源于 Airbnb，并于 2025 年 4 月发布了重写后的 3.0 版本。[^airflow-hist][^airflow3] Dagster（以资产为中心）、Prefect（Python 原生）和 Temporal（[持久化执行（durable execution）](../glossary.md#durable-execution)）是主要替代方案。
-- **独立工具层已经整合。** Fivetran 于 2025 年 9 月收购了 Tobiko Data（SQLMesh），并于 2026 年 6 月 1 日完成了与 dbt Labs 的全股票合并。合并后的年度经常性收入（ARR）"接近 $600M"（公司披露）。[^tobiko][^merger-close] Prefect 于 2026 年 7 月同意收购 Dagster。[^prefect-dagster]
+- **独立工具层已经整合。** Fivetran 于 2025 年 9 月收购了 Tobiko Data（SQLMesh），并于 2026 年 6 月 1 日完成了与 dbt Labs 的全股票合并。合并后的年度经常性收入（ARR）"接近 $600M"（公司披露）。[^tobiko][^merger-close] Prefect 于 2026 年 7 月同意收购 Dagster，Dagster 官网现称其已成为 Prefect 的一部分。[^prefect-dagster]
 - **平台正从下方吸收这一层。** Snowflake Dynamic Tables、Databricks Lakeflow Spark Declarative Pipelines（原 Delta Live Tables）和 Google Dataform 把数据转换内建到引擎中。Snowflake 还能原生运行 dbt 项目（2025 年 11 月 GA）。[^dbt-sf][^ldp][^dataform]
 - **对智能体（agent）而言，编排层正在变成控制平面。** Temporal 的 E 轮融资于 2026 年 9 月给出了 $12.55B 的估值（公司披露），其逻辑是长时间运行的 AI 智能体需要重试和保存的状态。[^temporal] [数据契约（data contract）](../glossary.md#data-contract)把同样的思路带到了数据生产者与消费者之间的接口上。
 
@@ -235,12 +235,12 @@ Temporal 来自另一种传统：应用工作流，而非数据。开发者编�
 <a id="whos-who"></a>
 ## 主要参与者
 
-- **Fivetran + dbt Labs。** Fivetran 如今拥有默认的数据摄取连接器库、默认的数据转换框架（dbt）、其主要挑战者（SQLMesh，于 2026 年 3 月捐赠给 Linux Foundation）以及反向 ETL（Census，2025 年 5 月达成协议；交割未单独公告）。[^merger-close][^sqlmesh-lf] 它是一家横亘在数据仓库与其客户之间的完整 ELT 厂商。George Fraser 担任 CEO，Tristan Handy 担任总裁。参见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
+- **Fivetran + dbt Labs。** Fivetran 如今拥有默认的数据摄取连接器库、默认的数据转换框架（dbt）、其主要挑战者（SQLMesh，于 2026 年 3 月捐赠给 Linux Foundation）以及反向 ETL（Census，2025 年 5 月达成协议；截至 2026 年 12 月未找到交割公告）。[^merger-close][^sqlmesh-lf] 它是一家横亘在数据仓库与其客户之间的完整 ELT 厂商。George Fraser 担任 CEO，Tristan Handy 担任总裁。参见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
 - **Astronomer。** Airflow 最主要的商业维护方和最大贡献者。它销售 Astro 托管服务，并于 2025 年 5 月完成 $93M 的 D 轮融资（媒体报道估值约 $775M）。[^astro-d] 其风险在于 AWS 和 Google 在自家计算服务旁边销售托管 Airflow。MWAA 自 2025 年 10 月起支持 Airflow 3.0。[^mwaa]
-- **Prefect + Dagster。** Prefect 于 2026 年 7 月 13 日宣布收购 Dagster Labs，条款未披露。两款产品都保留各自的名称和许可证：Dagster 被定位为"成果"层，Prefect 被定位为"执行"层。[^prefect-dagster] `[VERIFY: 交割日期]`
+- **Prefect + Dagster。** Prefect 于 2026 年 7 月 13 日宣布收购 Dagster Labs，条款未披露。该交易此后已经完成：截至 2026 年 12 月，Dagster 官网挂出了"Dagster is now part of Prefect"（Dagster 现已成为 Prefect 的一部分）的横幅，但两家公司均未公布交割日期。两款产品都保留各自的名称和许可证：Dagster 被定位为"成果"层，Prefect 被定位为"执行"层。[^prefect-dagster]
 - **Temporal。** 持久化执行领域的领导者，脱胎于 Uber 的 Cadence。它在 E 轮融资时披露拥有超过 4,300 家付费客户（媒体报道）。[^temporal]
 - **平台。** Snowflake（Dynamic Tables、dbt Projects on Snowflake）、Databricks（Lakeflow Spark Declarative Pipelines 和 Lakeflow Jobs，原 Delta Live Tables 和 Workflows）[^ldp][^lakeflow-jobs]以及 Google（Dataform、Cloud Composer）。
-- **其他。** Coalesce（可视化数据转换；2024 年 4 月完成 $50M B 轮）[^coalesce]、Kestra（开源声明式编排）和 Mage（笔记本风格的数据管道）。Spark/PySpark 作业仍是重型非 SQL 数据转换的默认选择，可由上述任一编排器调度。
+- **其他。** Coalesce（可视化数据转换；2024 年 4 月完成 $50M B 轮）[^coalesce]、Kestra（开源声明式编排）和 Mage（笔记本风格的数据管道）。并非每个单点工具都能找到买家。智能体式管道自动化初创公司 Ascend.io 于 2026 年 10 月与 Apple 达成许可加招聘交易，并正在关停其服务，因此其客户必须把管道迁往别处。[^ascend] Spark/PySpark 作业仍是重型非 SQL 数据转换的默认选择，可由上述任一编排器调度。
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -257,12 +257,12 @@ timeline
   2023 : dbt Labs 为语义层收购 Transform : Dataform 在 BigQuery 中 GA
   2024 : Coalesce 完成 5000 万美元 B 轮
   2025 : dbt Labs 收购 SDF 并推出 Fusion : Airflow 3.0 于 4 月 GA : Fivetran 收购 Tobiko Data : Fivetran 与 dbt Labs 同意合并
-  2026 : SQLMesh 捐赠给 Linux Foundation : Fivetran 与 dbt Labs 完成合并 : Prefect 同意收购 Dagster : Temporal 估值 125.5 亿美元
+  2026 : SQLMesh 捐赠给 Linux Foundation : Fivetran 与 dbt Labs 完成合并 : Prefect 收购 Dagster : Temporal 估值 125.5 亿美元 : Ascend.io 在与 Apple 交易后关停
 ```
 
 *图 12.6 — 2014–2020 年的开源工具变成了 2021–2022 年获风险投资支持的公司，随后又成为 2025–2026 年的整合标的。*
 
-这段历程分为三个阶段。**2014–2020，开源发明期。** Airflow（Airbnb，2015 年开源，2019 年 1 月成为 Apache 顶级项目）[^airflow-hist]和 dbt（2016）用代码取代了专有的 ETL 图形界面。**2021–2022，现代数据栈的巅峰。** dbt Labs 于 2021 年 6 月完成 $150M C 轮并更名，随后于 2022 年 2 月以 $4.2B 估值（公司披露）完成 $222M D 轮。[^fishtown][^funding-csv] Fivetran 于 2021 年 9 月以 $5.6B 估值融资。[^funding-csv] **2023–2026，再捆绑。** dbt Labs 收购了 Transform（2023），ARR 突破 $100M（公司披露，2025 年 2 月），并收购了 SDF。[^transform][^dbt-100m][^sdf] 随后独立厂商开始整合：Fivetran 收购 Tobiko 并与 dbt Labs 合并，Prefect 同意收购 Dagster（待完成）。与此同时，各平台原生构建或托管了数据转换。2021 年 Fivetran 的估值和 2022 年 dbt Labs 的估值都没有在后续轮次中重新定价，而全股票合并又回避了现金价格的检验。因此外界无法判断各自独立的估值是否仍然成立。看空的解读是这些估值过高；看多的解读是合并避免了一轮折价融资，同时合并后的 ARR 持续向 $600M 增长。参见[第 43 章](../06-history-and-future/ch43-modern-data-stack.md)。
+这段历程分为三个阶段。**2014–2020，开源发明期。** Airflow（Airbnb，2015 年开源，2019 年 1 月成为 Apache 顶级项目）[^airflow-hist]和 dbt（2016）用代码取代了专有的 ETL 图形界面。**2021–2022，现代数据栈的巅峰。** dbt Labs 于 2021 年 6 月完成 $150M C 轮并更名，随后于 2022 年 2 月以 $4.2B 估值（公司披露）完成 $222M D 轮。[^fishtown][^funding-csv] Fivetran 于 2021 年 9 月以 $5.6B 估值融资。[^funding-csv] **2023–2026，再捆绑。** dbt Labs 收购了 Transform（2023），ARR 突破 $100M（公司披露，2025 年 2 月），并收购了 SDF。[^transform][^dbt-100m][^sdf] 随后独立厂商开始整合：Fivetran 收购 Tobiko 并与 dbt Labs 合并，Prefect 收购了 Dagster（于 2026 年下半年完成）。与此同时，各平台原生构建或托管了数据转换。2021 年 Fivetran 的估值和 2022 年 dbt Labs 的估值都没有在后续轮次中重新定价，而全股票合并又回避了现金价格的检验。因此外界无法判断各自独立的估值是否仍然成立。看空的解读是这些估值过高；看多的解读是合并避免了一轮折价融资，同时合并后的 ARR 持续向 $600M 增长。参见[第 43 章](../06-history-and-future/ch43-modern-data-stack.md)。
 
 下一步：数据转换将成为一个**编译器问题**，涉及经解析的 SQL、列级血缘和低成本虚拟环境；编排则将成为一个**智能体运行时问题**。智能体将编写更多的 dbt 模型。这会提升测试、契约和语义定义（[第 14 章](ch14-semantic-layers-and-bi.md)）以及可观测性（[第 13 章](ch13-data-quality-observability-lineage.md)）作为护栏的价值。
 
@@ -368,7 +368,7 @@ timeline
 [^ldp]: Databricks documentation, "What happened to Delta Live Tables (DLT)?," https://docs.databricks.com/aws/en/ldp/where-is-dlt, n.d.；Databricks release notes, "November 2025," https://docs.databricks.com/aws/en/release-notes/product/2025/november, 2025-11；检索 2026-11-01。
 [^lakeflow-jobs]: Databricks blog, "What's new in Workflows," https://www.databricks.com/blog/whats-new-workflows, 2025；Flexera, "Databricks Data + AI Summit 2025 recap," https://www.flexera.com/blog/finops/databricks-data-ai-summit-2025/, 2025-06；检索 2026-11-01。
 [^dagster-docs]: Dagster documentation, "Software-defined assets," https://docs.dagster.io/concepts/assets/software-defined-assets, n.d.；Dagster API reference, "Assets," https://docs.dagster.io/api/python-api/assets, n.d.；检索 2026-11-01。
-[^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster, 发布 2026-07-13；Dagster, "Customer FAQ: Prefect Acquisition," https://dagster.io/dagster-customer-faq, 2026-07；Techstrong.ai, "Prefect to acquire Dagster Labs to drive AI workflow automation," https://techstrong.ai/features/prefect-to-acquire-dagster-labs-to-drive-ai-workflow-automation/, 2026-07；检索 2026-11-01。
+[^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster, 发布 2026-07-13；Dagster, "Customer FAQ: Prefect Acquisition," https://dagster.io/dagster-customer-faq, 2026-07；Techstrong.ai, "Prefect to acquire Dagster Labs to drive AI workflow automation," https://techstrong.ai/features/prefect-to-acquire-dagster-labs-to-drive-ai-workflow-automation/, 2026-07；检索 2026-11-01。完成情况：dagster.io 首页横幅 "Dagster is now part of Prefect," https://dagster.io/, 核查于 2026-12-03；未公布交割日期。
 [^temporal]: Temporal, "Temporal raises $550M at a $12.55B valuation," https://temporal.io/news/temporal-raises-550m-at-a-12-55b-valuation, 发布 2026-09-14；GeekWire, https://www.geekwire.com/2026/temporal-raises-550m-hits-12-55b-valuation-as-agentic-ai-wave-fuels-massive-growth/, 2026-09；The Next Web, "Temporal raises $550m at $12.55bn," https://thenextweb.com/news/temporal-550m-series-e-12-55bn-valuation-lightspeed, 2026-09-14（>$250M 年化收入数字的来源，媒体报道）；检索 2026-11-01。
 [^temporal-d]: Business Wire, "Temporal Raises $300M Series D to Make Agentic AI Real for Companies," https://www.businesswire.com/news/home/20260217453156/en/, 发布 2026-02-17；检索 2026-11-01。
 [^jones]: Andrew Jones, *Driving Data Quality with Data Contracts*, Packt, 发布 2023-06, https://oreilly.com/library/view/driving-data-quality/9781837635009（前言将该术语追溯至 2020 年 8 月，首次公开撰文为 2021 年 4 月）；检索 2026-11-01。
@@ -376,3 +376,4 @@ timeline
 [^fishtown]: Newswire, "Fishtown Analytics Rebrands as dbt Labs; Closes $150M to Develop Open-Source Analytics Engineering Software," https://www.newswire.com/view/content/fishtown-analytics-rebrands-as-dbt-labs-closes-150m-to-develop-open-21427433, 2021-06；Technical.ly, "dbt Labs Series C," https://technical.ly/philly/2021/06/30/dbt-labs-series-c/, 2021-06-30；Philadelphia Inquirer, https://www.inquirer.com/business/dbt-labs-fishtown-analytics-tristan-handy-fivetran-acquisition-20251218.html, 2025-12-18；检索 2026-11-01。
 [^funding-csv]: `data/private_funding.csv` 中 dbt Labs D 轮（2022-02-24，$222M，$4.2B，公司披露，来源 Sacra https://sacra.com/c/dbt/）与 Fivetran D 轮（2021-09-20，$565M，$5.6B，公司披露，来源 Sacra https://sacra.com/c/fivetran/）的记录行；检索 2026-11-01。
 [^transform]: Technical.ly, "dbt Labs acquiring Transform," https://technical.ly/startups/dbt-labs-acquiring-transform/, 2023-02-08（已记录于 `data/ma_deals.csv`）；检索 2026-11-01。
+[^ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/, 发布 2026-10-30（依据欧盟委员会的一份通知）；9to5Mac, 发布 2026-10-30；检索 2026-12-03。价格未披露；Apple 未予置评。

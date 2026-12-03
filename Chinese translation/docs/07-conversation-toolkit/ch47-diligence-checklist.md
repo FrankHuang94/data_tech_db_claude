@@ -1,5 +1,5 @@
 # 47. 数据基础设施标的的技术与商业尽职调查清单
-> **深度：** L2 · **阅读时间：** 约 13 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 36 章 单位经济与 KPI](../05-business-and-economics/ch36-unit-economics-kpis.md)、[第 38 章 开源作为战略](../05-business-and-economics/ch38-open-source-strategy.md)、[第 39 章 并购史](../05-business-and-economics/ch39-ma-history.md)
+> **深度：** L2 · **阅读时间：** 约 13 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 36 章 单位经济与 KPI](../05-business-and-economics/ch36-unit-economics-kpis.md)、[第 38 章 开源作为战略](../05-business-and-economics/ch38-open-source-strategy.md)、[第 39 章 并购史](../05-business-and-economics/ch39-ma-history.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -72,7 +72,7 @@ flowchart LR
 <a id="3-product-and-roadmap"></a>
 ### 3. 产品与路线图
 
-核心风险是[功能吸收](../glossary.md#feature-absorption)，即标的的核心功能变成客户已经付费的某个平台的捆绑功能。从 2024 年底到 2026 年底，Snowflake 为文档数据摄取收购了 Datavolo；AWS 把向量检索变成了 S3 的一项功能（S3 Vectors，2025 年 12 月正式发布）；SAP 收购了 Dremio；AWS 同意收购 DuckLabs；Snowflake 同意以约 $110M 的披露对价收购 MCP 网关公司 Natoma。[^datavolo][^s3-vectors][^dremio][^ducklabs][^natoma] 各公司章节（[第 25 章](../04-company-deep-dives/ch25-databricks.md)至[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）跟踪了每个平台的路线图。
+核心风险是[功能吸收](../glossary.md#feature-absorption)，即标的的核心功能变成客户已经付费的某个平台的捆绑功能。从 2024 年底到 2026 年底，Snowflake 为文档数据摄取收购了 Datavolo；AWS 把向量检索变成了 S3 的一项功能（S3 Vectors，2025 年 12 月正式发布）；SAP 以约 €0.5B 现金收购了 Dremio；AWS 收购了 DuckLabs，并推出了基于 DuckDB 的 Athena 预览版；Snowflake 以 $128.3M 的初步收购对价（公司披露，10-Q）收购了 MCP 网关公司 Natoma。[^datavolo][^s3-vectors][^dremio][^ducklabs][^natoma] 小规模一端的退出，往往对标的的客户和投资者并不友好。Chroma 于 2026 年 10 月同意并入 Replit，Chroma Cloud 用户只有 60 天时间迁出。Apple 与 Ascend.io 达成的"技术授权加人才招募"交易，使该公司开始逐步关停其数据管道服务。MongoDB 于 2026 年 11 月以约 $164M 现金（公司披露）收购了 Firebolt，而 Firebolt 在 2022 年的估值为 $1.4B（媒体报道）。[^chroma][^ascend][^firebolt] 对单点工具做尽职调查时，要把"下一任所有者看中的是团队而非产品"的可能性计入定价。各公司章节（[第 25 章](../04-company-deep-dives/ch25-databricks.md)至[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)）跟踪了每个平台的路线图。
 
 - **问什么。** 你们排名前十的功能中，有哪些出现在过去 18 个月 Databricks、Snowflake、AWS、Microsoft 或 Google 的发布说明中？平台版本推出之后，客户为什么还继续向你们付费？产品对 AI 智能体（agent）的就绪程度如何：是否提供 [MCP 服务器](../glossary.md#mcp-server)，是否发布智能体可以使用的语义上下文（[语义层](../glossary.md#semantic-layer)或业务定义）？
 - **要什么材料。** 与各平台逐项功能对比的重叠图、与平台原生方案对比的赢单/丢单记录，以及带有日期和负责人的路线图。
@@ -111,21 +111,21 @@ quadrantChart
 
 - **问什么。** ARR 如何定义，定义是否变更过？用量部分是按过往用量年化计入，还是按合同承诺计入？云账单由谁支付：客户（传统部署，[自带云](../glossary.md#bring-your-own-cloud)）还是厂商（[无服务器计算](../glossary.md#serverless-compute)）？每个账户的用量波动有多大？
 - **要什么材料。** 自成立以来按客户和产品划分的月度收入文件；[净收入留存率](../glossary.md#net-revenue-retention)与[毛收入留存率](../glossary.md#gross-revenue-retention)的客户群组表；云账单与承诺消费额度协议；按季度的销售与市场费用；以及完全稀释后的股权结构表。
-- **好的样子。** ARR 与 GAAP 收入之间的差距已知且可解释，能够对上。NRR 有按客户群组的 GRR 支撑。随着无服务器业务增长，毛利额在上升，即使毛利率百分比略有下滑。Snowflake 体现了这一模式：Q2 FY2027（2026 年 5–7 月）非 GAAP 产品毛利率为 74.7%，全年指引因 AI 工作负载使用更昂贵的算力而下调至 74%。[^sf-q2]
+- **好的样子。** ARR 与 GAAP 收入之间的差距已知且可解释，能够对上。NRR 有按客户群组的 GRR 支撑。随着无服务器业务增长，毛利额在上升，即使毛利率百分比略有下滑。Snowflake 体现了这一模式：Q3 FY2027（2026 年 8–10 月）非 GAAP 产品毛利率为 72.6%，上年同期为 76%；全年指引因 AI 工作负载使用更昂贵的算力而再次下调至 73.5%，尽管产品收入增速已加快至 45%。[^sf-q3]
 - **危险信号。** NRR 只以混合口径给出。超大规模云厂商承诺额度大于预测用量。把[股权激励费用](../glossary.md#stock-based-compensation)当作免费。用量下降的速度可能和上升一样快。Snowflake 的 NRR 从 FY2022（2021 年 2 月–2022 年 1 月）的 178% 降至 FY2025（2024 年 2 月–2025 年 1 月）的 126%，而在 FY2022–FY2024 期间，随着客户优化支出，产品收入增速从 106% 降至 38%（公司披露的 KPI；GAAP 增速）。[^fin-csv]
 
 | KPI | 公式 | 参考点（口径、日期） | 尽职调查陷阱 |
 |---|---|---|---|
 | ARR | 某一时点经常性合同的年化价值 | Fivetran + dbt Labs "接近 $600M"（公司披露，2026 年 6 月）[^fivetran-dbt] | 用量型 ARR 是对用量的年化，而不是合同 |
 | 收入年化运行率 | 最近一季度收入 × 4（或单月 × 12） | Databricks >$7B（公司披露，未经审计，2026 年 8 月）[^db-7b] | 用峰值月份年化；混杂一次性与经常性收入 |
-| 净收入留存率 | 客户群组第 2 年支出 ÷ 同一群组第 1 年支出 | Snowflake 126%（公司披露，Q2 FY2027）[^sf-q2] | 群组和窗口口径不一；滞后于季度拐点 |
+| 净收入留存率 | 客户群组第 2 年支出 ÷ 同一群组第 1 年支出 | Snowflake 129%（公司披露，Q3 FY2027）[^sf-q3] | 群组和窗口口径不一；滞后于季度拐点 |
 | 毛收入留存率 | （上期支出 − 缩减 − 流失）÷ 上期支出，上限为 100% | 上市可比公司很少披露[^fin-csv] | 强劲的 NRR 可能掩盖正在流失的客户基础 |
-| 毛利率 | （收入 − COGS）÷ 收入；按部署模式拆分 | Snowflake 产品 70.9% GAAP / 74.7% 非 GAAP；GitLab 约 86.5% 非 GAAP（Q2 FY2027）[^sf-q2][^comps] | 无服务器占比会压低百分比，但可能提高金额 |
+| 毛利率 | （收入 − COGS）÷ 收入；按部署模式拆分 | Snowflake 产品 69.2% GAAP / 72.6% 非 GAAP（Q3 FY2027）；GitLab 约 86.5% 非 GAAP（Q2 FY2027）[^sf-q3][^comps] | 无服务器占比会压低百分比，但可能提高金额 |
 | Magic number（魔法数字） | （本季度收入 − 上季度收入）× 4 ÷ 上季度销售与市场费用 | 约 0.7 是常用的健康阈值[^scale] | 天数差异和单季度噪声 |
 | CAC 回收期 | 12 ÷（魔法数字 × 毛利率），单位为月 | 由上面两行推导 | 忽略流失；继承噪声 |
 | SBC 强度 | SBC ÷ 收入 | Snowflake 约 27%（媒体报道，Q2 FY2027）[^secapi] | 被排除在非 GAAP 之外；稀释是永久性的 |
-| 40 法则 | 收入增速 % + FCF 利润率 %（需说明是哪个期间的增速和哪种利润率：FCF、调整后 FCF、非 GAAP 营业利润率） | Snowflake 约 58：35% GAAP 总收入增速（Q2 FY2027）+ 23% FY2027 调整后 FCF 利润率指引（作者计算，估算）[^r40] | 混合了不同期间和利润率口径；经 SBC 调整的 FCF 得分会低得多 |
-| RPO 与 cRPO | RPO：已签约但尚未确认的收入（GAAP 披露）。cRPO：其中预计在 12 个月内确认的部分 | Snowflake RPO 约 $9.0B，约 54% 预计在 12 个月内确认（GAAP，Q2 FY2027）[^fin-csv] | 对用量型厂商而言，确认取决于用量，未使用的额度可以结转；RPO 有季节性（财年 Q4 续约后偏高） |
+| 40 法则 | 收入增速 % + FCF 利润率 %（需说明是哪个期间的增速和哪种利润率：FCF、调整后 FCF、非 GAAP 营业利润率） | Snowflake 约 66：43% GAAP 总收入增速（Q3 FY2027）+ 23% FY2027 调整后 FCF 利润率指引，维持不变（作者计算，估算；按 Q2 35% 的增速计约为 58）[^sf-q3][^r40] | 混合了不同期间和利润率口径；经 SBC 调整的 FCF 得分会低得多 |
+| RPO 与 cRPO | RPO：已签约但尚未确认的收入（GAAP 披露）。cRPO：其中预计在 12 个月内确认的部分 | Snowflake RPO $9.57B（+21%），约 55% 预计在 12 个月内确认（GAAP，Q3 FY2027）[^sf-q3] | 对用量型厂商而言，确认取决于用量，未使用的额度可以结转；RPO 有季节性（财年 Q4 续约后偏高） |
 | 按需占比 | 按需收入 ÷ 总收入 | Snowflake 约 1%（FY2026）[^sf-10k26] | 占比低并不意味着波动低，因为预付额度同样只在消耗时才确认 |
 
 *图 47.3 — 单位经济工作流的 KPI 定义。每个指标都应从月度收入文件重新计算，而不是直接接受管理层的数字。参考点是用于比较的锚点，而不是及格线。*
@@ -153,7 +153,7 @@ quadrantChart
 <a id="7-legal-ip-and-data-privacy"></a>
 ### 7. 法律、知识产权与数据隐私
 
-数据基础设施产品会处理客户的个人数据，而 AI 功能扩大了风险敞口（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。GDPR 罚款最高可达 €20M 或全球营业额的 4%，以较高者为准。[^gdpr] 在 2026 年 AI Omnibus 之后，EU AI Act 对高风险系统的数据治理义务现自 2027 年 12 月 2 日（附件 III）和 2028 年 8 月 2 日（附件 I）起适用。[^omnibus] EU Data Act 的云服务切换规则自 2025 年 9 月 12 日起已经适用。[^dataact]
+数据基础设施产品会处理客户的个人数据，而 AI 功能扩大了风险敞口（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。GDPR 罚款最高可达 €20M 或全球营业额的 4%，以较高者为准。[^gdpr] 在 2026 年 AI Omnibus 之后，EU AI Act 对高风险系统的数据治理义务现自 2027 年 12 月 2 日（附件 III）和 2028 年 8 月 2 日（附件 I）起适用。[^omnibus] EU Data Act 的云服务切换规则自 2025 年 9 月 12 日起已经适用。[^dataact] EU Digital Omnibus 中拟议的 GDPR 简化措施尚未成为法律：理事会已于 2026 年 10 月 21 日通过其谈判立场，但议会尚未通过，因此尽职调查应以现行 GDPR 条文为准进行检验。[^dig-omnibus]
 
 - **问什么。** 标的是否是客户个人数据的数据处理者，依据哪些协议？数据在哪里存储和处理，客户能否锁定区域？是否有任何功能落入 AI Act 的高风险类别？它拥有哪些专利，是否收到过侵权主张？
 - **要什么材料。** 数据处理协议（DPA）和子处理者名单、区域分布图、专利清单、开源软件成分分析（SCA）报告，以及诉讼记录。
@@ -163,7 +163,7 @@ quadrantChart
 <a id="8-integration-fit-for-a-storage-acquirer"></a>
 ### 8. 存储类收购方的整合契合度
 
-这个工作流因买方而异。对存储公司而言，它决定了标的是为装机基础增加价值，还是与客户已经在运行的数据平台产生摩擦。[第 39 章](../05-business-and-economics/ch39-ma-history.md)表明，存储类买方收购元数据和数据服务（Portworx；1touch 于 2026 年 5 月完成交割，时间太近尚无法评判）时，结果好于收购引擎（Greenplum、Pentaho）。
+这个工作流因买方而异。对存储公司而言，它决定了标的是为装机基础增加价值，还是与客户已经在运行的数据平台产生摩擦。[第 39 章](../05-business-and-economics/ch39-ma-history.md)表明，存储类买方收购元数据和数据服务（Portworx；1touch 于 2026 年 5 月完成交割，时间太近尚无法评判）时，结果好于收购引擎（Greenplum、Pentaho）。NetApp 于 2026 年 11 月完成对 PEAK:AIO 的收购，遵循的正是元数据模式：它在 NetApp 阵列之外增加了面向 GPU 集群文件系统的元数据服务。[^peak]
 
 - **问什么。** 适用哪条整合路径：接入现有数据智能层的连接器、在阵列上运行的软件、把元数据发布到 Unity Catalog 或 Horizon，还是联合打包的一体机？标的是否与 Databricks、Snowflake 或 Starburst 竞争——这三家都与存储厂商有公开的合作关系？[^storage-eco][^starburst-ep] 如果标的是开源的，在存储公司拥有该项目后社区是否会留下来？按用量计费如何映射到按 TB 计价或预留承诺计价？
 - **要什么材料。** 附各合作伙伴收入的合作伙伴名单、社区的治理文件，以及一份将标的前十大客户套入收购方定价模型的定价对账。
@@ -309,9 +309,14 @@ quadrantChart
 [^fivetran-dbt]: Fivetran, "Fivetran & dbt Labs complete merger to create the data infrastructure for trusted AI agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents, 发布 2026-06; 检索 2026-11-01. 公司披露的 ARR。
 [^s3-vectors]: Amazon Web Services, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025, 发布 2025-12; Blocks & Files, "AWS piles on S3 upgrades from vector search to 50 TB objects," https://www.blocksandfiles.com/ai-ml/2025/12/03/aws-piles-on-s3-upgrades-from-vector-search-to-50-tb-objects/1704690, 发布 2025-12-03; 检索 2026-11-01. 公司披露。
 [^datavolo]: Snowflake 新闻稿， "Snowflake Agrees to Acquire Open Data Integration Platform Datavolo," https://www.snowflake.com/news/snowflake-agrees-to-acquire-open-data-integration-platform-datavolo/, 发布 2024-11-20; TechCrunch, 2024-11-20; 检索 2026-11-01.
-[^dremio]: SAP News, "SAP Completes Dremio Acquisition," https://news.sap.com/2026/07/sap-completes-dremio-acquisition/, 发布 2026-07-06; Dremio newsroom, "SAP to Acquire Dremio to Unify SAP and Non-SAP Data to Power Agentic AI," https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/, 发布 2026-05-04; 检索 2026-11-01. 条款未披露。
-[^ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs, 发布 2026-08-26; The Register, https://www.theregister.com/databases/2026/08/26/aws-buys-ducklabs-the-people-behind-the-popular-in-process-olap-database/5292590, 发布 2026-08-26; 检索 2026-11-01.
-[^natoma]: Snowflake Inc., Form 10-Q for the quarter ended 2026-04-30 （Natoma Labs，约 $110M 披露对价）, https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000030/snow-20260430.htm, 发布 2026-05/06; 检索 2026-11-01 （依据 `data/ma_deals.csv`）.
+[^dremio]: SAP News, "SAP Completes Dremio Acquisition," https://news.sap.com/2026/07/sap-completes-dremio-acquisition/, 发布 2026-07-06; SAP SE, Half-Year Report 2026 (Form 6-K Exhibit 99.2), https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_ex99-2.htm, 发布 2026-07-23; 检索 2026-12-03. 现金对价约 €0.5B（公司披露，IFRS；依据 `data/ma_deals.csv`）。
+[^ducklabs]: Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs, 发布 2026-08-26; AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/, 发布 2026-08-31; Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, 发布 2026-11-30 （基于 DuckDB 的 Athena，公开预览）; 检索 2026-12-03. 条款未披露；交割时间按约 2026 年 9 月处理（`data/ma_deals.csv`）。
+[^natoma]: Snowflake Inc., Form 10-Q for the quarter ended 2026-07-31 （Natoma Labs：$128.3M 初步收购对价；2026-06-03 完成交割）, https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm, 提交 2026-09; Snowflake IR release, https://investors.snowflake.com/news/news-details/2026/Snowflake-Announces-Intent-to-Acquire-Natoma-Providing-Secure-Connectivity-For-The-Agentic-Enterprise/default.aspx, 发布 2026-05-27; 检索 2026-12-03 （依据 `data/ma_deals.csv`）.
+[^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, 发布 2026-10-28; 检索 2026-12-03. 条款未披露。
+[^ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/, 发布 2026-10-30; 检索 2026-12-03. 媒体报道，依据欧盟委员会的一份通知；未披露价格。
+[^firebolt]: MongoDB, Inc., Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm, 提交 2026-12-01 （期后事项附注：约 $164M 现金，已扣除所获约 $85M 现金，2026-11-16 完成交割）; MongoDB blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, 发布 2026-11-17; Calcalist, https://www.calcalistech.com/ctechnews/article/anq8b3yg3, 发布 2026-11-17; 检索 2026-12-03. 2022 年 $1.4B 的估值为媒体报道（来自 `data/ma_deals.csv`）。
+[^peak]: HPCwire/BigDATAwire, "NetApp Completes Acquisition of PEAK:AIO," https://www.hpcwire.com/bigdatawire/this-just-in/netapp-completes-acquisition-of-peakaio/, 发布 2026-11-02; 检索 2026-12-03. 条款未披露。
+[^dig-omnibus]: Council of the EU, "Digital rulebook: Council agrees position to simplify data protection, privacy and cyber reporting rules," https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/, 发布 2026-10-21; 检索 2026-12-03.
 [^1touch]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm, 发布 2026-06; Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch, 发布 2026-05-11; World Wide Technology （转载公司新闻稿）, https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch, 发布 2026-02-23; 检索 2026-11-01.
 [^autonomy-wd]: Computer Weekly, "HP writes down Autonomy by $8.8bn," https://www.computerweekly.com/news/2240172197/HP-writes-down-Autonomy-by-88bn, 发布 2012-11-20; CNN Money, "HP earnings," https://money.cnn.com/2012/11/20/technology/enterprise/hp-earnings/, 发布 2012-11-20; 检索 2026-11-01. 公司报告的减值。
 [^storage-eco]: Databricks blog, "Announcing the Databricks Storage Ecosystem: Governing the Enterprise Data Estate Wherever It Lives," https://www.databricks.com/blog/announcing-databricks-storage-ecosystem-governing-enterprise-data-estate-wherever-it-lives, 发布 2026-06-10; StorageNewsletter, https://www.storagenewsletter.com/2026/06/24/announcing-the-databricks-storage-ecosystem-governing-the-enterprise-data-estate-wherever-it-lives/, 2026-06-24; 检索 2026-11-01 （引自第 25 章）.
@@ -323,10 +328,10 @@ quadrantChart
 [^ibm-hashi]: IBM, "IBM Completes Acquisition of HashiCorp, Creates Comprehensive, End-to-End Hybrid Cloud Platform," https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform, 发布 2025-02-27; 检索 2026-11-01.
 [^mcp-donate]: Anthropic, "Donating the Model Context Protocol and establishing the Agentic AI Foundation," https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation, 发布 2025-12-09; 检索 2026-11-01.
 [^sec-kpi]: U.S. Securities and Exchange Commission, "Commission Guidance on Management's Discussion and Analysis of Financial Condition and Results of Operations," Release No. 33-10751, https://www.sec.gov/rules/final/33-10751.htm, 发布 2020-01-30 （2020-02-25 生效）; 检索 2026-11-01.
-[^sf-q2]: Snowflake Inc., "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://www.nasdaq.com/press-release/snowflake-reports-financial-results-second-quarter-fiscal-2027-2026-09-02 （另见 Business Wire， https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027), 发布 2026-09-02; 检索 2026-11-01. FY2027 = 2026 年 2 月–2027 年 1 月；产品毛利率 70.9% GAAP / 74.7% 非 GAAP；NRR 126%；FY2027 非 GAAP 产品毛利率指引 74%。
+[^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布 2026-12-02; 检索 2026-12-03. GAAP 与非 GAAP 利润率均按标注；NRR 与 RPO 覆盖率为公司披露；FY2027 指引为公司披露（调整后 FCF 利润率指引 23%，维持不变）。Q3 FY2027 = 2026 年 8–10 月。
 [^fin-csv]: AI Data Atlas 数据集 `data/company_financials.csv` （Snowflake FY2020–Q2 FY2027 产品收入、NRR、RPO、利润率、SBC；各行来源：Snowflake 10-K 和财报新闻稿，包括 https://www.sec.gov/Archives/edgar/data/1640147/000162828026011631/fy2026q4earnings.htm, 发布 2026-02-25); 检索 2026-11-01. NRR 与毛留存披露情况见第 36 章的汇总。
 [^comps]: AI Data Atlas 数据集 `data/public_comps.csv` （GitLab 非 GAAP 毛利率 86.5%，Q2 FY2027 = 2026 年 5–7 月），来源为 stockanalysis.com 和公司新闻稿； 检索 2026-11-01.
-[^scale]: Scale Venture Partners, "A History of the Magic Number," https://www.scalevp.com/blog/a-history-of-the-magic-number, 发布 [VERIFY: 发布日期]; 检索 2026-11-01 （该术语于 2005 年提出；约 0.7 为健康基线）.
+[^scale]: Dale Chang, Scale Venture Partners, "SaaS Metrics: A History of the Magic Number," https://www.scalevp.com/blog/the-magic-number （另见 https://www.scalevp.com/blog/a-history-of-the-magic-number）, 发布 2020-09-11; 检索 2026-12-03 （该术语可追溯至 2005 年；约 0.7x 被描述为相当健康的基线）.
 [^secapi]: sec-api.io, "Snowflake (SNOW) stock after the $3.75bn convertible notes: Q2 FY2027 product revenue, RPO, insider sales and scenarios to FY2030," https://sec-api.io/insights/snowflake-snow-stock-after-the-3-75bn-convertible-notes-q2-fy2027-product-revenue-rpo-insider-sales-and-scenarios-to-fy2030, 发布 2026-10-10; 检索 2026-11-01. 媒体报道（引用 10-Q 的二手分析）：SBC 约 $424M，约占收入的 27%。
 [^sf-10k26]: Snowflake Inc., Form 10-K for the fiscal year ended January 31, 2026 （容量合同与按需安排；按需收入在 FY2026/FY2025/FY2024 分别约占收入的 1%/2%/3%；未使用额度可结转；收入在消耗时确认）, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm, 发布 2026-03; 检索 2026-11-01.
 [^sf-aws-2b]: Snowflake via Business Wire, "Snowflake Doubles AWS Marketplace Growth YoY, Eclipses $2 Billion in Sales…," https://www.businesswire.com/news/home/20251203483596/en/, 发布 2025-12-03; Amazon 新闻稿， https://press.aboutamazon.com/aws/2025/12/snowflake-doubles-aws-marketplace-growth-yoy-eclipses-2-billion-in-sales-as-new-integrations-accelerate-enterprise-data-and-ai-adoption, 2025-12; 检索 2026-11-01. 公司披露。

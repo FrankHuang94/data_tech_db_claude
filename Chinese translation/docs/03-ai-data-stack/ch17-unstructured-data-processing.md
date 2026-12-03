@@ -1,5 +1,5 @@
 # 17. 非结构化数据处理
-> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 16 章 — AI 数据生命周期](ch16-ai-data-lifecycle.md)
+> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 16 章 — AI 数据生命周期](ch16-ai-data-lifecycle.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -17,7 +17,7 @@
 
 生成式 AI 改变了经济账。语言模型能读合同，但前提是有人先把 PDF 转换成结构正确的干净文本，切分成可检索的片段，并记住谁有权查看每个片段。这项准备工作如今已成为[检索增强生成（RAG）](../glossary.md#retrieval-augmented-generation)（[第 19 章](ch19-retrieval-architectures.md)）和智能体（agent）的瓶颈。每个主要平台都在进入这一领域。Snowflake 于 2024 年 11 月收购 Datavolo 以实现多模态数据摄取。[^datavolo] Databricks 于 2025 年将文档解析作为 SQL 函数推出。[^dbx-parse] Box 于 2026 年 1 月将元数据提取产品化。[^box-extract]
 
-对 Everpure 而言，要点很简单。这些文件大多已经存放在文件存储和对象存储（object storage）上，其中很多在本地部署，因此处理层是存储厂商天然的相邻领域。Everpure 在 2026 年的举措符合这一解读：它完成了对 1touch 的收购（披露的现金对价为 $125M），用于数据发现和数据分类，[^everpure-1touch] 并推出了 **Data Stream**，借助 NVIDIA GPU 在 FlashBlade 上对数据进行向量化，并在流层级实施访问控制。[^everpure-ds] 悬而未决的问题是：存储厂商能可信地拥有管道中的哪些步骤，又应把哪些留给合作伙伴。
+对 Everpure 而言，要点很简单。这些文件大多已经存放在文件存储和对象存储（object storage）上，其中很多在本地部署，因此处理层是存储厂商天然的相邻领域。Everpure 在 2026 年的举措符合这一解读：它完成了对 1touch 的收购（披露的现金对价为 $125M），用于数据发现和数据分类，[^everpure-1touch] 并推出了 **Data Stream**，借助 NVIDIA GPU 在 FlashBlade 上对数据进行向量化，并在流层级实施访问控制。[^everpure-ds] 2026 年 9 月发布、10 月起可用（公司披露）的一次更新，为 Data Intelligence 增加了原生 MCP 访问能力，以及一项"隐私优先"的文件智能功能。该功能无需读取文件内容，就能显示谁可以访问每个文件共享以及该共享的陈旧程度，这正是数据管道在决定究竟要解析哪些内容之前所需的一步。[^everpure-sep] 悬而未决的问题是：存储厂商能可信地拥有管道中的哪些步骤，又应把哪些留给合作伙伴。
 
 <a id="how-it-works"></a>
 ## 工作原理
@@ -241,7 +241,7 @@ quadrantChart
 - **独立初创公司**在难处理页面的评估中胜出，且行动最快。它们的风险是来自下方的商品化：Mistral 将批量价格降至每 1,000 页 $1，而 Docling 是免费的。它们还面临来自上方的捆绑。
 - **超大规模云厂商 API** 是各自云内的默认选项，并按功能定价。它们在杂乱表格上很少是最准确的，但采购流程早已就绪。
 - **数据平台**把解析变成其自有目录下的又一个 SQL 函数。对已暂存在湖仓中的文件而言，这是强势地位；对 SharePoint 资产而言，则是弱势地位。
-- **内容与存储平台**掌握着文件和权限。Box 和 Glean 已在执行源 ACL。NetApp、VAST 和 Everpure 押注的是：在数据所在之处处理数据，胜过把数据复制到云端解析器。
+- **内容与存储平台**掌握着文件和权限。Box 和 Glean 已在执行源 ACL。NetApp、VAST 和 Everpure 押注的是：在数据所在之处处理数据，胜过把数据复制到云端解析器。数据平台也在把触角伸向这些数据资产。Databricks 于 2026 年 11 月预览了 Genie Search，可对结构化数据以及 Drive、Jira 和 Confluence 中的文档进行统一的、受治理的检索。[^genie-2026]
 
 初创公司的看多逻辑是：难处理文档正是价值所在，而准确率会在下游每一步中产生复利效应。看空逻辑是：一次模型升级（例如一个更好的 VLM）就可能抹去一年的数据管道工程投入，而买方会接受数据平台提供的"够用且已受治理"的方案。公司层面的细节见[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)。
 
@@ -257,7 +257,7 @@ timeline
     2023 : Box 赞助的 IDC 报告将非结构化占比定在约 90%
     2024 : Unstructured B 轮 : 延迟分块论文 : VAST InsightEngine : Snowflake 收购 Datavolo
     2025 : LlamaIndex A 轮及 LlamaCloud GA : Granite-Docling : Snowflake 版面解析 GA : NetApp AIDE : Reducto B 轮 : Databricks ai_parse_document : Mistral OCR 3
-    2026 : Box Extract GA : Everpure 收购 1touch : Everpure Data Stream : Reducto r-1 每页 1 美分
+    2026 : Box Extract GA : Everpure 收购 1touch : Everpure Data Stream : Reducto r-1 每页 1 美分 : Everpure 文件智能与 MCP
 ```
 
 *图 17.9 — 三十年的"暗数据"讨论，在语言模型成为干净文本的消费者之后，约 24 个月内就变成了一个产品类别。*
@@ -386,3 +386,5 @@ timeline
 [^nvidia-chunk]: NVIDIA Technical Blog, "Finding the Best Chunking Strategy for Accurate AI Responses," https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/，发布 2025 [VERIFY: 日期]；检索 2026-11-01。供应商基准测试；并非完整网格搜索。
 [^gemini-doc]: Google AI for Developers, "Document understanding"（PDF 页面按图像进行 token 化，每页约 258 个 token，最多 1,000 页），https://ai.google.dev/gemini-api/docs/document-processing，持续更新文档；检索 2026-11-01。
 [^gemini-price]: Morph, "Gemini API Pricing (2026)," https://www.morphllm.com/gemini-api-pricing，2026-09（Gemini 3 Flash 每 1M 输入 / 输出 token 为 $0.50 / $3.00），聚合网站，引用 https://ai.google.dev/gemini-api/docs/pricing；检索 2026-11-01。[VERIFY: Gemini 3 Flash 官方标价]
+[^everpure-sep]: Everpure，"Everpure Announces New Data Management Capabilities for Production AI at Scale," 新闻稿，https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（另见 PR Newswire，https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布 2026-09-30；检索 2026-12-03。"October 2026"可用时间为公司披露。
+[^genie-2026]: Databricks，"Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," 新闻稿，https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex，发布 2026-11-11；检索 2026-12-03。Genie Search 处于预览阶段。

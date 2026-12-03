@@ -1,5 +1,5 @@
 # 10. 数据摄取与集成
-> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 9 章 — 数据管道模式](ch09-pipeline-patterns.md)
+> **深度：** L2 · **阅读时间：** 约 12 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 9 章 — 数据管道模式](ch09-pipeline-patterns.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -154,7 +154,7 @@ xychart-beta
 <a id="whos-who"></a>
 ## 主要参与者
 
-| 厂商 | 模式 | 计价单位 | 部署方式 | 开源 | 所有者 / 状态（2026 年 11 月） | 最佳适用场景 |
+| 厂商 | 模式 | 计价单位 | 部署方式 | 开源 | 所有者 / 状态（2026 年 12 月） | 最佳适用场景 |
 |---|---|---|---|---|---|---|
 | Fivetran（+ dbt Labs） | 托管 ELT 加数据转换、反向 ETL | 按连接计 MAR | SaaS；混合代理 | 否（dbt Core 为开源） | 私有；合并于 2026-06-01 完成[^ft-dbt-close] | 为精简团队提供广泛的 SaaS 覆盖 |
 | Airbyte | 开放核心（open core）ELT | 积分 / Data Workers | 云、自管、OSS | 源码开放（ELv2；部分连接器为 MIT）[^ab-license] | 私有；最近一次定价轮为 2021 年 12 月 $150M B 轮，估值 $1.5B[^ab-seriesb] | 开发者团队、长尾数据源 |
@@ -166,10 +166,10 @@ xychart-beta
 | Estuary | 实时 CDC 加批处理 | 数据量 | SaaS、BYOC | 部分（Flow 运行时） | 私有；2025 年 10 月 $17M A 轮（公司披露）[^estuary] | 低延迟 CDC |
 | dlt（dltHub） | 管道即代码的 Python 库 | 免费库 | 任何地方 | 是（Apache 2.0） | 私有；种子轮，媒体报道 $8M[^dlthub] | 想要代码而非 UI 的工程师 |
 | Databricks Lakeflow Connect | 捆绑的托管连接器 | DBU | 仅 Databricks | 否 | 产品（内含 Arcion CDC）[^arcion] | 已绑定 Databricks 的客户 |
-| Snowflake Openflow | 捆绑的、基于 NiFi 的数据摄取 | Snowflake 积分加 BYOC 算力 | Snowflake 或客户 VPC | 构建于 Apache NiFi 之上 | 产品（源自 Datavolo）[^datavolo] | Snowflake 客户、非结构化数据 |
+| Snowflake Openflow | 捆绑的、基于 NiFi 的数据摄取 | Snowflake 积分加 BYOC 算力 | Snowflake 或客户 VPC | 构建于 Apache NiFi 之上 | 产品（源自 Datavolo）；基于 XStream 的 Oracle 连接器自 2026 年 10 月起处于私有预览[^datavolo][^sf-oci] | Snowflake 客户、非结构化数据 |
 | AWS Glue / AppFlow / DMS | 无服务器 ETL、SaaS 数据流、数据库迁移与 CDC | DPU 小时 / 按数据流 / 按实例小时 | 仅 AWS | 否 | 产品 | AWS 原生环境 |
 
-*图 10.5 — 独立厂商在广度和中立性上竞争，平台工具则凭借“已经在那里”竞争。所有者/状态截至 2026-11-01。因篇幅所限，未列入 Striim 和 SnapLogic（私有）以及 Meltano（开源，基于 Singer 规范）。*
+*图 10.5 — 独立厂商在广度和中立性上竞争，平台工具则凭借“已经在那里”竞争。所有者/状态截至 2026-12-03。因篇幅所限，未列入 Striim 和 SnapLogic（私有）以及 Meltano（开源，基于 Singer 规范）。*
 
 ```mermaid
 quadrantChart
@@ -203,7 +203,7 @@ quadrantChart
 
 第一代厂商（Informatica、IBM DataStage、TIBCO、Talend）向 IT 部门销售本地 ETL 服务器，按 CPU 或按连接器授权。当增长放缓时，私募股权将其中几家私有化（take-private）：Vista 收购了 TIBCO（$4.3B，2014 年），Permira 和 CPPIB 收购了 Informatica（$5.3B，2015 年）。[^tibco][^infa-pe] 云数据仓库浪潮催生了基于 ELT 和 SaaS 的第二代。Fivetran（成立于 2012 年）和 Stitch 是领头者，Airbyte 则于 2020 年作为开源挑战者跟进。这一代厂商的估值在 2021 年达到顶峰：Fivetran 融资 $565M 并以 $700M 收购 HVR，Airbyte 以 $1.5B 估值融资 $150M。[^hvr][^ab-seriesb]
 
-此后的整合沿三个方向展开。平台收购 CDC 和连接器技术：Databricks 收购 Arcion（约 $100M，2023 年），ClickHouse 收购 PeerDB（2024 年），Snowflake 收购 Datavolo（2024 年），后者演变为 Openflow。[^arcion][^peerdb][^datavolo] 应用和基础设施厂商收购集成业务：IBM 收购 StreamSets 和 webMethods（€2.13B，2024 年 7 月完成），Salesforce 收购 Informatica。[^ibm][^infa-close] 独立厂商则自我捆绑：Fivetran 同意收购 Census（反向 ETL；交割未单独公布），并于 2025 年收购 Tobiko（SQLMesh），随后与 dbt Labs 合并。[^census][^tobiko][^ft-dbt-close]
+此后的整合沿三个方向展开。平台收购 CDC 和连接器技术：Databricks 收购 Arcion（约 $100M，2023 年），ClickHouse 收购 PeerDB（2024 年），Snowflake 收购 Datavolo（2024 年），后者演变为 Openflow。[^arcion][^peerdb][^datavolo] 应用和基础设施厂商收购集成业务：IBM 收购 StreamSets 和 webMethods（€2.13B，2024 年 7 月完成），Salesforce 收购 Informatica。[^ibm][^infa-close] 独立厂商则自我捆绑：Fivetran 同意收购 Census（反向 ETL；截至 2026 年 12 月未找到交割公告），并于 2025 年收购 Tobiko（SQLMesh），随后与 dbt Labs 合并。[^census][^tobiko][^ft-dbt-close] 规模较小的单点工具越来越多地以“许可加招聘”而非出售的方式退出。2026 年 10 月，Apple 从智能体式管道自动化初创公司 Ascend.io 取得了招聘权和一项非独家 IP 许可，价格未披露；Ascend.io 正在清盘，因此其管道客户必须迁移。[^ascend] 对于管道工具的买方而言，厂商能否存续如今本身就是一项尽职调查内容。与此同时，各平台仍在不断扩大数据源覆盖范围。Snowflake 在 2026 年 10 月同意成为 Oracle Cloud Infrastructure 上的第一方服务时，还预览了一个面向 Oracle 数据库的 Openflow 连接器。[^sf-oci]
 
 ```mermaid
 timeline
@@ -216,7 +216,7 @@ timeline
   2023 : Qlik 完成收购 Talend : Databricks 收购 Arcion
   2024 : IBM 完成收购 StreamSets 和 webMethods : ClickHouse 收购 PeerDB : Snowflake 收购 Datavolo : Boomi 收购 Rivery
   2025 : Fivetran 同意收购 Census，并收购 Tobiko : Openflow 发布 : Salesforce 完成收购 Informatica
-  2026 : Fivetran 与 dbt Labs 完成合并 : Boomi 收购 Elementary
+  2026 : Fivetran 与 dbt Labs 完成合并 : Boomi 收购 Elementary : Apple 以许可加招聘方式取得 Ascend.io 团队
 ```
 
 *图 10.7 — 每一波买家都比上一波离连接器本身更远一层：先是私募股权，然后是应用厂商，再是数据平台，最后是两家最知名独立厂商的合并。资料来源：本节交易脚注及 `data/ma_deals.csv`。*
@@ -345,3 +345,5 @@ timeline
 [^ibm]: IBM Newsroom, "IBM Completes Acquisition of StreamSets and webMethods," https://newsroom.ibm.com/2024-07-01-IBM-Completes-Acquisition-of-StreamSets-and-webMethods,-Bolstering-its-Automation,-Data-and-AI-Portfolios，发布 2024-07-01；检索 2026-11-01。
 [^census]: Business Wire, "Fivetran Signs Agreement to Acquire Census," https://www.businesswire.com/news/home/20250501266140/en，发布 2025-05-01；检索 2026-11-01。交割未单独确认。
 [^tobiko]: Fivetran, "Fivetran Acquires Tobiko Data…," press release, https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation，发布 2025-09-03；检索 2026-11-01。
+[^ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/，发布 2026-10-30（依据欧盟委员会的一份通知）；9to5Mac，发布 2026-10-30；检索 2026-12-03。价格未披露；Apple 未予置评。在 `data/ma_deals.csv` 中记为许可加招聘交易。
+[^sf-oci]: Oracle, "Oracle Expands Native AI and Data Services on OCI with Snowflake," press release, https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/，发布 2026-10-27；镜像页面 https://www.snowflake.com/en/news/press-releases/oracle-expands-native-ai-and-data-services-on-oci-with-snowflake/；检索 2026-12-03。Snowflake on OCI 处于计划阶段，尚无上线日期或定价；Openflow Connector for Oracle 处于私有预览。

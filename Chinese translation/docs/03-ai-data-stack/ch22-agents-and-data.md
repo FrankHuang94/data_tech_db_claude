@@ -1,5 +1,5 @@
 # 22. 智能体与数据
-> **深度：** L2 · **阅读时间：** 约 18 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 19 章 — 检索架构](ch19-retrieval-architectures.md)、[第 14 章 — 语义层与商业智能](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)
+> **深度：** L2 · **阅读时间：** 约 18 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 19 章 — 检索架构](ch19-retrieval-architectures.md)、[第 14 章 — 语义层与商业智能](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -126,7 +126,7 @@ xychart-beta
 <a id="mcp-the-bus-between-agents-and-systems"></a>
 ### MCP：智能体与系统之间的总线
 
-MCP 定义了三种角色。**宿主**是用户与之交互的应用。**客户端**是宿主内部的连接器，与每个服务器各保持一个会话。**[MCP 服务器（MCP server）](../glossary.md#mcp-server)**封装一个系统，例如数据仓库、CRM 或文件存储。服务器对外暴露三种原语。**工具**是模型可以调用的函数（`run_query`、`list_metrics`）。**资源**是宿主可以读入上下文的数据（一张表的描述、一份文档）。**提示词**是用户可以调用的可复用模板。本地服务器通过标准输入/输出通信；远程服务器使用可流式 HTTP（streamable HTTP）。规范演进很快。2025 年 6 月的修订版将远程 MCP 服务器归类为 OAuth 2.1 资源服务器：它们需发布受保护资源元数据，并且必须验证专门为其签发的令牌；客户端则须通过资源指示符（resource indicators）指明目标服务器。2025 年 11 月的修订版进一步完善了授权机制，例如客户端向服务器注册的方式。[^mcp-auth][^keycloak] 另有报道称存在一个日期为 2026 年 7 月的修订版 [VERIFY: 2026-07-28 MCP 规范修订版的内容与状态]。
+MCP 定义了三种角色。**宿主**是用户与之交互的应用。**客户端**是宿主内部的连接器，与每个服务器各保持一个会话。**[MCP 服务器（MCP server）](../glossary.md#mcp-server)**封装一个系统，例如数据仓库、CRM 或文件存储。服务器对外暴露三种原语。**工具**是模型可以调用的函数（`run_query`、`list_metrics`）。**资源**是宿主可以读入上下文的数据（一张表的描述、一份文档）。**提示词**是用户可以调用的可复用模板。本地服务器通过标准输入/输出通信；远程服务器使用可流式 HTTP（streamable HTTP）。规范演进很快。2025 年 6 月的修订版将远程 MCP 服务器归类为 OAuth 2.1 资源服务器：它们需发布受保护资源元数据，并且必须验证专门为其签发的令牌；客户端则须通过资源指示符（resource indicators）指明目标服务器。2025 年 11 月的修订版进一步完善了授权机制，例如客户端向服务器注册的方式。[^mcp-auth][^keycloak] 随后，2026-07-28 修订版将协议核心改为**无状态**（stateless）。它移除了协议层面的会话和 `Mcp-Session-Id` 头，并取消了 `initialize` 握手，因此版本和能力信息现在随每个请求一起传递，由新的 `server/discover` 调用取代握手。多轮往返请求取代了长时间保持打开的流。方法头和名称头成为必选项，以便网关对调用进行路由和过滤；列表结果附带缓存提示；任务（tasks）则移入一个官方扩展。授权机制再次得到加固（例如依据 RFC 9207 进行签发方验证）。与旧版服务器通信时，客户端可以协商降级到 2025-11-25 版本；截至 2026-12-03，尚未发布更新的修订版。[^mcp-0728] 对数据平台而言，实际影响是 MCP 服务器可以像任何其他无状态 HTTP 服务一样，部署在普通的负载均衡器和 API 网关之后，这使下文所述的受治理网关模式更易于构建。
 
 | 要素 | 是什么 | 数据平台示例 | 由谁控制 |
 |---|---|---|---|
@@ -140,7 +140,7 @@ MCP 定义了三种角色。**宿主**是用户与之交互的应用。**客户�
 
 *图 22.4 — MCP 的角色与原语：协议标准化的是"插头"，而每个工具的权限范围由服务器作者决定，数据治理的成败正取决于此。*
 
-对一项行业标准而言，其采用速度异常之快。OpenAI 于 2025 年 3 月宣布支持，Google 在 2025 年 5 月前将 MCP 加入 Gemini API 和 SDK，Microsoft 则在 2025 年 5 月的 Build 大会上承诺在 Windows 和 Azure 全面支持 MCP。[^mcp-adopt] 2025 年 12 月 9 日，Anthropic 将 MCP 捐赠给 Agentic AI Foundation（一个与 Block 和 OpenAI 共同发起的定向基金），当时援引的数据是 SDK 月下载量超过 97M 次、活跃服务器超过 10,000 个（公司披露）。[^mcp-donate] 数据厂商随即跟进。Snowflake 的托管 MCP 服务器于 2025 年 11 月 4 日正式可用（GA），在基于角色的访问控制下对外提供 Cortex Analyst 和 Cortex Search。Databricks 于 2025 年 6 月推出面向 Unity Catalog 函数、向量检索和 Genie 的托管 MCP 服务器；其文档将其列为公开预览版（Public Preview）。Google 在 Next '26 上将远程 BigQuery MCP 服务器推至 GA。AWS 随 Aurora DSQL 提供了一个 MCP 服务器。[^sf-mcp][^dbx-mcp][^bq-mcp][^dsql]
+对一项行业标准而言，其采用速度异常之快。OpenAI 于 2025 年 3 月宣布支持，Google 在 2025 年 5 月前将 MCP 加入 Gemini API 和 SDK，Microsoft 则在 2025 年 5 月的 Build 大会上承诺在 Windows 和 Azure 全面支持 MCP。[^mcp-adopt] 2025 年 12 月 9 日，Anthropic 将 MCP 捐赠给 Agentic AI Foundation（一个与 Block 和 OpenAI 共同发起的定向基金），当时援引的数据是 SDK 月下载量超过 97M 次、活跃服务器超过 10,000 个（公司披露）。[^mcp-donate] 数据厂商随即跟进。Snowflake 的托管 MCP 服务器于 2025 年 11 月 4 日正式可用（GA），在基于角色的访问控制下对外提供 Cortex Analyst 和 Cortex Search。Databricks 于 2025 年 6 月推出面向 Unity Catalog 函数、向量检索和 Genie 的托管 MCP 服务器；其文档将其列为公开预览版（Public Preview）。Google 在 Next '26 上将远程 BigQuery MCP 服务器推至 GA。AWS 随 Aurora DSQL 提供了一个 MCP 服务器。[^sf-mcp][^dbx-mcp][^bq-mcp][^dsql] 2026 年秋季的第二波浪潮，使 MCP 也成为企业应用和存储的默认接口。Salesforce 的 Data 360 MCP Server 已 GA（2026 年 8 月），对外提供约 200 个 Data 360 API（公司披露）。[^sfdc-mcp] Microsoft 在 Ignite 大会上通过 MCP 将 Work IQ 上下文在 Copilot、GitHub Copilot、Foundry 和智能体中推至 GA。[^ignite26] Google 的 Data Agent Kit 已 GA，为 VS Code、Claude Code 和 Antigravity 提供原生 MCP 工具。[^gcp-adc] ClickHouse 宣布与 Amazon Bedrock 和 AgentCore 进行 MCP 集成，作为其与 AWS 五年合作框架的一部分（2026-11-23）。[^ch-aws] Everpure 为其 Data Intelligence 目录增加了原生 MCP 访问（2026 年 9 月发布，10 月可用）。[^everpure-sep] 截至 2026-10-22，Agentic AI Foundation 已有 305 家成员组织，MongoDB 位列新加入的金牌（Gold）成员之中（公司披露）。[^aaif-305]
 
 > **类比：PCIe 与 USB。** MCP 之于智能体，正如 PCIe 或 USB 之于计算机。在 USB 出现之前，每种外设都需要自己的端口和驱动程序；此后，任何合规设备都能与任何合规主机配合工作，外设市场随之爆发。MCP 对"N 个宿主乘以 M 个系统"的集成问题起到了同样的作用：只需编写一个服务器，所有合规的智能体都能使用它。这个类比同样揭示了其局限。总线标准保证设备能够通信，但不保证设备可信，这就是系统后来加入 IOMMU 的原因。MCP 同样只标准化了连接，而将信任问题留给身份、策略和工具设计。
 
@@ -224,21 +224,21 @@ GROUP BY 1, 2;
 
 为什么是 Postgres，而不是某种新东西？原因有四。其生态系统极其庞大（驱动程序、ORM、托管服务、人才）。pgvector 等扩展让一个引擎就能处理事务、JSON 和向量。LLM 写出的 Postgres SQL 质量很高，因为这种方言在公开代码和文档中占主导地位。而宽松的许可证意味着任何人都可以基于它构建服务，无需与厂商谈判。反方观点是：Postgres 单写入者、每连接一个进程的设计，并不是为成千上万个微小、突发的租户而构建的。下表中的每一家厂商都对 Postgres 之下的各层进行了重新设计，以解决这一问题。
 
-| 产品 | 所有者 | 架构 | 分支 | 缩容至零 | 计价单位 | 现状（2026 年 11 月） |
+| 产品 | 所有者 | 架构 | 分支 | 缩容至零 | 计价单位 | 现状（2026 年 12 月） |
 |---|---|---|---|---|---|---|
 | Neon | Databricks（2025 年收购，媒体报道约 $1B） | Postgres 计算层，位于 safekeeper 加对象存储上的 page server 之上 | 支持，写时复制，数秒 | 支持 | 计算小时数加存储 | GA；Lakebase 的技术基础 |
-| Databricks Lakebase | Databricks | 平台内的 Neon 架构，由 Unity Catalog 治理 | 支持，零拷贝 | 支持（高可用模式下不支持） | Databricks 消费单位（n.v.） | 2026 年 2 月在 AWS 上 GA，2026 年 3 月在 Azure 上 GA；年化运行率 >$100M（公司披露） |
+| Databricks Lakebase | Databricks | 平台内的 Neon 架构，由 Unity Catalog 治理 | 支持，零拷贝 | 支持（高可用模式下不支持） | Databricks 消费单位（n.v.） | 2026 年 2 月在 AWS 上 GA，2026 年 3 月在 Azure 上 GA，2026 年 11 月在 Google Cloud 上 GA；年化运行率 >$100M（公司披露） |
 | Snowflake Postgres | Snowflake（Crunchy Data，据 10-Q 为现金 $164.5M） | 托管 Postgres，镜像同步至 Snowflake | n.v. | n.v. | Snowflake credits（n.v.） | 2026 年 6 月 Summit 上 GA |
-| Supabase | 独立（投后估值 $10.5B，2026 年 6 月） | 每个项目一个 Postgres，外加认证、存储、函数、实时功能 | 支持，与 Git 关联的预览分支（n.v.） | 免费项目空闲时暂停（n.v.） | 按项目计算档位加用量 | GA；正在收购 Turso |
+| Supabase | 独立（投后估值 $10.5B，2026 年 6 月；2026 年 10 月由 GIC 领投融资 $150M，估值未披露） | 每个项目一个 Postgres，外加认证、存储、函数、实时功能 | 支持，与 Git 关联的预览分支（n.v.） | 免费项目空闲时暂停（n.v.） | 按项目计算档位加用量 | GA；正在收购 Turso |
 | Amazon Aurora DSQL | AWS | 分布式、多区域双活、兼容 Postgres | 不支持 | 无服务器；按使用付费 | 分布式处理单元加存储 | 2025 年 5 月 GA |
-| Google AlloyDB | Google | 兼容 Postgres，分离式存储，列式引擎 | 克隆（n.v.） | 不支持 | vCPU 小时数加存储 | GA（2022 年）；向 BigQuery 的实时复制于 2026 年 4 月 GA |
-| Azure HorizonDB | Microsoft | 横向扩展、兼容 Postgres，分离式存储；最高 3,072 vCores、128 TB | n.v. | n.v. | n.v. | 自 2025 年 11 月起预览 |
+| Google AlloyDB | Google | 兼容 Postgres，分离式存储，列式引擎 | 克隆（n.v.） | 不支持 | vCPU 小时数加存储 | GA（2022 年）；向 BigQuery 的实时复制于 2026 年 4 月 GA；"PostgreSQL for agents" 和 AlloyDB Express 处于预览阶段（2026 年 11 月） |
+| Azure HorizonDB | Microsoft | 横向扩展、兼容 Postgres，分离式存储；最高 3,072 vCores、128 TB | n.v. | n.v. | n.v. | 2026 年 11 月 GA（自 2025 年 11 月起预览）；无服务器变体 Fabric HorizonDB 处于预览阶段 |
 | PlanetScale Postgres | 独立 | 基于本地 NVMe（"Metal"）并带副本的 Postgres | Postgres 版本 n.v. | 不支持 | 按集群按月（Metal 起价 $50） | 2025 年 GA |
-| Xata | 独立（核心采用 Apache 2.0） | 在写时复制存储卷上运行的未经修改的 Postgres | 支持，并带 PII 匿名化 | n.v. | n.v. | GA；开源核心 |
+| Xata | ClickHouse（2026-11-09 收购，条款未披露）；核心采用 Apache 2.0 | 在写时复制存储卷上运行的未经修改的 Postgres | 支持，并带 PII 匿名化 | 支持（正并入 ClickHouse Managed Postgres） | n.v. | GA；正以功能对等的方式迁移至 ClickHouse Managed Postgres（2026-11-09 GA） |
 | Prisma Postgres | Prisma | 运行在 unikernel 和 microVM 上的 Postgres | n.v. | 按用量计费，无空闲计算（n.v.） | 按操作计费（n.v.） | 已可用于生产（2024 年 10 月抢先体验） |
 | Turso | 正被 Supabase 收购 | 兼容 SQLite，每租户一个数据库，嵌入式副本 | n.v. | n.v. | n.v. | 交易于 2026 年 10 月宣布 |
 
-*图 22.7 — 面向智能体的 Postgres：差异化要素在于分支、缩容至零和按使用计费，而这些都依赖于存算分离。"n.v." = 本版未核实 [VERIFY: 标记为 n.v. 的单元格]。[^neon-dbx][^lakebase-ga][^dbx-q2][^ma-csv][^sf-postgres][^supabase-f][^dsql][^alloydb][^horizondb][^planetscale][^xata][^prisma][^turso]*
+*图 22.7 — 面向智能体的 Postgres：差异化要素在于分支、缩容至零和按使用计费，而这些都依赖于存算分离。"n.v." = 本版未核实 [VERIFY: 标记为 n.v. 的单元格]。[^neon-dbx][^lakebase-ga][^dbx-q2][^ma-csv][^sf-postgres][^supabase-f][^dsql][^alloydb][^horizondb][^horizondb-ga][^planetscale][^xata][^ch-xata][^prisma][^turso][^gcp-adc][^lakebase-gcp]*
 
 <a id="design-choices-and-trade-offs"></a>
 ## 设计选择与权衡
@@ -264,7 +264,7 @@ GROUP BY 1, 2;
 - **提供 MCP 服务器的数据平台：** Snowflake（托管 MCP 于 2025 年 11 月 GA；CoWork 智能体）、Databricks（托管 MCP 服务器、Genie、Agent Bricks、Unity AI Gateway）、Google BigQuery（远程 MCP 服务器 GA）、AWS（覆盖多种数据库的 MCP 服务器，包括 Aurora DSQL）、MongoDB 以及 Postgres 社区服务器。见[第 25 章](../04-company-deep-dives/ch25-databricks.md)和[第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)。
 - **语义层与上下文层：** dbt/Fivetran、Cube、AtScale、ThoughtSpot、Looker，以及各平台原生的语义层（见[第 14 章](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)）。
 - **智能体记忆：** Mem0、Zep（Graphiti）、Letta，以及各大助手内置的记忆功能。
-- **面向智能体的 Postgres：** Neon/Lakebase、Snowflake Postgres、Supabase（含 Turso）、Aurora DSQL、AlloyDB、Azure HorizonDB、PlanetScale、Xata、Prisma Postgres；Databricks 还收购了 Mooncake Labs（Postgres 转列式），并宣布收购 Electric（PGlite，供智能体沙箱使用的本地 Postgres）。[^ma-csv]
+- **面向智能体的 Postgres：** Neon/Lakebase、Snowflake Postgres、Supabase（含 Turso）、Aurora DSQL、AlloyDB、Azure HorizonDB（2026 年 11 月 GA）、PlanetScale、ClickHouse Managed Postgres（含 2026 年 11 月收购的 Xata）、Prisma Postgres；Databricks 还收购了 Mooncake Labs（Postgres 转列式），并宣布收购 Electric（PGlite，供智能体沙箱使用的本地 Postgres）。[^ma-csv]
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -285,13 +285,14 @@ timeline
        : Snowflake Postgres 正式可用，Supabase 估值达 10.5B 美元
        : Databricks 宣布收购 Electric，Lakebase 年化运行率突破 100M 美元
        : Supabase 融资 150M 美元并同意收购 Turso
+       : ClickHouse 收购 Xata，Azure HorizonDB 正式可用
 ```
 
 *图 22.9 — 在 24 个月内，每一家主要数据平台都收购或自建了 Postgres 服务，其定价依据是这样一种论断：如今创建大多数新数据库的是智能体，而不是人。资料来源：data/ma_deals.csv 及本章脚注；交易背景见[第 39 章](../05-business-and-economics/ch39-ma-history.md)。*
 
 文本转 SQL 的研究可以追溯到 20 世纪 70 年代，但现代时期始于 2018 年的 Spider 1.0。到 2023 年，LLM 已将 Spider 1.0 的准确率推高到 90% 以上，这促使了更难基准测试的出现：2023 年的 BIRD 和 Spider 2.0（2024 年 11 月预印本，ICLR 2025）。[^spider2] 与此同时，厂商从"与你的数据对话"演示（2023 年），发展到以语义层为基础的助手（2024–2025 年），再到有正式命名的智能体产品：Databricks 的 Genie One、Snowflake 的 CoWork（在 Summit 2026 上由 Snowflake Intelligence 更名而来），以及 Google 的 Gemini Enterprise。[^dbx-q2]
 
-MCP 的发展轨迹是：2024 年 11 月发布，2025 年春季被 OpenAI、Google 和 Microsoft 采用，2025 年 6 月重构授权机制，2025 年 12 月转入 Linux Foundation 实行中立治理。[^mcp-launch][^mcp-adopt][^mcp-auth][^mcp-donate] 2026 年的主线是智能体治理向数据平台集中（Unity AI Gateway、Snowflake–Natoma），以及针对提示词注入事件的安全加固。
+MCP 的发展轨迹是：2024 年 11 月发布，2025 年春季被 OpenAI、Google 和 Microsoft 采用，2025 年 6 月重构授权机制，2025 年 12 月转入 Linux Foundation 实行中立治理。[^mcp-launch][^mcp-adopt][^mcp-auth][^mcp-donate] 2026 年的主线是智能体治理向数据平台集中（Unity AI Gateway、Snowflake–Natoma），以及针对提示词注入事件的安全加固。2026 年 7 月的无状态修订版使 MCP 更易于在企业网关之后运行。[^mcp-0728] 到 11 月，各平台还开始向智能体出售受治理的*语义*：Databricks 推出常驻运行（always-on）的 Genie，并将 Genie Ontology 推至 GA；Snowflake 预览了一个只向其智能体提供已批准定义的 Business Ontology；AWS 则在 re:Invent 上将 AWS Context 推至 GA，这是一张免费的、描述企业数据如何相互关联的图谱。[^genie-2026][^sf-ontology][^aws-context] AWS 表示，AgentCore 拥有"数万"客户，且 2026 年第三季度的智能体部署量是此前三个季度总和的两倍（公司披露）。[^aws-context]
 
 未来两年的三个判断。(1) 在主要平台上，智能体流量将超过人类查询流量，定价将跟随智能体（按任务或按受治理调用计费），而非按席位计费。(2) MCP 服务器将在每个企业内部整合为少数几个受治理的网关，因为安全团队不会批准数百个未经审查的服务器。(3) 运营型与分析型 Postgres 将在共享存储上融合，分支将被视为基本预期。看空逻辑是：智能体在杂乱数据上的准确率陷入停滞，企业将智能体限制在只读仪表盘范围内，而 Postgres 圈地运动最终被证明是为那些永远不会成为生产工作负载的"氛围编程"（vibe-coding）原型付了高价。
 
@@ -310,9 +311,10 @@ MCP 的发展轨迹是：2024 年 11 月发布，2025 年春季被 OpenAI、Goog
 | Databricks–Neon 价格 | 约 $1B | 媒体报道 | TechRepublic，2025-05[^neon-dbx] |
 | Snowflake–Crunchy Data | 现金 $164.5M（媒体报道约 $250M） | GAAP（10-Q 披露） | Snowflake 10-Q，2025-12[^ma-csv] |
 | Lakebase 收入年化运行率 | >$100M | 公司披露的年化运行率 | Databricks，2026-08-13[^dbx-q2] |
-| Supabase 估值 | 投后估值 $10.5B（$500M F 轮） | 媒体报道 | Orrick，2026-06[^supabase-f] |
+| Supabase 估值 | 投后估值 $10.5B（$500M F 轮）；2026 年 10 月的 $150M 融资未披露估值 | 媒体报道 | Orrick，2026-06[^supabase-f] |
 | Mem0 融资 | $24M（种子轮 + A 轮） | 媒体报道 | TechCrunch，2025-10-28[^mem0] |
-| Azure HorizonDB 规模 | 最高 3,072 vCores、128 TB；吞吐量"最高可达"开源 Postgres 的 3 倍 | 公司披露（预览版） | Microsoft，2025-11[^horizondb] |
+| Azure HorizonDB 规模 | 最高 3,072 vCores、128 TB；吞吐量"最高可达"开源 Postgres 的 3 倍 | 公司披露（预览阶段；2026 年 11 月 GA） | Microsoft，2025-11 及 2026-11-17[^horizondb][^horizondb-ga] |
+| Agentic AI Foundation 成员 | 305 家组织 | 公司披露 | Linux Foundation，2026-10-22[^aaif-305] |
 
 *图 22.10 — 关键数字：干净基准与企业基准之间约 70 个百分点的准确率差距，一个月下载量约 100M 的协议，以及以智能体创建的数据库为定价依据的 Postgres 交易。*
 
@@ -400,7 +402,7 @@ MCP 的发展轨迹是：2024 年 11 月发布，2025 年春季被 OpenAI、Goog
 [^a2a]: SD Times, "Google's Agent2Agent protocol finds new home at the Linux Foundation," https://sdtimes.com/ai/googles-agent2agent-protocol-finds-new-home-at-the-linux-foundation/，发布 2025-06；检索 2026-11-01。
 [^willison]: Simon Willison, "Supabase MCP can leak your entire SQL database," https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/，发布 2025-07-06；检索 2026-11-01。
 [^entra]: Microsoft Learn (Azure China mirror), "What is Microsoft Entra Agent ID?," https://docs.azure.cn/en-us/entra/agent-id/what-is-microsoft-entra-agent-id，无日期；检索 2026-11-01。Build 2025 发布日期依据二手报道；各来源对 GA 日期说法不一 [VERIFY: Entra Agent ID 的 GA 日期]。
-[^natoma]: `meta/research-briefing.md`，Snowflake 部分（Natoma 收购由一家可信度较低的聚合网站于 2026-05-28 前后报道；Investor Day 2026 摘要），检索 2026-11-01 [VERIFY: Snowflake 关于 Natoma 的新闻稿]。
+[^natoma]: Snowflake, "Snowflake Announces Intent to Acquire Natoma, Providing Secure Connectivity For The Agentic Enterprise," 投资者新闻稿, https://investors.snowflake.com/news/news-details/2026/Snowflake-Announces-Intent-to-Acquire-Natoma-Providing-Secure-Connectivity-For-The-Agentic-Enterprise/default.aspx，发布 2026-05-27；Snowflake Inc. 截至 2026-07-31 季度的 Form 10-Q（2026-06-03 完成交割；初步收购对价 $128.3M），https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm；检索 2026-12-03。
 [^mem0]: TechCrunch, "Mem0 raises $24M from YC, Peak XV and Basis Set to build the memory layer for AI apps," https://techcrunch.com/2025/10/28/mem0-raises-24m-from-yc-peak-xv-and-basis-set-to-build-the-memory-layer-for-ai-apps，发布 2025-10-28；检索 2026-11-01。
 [^zep]: Preston Rasmussen et al. (Zep), "Zep: A Temporal Knowledge Graph Architecture for Agent Memory," arXiv:2501.13956, https://arxiv.org/abs/2501.13956，发布 2025-01；检索 2026-11-01（作者报告的基准测试结果）。
 [^neon-dbx]: TechRepublic, "Databricks to Acquire Neon in $1 Billion Deal to Boost AI-Driven Databases," https://www.techrepublic.com/article/news-databricks-neon-acquisition/，发布 2025-05；Constellation Research, "Databricks acquires Neon, sees Postgres scaling key to agentic AI," https://www.constellationr.com/insights/news/databricks-acquires-neon-sees-postgres-scaling-key-agentic-ai，发布 2025-05；检索 2026-11-01。>80% 这一数字为 Databricks/Neon 公司披露的遥测数据。

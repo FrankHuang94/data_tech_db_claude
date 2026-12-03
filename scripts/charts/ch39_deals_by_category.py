@@ -1,7 +1,9 @@
 """Ch 39: deal count and disclosed value by category group, from data/ma_deals.csv.
 
 Left panel: number of deals per category group, split by value basis
-(disclosed / press-reported / undisclosed). Right panel: sum of deal values
+(disclosed / press-reported / undisclosed; the one "company-stated" row, an
+acquirer's own approximate figure, is counted with disclosed so the bars sum
+to the file's row count). Right panel: sum of deal values
 that are disclosed or press-reported, per group (US$B). Corrections staged in
 data/staging/ch39-ma_deals.csv (rows whose outcome starts with CORRECTION) are
 applied on acquirer+target before plotting, if that file exists.
@@ -48,7 +50,9 @@ def deals():
 def make():
     d = deals()
     order = list(GROUPS)
-    counts = d.pivot_table(index="group", columns="value_basis", values="target", aggfunc="count", fill_value=0)
+    basis = d["value_basis"].replace({"company-stated": "disclosed"})
+    counts = d.assign(value_basis=basis).pivot_table(index="group", columns="value_basis", values="target",
+                                                     aggfunc="count", fill_value=0)
     counts = counts.reindex(order, fill_value=0)
     value = (d[d["value"].notna()].groupby("group")["value"].sum() / 1000).reindex(order, fill_value=0)
 
@@ -58,7 +62,8 @@ def make():
     for basis, col in (("disclosed", PALETTE["blue"]), ("press-reported", PALETTE["sky"]),
                        ("undisclosed", PALETTE["grey"])):
         vals = counts[basis] if basis in counts else [0] * len(order)
-        a1.barh(list(y), vals, left=left, color=col, label=basis, alpha=0.9 if basis != "undisclosed" else 0.5)
+        label = "disclosed (incl. company-stated)" if basis == "disclosed" else basis
+        a1.barh(list(y), vals, left=left, color=col, label=label, alpha=0.9 if basis != "undisclosed" else 0.5)
         left = [l + v for l, v in zip(left, vals)]
     for i, tot in enumerate(left):
         a1.text(tot + 0.3, i, str(int(tot)), va="center", fontsize=8)

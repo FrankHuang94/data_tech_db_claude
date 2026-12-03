@@ -1,11 +1,11 @@
 # 20. 训练数据供应链
-> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 16 章 — AI 数据生命周期](ch16-ai-data-lifecycle.md)
+> **深度：** L2 · **阅读时间：** 约 16 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 16 章 — AI 数据生命周期](ch16-ai-data-lifecycle.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - 前沿模型由四类输入渠道构建：爬取的网络数据、授权内容、人工产出的数据（标注、偏好排序、专家示范）以及由其他模型生成的合成数据（synthetic data）。每个渠道都有各自的成本曲线、法律风险和供应商结构。它们共同构成一条供应链，而数据整理（curation，包括去重、质量过滤、PII 移除、配比混合）就是位于中间的"炼油厂"。
-- 人工数据正迅速向高端市场迁移。廉价的众包标注（Appen 的模式）正在萎缩。按小时出租博士、医生和资深工程师的专家网络正在快速增长。Mercor 的定价估值升至 $10B（2025 年 10 月，公司确认），[^mercor-c] Snorkel AI 升至 $3.5B（2026 年 9 月，公司披露）。[^snorkel-e] 据报道，依靠自有资金发展的 Surge AI 2024 年收入超过 $1B（媒体报道）。[^surge-reuters]
+- 人工数据正迅速向高端市场迁移。廉价的众包标注（Appen 的模式）正在萎缩。按小时出租博士、医生和资深工程师的专家网络正在快速增长。Mercor 的定价估值先升至 $10B（2025 年 10 月，公司确认），随后凭借 $750M 的 D 轮融资升至 $20B（2026 年 11 月，公司披露），[^mercor-c][^mercor-d] Snorkel AI 升至 $3.5B（2026 年 9 月，公司披露）。[^snorkel-e] 据报道，依靠自有资金发展的 Surge AI 2024 年收入超过 $1B（媒体报道）。[^surge-reuters]
 - 买方只有少数几家前沿实验室，因此供应商中立性是最重要的资产。据媒体报道，Meta 于 2025 年 6 月斥资约 $14.3B 收购 Scale AI 49% 的股份，并聘走了其 CEO。[^meta-scale] 几周之内，有报道称 Google 和 OpenAI 正在逐步终止与 Scale 的合作，Scale 裁员约 14%。[^scale-customers][^scale-layoffs] 来自一个客户的大笔投资赶走了其他客户。
 - 法律背景在 2025–2026 年发生了变化。两家美国地区法院根据各自的案卷认定，用书籍训练模型可以构成合理使用（fair use）（Bartz v. Anthropic；Kadrey v. Meta，2025 年 6 月）。在 Bartz 案中，用盗版副本建立资料库是另一个问题，这让 Anthropic 付出了 $1.5B 的集体诉讼和解金，该和解于 2026 年 7 月获得最终批准。[^bartz-final][^fairuse] 如今，授权看起来不太像法律盾牌，而更像是为新鲜、难以爬取的内容支付的访问费。
 - 数据整理胜过原始规模。FineWeb-Edu 从 15T token 的网络语料中只保留了"具有教育价值"的 1.3T token，在其上训练的模型在知识和推理基准测试上得分显著更高。[^fineweb] 相关工具（MinHash 去重、由 LLM 标注训练的质量分类器、NVIDIA NeMo Curator 等 GPU 数据管道）如今已是通用商品。仍然稀缺的是决定混合配比中放入什么的判断力。
@@ -83,10 +83,10 @@ Meta 实际上买到了什么？一种有用的拆解方式：
 
 | 组成部分 | Meta 得到了什么 | Scale 付出了什么 |
 |---|---|---|
-| 人才 | Wang 和一个小团队来运营其实验室（实际上是一次人才收购（acquihire）） | 创始人兼 CEO；Jason Droege 担任临时 CEO，随后任命了一位外部 CEO（Francis deSouza，2026 年 8 月生效，公司宣布）[^scale-ceo] [VERIFY: deSouza 的任命未列入整合者的已核实事实登记表] |
+| 人才 | Wang 和一个小团队来运营其实验室（实际上是一次人才收购（acquihire）） | 创始人兼 CEO；Jason Droege 担任临时 CEO，随后任命了一位外部 CEO（Francis deSouza，2026 年 8 月 10 日生效，公司于 2026 年 7 月 30 日宣布）[^scale-ceo] |
 | 供应洞察 | 以大股东身份了解领先数据供应商的情况 | 中立性：据报道 Google 和 OpenAI 逐步终止合作[^scale-customers] |
 | 交易结构 | 一笔非控股投资，普遍被解读为限制了并购审查风险（分析师判断） | 2025 年 7 月裁减约 14% 的员工和 500 名承包商[^scale-layoffs] |
-| 财务 | 一笔按约 $29B 估值计量的股权 | 据报道后续洽谈的估值降至约 $20B `[VERIFY: Scale AI 2026 年约 $20B 估值的融资]` |
+| 财务 | 一笔按约 $29B 估值计量的股权 | 据报道后续洽谈的估值降至约 $20B；2026 年 12 月的检索只找到一个较弱的来源，且未发现 2026 年已完成的融资 `[VERIFY: Scale AI 2026 年约 $20B 估值的融资]` |
 
 *图 20.2 — 一笔"人才收购加供应"交易：Meta 在不取得控制权的情况下获得了人才和影响力，而 Scale 付出的是它最宝贵的资产——中立性。*
 
@@ -174,11 +174,11 @@ flowchart LR
 <a id="whos-who"></a>
 ## 主要参与者
 
-| 供应商 | 模式 | 客户（公开报道） | 最新融资 / 估值（口径，日期） | 状态，2026 年 11 月 | 利润率概况 | 差异化 |
+| 供应商 | 模式 | 客户（公开报道） | 最新融资 / 估值（口径，日期） | 状态，2026 年 12 月 | 利润率概况 | 差异化 |
 |---|---|---|---|---|---|---|
 | Scale AI | 托管服务，正转向企业和政府应用 | Meta（持股 49%）；据报道 Google、OpenAI 于 2025 年逐步终止合作[^scale-customers] | Meta 以 $14.3B 购入 49% 隐含约 $29B（媒体报道，2025 年 6 月）[^meta-scale] | 新任 CEO Francis deSouza 自 2026 年 8 月起任职[^scale-ceo] | 较早时期毛利率约 50% 以上（估算）[^scale-sacra] | 规模、工具、政府业务；中立性已失 |
 | Surge AI | 托管式专家服务 | 十余家前沿实验室客户（估算）[^surge-sacra] | 无定价的一级融资；2025 年 7 月报道称以 $15B–$25B 洽谈融资（媒体报道）[^surge-bbg] | 自有资金发展；2024 年收入超过 $1B（媒体报道）[^surge-reuters] | 盈利（媒体报道） | 质量声誉；独立性 |
-| Mercor | 专家网络，按小时计费 | OpenAI、Anthropic；Meta 于 2026 年 4 月暂停合作[^mercor-breach] | $10B C 轮（公司确认，2025 年 10 月）；[^mercor-c] 2026 年约 $20B 洽谈（媒体报道）[^mercor-2026] | CEO 声称 2026 年年中年化运行率超过 $2B（媒体报道）[^mercor-2026] | 承包商报酬约占账单额 60–70%（估算）[^mercor-sacra] | 由 AI 驱动招募具备资质的专家 |
+| Mercor | 专家网络，按小时计费 | OpenAI、Anthropic；Meta 于 2026 年 4 月暂停合作[^mercor-breach] | $750M D 轮，估值 $20B（公司披露，Reuters 报道，2026 年 11 月）；[^mercor-d] 此前为 $10B C 轮（公司确认，2025 年 10 月）[^mercor-c] | CEO 声称 2026 年年中年化运行率超过 $2B（媒体报道）[^mercor-2026] | 承包商报酬约占账单额 60–70%（估算）[^mercor-sacra] | 由 AI 驱动招募具备资质的专家 |
 | Handshake AI | 源自校园求职网络的专家网络 | 前沿实验室（估算）[^handshake] | `[VERIFY: 最新估值]` | 2026 年 4 月年化运行率约 $1B（公司披露，总额）[^handshake] | 净额约为总额的 40%（估算）[^handshake] | 内置学生与博士供给 |
 | Turing | 专家编程数据加企业服务 | OpenAI 及其他 LLM 实验室[^turing] | $111M E 轮，估值 $2.2B（公司披露，2025 年 3 月）[^turing] | 私营，增长中 | `[VERIFY]` | 用于代码与智能体数据的大型软件工程师人才库 |
 | Invisible Technologies | 托管服务加企业 AI 运营 | 实验室与企业[^invisible] | $100M，估值超过 $2B（公司披露的下限，2025 年 9 月）[^invisible] | 私营 | `[VERIFY]` | 重流程的托管劳动力队伍 |
@@ -189,9 +189,9 @@ flowchart LR
 
 *图 20.6 — 人工数据供应商，从托管服务到专家网络再到商品化众包依次排列。估值跟随供给的稀缺性，而非员工人数。*
 
-![AI 训练数据供应商估值横向条形图：Scale AI 约 $29B（由 Meta 2025 年 6 月入股隐含），Mercor $10B（2025 年 10 月）及报道中的 $20B 洽谈，Snorkel AI $3.5B（2026 年 9 月），Turing $2.2B，Invisible 超过 $2B，Surge AI 仅显示报道中的 $25B 洽谈](../../../docs/assets/charts/ch20_data_vendor_valuations.png)
+![AI 训练数据供应商估值横向条形图：Scale AI 约 $29B（由 Meta 2025 年 6 月入股隐含），Mercor $20B（D 轮，2026 年 11 月），Snorkel AI $3.5B（2026 年 9 月），Turing $2.2B，Invisible 超过 $2B，Surge AI 仅显示报道中的 $25B 洽谈](../../../docs/assets/charts/ch20_data_vendor_valuations.png)
 
-*图 20.7 — 已定价的估值集中在 $2B 到 $10B 之间，Scale 是一个一次性的战略性估值。最大的数字（Surge、Mercor 的下一轮）是洽谈，而非已完成的融资。资料来源：`data/private_funding.csv`、本章暂存数据行及 `data/ch20_valuation_talks.csv`。*
+*图 20.7 — 大多数已定价的估值集中在 $2B 到 $3.5B 之间。有两个估值明显突出：Scale 约 $29B 的战略性估值，以及 Mercor 的 $20B D 轮（2026 年 11 月），后者把 2026 年报道中的洽谈变成了一轮已完成的融资（未说明是投前还是投后估值）。Surge AI 的 $25B 仍是洽谈，而非已完成的融资。资料来源：`data/private_funding.csv`、本章暂存数据行及 `data/ch20_valuation_talks.csv`（已被后续定价融资取代的洽谈不再列入）。*
 
 **数据整理与合成工具。** NVIDIA 覆盖 GPU 一端：用于文本和视频整理的 NeMo Curator、用于合成生成的 Nemotron 和 Cosmos，以及负责表格数据合成的 Gretel 团队。[^curator][^nemotron][^cosmos][^gretel] Hugging Face 托管开放数据集（FineWeb 等）以及 `datatrove` 工具。[^fineweb] Databricks 和 Anyscale（Ray）是通用的 CPU 和 GPU 批处理引擎。Daft 是一个较新的多模态数据框引擎。实验室内部的数据管道仍是所有"供应商"中最大的一个。对这些数据集进行版本管理和服务的 MLOps 平台见[第 21 章](ch21-ml-platforms-feature-stores-llmops.md)，AI 原生数据公司见[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)。
 
@@ -202,9 +202,9 @@ flowchart LR
 - **2022：RLHF 创造了新产品。** InstructGPT 表明，少量人类偏好数据就能显著改变模型行为。实验室开始购买排序和示范数据，而不再是边界框。[^instructgpt]
 - **2023–2024：授权与诉讼同时开始。** 继 OpenAI 的首批档案交易和 NYT 诉讼（2023 年 12 月）之后，Reddit、News Corp 等在 2024 年相继跟进。[^reddit-google][^newscorp] Scale 以 $13.8B 估值融资（2024 年 5 月）。[^scale-f] Google 终止了与 Appen 的合同（2024 年 3 月）。[^appen]
 - **2025：专家化转向与 Meta–Scale 冲击。** Turing（$2.2B，3 月）、Snorkel（$1.3B，5 月）、Toloka（$72M，5 月）、Invisible（超过 $2B，9 月）和 Mercor（$10B，10 月）均完成融资。[^turing][^snorkel-d][^toloka][^invisible][^mercor-c] Meta 在 6 月入股 Scale，将客户推向了 Surge、Mercor 等公司。[^meta-scale][^scale-customers] NVIDIA 收购了 Gretel（3 月）。[^gretel] 合理使用判决于 6 月作出，Anthropic 与作者达成和解。[^fairuse][^bartz-final]
-- **2026：规模扩张及其压力。** Handshake 报告年化运行率约 $1B（4 月）。[^handshake] Mercor 安全漏洞暴露了供应商集中带来的安全风险（4 月）。[^mercor-breach] Anthropic 和解获得最终批准（7 月）。Scale 聘请了一位外部 CEO，并向企业应用倾斜（7 月）。[^scale-ceo] Snorkel 估值增至三倍，达到 $3.5B（9 月）。[^snorkel-e]
+- **2026：规模扩张及其压力。** Handshake 报告年化运行率约 $1B（4 月）。[^handshake] Mercor 安全漏洞暴露了供应商集中带来的安全风险（4 月）。[^mercor-breach] Anthropic 和解获得最终批准（7 月）。Scale 聘请了一位外部 CEO，并向企业应用倾斜（7 月）。[^scale-ceo] Snorkel 估值增至三倍，达到 $3.5B（9 月）。[^snorkel-e] Mercor 凭借 $750M 的 D 轮融资将估值翻倍至 $20B（11 月），其中部分资金用于员工股份要约收购（媒体报道）。[^mercor-d]
 
-**发展轨迹。** 预计会出现三个转变。第一，从出售劳动力转向出售可复用资产：可以授权给多家实验室的环境、评估和评分器。第二，买方在多家供应商之间分散采购，并把专家网络内化，从而压缩抽成比例。第三，行业整合，模型和云厂商收购数据整理与合成数据能力，正如 NVIDIA 收购 Gretel 那样。并购视角见[第 39 章](../05-business-and-economics/ch39-ma-history.md)。
+**发展轨迹。** 预计会出现三个转变。第一，从出售劳动力转向出售可复用资产：可以授权给多家实验室的环境、评估和评分器。第二，买方在多家供应商之间分散采购，并把专家网络内化，从而压缩抽成比例。第三，行业整合，模型和云厂商收购数据整理与合成数据能力，正如 NVIDIA 收购 Gretel 那样。安全厂商如今也加入了买方行列。2026 年 11 月，Palo Alto Networks 同意以 $4.5B 的股票收购 Applied Compute，这是一个面向开放权重模型的后训练与推理平台（已披露；尚未完成）。[^panw-ac] 并购视角见[第 39 章](../05-business-and-economics/ch39-ma-history.md)。
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -216,6 +216,7 @@ flowchart LR
 | 交易后 Scale AI 裁员 | 约 14% 的员工（约 200 人）加 500 名承包商 | 媒体报道 | 2025 年 7 月[^scale-layoffs] |
 | Surge AI 2024 年收入 | 超过 $1B，自有资金发展 | 媒体报道 | 2025 年 7 月[^surge-reuters] |
 | Mercor C 轮 | $350M，估值 $10B | 公司确认 | 2025 年 10 月[^mercor-c] |
+| Mercor D 轮 | $750M，估值 $20B；未公布领投方 | 公司披露，经 Reuters 报道 | 2026-11-10[^mercor-d] |
 | Mercor 年化运行率 | 约 $450M（2025 年 9 月）至声称超过 $2B（2026 年年中） | 媒体报道，总额 | 2025–2026[^mercor-rr][^mercor-2026] |
 | Snorkel AI E 轮 | $350M，估值 $3.5B；年化运行率约 $375M | 公司披露 | 2026 年 9 月[^snorkel-e] |
 | Handshake AI 年化运行率 | 约 $1B；每月向 30K 多名专家支付约 $60M | 公司披露，总额 | 2026 年 4 月[^handshake] |
@@ -294,7 +295,7 @@ flowchart LR
 [^scale-f]: `data/private_funding.csv` 中的记录 "Scale AI, 2024-05-21, Series F, $1,000M at $13.8B (company-stated, Accel)"，来源 https://www.silicon.co.uk/cloud/ai/surge-ai-funding-620404；检索于 2026-11-01。
 [^scale-layoffs]: TechRepublic, "Scale AI Lays Off Hundreds After $14.3B Meta Investment"（援引 Bloomberg），https://www.techrepublic.com/article/news-scale-ai-layoffs/，发布于 2025-07；Storyboard18, https://www.storyboard18.com/how-it-works/scale-ai-lays-off-14-of-staff-following-metas-14-3-bn-investment-75048.htm，发布于 2025-07；检索于 2026-11-01。媒体报道。
 [^scale-customers]: UPI，Scale AI 裁员与客户流失报道，https://www.upi.com/Top_News/US/2025/07/16/4661752702358/，发布于 2025-07-16；TipRanks（援引 Reuters），https://www.tipranks.com/news/meta-backed-scale-ai-cuts-14-of-its-workforce，发布于 2025-07；检索于 2026-11-01。OpenAI 否认该决定与 Meta 有关。媒体报道。
-[^scale-ceo]: Scale AI, "Scale appoints new CEO," https://scale.com/blog/scale-appoints-new-ceo，发布于 2026-07-30；Quartz, https://qz.com/scale-ai-francis-desouza-ceo-google-cloud-073026，发布于 2026-07-30；检索于 2026-11-01。
+[^scale-ceo]: Scale AI, "Scale appoints new CEO," https://scale.com/blog/scale-appoints-new-ceo，发布于 2026-07-30；Quartz, https://qz.com/scale-ai-francis-desouza-ceo-google-cloud-073026，发布于 2026-07-30；检索于 2026-11-01。Axios, "Scale AI taps former Google Cloud executive as new CEO," https://axios.com/2026/07/30/scale-ai-google-cloud-coo-francis-desouza，发布于 2026-07-30；于 2026-12-03 复核（生效日期 2026-08-10）。
 [^scale-sacra]: Sacra, "Scale: the $290M/year Mechanical Turk of machine learning," https://sacra.com/research/scale-ai-mechanical-turk/，约发布于 2022 `[VERIFY: 日期]`；检索于 2026-11-01。Scale（约 50% 以上）、Appen（约 24%）和 TELUS International（约 21%）的毛利率为分析师对较早时期的估算。
 [^surge-bb]: Ben's Bites，对一篇媒体报道的摘要：Surge AI 告诉员工其 2024 年收入为 $1B，而 Scale 为 $870M，https://news.bensbites.com/posts/42121-a-look-at-scale-ai-rival-surge-ai-which-raised-no-outside-capital-told-staff-it-had-1b-in-2024-revenue-vs-scales-870m-and-has-always-been-profitable，发布于 2025 `[VERIFY: 原始媒体及日期]`；检索于 2026-11-01。媒体报道。
 [^surge-reuters]: Seeking Alpha, "Surge AI, rival of Scale AI, pursues $1B in first capital raise: report"（援引 Reuters），https://seekingalpha.com/news/4464337-surge-ai-rival-of-scale-ai-pursues-1b-in-first-capital-raise-report，发布于 2025-07；检索于 2026-11-01。收入与盈利情况为媒体报道。
@@ -302,7 +303,7 @@ flowchart LR
 [^surge-sacra]: Sacra, "Surge AI," https://sacra.com/research/surge-ai，持续更新文档；检索于 2026-11-01。客户数量与收入为估算。
 [^mercor-c]: TechCrunch, "Mercor quintuples valuation to $10B with $350M Series C," https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/，发布于 2025-10-27；检索于 2026-11-01。公司确认。
 [^mercor-rr]: TechCrunch, "Sources: AI training startup Mercor eyes $10B+ valuation on $450 million run rate," https://techcrunch.com/2025/09/09/sources-ai-training-startup-mercor-eyes-10b-valuation-on-450m-run-rate/，发布于 2025-09-09；检索于 2026-11-01。媒体报道。
-[^mercor-2026]: Crypto Briefing, "Nvidia explores investment in AI data supplier Mercor valued at $20B"（援引 Bloomberg），https://cryptobriefing.com/nvidia-mercor-ai-data-investment/，发布于 2026 `[VERIFY: 日期]`；AI Weekly, https://aiweekly.co/alerts/mercor-books-614m-in-h1-2026-leaning-on-openai-anthropic，发布于 2026；检索于 2026-11-01。超过 $2B 的年化运行率由 CEO Brendan Foody 在 X 上发布（媒体报道）；$20B 的融资仅为洽谈。
+[^mercor-2026]: Crypto Briefing, "Nvidia explores investment in AI data supplier Mercor valued at $20B"（援引 Bloomberg），https://cryptobriefing.com/nvidia-mercor-ai-data-investment/，发布于 2026 `[VERIFY: 日期]`；AI Weekly, https://aiweekly.co/alerts/mercor-books-614m-in-h1-2026-leaning-on-openai-anthropic，发布于 2026；检索于 2026-11-01。超过 $2B 的年化运行率由 CEO Brendan Foody 在 X 上发布（媒体报道）；$20B 的融资仅为洽谈。2026-12-03 更新：该洽谈已于 2026-11-10 以 $750M D 轮、估值 $20B 的形式完成（Reuters，2026-11-10）。
 [^mercor-sacra]: Sacra, "Mercor," https://sacra.com/c/mercor/，持续更新文档；Enterprise DNA（援引 Sacra），https://enterprisedna.co/resources/ai-map/data；检索于 2026-11-01。承包商报酬占总额 60–70% 为估算。
 [^mercor-breach]: TechCrunch, "After data breach, $10B-valued startup Mercor is having a month," https://techcrunch.com/2026/04/09/after-data-breach-10b-valued-startup-mercor-is-having-a-month，发布于 2026-04-09；The Next Web, https://thenextweb.com/news/meta-mercor-breach-ai-training-secrets-risk，发布于 2026-04-04（最早由 WIRED 报道）；检索于 2026-11-01。
 [^handshake]: Dealroom, "Handshake's ARR crosses $1B as AI training revenue surges," https://dealroom.co/news/127345-handshakes-arr-crosses-1b-as-ai-training-revenue-surges/，发布于 2026-04-14；Sacra, "Handshake," https://sacra.com/c/handshake/（估算：2026 年 4 月总额年化运行率约 $1.1B，净额约 $450M）；Handshake 招聘启事，提及约 $1B 年化运行率以及每月向 30K 多人支付约 $60M，https://careers.base10.vc/companies/joinhandshake-com/jobs/87622264-software-engineer-handshake-ai；检索于 2026-11-01。
@@ -333,3 +334,5 @@ flowchart LR
 [^datacomp]: S. Y. Gadre et al., "DataComp: In search of the next generation of multimodal datasets," arXiv:2304.14108, https://arxiv.org/abs/2304.14108，发布于 2023-04；检索于 2026-11-01（未重新抓取）。
 [^everpure-1touch]: World Wide Technology（转载 Pure Storage 新闻稿），"Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch，发布于 2026-02-23；Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch，发布于 2026-05-11；检索于 2026-11-01。
 [^instructgpt]: L. Ouyang et al., "Training language models to follow instructions with human feedback," arXiv:2203.02155, https://arxiv.org/abs/2203.02155，发布于 2022-03；检索于 2026-11-01（未重新抓取）。
+[^mercor-d]: Reuters via Investing.com, "AI training startup Mercor valued at $20 billion in latest funding round," https://www.investing.com/news/stock-market-news/ai-training-startup-mercor-valued-at-20-billion-in-latest-funding-round-5016179，发布于 2026-11-10；检索于 2026-12-03。条款来自 Mercor 自身的声明，未经投资方确认；Reuters 列出的投资方包括 Benchmark、Felicis、Nvidia 以及 Apollo 旗下基金；未披露新的收入数字；员工要约收购规模未披露。
+[^panw-ac]: Palo Alto Networks, Form 8-K Exhibit 99.2, https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm，发布于 2026-11-18；检索于 2026-12-03。全部以股票支付，$4.5B 可能调整；预计在 PANW 2027 财年第三季度（2027 年 2 月–4 月）完成。

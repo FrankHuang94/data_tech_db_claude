@@ -1,7 +1,7 @@
 # 34. 应用软件巨头的数据平台
-> **状态：** 上市：CRM、NOW、SAP、WDAY、PLTR · **总部：** San Francisco（Salesforce）、Santa Clara（ServiceNow）、Walldorf（SAP）、Pleasanton（Workday）、Denver（Palantir）· **成立：** 1999 年、2004 年、1972 年、2005 年、2003 年 · **最新估值/市值：** 市值分别为 $188.6B / $142.4B / $273.8B / $46.0B / $442.4B（stockanalysis.com，日期为 2026-10-01 至 2026-10-30；见概览表）· **最后核实：** 2026-11-01
+> **状态：** 上市：CRM、NOW、SAP、WDAY、PLTR · **总部：** San Francisco（Salesforce）、Santa Clara（ServiceNow）、Walldorf（SAP）、Pleasanton（Workday）、Denver（Palantir）· **成立：** 1999 年、2004 年、1972 年、2005 年、2003 年 · **最新估值/市值：** 市值分别为 $158.3B / $93.5B / $236.6B / $41.9B / $443.0B（stockanalysis.com，2026-12-02 收盘；Salesforce 为其盘后公布业绩之前；见概览表）· **最后核实：** 2026-12-03
 
-> **研究说明。** 本次会话的网络检索额度在实时核实开始之前就已用尽。下文数字来自图谱数据集（`data/*.csv`，2026-10 核实）、`meta/research-briefing.md` 以及整合者经实时核实的登记表（`meta/verified-facts.md`，2026-11-01），独立审阅已将其应用于 Salesforce、SAP、Workday 和 ServiceNow 各节。2025 年中以后、仍无法重新核对的产品事实标注为 `[VERIFY]`。
+> **研究说明。** 本次会话的网络检索额度在实时核实开始之前就已用尽。下文数字来自图谱数据集（`data/*.csv`，2026-10 核实）、`meta/research-briefing.md` 以及整合者经实时核实的登记表（`meta/verified-facts.md`，2026-11-01），独立审阅已将其应用于 Salesforce、SAP、Workday 和 ServiceNow 各节。2026 年 12 月的更新（检索 2026-12-03）将市场数据更新至 2026-12-02 收盘，加入了 Salesforce、ServiceNow 和 Workday 的第三季度业绩以及 SAP 披露的交易金额，并实时核对了 Workday、Palantir、Oracle 和 ServiceNow 的产品条目。2025 年中以后、仍无法重新核对的产品事实标注为 `[VERIFY]`。
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）

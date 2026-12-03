@@ -1,5 +1,5 @@
 # 18. 嵌入与向量检索
-> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 17 章 — 非结构化数据处理](ch17-unstructured-data-processing.md)，[第 2 章 — 数据模型](../01-data-systems-foundations/ch02-data-models.md)
+> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 17 章 — 非结构化数据处理](ch17-unstructured-data-processing.md)，[第 2 章 — 数据模型](../01-data-systems-foundations/ch02-data-models.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,8 +7,8 @@
 - [嵌入（向量）（embedding）](../glossary.md#embedding)模型将一段文本、一张图片或一个代码文件转换为约 384 到 3,072 维空间中的一个点，其位置使语义相近的内容彼此靠近。于是检索就变成了几何问题：找到离查询点最近的那些点，按余弦相似度或点积打分。
 - 精确检索要把查询与每一个已存储的向量逐一比较，规模一大就太慢。生产系统使用[近似最近邻（ANN）](../glossary.md#approximate-nearest-neighbor)索引，以少量[召回率](../glossary.md#recall-at-k)损失换取 100 倍甚至更高的加速。主要类别包括图（[HNSW](../glossary.md#hnsw)、[DiskANN](../glossary.md#diskann)）、聚类（[IVF](../glossary.md#ivf)）和压缩（[乘积量化](../glossary.md#product-quantization)）。
 - 内存是硬约束。十亿个 768 维 float32 向量在任何索引结构之前就要占用约 3.1 TB。这种规模的内存内 HNSW 索引需要多台大内存服务器。DiskANN 在 DRAM 中保留一份 64 GB 的压缩副本，而把完整向量和图放在 NVMe 闪存上。仅就介质成本而言，在相近召回率下便宜 25 倍以上（示意性估算，见下文）。
-- 市场已经分化。专用向量数据库（vector database）（Pinecone、Weaviate、Qdrant、Milvus/Zilliz、Chroma、LanceDB、turbopuffer、Vespa）与 Postgres、MongoDB、Oracle、SQL Server、Elasticsearch、Redis、Databricks、Snowflake 中"作为功能的向量"竞争，而自 2025 年 12 月起，Amazon S3 本身也加入了竞争。[^s3v] 自 2023 年以来，纯向量数据库公司的融资规模一直不大。
-- **Everpure 视角：** 2024–2026 年的各种设计（DiskANN、SPANN/SPFresh、turbopuffer、Chroma Cloud、S3 Vectors、Milvus 2.6 分层存储）都在把向量数据从 DRAM 推向闪存和对象存储（object storage）。在 NVMe 和 S3 兼容存储上实现十亿级检索，是存储厂商一个具体的机会。
+- 市场已经分化。专用向量数据库（vector database）（Pinecone、Weaviate、Qdrant、Milvus/Zilliz、Chroma、LanceDB、turbopuffer、Vespa）与 Postgres、MongoDB、Oracle、SQL Server、Elasticsearch、Redis、Databricks、Snowflake 中"作为功能的向量"竞争，而自 2025 年 12 月起，Amazon S3 本身也加入了竞争。[^s3v] 自 2023 年以来，纯向量数据库公司的融资规模一直不大，而 2022–23 年这批公司中的首个退出案例是被吸收：2026 年 10 月，Replit 同意接纳 Chroma，并在 12 月前关闭其托管服务 Chroma Cloud。[^replit-chroma]
+- **Everpure 视角：** 2024–2026 年的各种设计（DiskANN、SPANN/SPFresh、turbopuffer、S3 Vectors、Pinecone 无服务器、Milvus 2.6 分层存储，以及 2026 年关闭之前的 Chroma Cloud）都在把向量数据从 DRAM 推向闪存和对象存储（object storage）。在 NVMe 和 S3 兼容存储上实现十亿级检索，是存储厂商一个具体的机会。
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
@@ -237,7 +237,7 @@ xychart-beta
 | IVF-Flat / IVF-PQ | k-means 列表，可选 PQ 编码 | 3,072 B 或约 64 B | 数毫秒；通过 nprobe 调节 | 追加容易；数据漂移时需重新聚类 | 按列表过滤 | FAISS、Milvus、LanceDB、Oracle（IVF）、pgvector（IVFFlat） |
 | ScaNN | 分区加各向异性量化 | 小（已量化） | 高 QPS 下低毫秒级 | 定期重建/重新训练 | 预过滤/后过滤 | AlloyDB、Vertex AI Vector Search、开源 |
 | DiskANN / Vamana | SSD 上的单层图，PQ 在 RAM 中 | RAM 中约 64 B + SSD 上约 3.3 KB | NVMe 上低个位数毫秒 | FreshDiskANN 风格的流式更新 | 有过滤变体 | Azure Cosmos DB、SQL Server 2025、pgvectorscale |
-| SPANN / SPFresh | 质心在 RAM 中，倒排列表在磁盘或对象存储上 | RAM 中仅有质心 | SSD 上毫秒级；对象存储上约 100 ms+ | 原地再平衡（SPFresh） | 按聚类过滤 | turbopuffer、Chroma Cloud |
+| SPANN / SPFresh | 质心在 RAM 中，倒排列表在磁盘或对象存储上 | RAM 中仅有质心 | SSD 上毫秒级；对象存储上约 100 ms+ | 原地再平衡（SPFresh） | 按聚类过滤 | turbopuffer；Chroma Cloud（2026 年 12 月关闭） |
 | CAGRA（GPU） | 为 GPU 优化的固定度数图 | GPU HBM，或导出为 HNSW | 批量吞吐量极高 | 以重建为主 | 有限 | FAISS、Milvus 中的 cuVS，OpenSearch 构建 |
 
 *图 18.7 — 没有哪种算法占绝对优势。内存负担得起时，HNSW 在延迟上胜出。在十亿规模下，IVF-PQ 和 DiskANN 在成本上胜出。对于大规模、多为冷数据、多租户的数据，"聚类放在对象存储上"的设计在成本上胜出。资料来源：本章引用的算法论文和产品文档。*
@@ -253,7 +253,7 @@ xychart-beta
 | Weaviate | 专用，开源（BSD） | HNSW、flat、dynamic；PQ/BQ/SQ | RAM + 磁盘 | 开源、云 | 最近一次定价轮为 2023 年 $50M B 轮（CSV）[^funding] |
 | Qdrant | 专用，开源（Apache 2.0，Rust） | 载荷感知 HNSW；标量、二值、PQ | RAM 或 mmap 磁盘 | 开源、云、混合 | 2026 年 3 月 $50M B 轮（CSV）[^funding] |
 | Milvus / Zilliz | 专用，开源（LF AI） | HNSW、IVF、DiskANN、GPU CAGRA、RaBitQ | 分层：RAM、SSD、对象存储 | 开源、Zilliz Cloud | Milvus 2.6（2025 年 6 月）分层存储，无需 Kafka 的 WAL[^milvus26] |
-| Chroma | 专用，开源（Apache 2.0） | 本地 HNSW；云端 SPANN + SPFresh | 对象存储 | 开源、Chroma Cloud | Chroma Cloud 于 2025 年 8 月发布[^chroma] |
+| Chroma | 专用，开源（Apache 2.0） | 本地 HNSW；云端 SPANN + SPFresh | 对象存储 | 开源；Chroma Cloud 正在关闭 | Chroma Cloud 于 2025 年 8 月发布；公司并入 Replit（2026-10-23 宣布，条款未披露）；Cloud 写入已于 2026-11-22 停止，读取于 2026-12-22 停止；自托管版本仍采用 Apache 2.0[^chroma][^replit-chroma] |
 | LanceDB | 嵌入式 / 湖仓格式 | IVF-PQ、HNSW 变体 | 对象存储上的 Lance 文件 | 开源、云 | 2025 年 6 月 $30M A 轮（CSV）[^funding] |
 | turbopuffer | 专用，闭源 | SPFresh 质心、BM25 | 对象存储 + NVMe 缓存 | 托管 SaaS | 2025 年 12 月获 Thrive Capital 种子轮（媒体报道）[^tpuf-funding] |
 | Vespa | 搜索与排序引擎 | HNSW 加张量排序 | RAM + 磁盘 | 开源、Vespa Cloud | 2023 年 10 月从 Yahoo 分拆（2025 年前的知识，未重新抓取）[VERIFY: Vespa.ai 分拆以来的融资情况] |
@@ -269,20 +269,20 @@ xychart-beta
 | Amazon S3 Vectors | 存储服务功能 | 托管（未披露） | S3 | AWS | 2025 年 12 月 GA；每个索引 20 亿向量[^s3v] |
 | AlloyDB AI（ScaNN） | Postgres 兼容功能 | ScaNN | RAM + 磁盘 | Google Cloud、AlloyDB Omni | ScaNN 索引于 2024 年 10 月 GA[^alloydb] |
 
-*图 18.8 — 十九款产品，两种商业模式。专用厂商在规模、延迟和调优深度上竞争；功能型厂商以"无需新系统"竞争。对象存储型设计（turbopuffer、Chroma Cloud、S3 Vectors、Pinecone 无服务器）正是价格压缩的来源。*
+*图 18.8 — 十九款产品，两种商业模式。专用厂商在规模、延迟和调优深度上竞争；功能型厂商以"无需新系统"竞争。对象存储型设计（turbopuffer、S3 Vectors、Pinecone 无服务器，以及 2026 年 12 月关闭之前的 Chroma Cloud）正是价格压缩的来源。*
 
-![数据集中向量数据库融资轮次的柱状图：Zilliz $60M（2022）、Weaviate $50M（2023）、Pinecone $100M（2023）、Qdrant $28M（2024）、LanceDB $30M（2025）和 Qdrant $50M（2026），显示自 2023 年以来没有超过 $100M 的轮次](../../../docs/assets/charts/vector_db_funding.png)
+![数据集中向量数据库融资轮次的柱状图：Zilliz $60M（2022）、Chroma $18M 种子轮（2023）、Weaviate $50M（2023）、Pinecone $100M（2023）、Qdrant $28M（2024）、LanceDB $30M（2025）和 Qdrant $50M（2026），显示自 2023 年以来没有超过 $100M 的轮次](../../../docs/assets/charts/vector_db_funding.png)
 
-*图 18.9 — 自 2023 年以来，纯向量数据库公司的融资轮次规模都不大，Pinecone 2023 年的 B 轮仍是数据集中的最高点。资本反而流向了吸收这一功能的平台。资料来源：`data/private_funding.csv`；Chroma 2023 年的种子轮因金额未经确认而未计入。*[^funding]
+*图 18.9 — 自 2023 年以来，纯向量数据库公司的融资轮次规模都不大，Pinecone 2023 年的 B 轮仍是数据集中的最高点。资本反而流向了吸收这一功能的平台。资料来源：`data/private_funding.csv`。Chroma 2023 年 4 月 $18M 的种子轮已在 2026 年 12 月更新中加入；Chroma 2026 年并入 Replit 的退出未披露价格。*[^funding]
 
 <a id="does-the-standalone-vector-database-survive"></a>
 ### 独立向量数据库能否存活？
 
-**看空逻辑：功能被吸收加上价格压缩。** 我们判断，大多数企业语料库的规模以百万向量计，而非十亿。在这种规模下，在客户已经运行的数据库中使用 pgvector 或 MongoDB 就足够了。这还解决了独立系统带来的问题：让嵌入向量与源数据行保持同步、执行同样的访问控制，以及与关系型过滤条件进行连接。超大规模云厂商已把这类产品变成按 GB 定价的存储功能，例如 S3 Vectors。[^s3v] 融资情况也反映了这一点。Pinecone 自 2023 年以来未进行任何定价轮融资，据报道曾与银行家就出售事宜进行初步接触。Calcalist 援引 The Information 的报道称，Oracle、IBM、MongoDB 和 Snowflake 是潜在买家（媒体报道；尚未宣布交易）。[^pinecone-sale] Weaviate 最近一次定价轮可追溯到 2023 年。[^funding] 当一个类别中的头部公司不再融资时，市场就是在把它当作一项功能来定价。
+**看空逻辑：功能被吸收加上价格压缩。** 我们判断，大多数企业语料库的规模以百万向量计，而非十亿。在这种规模下，在客户已经运行的数据库中使用 pgvector 或 MongoDB 就足够了。这还解决了独立系统带来的问题：让嵌入向量与源数据行保持同步、执行同样的访问控制，以及与关系型过滤条件进行连接。超大规模云厂商已把这类产品变成按 GB 定价的存储功能，例如 S3 Vectors。[^s3v] 融资情况也反映了这一点。Pinecone 自 2023 年以来未进行任何定价轮融资，据报道曾与银行家就出售事宜进行初步接触。Calcalist 援引 The Information 的报道称，Oracle、IBM、MongoDB 和 Snowflake 是潜在买家（媒体报道；尚未宣布交易）。[^pinecone-sale] Weaviate 最近一次定价轮可追溯到 2023 年。[^funding] 当一个类别中的头部公司不再融资时，市场就是在把它当作一项功能来定价。首个退出案例印证了这一点。2026 年 10 月，Replit 同意吸收 Chroma（条款未披露），将其作为企业智能体的"上下文层"。它给 Chroma Cloud 客户 60 天时间迁出：写入已于 2026-11-22 停止，读取于 2026-12-22 停止。只有 Apache 2.0 开源项目继续存在，Replit 承诺向上游贡献代码。[^replit-chroma] 买方要的是团队和嵌入式引擎，而不是托管数据库业务。
 
 **看多逻辑：规模、延迟和专门化工作负载。** 困难场景在增加，而不是减少。代码搜索和智能体记忆产品要跨越海量租户，为数十亿个小型、频繁更新的向量建立索引。推荐和广告系统需要在极高 QPS 下实现低毫秒级延迟。多模态语料库（视频帧、图像）会使向量数量成倍增长。通用数据库难以应对这些场景：Postgres 缓冲池中的 HNSW 会与 OLTP 争夺内存；索引构建会争夺 CPU；在海量命名空间之间实现多租户隔离，也不是关系型引擎的设计初衷。较新的纯向量数据库公司并未试图在功能上击败老牌厂商，而是把平台迁移到对象存储上，以每向量成本取胜。Qdrant 于 2026 年 3 月完成的 $50M B 轮表明，投资者仍然支持有市场牵引力的专注型厂商。[^funding]
 
-**我们的观点。** 市场的中间地带属于"作为功能的向量"，而这个市场大体上已经尘埃落定。独立厂商会在两端存活：超大规模、多租户、成本敏感的一端（对象存储原生设计），以及对延迟要求严苛、高 QPS 的一端（专用引擎和 GPU）。对许多厂商而言，可能的退出方式是被数据库、云或搜索厂商收购，这符合 IBM–DataStax 和 MongoDB–Voyage 的模式（[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)）。最有力的反驳是：RAG 质量更多取决于混合检索、重排序和数据新鲜度，而不是原始的 ANN 速度。一家掌握完整检索管道的厂商，有可能成为一个持久的平台，而不只是一项功能。
+**我们的观点。** 市场的中间地带属于"作为功能的向量"，而这个市场大体上已经尘埃落定。独立厂商会在两端存活：超大规模、多租户、成本敏感的一端（对象存储原生设计），以及对延迟要求严苛、高 QPS 的一端（专用引擎和 GPU）。对许多厂商而言，可能的退出方式是被数据库、云或搜索厂商收购，这符合 IBM–DataStax 和 MongoDB–Voyage 的模式（[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)）。Replit–Chroma 增加了第三类买方：一个应用平台，它想把向量存储用作智能体记忆，却无意为别人的客户运营托管数据库。最有力的反驳是：RAG 质量更多取决于混合检索、重排序和数据新鲜度，而不是原始的 ANN 速度。一家掌握完整检索管道的厂商，有可能成为一个持久的平台，而不只是一项功能。
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -300,7 +300,7 @@ timeline
     2023 : Pinecone 融资 100M 美元 : pgvector 增加 HNSW : MongoDB Atlas Vector Search GA
     2024 : OpenAI text-embedding-3 : Pinecone 无服务器 : AlloyDB ScaNN 与 Cosmos DB DiskANN GA
     2025 : MongoDB 收购 Voyage AI : Oracle AI Database 26ai : SQL Server 2025 : S3 Vectors GA
-    2026 : Voyage 4 模型 : Qdrant B 轮 : MongoDB 社区版向量检索 GA
+    2026 : Voyage 4 模型 : Qdrant B 轮 : MongoDB 社区版向量检索 GA : Replit 吸收 Chroma 并关闭 Chroma Cloud
 ```
 
 *图 18.10 — 算法在 2021 年前已基本成型。2023–2026 年的故事是商业层面的：ChatGPT 之后的一轮融资热潮，随后这一功能迅速被数据库和存储吸收。*
@@ -442,5 +442,6 @@ timeline
 [^pinecone-ceo]: Pinecone blog, "Moving Pinecone forward with Ash Ashutosh as CEO," https://pinecone.io/blog/growing-ai-ambitions，发布 2025-09-08；VentureBeat, https://venturebeat.com/data-management/pinecone-founder-edo-liberty-steps-aside-as-ceo-and-appoints-googler-ash，2025-09；检索 2026-11-01（经由 `meta/research-briefing.md`）。
 [^pinecone-sale]: Calcalist (CTech)，援引 The Information，"Pinecone exploring potential sale," https://www.calcalistech.com/ctechnews/article/rz31q82b5，2025 [VERIFY: 发布日期]；检索 2026-11-01。媒体报道；截至检索时尚未宣布交易。
 [^acorn]: L. Patel et al., "ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data," SIGMOD 2024, arXiv:2403.04871, https://arxiv.org/abs/2403.04871，发布 2024-03；Qdrant documentation, "Indexing"（可过滤 HNSW），https://qdrant.tech/documentation/concepts/indexing/，无日期；检索 2026-11-01（未实时抓取）。
-[^funding]: `data/private_funding.csv`（Zilliz 2022、Weaviate 2023、Pinecone 2023、Qdrant 2024 与 2026、LanceDB 2025 各行），截至 2026-11-01；Qdrant B 轮依据 TechTarget, "Qdrant raises $50M in funding to fuel vector database growth," https://techtarget.com/searchdatamanagement/news/366640132/Qdrant-raises-50M-in-funding-to-fuel-vector-database-growth，发布 2026-03；检索 2026-11-01。媒体报道。
+[^funding]: `data/private_funding.csv`（Zilliz 2022、Chroma 2023 年 $18M 种子轮〔依据 SiliconANGLE 2023-04-06，于 2026-12-03 加入〕、Weaviate 2023、Pinecone 2023、Qdrant 2024 与 2026、LanceDB 2025 各行），截至 2026-11-01（Chroma 一行为 2026-12-03）；Qdrant B 轮依据 TechTarget, "Qdrant raises $50M in funding to fuel vector database growth," https://techtarget.com/searchdatamanagement/news/366640132/Qdrant-raises-50M-in-funding-to-fuel-vector-database-growth，发布 2026-03；检索 2026-11-01。媒体报道。
 [^ep-ds]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布 2026-06-17；Techzine, "Stop vectorizing garbage: inside Everpure's smart AI data pipeline," https://www.techzine.eu/blogs/infrastructure/144105/stop-vectorizing-garbage-inside-everpures-smart-ai-data-pipeline/，2026-06；检索 2026-11-01。
+[^replit-chroma]: Dealroom，"Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/，发布 2026-10-28；Runtime Wire，"Chroma joins Replit to build a context layer for company agents," https://runtimewire.com/article/chroma-joins-replit-agent-context，2026-10；AlphaSignal，https://alphasignal.ai/news/replit-acquires-chromadb-and-shuts-down-chroma-cloud-in-60-days，2026-10；检索 2026-12-03。据多数报道于 2026-10-23 宣布；条款未披露；交割未经确认。未检索两家公司自己发布的文章。

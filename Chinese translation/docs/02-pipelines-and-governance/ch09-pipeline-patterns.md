@@ -1,5 +1,5 @@
 # 9. 数据管道模式
-> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 1 章 — 数据技术栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 1 章 — 数据技术栈全景图](../01-data-systems-foundations/ch01-data-stack-map.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -119,13 +119,13 @@ sequenceDiagram
 <a id="zero-etl-the-pipeline-you-dont-see"></a>
 ### 零 ETL：你看不见的管道
 
-AWS 在 2022 年 11 月的 re:Invent 上推出了“零 ETL”，首个功能是 Aurora 到 Redshift 的复制。[^aws-zetl-2022] 它于 2023 年 11 月针对 Aurora MySQL 正式发布（GA），除底层资源外不额外收费。[^aws-zetl-ga] DynamoDB 到 Redshift 于 2024 年 10 月跟进，如今这一系列已通过 AWS Glue 覆盖 SaaS 应用、S3 Tables 和自管数据库。[^aws-zetl-more] 每个平台都有对应产品：
+AWS 在 2022 年 11 月的 re:Invent 上推出了“零 ETL”，首个功能是 Aurora 到 Redshift 的复制。[^aws-zetl-2022] 它于 2023 年 11 月针对 Aurora MySQL 正式发布（GA），除底层资源外不额外收费。[^aws-zetl-ga] DynamoDB 到 Redshift 于 2024 年 10 月跟进，如今这一系列已通过 AWS Glue 覆盖 SaaS 应用、S3 Tables 和自管数据库。[^aws-zetl-more] 在 re:Invent 2026 上，AWS 更进一步，把应用事件的管道也去掉了。新的 S3 Tables **PutRows** API 让应用无需任何摄取基础设施，即可把数据行直接流式写入 Iceberg 表；AWS 称数据行约一分钟内即可查询，成本比自管的流式摄取最多低 80%（公司说法）。AWS 还预览了 Aurora PostgreSQL 与 S3 Tables 的集成，这是一条 Iceberg 原生的零 ETL 路径。[^s3t-putrows][^aws-reinvent26] 每个平台都有对应产品：
 
-- **Microsoft Fabric mirroring（镜像）** 把 Azure SQL、Cosmos DB、Snowflake 等复制到 OneLake 中，存为 Delta 表。复制算力免费，每购买一个容量单位附带 1 TB 免费镜像存储，因此 F64 包含 64 TB。[^fabric-mirror]
+- **Microsoft Fabric mirroring（镜像）** 把 Azure SQL、Cosmos DB、Snowflake 等复制到 OneLake 中，存为 Delta 表。复制算力免费，每购买一个容量单位附带 1 TB 免费镜像存储，因此 F64 包含 64 TB。[^fabric-mirror] 2026 年 11 月，Microsoft 预览了 **Fabric HorizonDB**：这是 Fabric 内部的无服务器 Postgres，默认镜像到 OneLake（转换为 Delta），因此这个运营数据库从诞生之日起就是镜像的。[^ignite26]
 - **Google Datastream** 把来自 MySQL、PostgreSQL、Oracle 和 SQL Server 的 CDC 直接应用到 BigQuery（BigQuery 目标端于 2023 年 4 月 GA）。[^gcp-datastream] BigQuery **联邦查询**更进一步，可以就地查询 Cloud SQL 或 Spanner。[^bq-federated]
 - **Snowflake Postgres mirroring** 于 2026 年 10 月 GA。一个 CDC 工作进程大约每 15 秒把一批数据推入 Snowflake 可读取的 Iceberg 变更日志表。[^sf-pg-mirror]
 - **Databricks Lakehouse Federation** 把外部数据库注册为 Unity Catalog 中只读的“外部目录”（foreign catalogs），并通过 JDBC 下推查询，完全不产生副本。[^dbx-federation]
-- **Salesforce–Snowflake 零拷贝** 通过共享而非导出，让 Salesforce Data 360（2025 年 10 月由 Data Cloud 更名而来）与 Snowflake 的表互相可见。[^sf-sfdc]
+- **Salesforce–Snowflake 零拷贝** 通过共享而非导出，让 Salesforce Data 360（2025 年 10 月由 Data Cloud 更名而来）与 Snowflake 的表互相可见。[^sf-sfdc] 零拷贝如今已是数据进入 Data 360 的主要方式：Salesforce 称，Data 360 在 Q3 FY2027（2026 年 8–10 月；Salesforce 的 FY2027 = 2026 年 2 月–2027 年 1 月）摄取了 177 万亿条记录，其中 146 万亿条通过 Zero Copy 摄取（公司披露）。它与 Microsoft OneLake 的联邦集成于 2026 年 11 月 GA。[^crm-q3fy27][^ignite26]
 
 ```mermaid
 flowchart LR
@@ -234,14 +234,14 @@ flowchart LR
 <a id="whos-who"></a>
 ## 主要参与者
 
-| 层级 | 参与者（2026 年 11 月） | 定位 |
+| 层级 | 参与者（2026 年 12 月） | 定位 |
 |---|---|---|
 | 基于日志的 CDC，开源 | Debezium（Red Hat 赞助）、Flink CDC、PeerDB（ClickHouse） | 事实上的开放标准；Debezium 3.3 加入精确一次；需自行运维 |
 | 企业级 CDC / 复制 | Oracle GoldenGate、Qlik Replicate（原 Attunity）、Fivetran HVR、IBM、Striim、AWS DMS | 异构、高吞吐、大型机和 Oracle 数据源 |
 | 托管 ELT 连接器 | Fivetran（已与 dbt Labs 合并）、Airbyte、Matillion、Snowflake Openflow、Databricks Lakeflow Connect | 按行或按连接器计价；数百个 SaaS API |
 | 流处理平台 | IBM-Confluent、Redpanda、AWS MSK/Kinesis、Azure Event Hubs | 位于 CDC 与下游之间的持久化日志 |
-| 反向 ETL / 数据激活 | Hightouch、Fivetran（Census，2025 年达成协议）、Salesforce Data 360 | 数据仓库到 SaaS 的同步，正向 AI 营销延伸 |
-| 零 ETL / 镜像 | AWS zero-ETL、Fabric mirroring、Google Datastream、Snowflake Postgres mirroring | 免费或低价复制到厂商自有平台 |
+| 反向 ETL / 数据激活 | Hightouch、Fivetran（Census，2025 年达成协议；截至 2026 年 12 月未找到交割公告）、Salesforce Data 360 | 数据仓库到 SaaS 的同步，正向 AI 营销延伸 |
+| 零 ETL / 镜像 | AWS zero-ETL 与 S3 Tables PutRows、Fabric mirroring 与 Fabric HorizonDB、Google Datastream、Snowflake Postgres mirroring | 免费或低价复制到厂商自有平台 |
 | 共享 / 联邦查询 | Snowflake Secure Data Sharing、OpenSharing（Delta Sharing）、Lakehouse Federation、BigQuery 联邦查询 | 无需复制即可访问；由提供方负责治理 |
 
 *图 9.8 — 独立的 CDC 和连接器厂商正受到双重挤压：下有开源，上有提供免费复制的平台。连接器经济学见[第 10 章](ch10-ingestion-and-integration.md)，公司详情见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。*
@@ -262,7 +262,7 @@ timeline
     2022 : AWS 在 reInvent 上宣布零 ETL
     2023 : Aurora 零 ETL GA，Databricks 收购 Arcion
     2025 : Fivetran 同意收购 Census，Debezium 3.3
-    2026 : IBM 完成收购 Confluent，Fivetran 与 dbt 合并，OpenSharing 进入 Linux Foundation，Snowflake Postgres mirroring GA
+    2026 : IBM 完成收购 Confluent，Fivetran 与 dbt 合并，OpenSharing 进入 Linux Foundation，Snowflake Postgres mirroring GA，S3 Tables PutRows
 ```
 
 *图 9.9 — 十五年前，CDC 还是小众的复制软件。如今它是零 ETL 背后的隐形引擎，而那些销售数据管道的公司正被并入各大平台。*
@@ -280,6 +280,8 @@ timeline
 | AWS 零 ETL 从宣布到 GA | 2022 年 11 月预览 → 2023-11-07 GA（Aurora MySQL） | 厂商披露 | AWS，2022-11-29 及 2023-11-07[^aws-zetl-2022][^aws-zetl-ga] |
 | Fabric 免费镜像存储 | 每个容量单位 1 TB（F64 = 64 TB）；镜像算力免费 | 厂商披露的定价 | Microsoft Learn，2026[^fabric-mirror] |
 | Snowflake Postgres mirroring 批次间隔 | 约 15 秒 | 厂商文档 | Snowflake，2026-10[^sf-pg-mirror] |
+| S3 Tables PutRows | 数据行约 1 分钟内可查询；比自管流式摄取最多便宜 80% | 公司说法 | AWS，2026-11-29[^s3t-putrows] |
+| Salesforce Data 360 摄取记录数，Q3 FY2027 | 177 万亿（同比 +461%），其中 146 万亿通过 Zero Copy | 公司披露 | Salesforce，2026-12-02[^crm-q3fy27] |
 | Spark 实时模式延迟 | 在 Databricks 的 GA 基准管道上 p99 约 40–300 ms；Spark 4.1 资料称简单无状态查询可达个位数毫秒（[第 11 章](ch11-streaming-and-event-platforms.md)） | 厂商基准测试；取决于工作负载 | Databricks，2026-03[^spark-rtm] |
 | Fivetran 定价调整 | 自 2025-03-01 起按连接进行 MAR 分档 | 公司披露 | Fivetran 文档，2025[^fivetran-pricing] |
 | CDC 交易价格 | Attunity $560M（2019）；HVR $700M（2021）；Arcion 约 $100M（2023） | 已披露 / 媒体报道 | `data/ma_deals.csv`[^ma-csv] |
@@ -369,7 +371,7 @@ timeline
 [^dms]: AWS, "AWS Database Migration Service is Now Generally Available," https://aws.amazon.com/about-aws/whats-new/2016/03/aws-database-migration-service-is-now-generally-available/，发布 2016-03-15；检索 2026-11-01。
 [^dblog]: A. Andreakis, I. Papapanagiotou, "DBLog: A Watermark Based Change-Data-Capture Framework," arXiv:2010.12597, https://arxiv.org/abs/2010.12597，发布 2020-10-23；检索 2026-11-01。
 [^debezium-incr]: Debezium blog, "Incremental Snapshots in Debezium," https://debezium.io/blog/2021/10/07/incremental-snapshots，发布 2021-10-07；以及 Debezium documentation, "Sending signals to a Debezium connector," https://debezium.io/documentation/reference/stable/configuration/signalling.html；检索 2026-11-01。
-[^census-deal]: Fivetran press release, "Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era，发布 2025-05-01；TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/，发布 2025-05-01；检索 2026-11-01。价格未披露；交割日期未单独公布 [VERIFY: Census 交割日期]。
+[^census-deal]: Fivetran press release, "Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era，发布 2025-05-01；TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/，发布 2025-05-01；检索 2026-11-01。价格未披露；交割日期未单独公布（2026-12-03 再次检索仍未找到交割公告）[VERIFY: Census 交割日期]。
 [^hightouch]: Adweek, "Hightouch Raised $322 Million Across Six Rounds…," https://www.adweek.com/dealroom/hightouch-raised-322-million-across-six-rounds-heres-how-the-company-skyrocketed-to-a-275-billion-valuation/，发布 2026-04；Pulse 2.0, https://pulse2.com/hightouch-150-million-series-d-at-2-75-billion-valuation-raised-to-power-agentic-marketing-platform/amp/，发布 2026-04-29；检索 2026-11-01。媒体报道；由 Goldman Sachs Alternatives 和 Bain Capital Ventures 领投。
 [^aws-zetl-2022]: Amazon, "AWS Announces Two New Capabilities to Move Toward a Zero-ETL Future on AWS," https://press.aboutamazon.com/2022/11/aws-announces-two-new-capabilities-to-move-toward-a-zero-etl-future-on-aws，发布 2022-11-29；检索 2026-11-01。
 [^aws-zetl-ga]: AWS, "AWS announces general availability of Amazon Aurora MySQL zero-ETL integration with Amazon Redshift," https://aws.amazon.com/about-aws/whats-new/2023/11/aws-general-availability-amazon-aurora-mysql-zero-etl-integration-redshift/，发布 2023-11-07；检索 2026-11-01。
@@ -385,3 +387,7 @@ timeline
 [^opensharing]: Linux Foundation, "Linux Foundation Announces OpenSharing Project to Standardize AI Asset and Data Exchange," https://www.linuxfoundation.org/press/linux-foundation-announces-opensharing-project-to-standardize-ai-asset-and-data-exchange，发布 2026-06-10；Databricks press release, https://www.databricks.com/company/newsroom/press-releases/databricks-announces-opensharing，发布 2026-06；检索 2026-11-01。
 [^dbx-medallion]: Databricks documentation, "What is the medallion lakehouse architecture?," https://docs.databricks.com/aws/en/lakehouse/medallion.html，持续更新文档；检索 2026-11-01。
 [^spark-rtm]: Databricks blog, "Announcing General Availability of Real-Time Mode for Apache Spark Structured Streaming on Databricks," https://www.databricks.com/blog/announcing-general-availability-real-time-mode-apache-spark-structured-streaming-databricks，发布 2026-03-19（日期依据本地化页面）；检索 2026-11-01。延迟数字为厂商基准测试。
+[^s3t-putrows]: AWS What's New, "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables at up to 80% lower cost," https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/，发布 2026-11-29；检索 2026-12-03。延迟与成本数字为公司说法。
+[^aws-reinvent26]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates，发布 2026-11-30（更新于 2026-12-02）；检索 2026-12-03。Aurora PostgreSQL 与 S3 Tables 的集成列为预览（状态系根据公告链接推断）。
+[^ignite26]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/，发布 2026-11-17；检索 2026-12-03。
+[^crm-q3fy27]: Salesforce, "Salesforce Delivers Record Third Quarter Fiscal 2027 Results," https://investor.salesforce.com/news/news-details/2026/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results/default.aspx，发布 2026-12-02；检索 2026-12-03。公司披露的使用量 KPI。

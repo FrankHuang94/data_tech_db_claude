@@ -1,5 +1,5 @@
 # 28. 超大规模云厂商的数据平台：AWS、Google、Microsoft 与 Oracle
-> **状态：** 上市公司（四大集团）：AWS（Amazon，NASDAQ: AMZN）· Google Cloud（Alphabet，NASDAQ: GOOGL）· Microsoft（NASDAQ: MSFT）· Oracle（NYSE: ORCL）· **总部：** Seattle；Mountain View；Redmond；Austin [VERIFY: Oracle 总部迁往 Nashville 的进展] · **成立：** Amazon 1994 年（AWS 2006 年）；Google 1998 年；Microsoft 1975 年；Oracle 1977 年 · **最新市值：** ~$2.6T / ~$3.44T / ~$3.88T / ~$382B（stockanalysis.com，2026-10-23 至 2026-10-30）· **最后核实：** 2026-11-01
+> **状态：** 上市公司（四大集团）：AWS（Amazon，NASDAQ: AMZN）· Google Cloud（Alphabet，NASDAQ: GOOGL）· Microsoft（NASDAQ: MSFT）· Oracle（NYSE: ORCL）· **总部：** Seattle；Mountain View；Redmond；Austin（Oracle 已于 2026-11-10 在 Nashville 为未来的全球总部破土动工）[^orcl-hq] · **成立：** Amazon 1994 年（AWS 2006 年）；Google 1998 年；Microsoft 1975 年；Oracle 1977 年 · **最新市值：** ~$2.84T / ~$3.59T / ~$3.54T / ~$334B（stockanalysis.com，2026-12-02 收盘）· **最后核实：** 2026-12-03
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,7 +7,8 @@
 - **超大规模云厂商（hyperscaler）就是最大的数据库厂商。** 在 Gartner 的数据库市场份额排名中，AWS、Microsoft、Oracle 和 Google 位居前列；Gartner 估算该市场 **2024 年规模为 $119.7B，同比增长 13.4%**（分析师估算）。[^gartner-dbms] 四家公司都不单独披露数据库或分析业务收入。它们的数据产品归属于各自的云业务分部，而这些分部如今的增长主要由 AI 基础设施驱动。
 - **最新一个季度增长明显提速，但主要来自 AI 算力而非数据产品。** Google Cloud 在 Q3 2026 增长 **103%，达到 $30.7B**（GAAP 分部收入，含 TPU 系统销售）。[^goog-q3] Azure 在 Microsoft 的 Q1 FY2027（2026 年 7–9 月）增长 **48%**（媒体报道的公司公告摘要，约 $33.2B）。[^msft-q1] Oracle 的云基础设施（OCI）在其 Q1 FY2027（2026 年 6–8 月）增长 **121%**，剩余履约义务（RPO）达到 **$664B**。[^orcl-q1] **AWS** 分部销售额在 Q3 2026 增长 **39%，达到 $46.0B**（GAAP 分部收入；约五年来最快增速，高于 Q2 2026 的 37%），Amazon 称该业务的**年化运行率为 $184B**（公司披露）。按收入计，AWS 仍是四家中规模最大、增速最慢的。[^amzn-q3]
 - **每家云厂商都提供完整的数据栈，并把制造锁定效应的环节免费送出。** 对象存储、开放表格式（Iceberg 或 Delta）、目录、数据仓库、操作型数据库、向量/RAG 层和 BI 都有原生产品。目录和[零 ETL（zero-ETL）](../glossary.md#zero-etl)复制之所以便宜甚至免费，是因为它们能把数据和工作负载拉到云厂商的计费表上。
-- **它们与 Databricks 和 Snowflake 竞争，同时又从后者身上赚钱。** 两家公司都把租用超大规模云基础设施的支出计入营业成本，都通过云市场销售，让客户消耗承诺消费额度合同。Azure Databricks 是 Microsoft 的第一方服务。与此同时，Redshift、BigQuery、Fabric 和 Oracle 的 Autonomous AI Lakehouse 都在争夺同一笔预算。
+- **它们与 Databricks 和 Snowflake 竞争，同时又从后者身上赚钱。** 两家公司都把租用超大规模云基础设施的支出计入营业成本，都通过云市场销售，让客户消耗承诺消费额度合同。Azure Databricks 是 Microsoft 的第一方服务；2026 年 10 月，Oracle 又宣布 Snowflake 将成为由 Oracle 计费的 OCI 第一方服务。[^orcl-snow] 与此同时，Redshift、BigQuery、Fabric 和 Oracle 的 Autonomous AI Lakehouse 都在争夺同一笔预算。
+- **2026 年秋季的大会季把数据栈的更多环节推进了云厂商的自有服务。** 在 re:Invent 上，AWS 推出了 **Amazon Athena on DuckDB** 公开预览（2026-12-01），这是其收购 DuckLabs 后的首款产品；AWS 还允许应用把数据行直接流式写入 S3 Iceberg 表（S3 Tables **PutRows**，2026-11-29）。[^athena-duck][^s3t-putrows] Microsoft 在 Ignite 上宣布 **Azure HorizonDB** 正式可用（2026-11-17）。Google 宣布 Knowledge Catalog 的语义模型支持正式可用（2026-11-04），Oracle 则为其 Autonomous AI Lakehouse 增加了对 Iceberg 的完整 SQL 写入能力（2026-10-26）。[^ignite26][^gcp-adc26][^orcl-lakehouse26]
 - **Everpure 视角。** 超大规模云厂商在默认对象存储层与 Everpure 竞争（S3 事实上是[湖仓一体（lakehouse）](../glossary.md#lakehouse)的底座）。它们同时也是渠道：Everpure Cloud 原生运行在 Azure 上。对 Everpure 有利的逆向趋势是主权和本地部署需求，就连超大规模云厂商自己也在用区域内和本地部署版本来满足这类需求。[^ep-acc26]
 
 <a id="snapshot-table"></a>
@@ -15,15 +16,15 @@
 
 | 项目 | AWS（Amazon） | Google Cloud（Alphabet） | Microsoft（Azure、Fabric） | Oracle（OCI、Database） |
 |---|---|---|---|---|
-| 母公司市值 | ~$2.6T（2026-10-30） | ~$3.44T（2026-10-30） | ~$3.88T（2026-10-30） | ~$382B；EV ~$515B（2026-10-23） |
+| 母公司市值 | ~$2.84T（2026-12-02） | ~$3.59T（2026-12-02） | ~$3.54T（2026-12-02） | ~$334B；EV ~$466B（2026-12-02） |
 | 财年 | 自然年 | 自然年 | 截至 6 月 30 日（Q1 FY2027 = 2026 年 7–9 月） | 截至 5 月 31 日（Q1 FY2027 = 2026 年 6–8 月） |
-| 最新云收入 | $46.0B，+39%（Q3 2026，GAAP 分部）；$184B 年化运行率（公司披露） | $30.7B，+103%（Q3 2026，GAAP 分部） | Azure ~$33.2B，+48%（Q1 FY2027，媒体报道）；Microsoft Cloud $63.9B，+30% | OCI ~$7.4B，+121%；总收入 ~$19.35B（Q1 FY2027，媒体报道） |
+| 最新云收入 | $46.0B，+39%（Q3 2026，GAAP 分部）；分部营业利润 $17.8B；$184B 年化运行率（公司披露） | $30.7B，+103%（Q3 2026，GAAP 分部） | Azure ~$33.2B，+48%（Q1 FY2027，媒体报道）；Microsoft Cloud $63.9B，+30% | OCI ~$7.4B，+121%；总收入 ~$19.35B（Q1 FY2027，媒体报道） |
 | 积压订单信号 | 本章不涉及 | 本章不涉及 | 商业 RPO $677B，+73%（媒体报道） | RPO $664B，同比 +$209B |
 | 现金流信号 | 不适用 | Q3 2026 资本开支 $51.4B | Q1 FY2027 资本开支 $39.4B（媒体报道） | TTM 自由现金流（FCF）**–$28.7B**（经营现金流 $46.9B 减资本开支 $75.7B；非 GAAP） |
-| 旗舰数据产品 | S3、S3 Tables、Redshift、Aurora、DynamoDB、SageMaker | BigQuery、Spanner、AlloyDB、Looker | Fabric/OneLake、Power BI、Azure SQL、Cosmos DB | Oracle AI Database 26ai、Exadata、Autonomous DB |
-| 对 Databricks/Snowflake 的立场 | 托管方、云市场、竞争者；正在收购 DuckLabs | 托管方、云市场、竞争者 | 第一方 Azure Databricks；Fabric 与之竞争 | 在三大云上都是 Database@ 合作伙伴 |
+| 旗舰数据产品 | S3、S3 Tables、Redshift、Athena、Aurora、DynamoDB、SageMaker | BigQuery、Spanner、AlloyDB、Looker | Fabric/OneLake、Power BI、Azure SQL、Cosmos DB、HorizonDB | Oracle AI Database 26ai、Exadata、Autonomous DB |
+| 对 Databricks/Snowflake 的立场 | 托管方、云市场、竞争者；已拥有 DuckLabs（约 2026 年 8 月底完成） | 托管方、云市场、竞争者；与 Unity Catalog 实现双向目录联邦（2026 年 11 月） | 第一方 Azure Databricks；Fabric 与之竞争；Snowflake 签订多年期 Azure 承诺 | 在三大云上都是 Database@ 合作伙伴；Snowflake 将成为 OCI 第一方服务（规划中） |
 
-*图 28.1 — 概览。资料来源：`data/public_comps.csv` 与 `data/company_financials.csv`（stockanalysis.com 快照）、Amazon 与 Alphabet 的 8-K、媒体对 Microsoft 和 Oracle 公告的报道。[^comps][^amzn-q3][^goog-q3][^msft-q1][^orcl-q1][^orcl-fcf] 各家分部口径不同，因此收入一行不可直接比较。*
+*图 28.1 — 概览。资料来源：`data/public_comps.csv` 与 `data/company_financials.csv`（stockanalysis.com 快照，2026-12-02 收盘）、Amazon 与 Alphabet 的 8-K、媒体对 Microsoft 和 Oracle 公告的报道，以及关于合作关系各行的 Snowflake 和 Oracle 公告。[^comps][^amzn-q3][^goog-q3][^msft-q1][^orcl-q1][^orcl-fcf][^sf-q3][^orcl-snow][^uc-gcp] 各家分部口径不同，因此收入一行不可直接比较。*
 
 <a id="origin-story-and-strategic-arc"></a>
 ## 起源与战略演进
@@ -33,7 +34,7 @@
 
 Amazon 于 2006 年 3 月推出 S3，早于 EC2。[^history] 二十年后，这一先后顺序仍能解释 AWS 的数据战略。S3 成为企业存放文件的默认之地，此后的每一款分析产品都被设计为从 S3 读取数据。DynamoDB（2012 年）源自 Amazon 2007 年关于其购物车存储系统的 Dynamo 论文。[^dynamo][^history] Redshift（2012 年 11 月发布）以价格优势冲击本地部署数据仓库，AWS 称按预留定价每 TB 每年不到 $1,000。[^redshift-2012] Aurora（2014 年）把数据库引擎与一个共享的、日志结构化的存储服务分离开来。[^aurora] Glue 和 Athena（2016–17 年）让 S3 无需加载到别处即可查询。[^glue-ga]
 
-2019 年推出的 RA3 节点在基于 S3 的托管存储之上，为 Redshift 实现了[存算分离（separation of storage and compute）](../glossary.md#separation-of-storage-and-compute)。这是对 Snowflake 的直接回应。[^ra3-launch] 自 2022 年以来，主线变成了消除数据管道、把表直接放进存储*内部*。零 ETL 集成把 Aurora 和 DynamoDB 复制到 Redshift。[^zetl-2022][^zetl-ga] S3 Tables（2024 年 12 月）让托管 Apache Iceberg 成为 S3 的一种原生存储桶类型。[^s3tables] S3 Vectors 在 re:Invent 2025 上正式发布（GA）。[^reinvent25] 2026 年 8 月，AWS 同意以未披露金额收购 DuckDB 背后的公司 **DuckLabs**。DuckDB 仍在独立的 DuckDB Foundation 下保持 MIT 许可，AWS 将其定位于智能体（agent）和 S3 上的就地分析。[^ducklabs]
+2019 年推出的 RA3 节点在基于 S3 的托管存储之上，为 Redshift 实现了[存算分离（separation of storage and compute）](../glossary.md#separation-of-storage-and-compute)。这是对 Snowflake 的直接回应。[^ra3-launch] 自 2022 年以来，主线变成了消除数据管道、把表直接放进存储*内部*。零 ETL 集成把 Aurora 和 DynamoDB 复制到 Redshift。[^zetl-2022][^zetl-ga] S3 Tables（2024 年 12 月）让托管 Apache Iceberg 成为 S3 的一种原生存储桶类型。[^s3tables] S3 Vectors 在 re:Invent 2025 上正式发布（GA）。[^reinvent25] 2026 年 8 月，AWS 同意以未披露金额收购 DuckDB 背后的公司 **DuckLabs**。DuckDB 仍在独立的 DuckDB Foundation 下保持 MIT 许可，AWS 将其定位于智能体（agent）和 S3 上的就地分析。[^ducklabs] AWS 在 2026-08-31 的每周综述中欢迎 DuckLabs 团队加入，因此交易似乎已在 9 月初之前完成，不过并未公布正式的交割日期 [VERIFY: 确切交割日期]。[^ducklabs-close] 三个月后，AWS 预览了基于 DuckDB 重建的 Athena。[^athena-duck]
 
 <a id="google-the-research-lab-that-productised-its-papers"></a>
 ### Google：把论文产品化的研究实验室
@@ -43,7 +44,7 @@ Google 的数据产品是其内部系统的商业版本，这些系统最早都�
 <a id="microsoft-from-sql-server-to-a-saas-lake"></a>
 ### Microsoft：从 SQL Server 到 SaaS 数据湖
 
-Microsoft 的数据业务建立在 SQL Server 和 Excel 之上，后来又加上 Power BI。Azure SQL Database 和 Cosmos DB（2017 年）把这一业务搬上了云。[^history] 决定性的合作发生在 2017–18 年：Microsoft 没有自建 Spark 平台，而是把 **Azure Databricks** 做成第一方服务，由 Microsoft 负责销售、计费和支持。[^adb-ga] Azure Synapse（2019 年）是 Microsoft 自研统一分析平台的一次较弱尝试。**Microsoft Fabric** 于 2023 年 5 月发布、2023 年 11 月正式可用，取代 Synapse 成为战略押注。它是一个 SaaS 分析套件，建立在单一的租户级数据湖 **OneLake** 之上，沿用与 Power BI Premium 相同的容量计费模式。[^fabric-launch] 在 Ignite 2025 上，Microsoft 宣布 Fabric 的操作型数据库正式可用，预览了 **Fabric IQ** 语义层，并预览了可横向扩展的 PostgreSQL 服务 **Azure HorizonDB**。[^ignite25]
+Microsoft 的数据业务建立在 SQL Server 和 Excel 之上，后来又加上 Power BI。Azure SQL Database 和 Cosmos DB（2017 年）把这一业务搬上了云。[^history] 决定性的合作发生在 2017–18 年：Microsoft 没有自建 Spark 平台，而是把 **Azure Databricks** 做成第一方服务，由 Microsoft 负责销售、计费和支持。[^adb-ga] Azure Synapse（2019 年）是 Microsoft 自研统一分析平台的一次较弱尝试。**Microsoft Fabric** 于 2023 年 5 月发布、2023 年 11 月正式可用，取代 Synapse 成为战略押注。它是一个 SaaS 分析套件，建立在单一的租户级数据湖 **OneLake** 之上，沿用与 Power BI Premium 相同的容量计费模式。[^fabric-launch] 在 Ignite 2025 上，Microsoft 宣布 Fabric 的操作型数据库正式可用，预览了 **Fabric IQ** 语义层，并预览了可横向扩展的 PostgreSQL 服务 **Azure HorizonDB**。[^ignite25] HorizonDB 在 Ignite 2026 上正式可用。[^ignite26]
 
 <a id="oracle-the-incumbent-turned-ai-landlord"></a>
 ### Oracle：从守成者变身 AI 房东
@@ -64,10 +65,10 @@ timeline
     2023 : Microsoft Fabric 正式可用 : Oracle Database at Azure 发布
     2024 : S3 Tables : Oracle Database at Google Cloud 与 AWS : 新一代 SageMaker 发布
     2025 : Aurora DSQL 正式可用 : S3 Vectors 正式可用 : Gemini Enterprise : Oracle AI Database 26ai : Fabric IQ 与 HorizonDB 预览
-    2026 : 更名 Knowledge Catalog : BigQuery 跨云湖仓 : AWS 拟收购 DuckLabs : Oracle RPO 达 6640 亿美元
+    2026 : 更名 Knowledge Catalog : BigQuery 跨云湖仓 : AWS 收购 DuckLabs : Oracle RPO 达 6640 亿美元 : HorizonDB 正式可用 : Athena on DuckDB 预览
 ```
 
-*图 28.2 — 二十年的产品发布。每家云厂商都从存储和单一数据库（2006–2014 年）走向托管数据仓库（2012–2019 年），再走向存储内部的开放表、零 ETL 和智能体（2022–2026 年）。*
+*图 28.2 — 二十年的产品发布。每家云厂商都从存储和单一数据库（2006–2014 年）走向托管数据仓库（2012–2019 年），再走向存储内部的开放表、零 ETL 和智能体（2022–2026 年）。2026 年一行包含 re:Invent 2026 和 Ignite 2026 的发布。[^athena-duck][^ignite26]*
 
 <a id="product-and-technology"></a>
 ## 产品与技术
@@ -118,29 +119,45 @@ flowchart LR
 | 能力 | AWS | Google Cloud | Microsoft | Oracle |
 |---|---|---|---|---|
 | 对象存储 | S3（自 re:Invent 2025 起单对象最大 50 TB） | Cloud Storage | Azure Blob / ADLS Gen2；OneLake 作为逻辑层 | OCI Object Storage |
-| 托管开放表 | S3 Tables（Iceberg；支持 v3） | BigLake Iceberg 表 | OneLake Delta（通过表 API 和元数据虚拟化支持 Iceberg） | Autonomous AI Lakehouse（Iceberg 读/写）[VERIFY: 写入支持] |
-| 目录 / 数据治理 | Glue Data Catalog、Lake Formation、SageMaker Catalog | Knowledge Catalog（原 Dataplex Universal Catalog）；BigLake metastore（Iceberg REST） | OneLake 目录、Microsoft Purview | OCI Data Catalog；Data Safe |
-| 数据仓库 / SQL 分析 | Redshift（RA3、Serverless）、Athena | BigQuery | Fabric Data Warehouse；Synapse（遗留） | Autonomous Data Warehouse |
+| 托管开放表 | S3 Tables（Iceberg；支持全部 v3 数据类型；PutRows 流式写入，2026 年 11 月） | BigLake Iceberg 表 | OneLake Delta（通过表 API 和元数据虚拟化支持 Iceberg） | Autonomous AI Lakehouse（Iceberg 读取，外加完整 SQL 创建/更新/删除，2026 年 10 月） |
+| 目录 / 数据治理 | Glue Data Catalog、Lake Formation、SageMaker Catalog；AWS Context 图谱（2026 年 12 月） | Knowledge Catalog（原 Dataplex Universal Catalog；语义模型 2026 年 11 月正式可用）；BigLake metastore（Iceberg REST） | OneLake 目录、Microsoft Purview | OCI Data Catalog；Data Safe |
+| 数据仓库 / SQL 分析 | Redshift（RA3、Serverless）、Athena（DuckDB 引擎预览，2026 年 12 月） | BigQuery | Fabric Data Warehouse；Synapse（遗留） | Autonomous Data Warehouse |
 | Spark / 数据湖处理 | EMR、Glue | Dataproc、BigQuery Spark | Fabric Spark；Azure Databricks（第一方） | OCI Data Flow |
-| 关系型 OLTP | Aurora（Postgres/MySQL）、RDS | AlloyDB、Cloud SQL | Azure SQL、SQL Server 2025、Azure Database for PostgreSQL | Oracle AI Database 26ai、Exadata、MySQL HeatWave |
-| 分布式 SQL | Aurora DSQL（2025 年 5 月正式可用） | Spanner | HorizonDB（预览）、Cosmos DB for PostgreSQL | Globally Distributed Database |
+| 关系型 OLTP | Aurora（Postgres/MySQL）、RDS | AlloyDB、Cloud SQL | Azure SQL、SQL Server 2025、Azure Database for PostgreSQL、Fabric HorizonDB（预览） | Oracle AI Database 26ai、Exadata、MySQL HeatWave |
+| 分布式 SQL | Aurora DSQL（2025 年 5 月正式可用） | Spanner；面向混合云与边缘的 Spanner Omni（2026 年 11 月正式可用） | Azure HorizonDB（2026 年 11 月正式可用）、Cosmos DB for PostgreSQL | Globally Distributed Database |
 | NoSQL / 键值 | DynamoDB | Bigtable、Firestore | Cosmos DB | Oracle NoSQL；核心数据库内的 JSON |
-| 零 ETL / 镜像 | Aurora、RDS、DynamoDB 到 Redshift；应用到 S3 Tables | Spanner、AlloyDB、Cloud SQL 到 BigQuery（正式可用，Next '26） | Fabric 镜像（Azure SQL、Cosmos DB、Snowflake 等） | GoldenGate；库内湖仓 |
+| 零 ETL / 镜像 | Aurora、RDS、DynamoDB 到 Redshift；应用到 S3 Tables；Aurora PostgreSQL 到 S3 Tables（预览） | Spanner、AlloyDB、Cloud SQL 到 BigQuery（正式可用，Next '26） | Fabric 镜像（Azure SQL、Cosmos DB、Snowflake 等） | GoldenGate；库内湖仓 |
 | 向量 / RAG | S3 Vectors；Bedrock Knowledge Bases；OpenSearch | BigQuery 向量检索；AlloyDB ScaNN | Azure AI Search；SQL Server 2025 与 Cosmos DB 中的向量 | 核心数据库内的 AI Vector Search |
-| AI / 智能体平台 | Bedrock、SageMaker Unified Studio | Gemini Enterprise Agent Platform（原 Vertex AI）；Gemini Enterprise | Microsoft Foundry；Copilot；Fabric IQ（预览） | OCI Generative AI；库内智能体 |
+| AI / 智能体平台 | Bedrock、AgentCore、SageMaker Unified Studio | Gemini Enterprise Agent Platform（原 Vertex AI）；Gemini Enterprise；Data Agent Kit（正式可用） | Microsoft Foundry；Copilot；Fabric IQ（核心功能预览；Copilot 集成 2026 年 11 月正式可用） | OCI Generative AI；库内智能体 |
 | BI | QuickSight | Looker、Looker Studio | Power BI | Oracle Analytics Cloud |
 | 跨云覆盖 | Database Savings Plans；有限 | 针对 AWS/Azure 数据的 BigQuery 跨云湖仓 | 指向 S3、GCS 等的 OneLake 快捷方式 | Database@AWS、@Azure、@Google Cloud |
 | 第三方湖仓 | 通过 Marketplace 提供 Databricks 和 Snowflake | 通过 Marketplace 提供 Databricks 和 Snowflake | Azure Databricks 为第一方；Snowflake 通过 Marketplace | 多云数据库合作伙伴，而非湖仓托管方 |
 
-*图 28.4 — 产品映射：14 项能力 × 四家云厂商。资料来源：re:Invent 2025、Next '26、Ignite 2025 和 Oracle AI World 的汇总；产品文档。[^reinvent25][^aws-analytics25][^next26][^ignite25][^oracle-aiworld][^onelake-irc][^biglake-irc] 产品名称变化频繁；在会议中使用前请核对当前名称。*
+*图 28.4 — 产品映射：14 项能力 × 四家云厂商。资料来源：re:Invent 2025 与 2026、Next '26、Google 2026 年 11 月的 Agentic Data Cloud 更新、Ignite 2025 与 2026，以及 Oracle AI World 2025 与 2026 的汇总；产品文档。[^reinvent25][^aws-analytics25][^reinvent26][^next26][^gcp-adc26][^ignite25][^ignite26][^oracle-aiworld][^orcl-lakehouse26][^onelake-irc][^biglake-irc] 产品名称及预览/正式可用标签变化频繁；在会议中使用前请核对当前名称。*
+
+**2026 年秋季大会季带来了哪些变化。** 下表列出了四家云厂商在 2026 年 10 月下旬至 12 月初的主要大会上发布的数据层产品。请仔细阅读“状态”一列：好几项重磅发布仍处于预览阶段。
+
+| 云厂商（大会，日期） | 发布内容 | 状态（公司披露） | 对数据栈的意义 |
+|---|---|---|---|
+| AWS（re:Invent，2026-12-01） | 由 DuckDB 驱动的 Amazon Athena，外加分布式附加组件“DuckDB Scales” | 在 5 个区域公开预览；目标 2027 年正式可用 | DuckLabs 交易后的首款产品；把进程内引擎放到 S3 上的无服务器 SQL 背后 |
+| AWS（2026-11-29） | S3 Tables PutRows | 已上线 | 流式数据摄取变成一个存储 API，在简单场景下绕开 Kafka 式数据管道 |
+| AWS（re:Invent） | Aurora PostgreSQL 到 S3 Tables 的复制；AWS Context 图谱 | 预览；正式可用 | 零 ETL 落地到开放的 Iceberg；免费的元数据图谱把目录工作拉到 AWS 上 |
+| Microsoft（Ignite，2026-11-17） | Azure HorizonDB | 正式可用（AI 功能和 Fabric 镜像仍处于预览） | 超大规模云厂商的横向扩展 Postgres，对标 Aurora、AlloyDB 和 Lakebase |
+| Microsoft（Ignite） | Fabric HorizonDB；Azure Databricks 原生使用 OneLake 存储 | 预览；正式可用 | Fabric 工作空间内的操作型 Postgres；同一份数据由 Fabric 和 Unity Catalog 共同治理 |
+| Google（Agentic Data Cloud，2026-11-04） | Knowledge Catalog 语义模型；BigQuery Graph；Spanner Omni | 正式可用 | 目录成为横跨 BigQuery、Databricks、Snowflake 和 dbt 定义的智能体上下文 |
+| Oracle（AI World，2026-10-26/27） | Autonomous AI Lakehouse 中的 Iceberg 创建/更新/删除；Snowflake 作为 OCI 第一方服务 | 已宣布；Snowflake on OCI 处于规划中，尚无日期 | Oracle 向开放表开放其湖仓，并转售其最大的分析竞争对手 |
+
+*图 28.4a — 2026 年秋季数据层发布。资料来源：re:Invent、Ignite、Google 与 Oracle 的公告。[^athena-duck][^s3t-putrows][^reinvent26][^ignite26][^onelake-adb][^gcp-adc26][^orcl-lakehouse26][^orcl-snow] 预览项目在正式可用前可能变化；AWS 各项状态部分是根据 re:Invent 实时简报中的公告 URL 推断的。*
 
 ### AWS
 
 **S3 作为底座。** 几乎所有湖仓引擎，包括 Databricks、Snowflake 外部表、Trino、DuckDB 和 ClickHouse，都把 S3 API 当作存储接口。AWS 的战略是把过去属于引擎的功能*下沉到 S3*。**S3 Tables** 把 Iceberg 表存放在“表存储桶（table bucket）”中，并以托管服务的形式执行压缩合并和快照清理。这把[小文件问题（small-files problem）](../glossary.md#small-files-problem)从客户的待办清单中移除，并让表而非对象成为计费单位。[^s3tables] 在 re:Invent 2025 上，AWS 为 S3 Tables 增加了 Intelligent-Tiering 存储类别和复制功能，在 EMR、Glue 和 S3 Tables 中支持 Iceberg v3，并宣布 **S3 Vectors** 正式可用。S3 Vectors 每个索引最多支持 2B 个向量，查询延迟约 100 ms，AWS 称成本比替代方案最多低 90%（公司说法）。[^reinvent25][^aws-analytics25]
 
+**re:Invent 2026（11 月 30 日至 12 月 4 日）沿着同一方向更进一步。** 三项 S3 Tables 发布对数据架构意义重大。**PutRows**（2026-11-29）允许应用把数据行直接写入 Iceberg 表，中间无需 Kafka、Firehose 或 Spark 作业；数据行约一分钟后即可查询，AWS 称其成本比自建流式摄取最多低 80%（公司说法）。[^s3t-putrows] 一项托管迁移功能可把在 Glue 中注册的 Hive 表就地转换为 Iceberg（2026-11-04），S3 Tables 现已支持全部 Iceberg v3 数据类型，包括 variant 和地理空间类型（2026-09-30）。[^s3t-migrate] 在数据库一侧，AWS 预览了从 Aurora PostgreSQL 到 S3 Tables 的持续复制，这是落地到开放 Iceberg 而非 Redshift 的零 ETL，同时还预览了 Aurora 数据库分支功能。[^reinvent26] 以正式可用形式推出的 **AWS Context** 会免费构建一张图谱，描绘企业数据在 Aurora、RDS、DynamoDB、Athena、Redshift 和 S3 Tables 之间如何关联；简报还列出了 Glue Data Catalog 对 Snowflake Horizon 和 Databricks Unity Catalog 资产的发现功能 [VERIFY: Glue 发现功能是正式可用还是预览]。[^reinvent26] 综合来看，数据摄取、表维护、迁移和元数据都在向贴近存储的服务迁移，而这些服务由 AWS 按自己的计量单位定价。
+
 **引擎与统一层。** Redshift 是数据仓库（RA3 托管存储；Serverless 按 RPU 小时计费）。Athena 和 EMR 分别是无服务器 SQL 和 Spark 选项。2024–25 年的“新一代 SageMaker”把 SageMaker 从机器学习工具变成了伞形产品。**SageMaker Unified Studio** 是覆盖 Redshift、Athena、EMR、Glue 和 Bedrock 的统一工作空间。**SageMaker Lakehouse** 通过一个兼容 Iceberg 的目录对外暴露 S3 和 Redshift 数据。[^sm-lakehouse][^aws-analytics25] Glue Data Catalog 和 Lake Formation 仍是底层的权限与元数据引擎。该目录支持 [Iceberg REST 目录（Iceberg REST catalog）](../glossary.md#iceberg-rest-catalog)协议，因此第三方引擎也能使用它。[^glue-irc]
 
-**操作型数据库。** Aurora 是 AWS 最大的关系型数据库业务（兼容 Postgres 和 MySQL，采用日志结构化共享存储）。**Aurora DSQL** 于 2025 年 5 月 27 日正式可用，是一款具备多区域强一致性的无服务器分布式 SQL 数据库。AWS 的可用性设计目标为单区域 99.99%、多区域 99.999%（公司披露）。[^dsql-ga] DynamoDB 是键值存储的主力。**Bedrock Knowledge Bases** 把检索增强生成（RAG）打包成产品：它对文档进行切块、嵌入并存入向量存储，再为 Bedrock 模型检索。[^bedrock-kb] DuckLabs 整合完成后，AWS 将获得一个可以嵌入其他服务运行的进程内引擎。据 The Register 报道，Aurora PostgreSQL 中已经上线了由 DuckDB 驱动的分析功能。[^ducklabs]
+**操作型数据库。** Aurora 是 AWS 最大的关系型数据库业务（兼容 Postgres 和 MySQL，采用日志结构化共享存储）。**Aurora DSQL** 于 2025 年 5 月 27 日正式可用，是一款具备多区域强一致性的无服务器分布式 SQL 数据库。AWS 的可用性设计目标为单区域 99.99%、多区域 99.999%（公司披露）。[^dsql-ga] DynamoDB 是键值存储的主力。**Bedrock Knowledge Bases** 把检索增强生成（RAG）打包成产品：它对文档进行切块、嵌入并存入向量存储，再为 Bedrock 模型检索。[^bedrock-kb] DuckLabs 为 AWS 带来了一个可以嵌入其他服务运行的进程内引擎。由 DuckDB 驱动的分析功能最先在 Aurora PostgreSQL 中上线。[^ducklabs] 更大的一步出现在 2026-12-01：**由 DuckDB 驱动的 Amazon Athena** 在五个区域进入公开预览，成为首个基于 DuckDB 重建的 AWS 分析服务。AWS 称其速度最高可达 Athena 引擎 v3 的 2 倍，对扫描 100 GB 及以上数据的查询成本最多低 50%（公司说法）。分布式附加组件 **DuckDB Scales** 可把大型查询拆分到多个节点上执行，AWS 表示将于 2027 年将其开源。AWS 还表示 DuckDB 将在 2027 年进入 EMR 和 Redshift，并建议在 Athena-on-DuckDB 正式可用（目标 2027 年）之前，生产环境继续使用引擎 v3。[^athena-duck] AWS 的模型服务 Bedrock 已被超过 300,000 家组织用于推理（公司披露，re:Invent 2026）。[^reinvent26]
 
 ### Google Cloud
 
@@ -148,19 +165,23 @@ flowchart LR
 
 **Next '26 的变化。** 从 Spanner、AlloyDB 和 Cloud SQL 到 BigQuery 的实时复制现已正式可用，复制到 Iceberg 表的功能处于预览阶段。**跨云湖仓**让 BigQuery 无需搬迁即可查询存放在 AWS 或 Azure 中的数据。BigQuery 的远程 [MCP](../glossary.md#model-context-protocol) 服务器已正式可用。[^next26] **Knowledge Catalog**（原 Dataplex Universal Catalog；API 名称不变）是数据治理与语义元数据层。Google 把它定位为智能体的上下文，而不仅仅是数据清单。[^gcp-kc]
 
-**操作型数据库。** Spanner 是基于 [TrueTime](../glossary.md#truetime) 的全球分布式 SQL 数据库（见[第 4 章](../01-data-systems-foundations/ch04-distributed-databases.md)）。**AlloyDB** 是 Google 兼容 PostgreSQL 的服务，具备解耦的存储层、用于分析查询的内存**列式引擎**，以及基于 **ScaNN**（Google 自研的近似最近邻（ANN）库）的向量索引。[^alloydb] Bigtable（宽列）和 Firestore（文档型，来自对 Firebase 的收购）覆盖 NoSQL 一端。在最上层，**Gemini Enterprise**（原 Agentspace）是面向员工的智能体产品，可跨企业数据源检索，并连接 BigQuery 和 Looker 的语义。[^gemini-ent]
+**2026 年 11 月的更新。** Google 的“Agentic Data Cloud”更新（2026-11-04）宣布 Knowledge Catalog 对语义模型的支持正式可用，覆盖 BigQuery、Looker LookML、Databricks、Snowflake、dbt 和 SAP 的定义。它增加了与 Oracle AI Database@Google Cloud、Snowflake、Databricks Unity Catalog、Atlan 和 Collibra 的元数据联邦；Google 称内部测试显示智能体准确度提高约 4 倍、token 用量最多减少 75%（公司说法）。BigQuery Graph 和 Data Agent Kit（面向 VS Code、Claude Code 和 Antigravity，内置原生 MCP 工具）正式可用，无边界湖仓的跨云互连和缓存也正式可用；Google 还表示其托管的 Iceberg 数据量同比增长超过两倍（公司披露）。[^gcp-adc26] 两周后，Databricks 与 Google 宣布双向目录联邦：Unity Catalog 可以挂载 Google 托管的 Iceberg 表，BigQuery 也可以在不复制的情况下读取 Unity Catalog 托管的表。[^uc-gcp] 这正是 Google 模式的缩影：在引擎上与 Databricks 竞争，在目录上与之合作，以确保数据始终可以从 BigQuery 查询。
+
+**操作型数据库。** Spanner 是基于 [TrueTime](../glossary.md#truetime) 的全球分布式 SQL 数据库（见[第 4 章](../01-data-systems-foundations/ch04-distributed-databases.md)）。**AlloyDB** 是 Google 兼容 PostgreSQL 的服务，具备解耦的存储层、用于分析查询的内存**列式引擎**，以及基于 **ScaNN**（Google 自研的近似最近邻（ANN）库）的向量索引。[^alloydb] 同一次 11 月更新还增加了 AlloyDB 对 Iceberg 的直接访问（可与实时 Postgres 数据行关联查询），预览了 **AlloyDB Express** 和“面向智能体的 PostgreSQL”模式，并宣布 **Spanner Omni** 正式可用，使 Spanner 可在混合云、边缘和其他云环境中运行。[^gcp-adc26] Bigtable（宽列）和 Firestore（文档型，来自对 Firebase 的收购）覆盖 NoSQL 一端。在最上层，**Gemini Enterprise**（原 Agentspace）是面向员工的智能体产品，可跨企业数据源检索，并连接 BigQuery 和 Looker 的语义。[^gemini-ent]
 
 ### Microsoft
 
-**Fabric 与 OneLake。** Fabric 是一个 SaaS 套件，涵盖数据工程（Spark）、Data Factory 数据管道、数据仓库、实时智能、数据科学和 Power BI。所有这些都建立在 **OneLake** 之上，每个租户一个逻辑数据湖。OneLake 以 Delta Lake 格式（Parquet 加事务日志）存储表，并可向 Iceberg 读取方暴露这些表。[^onelake-irc] 有两种机制让它做到“一份副本”。**快捷方式（Shortcuts）**是指针，可把 ADLS、S3、Google Cloud Storage 等存储中的数据挂载到 OneLake 而无需复制。**镜像（Mirroring）**把 Azure SQL、Cosmos DB 和 Snowflake 等操作型数据库持续复制为 OneLake 中的 Delta 表。镜像计算免费，每购买一个容量单位还附带免费的镜像存储。[^fabric-mirror] Ignite 2025 宣布 **Fabric 数据库**（Fabric 内的 SQL 数据库和 Cosmos DB）正式可用，并将面向智能体的语义“本体”层 **Fabric IQ** 与 Work IQ、Foundry IQ 一同推出预览。[^ignite25]
+**Fabric 与 OneLake。** Fabric 是一个 SaaS 套件，涵盖数据工程（Spark）、Data Factory 数据管道、数据仓库、实时智能、数据科学和 Power BI。所有这些都建立在 **OneLake** 之上，每个租户一个逻辑数据湖。OneLake 以 Delta Lake 格式（Parquet 加事务日志）存储表，并可向 Iceberg 读取方暴露这些表。[^onelake-irc] 有两种机制让它做到“一份副本”。**快捷方式（Shortcuts）**是指针，可把 ADLS、S3、Google Cloud Storage 等存储中的数据挂载到 OneLake 而无需复制。**镜像（Mirroring）**把 Azure SQL、Cosmos DB 和 Snowflake 等操作型数据库持续复制为 OneLake 中的 Delta 表。镜像计算免费，每购买一个容量单位还附带免费的镜像存储。[^fabric-mirror] Ignite 2025 宣布 **Fabric 数据库**（Fabric 内的 SQL 数据库和 Cosmos DB）正式可用，并将面向智能体的语义“本体”层 **Fabric IQ** 与 Work IQ、Foundry IQ 一同推出预览。[^ignite25] Ignite 2026（11 月 17–20 日）推出了 **Fabric HorizonDB** 预览，这是 Fabric 内的一款无服务器 Postgres，可在数秒内完成配置、空闲时自动暂停，并以 Delta 格式镜像到 OneLake。Ignite 2026 还宣布 Fabric 中的 Database Hub 正式可用、Fabric IQ 与 Microsoft Copilot 的集成正式可用，以及 Azure Databricks Unity Catalog 托管表原生存储于 OneLake 的功能正式可用，使同一份数据可由两款产品共同治理。[^ignite26][^onelake-adb] Salesforce Data 360 现在可以就地查询 OneLake 数据（正式可用）。[^ignite26]
 
-**数据库与 AI。** Azure SQL 和 **SQL Server 2025** 承载关系型业务。SQL Server 2025 增加了原生向量类型和向量检索 [VERIFY: SQL Server 2025 正式可用日期和功能清单]。Cosmos DB 是多模型 NoSQL 服务。在 Azure Database for PostgreSQL 之外，新增了 **Azure HorizonDB**（预览），这是一款可横向扩展、兼容 Postgres 的服务，Microsoft 称其吞吐量最高可达开源 Postgres 的 3 倍（公司说法）。[^ignite25] **Microsoft Purview** 负责在 Microsoft 365 和 Azure 之间进行数据分类、数据血缘和数据防泄漏（见[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。[^purview] **Microsoft Foundry**（原 Azure AI Foundry）是模型与智能体平台。**Power BI** 是分发引擎，把 Fabric 推到数以百万计的现有用户面前。
+**数据库与 AI。** Azure SQL 和 **SQL Server 2025** 承载关系型业务。SQL Server 2025 于 2025-11-18 正式发布，带有原生 `VECTOR` 数据类型和距离函数；基于 DiskANN 的向量索引以预览功能形式提供。[^sqlserver25] Cosmos DB 是多模型 NoSQL 服务。在 Azure Database for PostgreSQL 之外，新增了 **Azure HorizonDB**，这是一款可横向扩展、兼容 Postgres 的服务，Microsoft 称其吞吐量最高可达开源 Postgres 的 3 倍（公司说法）。它于 2025 年推出预览，并在 Ignite 2026 上正式可用；其 AI 函数、AI 数据管道和到 Fabric 的镜像仍处于预览阶段，Azure Database Migration Service 中的 Oracle 到 PostgreSQL 迁移功能也是如此。[^ignite25][^ignite26] **Microsoft Purview** 负责在 Microsoft 365 和 Azure 之间进行数据分类、数据血缘和数据防泄漏（见[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。[^purview] **Microsoft Foundry**（原 Azure AI Foundry）是模型与智能体平台。**Power BI** 是分发引擎，把 Fabric 推到数以百万计的现有用户面前。
 
 ### Oracle
 
 **数据库即平台。** **Oracle AI Database 26ai**（2025 年 10 月）把向量检索、JSON/关系二元性、图和智能体功能内置于核心引擎。其主张是让 AI 走向数据，而不是把数据复制到 AI 服务中。[^oracle-aiworld] **Exadata** 是 Oracle 的工程化系统：数据库服务器加存储服务器，在靠近数据的位置执行 SQL 过滤（“smart scan”），并通过 RDMA 互连。运行在 **Exascale** 上的 Exadata Database Service（一种多租户池化版本），以及可查询对象存储中 Iceberg 数据的 **Autonomous AI Lakehouse**，均在 Oracle AI World 上宣布正式可用。[^oracle-aiworld] **MySQL HeatWave** 为 MySQL 增加了内存分析引擎。
 
-**Database@ 各大云。** Oracle 把 Exadata 硬件安装在 Microsoft、Google 和 AWS 的数据中心里，并在那里以服务形式运行 Oracle Database。客户通过宿主云的云市场购买，并消耗其在该云上的承诺额度。截至 2025 年 10 月，Database@Azure 已在 28 个区域运行，Database@Google Cloud 在 8 个区域运行、另有 9 个在规划中。Oracle Database@AWS 正在扩张，但我们未找到官方区域数量。[^oracle-dbazure][^oracle-aiworld] 这是本章中竞合关系最清晰的案例：三家竞争对手托管 Oracle 的硬件，因为它们客户最重要的数据库就运行在这些硬件上。
+**Oracle AI World 2026（Las Vegas，自 2026-10-26 起）。** Oracle 的核心信息是：面向智能体的信任应当在数据库内部强制执行。其 **Deep Trust AI Architecture** 对每一个 SQL 请求应用终端用户的访问规则（Deep Data Security），并允许管理员把支出上限等业务规则声明为智能体无法绕过的 **SQL 断言（SQL assertions）**。[^orcl-deeptrust] Autonomous AI Lakehouse 获得了对 Iceberg 表的完整 SQL 创建、更新和删除能力，以及一个基于 Essbase 的业务模拟引擎；Business Semantic Layer 和 AI Data Catalog 则承诺“在 12 个月内”推出，因此尚不是产品。[^orcl-lakehouse26] Oracle 还表示，计划为其在 AWS、Azure 和 Google Cloud 上的数据库服务申请 FedRAMP 授权（这是计划，而非认证）。[^orcl-fedramp]
+
+**Database@ 各大云。** Oracle 把 Exadata 硬件安装在 Microsoft、Google 和 AWS 的数据中心里，并在那里以服务形式运行 Oracle Database。客户通过宿主云的云市场购买，并消耗其在该云上的承诺额度。截至 2025 年 10 月，Database@Azure 已在 28 个区域运行，Database@Google Cloud 在 8 个区域运行、另有 9 个在规划中。Oracle Database@AWS 正在扩张，但我们未找到官方区域数量。[^oracle-dbazure][^oracle-aiworld] 这是本章中竞合关系最清晰的案例：三家竞争对手托管 Oracle 的硬件，因为它们客户最重要的数据库就运行在这些硬件上。2026 年 10 月，这种安排开始反向运作。Oracle 宣布 **Snowflake 将成为原生的 OCI 第一方服务**，由 Oracle 负责定价和计费，Oracle Universal Credits 也可用于该服务。目前尚未公布上线日期或定价。[^orcl-snow]
 
 > **深入（L3）。** BigQuery 的速度来自三个解耦的层级，而不是某个巧妙的索引。存储位于 Colossus 上，采用列式格式，其编码和统计信息让引擎得以跳过数据。计算是按查询阶段分配的 Dremel 工作节点池（“slot”）。中间结果通过一个独立的远程内存 **shuffle** 服务传递，因此各阶段可以独立扩展，某个工作节点失败也不会丢失 shuffle 数据。Melnik 等人 2020 年发表于 VLDB 的回顾论文详细介绍了无服务器调度、解耦 shuffle 和列式存储如何从 2010 年的设计演进而来。[^dremel20] AWS Redshift RA3 和 Snowflake 则通过在对象存储前用本地 SSD 缓存热数据，实现了类似的分离。
 
@@ -174,8 +195,8 @@ flowchart LR
 
 这就是制造黏性的环节之所以便宜或免费的原因：
 
-- **目录。** Glue Data Catalog 在免费额度之上按对象数和请求数收取少量费用，Microsoft 则把 OneLake 目录并入 Fabric 容量。[^glue-pricing] Google 的 Knowledge Catalog 元数据随 BigQuery 使用量适度计费 [VERIFY: Knowledge Catalog 当前定价]。免费的目录，本质上是为“决定哪个引擎能读取数据”的那一层支付的获客成本（见[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。
-- **[零 ETL](../glossary.md#zero-etl)与镜像。** AWS 曾表示 Aurora 到 Redshift 的零 ETL 不单独收取复制费用，客户只为源端和目标端资源付费 [VERIFY: 当前零 ETL 定价页面]；Fabric 镜像计算也是免费的。[^zetl-ga][^fabric-mirror] 消除数据管道，就消除了使用 Fivetran、Informatica 或 Databricks Lakeflow 的一个理由，也消除了把分析副本放在同一朵云之外的一个理由。零 ETL 就像一家免费帮你拆箱的搬家公司，但只会把东西搬进它自己的房子。见[第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)。
+- **目录。** Glue Data Catalog 在免费额度之上按对象数和请求数收取少量费用，Microsoft 则把 OneLake 目录并入 Fabric 容量。[^glue-pricing] Google 的 Knowledge Catalog 元数据随 BigQuery 使用量适度计费 [VERIFY: Knowledge Catalog 当前定价]。AWS 在 re:Invent 2026 上更进一步：AWS Context 的图谱创建和存储均免费（公司披露）。[^reinvent26] 免费的目录，本质上是为“决定哪个引擎能读取数据”的那一层支付的获客成本（见[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。
+- **[零 ETL](../glossary.md#zero-etl)与镜像。** AWS 曾表示 Aurora 到 Redshift 的零 ETL 不单独收取复制费用，客户只为源端和目标端资源付费 [VERIFY: 当前零 ETL 定价页面]；Fabric 镜像计算也是免费的。[^zetl-ga][^fabric-mirror] 消除数据管道，就消除了使用 Fivetran、Informatica 或 Databricks Lakeflow 的一个理由，也消除了把分析副本放在同一朵云之外的一个理由。零 ETL 就像一家免费帮你拆箱的搬家公司，但只会把东西搬进它自己的房子。S3 Tables PutRows 把这一思路扩展到事件流：直接写入由存储托管的 Iceberg 表的数据行，无需另找流处理或数据摄取厂商。[^s3t-putrows] 见[第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)。
 - **免费迁移与抵扣额度。** 数据库迁移工具和迁移资助额度的逻辑相同：云厂商一次性承担转换成本，然后连续多年赚取运行率收入。
 
 <a id="committed-spend-the-hyperscalers-take-or-pay"></a>
@@ -188,7 +209,7 @@ flowchart LR
 <a id="group-level-economics"></a>
 ### 集团层面的经济性
 
-数据产品所在分部的经济性差异很大。Google Cloud 的营业利润在 Q3 2026 升至 **$11.1B，上年同期为 $3.6B**，对应收入 $30.7B（GAAP）。[^goog-q3] Oracle 则处于相反的阶段。其过去十二个月资本开支 **$75.7B** 超过了 **$46.9B** 的经营现金流，自由现金流为 **–$28.7B**（非 GAAP，经营现金流减资本开支，截至 2026-10-20）。Oracle 还出售了 **$20B 普通股**来为建设融资。[^orcl-fcf][^comps] 数据库许可证和支持服务（Oracle 传统的高毛利业务）实际上正在为一场 AI 基础设施建设提供资金，而这场建设的回报取决于少数几个大租户。
+数据产品所在分部的经济性差异很大。Google Cloud 的营业利润在 Q3 2026 升至 **$11.1B，上年同期为 $3.6B**，对应收入 $30.7B（GAAP）。[^goog-q3] Oracle 则处于相反的阶段。其过去十二个月资本开支 **$75.7B** 超过了 **$46.9B** 的经营现金流，自由现金流为 **–$28.7B**（非 GAAP，经营现金流减资本开支，截至 2026-10-20）。Oracle 还出售了 **$20B 普通股**来为建设融资。[^orcl-fcf][^comps] 另一端，AWS 在 Q3 2026 实现了 **$17.8B 的分部营业利润**，上年同期为 $11.4B，在 $46.0B 销售额上的利润率约为 39%（GAAP 分部；利润率为我们的计算）。[^amzn-q3] 数据库许可证和支持服务（Oracle 传统的高毛利业务）实际上正在为一场 AI 基础设施建设提供资金，而这场建设的回报取决于少数几个大租户。
 
 <a id="financials"></a>
 ## 财务数据
@@ -208,13 +229,13 @@ flowchart LR
 
 *图 28.6 — 最新云分部数据。各分部口径不同：Google Cloud 包含 Workspace；Microsoft 报告的是“Azure 及其他云服务”；OCI 仅为 Oracle 的基础设施业务线。*
 
-**AWS。** AWS 分部销售额在 Q3 2026 为 **$46.0B，增长 39%**（GAAP 分部收入，2026-10-29 公布），为约五年来最快增速，高于 Q2 2026 的 37%。Amazon 称该业务的**年化运行率为 $184B**（公司披露；即单季度 × 4）。Amazon 合并净销售额为 $201.9B（+12%），因此 AWS 占收入不到四分之一，却是主要增长引擎。[^amzn-q3] 一年前 AWS 增长 20% 至 $33.0B（Q3 2025），这本身已是从 2025 年上半年 17–17.5% 的再加速。[^segments] 按收入计，它仍是最大的云厂商；按百分比计，它仍是四家中增速最慢的。按绝对金额计，AWS 同比增加约 $13.0B，而 Google Cloud 约为 $15.5B（作者根据分部数据计算），因此本季度 Google 新增收入多于 AWS。截至 2026-10-30，Amazon 市值约为 $2.6T。[^comps] 本章资料来源中没有 AWS 本季度的分部营业利润 [VERIFY: 从 Amazon 8-K 中获取 AWS Q3 2026 分部营业利润]。
+**AWS。** AWS 分部销售额在 Q3 2026 为 **$46.0B，增长 39%**（GAAP 分部收入，2026-10-29 公布），为约五年来最快增速，高于 Q2 2026 的 37%。Amazon 称该业务的**年化运行率为 $184B**（公司披露；即单季度 × 4）。Amazon 合并净销售额为 $201.9B（+12%），因此 AWS 占收入不到四分之一，却是主要增长引擎。[^amzn-q3] 一年前 AWS 增长 20% 至 $33.0B（Q3 2025），这本身已是从 2025 年上半年 17–17.5% 的再加速。[^segments] 按收入计，它仍是最大的云厂商；按百分比计，它仍是四家中增速最慢的。按绝对金额计，AWS 同比增加约 $13.0B，而 Google Cloud 约为 $15.5B（作者根据分部数据计算），因此本季度 Google 新增收入多于 AWS。AWS 分部营业利润为 **$17.8B**，Q3 2025 为 $11.4B（GAAP 分部），可见此次提速伴随着经营杠杆，而不是以牺牲利润为代价。[^amzn-q3] 按 2026-12-02 收盘价计，Amazon 市值约为 $2.84T。[^comps]
 
 **Google Cloud。** 103% 的增长是真实的，但需要仔细解读。对 8-K 的报道指出，TPU 系统销售有所贡献，这意味着 Google 如今在销售 AI 加速器系统，而不仅仅是出租。[^goog-q3][^comps] Alphabet Q3 2026 资本开支为 **$51.4B**。财报发布后股价下跌超过 8%（媒体报道），表明投资者在增长与资本开支之间进行了权衡。[^comps] 就数据平台分析而言，BigQuery 在这部分收入中的占比并未披露。
 
-**Microsoft。** Q1 FY2027 总收入为 $92.3B（媒体报道），Microsoft Cloud 达到 $63.9B，增长 30%。[^msft-q1] Microsoft 在该季度首次披露 Azure 的收入金额，约为 $33.2B（媒体报道）。这意味着 Azure 每季度比 AWS 的 $46.0B 少约 $13B，不过两者口径不同（“Azure 及其他云服务”对比 AWS 分部）[VERIFY: Azure 金额需与 Microsoft 投资者关系资料核对]。媒体摘要还报道了 **$677B（+73%）** 的商业 RPO 和 **$39.4B** 的季度资本开支。[^msft-q1] Fabric 收入未单独披露。
+**Microsoft。** Q1 FY2027 总收入为 $92.3B（媒体报道），Microsoft Cloud 达到 $63.9B，增长 30%。[^msft-q1] Microsoft 在该季度首次披露 Azure 的收入金额，约为 $33.2B（媒体报道）。这意味着 Azure 每季度比 AWS 的 $46.0B 少约 $13B，不过两者口径不同（“Azure 及其他云服务”对比 AWS 分部）[VERIFY: Azure 金额需与 Microsoft 投资者关系资料核对]。媒体摘要还报道了 **$677B（+73%）** 的商业 RPO 和 **$39.4B** 的季度资本开支。[^msft-q1] Fabric 收入未在财务报表中单独列示，但管理层会在电话会上不定期给出年化运行率数据（见下文 Fabric 采用一节）。
 
-**Oracle。** Q1 FY2027 总收入约为 $19.35B（GAAP，媒体报道），其中 OCI 约 $7.4B，RPO 达到 **$664B，同比增加 $209B**。[^orcl-q1] 增加 $209B 意味着一年前约为 $455B，与 Oracle 在 2025 年 9 月报告的跃升相符。媒体报道把那次跃升的大部分归因于与 **OpenAI** 签订的多年期算力合同，据《华尔街日报》报道，该合同从 2027 年起约**五年、总额约 $300B**（媒体报道；Oracle 在其公告中未点名交易对手）。[^openai-oracle] Oracle 给出的 FY2027 收入指引至少为 $90B，截至 2026-10-23，EV/未来 12 个月收入约为 5.7x；由于存在净负债，EV 远高于市值。[^comps] 看多者把积压订单视为 AI 时代的收入可见度；看空者则指出，这些订单高度集中、后置，并且在自由现金流为负的情况下依靠债务和股权融资。
+**Oracle。** Q1 FY2027 总收入约为 $19.35B（GAAP，媒体报道），其中 OCI 约 $7.4B，RPO 达到 **$664B，同比增加 $209B**。[^orcl-q1] 增加 $209B 意味着一年前约为 $455B，与 Oracle 在 2025 年 9 月报告的跃升相符。媒体报道把那次跃升的大部分归因于与 **OpenAI** 签订的多年期算力合同，据《华尔街日报》报道，该合同从 2027 年起约**五年、总额约 $300B**（媒体报道；Oracle 在其公告中未点名交易对手）。[^openai-oracle] Oracle 给出的 FY2027 收入指引至少为 $90B，按 2026-12-02 收盘价计，EV/未来 12 个月收入约为 5.2x（EV ~$466B，市值 ~$334B；2026-10-23 时分别为 ~5.7x 和 ~$382B）；由于存在净负债，EV 远高于市值。Q2 FY2027（2026 年 9–11 月）业绩将于 12 月中旬公布，晚于本章数据日期。[^comps] 看多者把积压订单视为 AI 时代的收入可见度；看空者则指出，这些订单高度集中、后置，并且在自由现金流为负的情况下依靠债务和股权融资。
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
@@ -251,16 +272,16 @@ flowchart LR
 
 *图 28.7 — 竞合（coopetition）。实线箭头表示资金流向；虚线箭头表示竞争。无论客户选择哪个平台，超大规模云厂商都能在基础设施和承诺额度上获益，这正是它会与竞争对手联合销售的原因。*
 
-**Microsoft 的版本最为深入。** 自 2018 年 3 月正式可用以来，Azure Databricks 一直是 Azure 的第一方服务。Microsoft 负责销售、计费并提供一线支持，其消费与任何 Azure 服务一样计入 MACC。[^adb-ga] Microsoft 至少从 2019 年 E 轮起就是 Databricks 的投资者。[^funding] 然而 Fabric 是 Microsoft 面向同一批买家的自有产品，而且 Fabric 镜像可以把 Snowflake 和 Azure Databricks 的数据复制到 OneLake。[^fabric-mirror] 无论哪种情况 Microsoft 都会赢，但走向哪一边取决于其一线销售的激励机制。这使得与 Microsoft 的关系成为 Databricks 最大的单一渠道风险（见[第 25 章](ch25-databricks.md)）。
+**Microsoft 的版本最为深入。** 自 2018 年 3 月正式可用以来，Azure Databricks 一直是 Azure 的第一方服务。Microsoft 负责销售、计费并提供一线支持，其消费与任何 Azure 服务一样计入 MACC。[^adb-ga] Microsoft 至少从 2019 年 E 轮起就是 Databricks 的投资者。[^funding] 然而 Fabric 是 Microsoft 面向同一批买家的自有产品，而且 Fabric 镜像可以把 Snowflake 和 Azure Databricks 的数据复制到 OneLake。[^fabric-mirror] 无论哪种情况 Microsoft 都会赢，但走向哪一边取决于其一线销售的激励机制。这使得与 Microsoft 的关系成为 Databricks 最大的单一渠道风险（见[第 25 章](ch25-databricks.md)）。2026 年 11 月两者再度走近：Azure Databricks 原生把 Unity Catalog 托管表存储在 OneLake 中的功能正式可用。[^onelake-adb] Snowflake 也押注了 Microsoft：其 Q3 FY2027 公告（2026-12-02）描述了一项为期约五年、金额达数十亿美元的 Azure 消费承诺（公司披露；细节尚未与公告全文核对 [VERIFY]）。[^sf-q3]
 
-**AWS 和 Google 采用云市场模式。** Databricks 和 Snowflake 都通过 AWS Marketplace 和 Google Cloud Marketplace 销售，在 AWS 上按交易量计它们位列最重要的卖家之列。我们无法确认两家公司当前披露的云市场销售数据 [VERIFY: Snowflake 和 Databricks 公司披露的 AWS Marketplace 销售额]。在供给侧，Snowflake 的文件中描述了对其云服务商（主要是 AWS）的大额多年期容量承诺 [VERIFY: Snowflake 最新 10-K 中 AWS 采购承诺的当前金额和期限]。Databricks 的无服务器产品同样把云成本转入自身的营业成本（见[第 25 章](ch25-databricks.md)和[第 26 章](ch26-snowflake.md)）。
+**AWS 和 Google 采用云市场模式。** Databricks 和 Snowflake 都通过 AWS Marketplace 和 Google Cloud Marketplace 销售，在 AWS 上按交易量计它们位列最重要的卖家之列。我们无法确认两家公司当前披露的云市场销售数据 [VERIFY: Snowflake 和 Databricks 公司披露的 AWS Marketplace 销售额]。在供给侧，Snowflake 的文件中描述了对其云服务商（主要是 AWS）的大额多年期容量承诺 [VERIFY: Snowflake 最新 10-K 中 AWS 采购承诺的当前金额和期限]。Databricks 的无服务器产品同样把云成本转入自身的营业成本（见[第 25 章](ch25-databricks.md)和[第 26 章](ch26-snowflake.md)）。规模较小的引擎也沿用同一模板。ClickHouse 于 2026-11-23 与 AWS 签订了一份五年期框架协议，称将在 AWS 上的软件、服务和解决方案中投入超过 $1.5B，AWS 提供的市场进入资金最高可达 2024 年 12 月协议的四倍（公司披露；属于框架协议，并非已披露的承诺消费额度）。[^ch-aws]
 
-> **类比：IDM 与无晶圆厂（fabless）芯片公司。** 超大规模云厂商是**整合元件制造商（IDM）**：它们拥有晶圆厂（数据中心），自研芯片（Graviton、TPU、Maia），并销售成品（Redshift、BigQuery、Fabric）。Databricks 和 Snowflake 是**无晶圆厂公司**：它们设计产品，向 IDM 租用晶圆厂产能，因此基础设施计入营业成本。Snowflake 约 75% 的非 GAAP 产品毛利率（Q2 FY2027）就是向代工厂付费后的无晶圆厂毛利率。[^sf-q2] 与半导体行业一样，无晶圆厂公司的执行力往往胜过 IDM 的内部设计团队。IDM 乐于向它们出售产能，但在合同续约时掌控着定价、路线图节奏和客户关系。IDM 最好的武器不是更好的芯片，而是捆绑销售，Intel 当年的平台折扣就是例证。在这里，与 Power BI 捆绑的 Fabric、与 Aurora 捆绑的零 ETL 扮演的正是这一角色。
+> **类比：IDM 与无晶圆厂（fabless）芯片公司。** 超大规模云厂商是**整合元件制造商（IDM）**：它们拥有晶圆厂（数据中心），自研芯片（Graviton、TPU、Maia），并销售成品（Redshift、BigQuery、Fabric）。Databricks 和 Snowflake 是**无晶圆厂公司**：它们设计产品，向 IDM 租用晶圆厂产能，因此基础设施计入营业成本。Snowflake 的非 GAAP 产品毛利率在 Q3 FY2027 为 72.6%，上年同期为 76%，这就是向代工厂付费后的无晶圆厂毛利率。由于 AI 工作负载的贡献利润率较低，Snowflake 把 FY2027 该毛利率指引下调至 73.5%，这正是代工账单开始显现。[^sf-q3][^sf-q2] 与半导体行业一样，无晶圆厂公司的执行力往往胜过 IDM 的内部设计团队。IDM 乐于向它们出售产能，但在合同续约时掌控着定价、路线图节奏和客户关系。IDM 最好的武器不是更好的芯片，而是捆绑销售，Intel 当年的平台折扣就是例证。在这里，与 Power BI 捆绑的 Fabric、与 Aurora 捆绑的零 ETL 扮演的正是这一角色。
 
 <a id="fabric-adoption-and-market-share"></a>
 ### Fabric 的采用与市场份额
 
-Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客户**（公司披露，经二手回顾报道）。[^fabric-cust] 后来的财报电话会引用了更高的数字，但我们未能为本章核实 [VERIFY: 公司最新披露的 Fabric 付费客户数和收入增速]。一家付费客户可能只是一笔小额容量采购，因此这个数字更能说明覆盖广度而非深度。Fabric 真正的优势在于分发：每个 Power BI Premium 租户都已拥有可以运行 Fabric 工作负载的容量。
+Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客户**（公司披露，经二手回顾报道）。[^fabric-cust] 在 2026 年 1 月的财报电话会（Q2 FY2026）上，Satya Nadella 表示 Fabric 的**年化收入运行率超过 $2B**，客户超过 31,000 家，收入同比增长 60%。到 2026 年 7 月的电话会（Q4 FY2026），Fabric 付费客户已超过 **40,000 家**，增长超过 60%（均为公司披露）。[^fabric-calls] 一家付费客户可能只是一笔小额容量采购，因此这个数字更能说明覆盖广度而非深度。$2B 的年化运行率仍远不到 Databricks >$7B 的三分之一（均为公司披露的年化运行率，口径不同）。Fabric 真正的优势在于分发：每个 Power BI Premium 租户都已拥有可以运行 Fabric 工作负载的容量。
 
 在市场份额方面，Gartner 的 DBMS 研究估算 **2024 年**市场总规模为 **$119.7B**（分析师估算，+13.4%），并且多年来一直把 Microsoft、AWS、Oracle 和 Google 列为按收入计最大的四家 DBMS 厂商，排在 Databricks 和 Snowflake 之前。[^gartner-dbms] 最新一版中的厂商排名和份额位于 Gartner 付费墙之后 [VERIFY: 从公开的 Gartner 摘要中获取 2024 或 2025 年厂商排名和份额]。到 2024 年，云 DBMS 已占市场的大部分（根据 Gartner 摘要估算；见 `data/market_sizes.csv`）。[^gartner-dbms]
 
@@ -276,7 +297,7 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 | 2019 年 2 月 | Google | Alooma | 未披露 | 通往 BigQuery 的数据管道 | 并入迁移工具[^ma] |
 | 2019 年 6 月（2020 年 2 月完成） | Google | Looker | $2.6B（已披露） | 语义层与 BI | Google Cloud 的 BI 与语义层[^looker-acq] |
 | 2020 年 12 月 | Google | Dataform | 未披露 | SQL 数据转换 | 在 BigQuery 内免费提供[^dataform] |
-| 2026 年 8 月 | AWS | DuckLabs（DuckDB） | 未披露 | 面向智能体和 S3 的进程内分析 | 已宣布；DuckDB 在 DuckDB Foundation 下保持 MIT 许可；尚未确认完成交割 [VERIFY][^ducklabs] |
+| 2026 年 8 月 | AWS | DuckLabs（DuckDB） | 未披露 | 面向智能体和 S3 的进程内分析 | 约 2026 年 8 月底完成（AWS“Welcome DuckLabs”综述，2026-08-31；确切日期 [VERIFY]）；DuckDB 在 DuckDB Foundation 下保持 MIT 许可；Athena on DuckDB 自 2026-12-01 起预览[^ducklabs][^ducklabs-close][^athena-duck] |
 | 2009 年 | Oracle | GoldenGate | 未披露 | 基于日志的复制 | 至今仍是 Oracle 的复制与 CDC 产品[^goldengate] |
 
 *图 28.8 — 部分数据层交易。超大规模云厂商的数据类并购大多是补强型收购，战略性资金则投向资本开支和少数股权。*
@@ -293,10 +314,10 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 | 多云覆盖 | 弱 | 中（跨云湖仓） | 中（快捷方式） | 强（三大云上的 Database@） | 强（三大云） | 强（三大云） |
 | 操作型数据库深度 | 很高 | 高 | 高 | 很高（关键任务） | 新兴（Lakebase） | 新兴（Snowflake Postgres） |
 | BI 分发能力 | 弱（QuickSight） | 中（Looker） | 很高（Power BI） | 低 | 中（AI/BI） | 低 |
-| 智能体叙事 | Bedrock、SageMaker | Gemini Enterprise 与 Agent Platform | Foundry、Copilot、Fabric IQ | 库内智能体 | Agent Bricks、Genie One | CoWork、Cortex |
-| 规模指标 | 每季度 $46.0B，+39%（Q3 2026，GAAP 分部） | 每季度 $30.7B，+103% | Azure 每季度约 $33.2B，+48% | OCI 约 $7.4B，+121%；RPO $664B | 年化运行率 >$7B（公司披露） | 每季度 $1.55B，+35%（GAAP） |
+| 智能体叙事 | Bedrock、AgentCore、SageMaker | Gemini Enterprise、Agent Platform、Data Agent Kit | Foundry、Copilot、Fabric IQ | 库内智能体；Deep Trust 管控 | Agent Bricks、Genie One | CoWork、CoCo、Cortex |
+| 规模指标 | 每季度 $46.0B，+39%（Q3 2026，GAAP 分部） | 每季度 $30.7B，+103% | Azure 每季度约 $33.2B，+48%；Fabric 年化运行率 >$2B | OCI 约 $7.4B，+121%；RPO $664B | 年化运行率 >$7B（公司披露） | 每季度 $1.74B，+43%；产品收入 +45%（Q3 FY2027，GAAP） |
 
-*图 28.9 — 竞争矩阵（定性各行为作者判断）。资料来源：图 28.4–28.6；Databricks 和 Snowflake 公告。[^db-7b][^sf-q2] 各规模指标不可直接比较。*
+*图 28.9 — 竞争矩阵（定性各行为作者判断）。资料来源：图 28.4–28.6；Databricks 和 Snowflake 公告；Microsoft 财报电话会。[^db-7b][^sf-q3][^fabric-calls] 各规模指标不可直接比较。*
 
 这个矩阵说明了为什么没有一家云厂商能取代独立厂商。每家超大规模云厂商在自己的云*内部*最强，但大型企业同时运行两到三朵云，需要一个横跨各云的统一治理和分析层。Databricks 和 Snowflake 是中立选项。Oracle 通过把 Exadata 带进每一朵云，在数据库层让自己成为中立方。Google 的跨云湖仓和 Microsoft 的 OneLake 快捷方式，都是在不要求客户迁移数据的前提下伸手触及竞争对手存储的尝试。
 
@@ -304,7 +325,7 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 ## 制胜原因 / 看多逻辑
 
 1. **分发和捆绑胜过功能。** Fabric 触达每一个 Power BI 租户，零 ETL 触达每一个 Aurora 客户，BigQuery 触达每一个 Google Workspace 和 Google Ads 分析团队。即便是“够用”的产品，只要预装好并能消耗现有承诺额度，也能胜出。
-2. **存储引力。** 大多数企业的湖仓数据早已存放在 S3、ADLS 或 Cloud Storage 中。S3 Tables 和 S3 Vectors 把表和向量管理移入存储服务，于是超大规模云厂商掌握了独立引擎所依赖的那一层。[^s3tables][^reinvent25]
+2. **存储引力。** 大多数企业的湖仓数据早已存放在 S3、ADLS 或 Cloud Storage 中。S3 Tables、S3 Vectors 以及现在的 PutRows 把表管理、向量检索和流式数据摄取移入存储服务，于是超大规模云厂商掌握了独立引擎所依赖的那一层。[^s3tables][^reinvent25][^s3t-putrows]
 3. **它们从竞争对手身上赚钱。** 基础设施、云市场费用和承诺额度消耗意味着，Databricks 或 Snowflake 赢单，超大规模云厂商同样赢。这是任何独立厂商都不具备的对冲。
 4. **操作型数据库是护城河。** Aurora、DynamoDB、Spanner、Azure SQL、Cosmos DB 和 Oracle Database 承载着记录系统。从这些系统到云厂商自家数据仓库的零 ETL，是通往分析的最短路径。
 5. **AI 需求正在填满产能。** Google Cloud 和 OCI 的三位数增长、Azure 的 48% 以及 AWS 的 39%（约五年来最快）表明，AI 工作负载正在落到超大规模云基础设施上，数据产品也随之受益。[^amzn-q3][^goog-q3][^msft-q1][^orcl-q1]
@@ -315,18 +336,18 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 1. **在 AI 资本开支的故事里，数据产品只是零头。** 增长如今由 GPU 和 TPU 产能驱动。如果 AI 需求放缓，资本开支（Alphabet 单季度 $51.4B、Microsoft 单季度 $39.4B（后者为媒体报道）；Oracle TTM $75.7B）将变成折旧负担，而数据产品无法填补这一缺口。[^comps][^orcl-fcf]
 2. **Oracle 的集中度与融资风险。** $664B 的积压订单之下，是为负的自由现金流、沉重的净负债和一次 $20B 的股票发行。据报道，其中大部分与单一交易对手挂钩，而该交易对手自身的融资依赖资本市场。[^orcl-q1][^openai-oracle]
 3. **开放格式削弱锁定效应。** 存放在客户自有存储上、由开放目录治理的 Iceberg 和 Delta，让任何引擎都能竞标任何工作负载。超大规模云厂商帮助推动了这些格式的标准化，也因此降低了客户离开它们自家数据仓库的成本。
-4. **产品蔓延与频繁更名。** Agentspace 变成 Gemini Enterprise，Dataplex 变成 Knowledge Catalog，Vertex AI 变成 Agent Platform，Azure AI Foundry 变成 Microsoft Foundry。持续更名反映出战略摇摆，也让买家困惑。独立厂商的单一平台叙事更容易销售。
+4. **产品蔓延与频繁更名。** Agentspace 变成 Gemini Enterprise，Dataplex 变成 Knowledge Catalog，Vertex AI 变成 Agent Platform，Azure AI Foundry 变成 Microsoft Foundry。Microsoft 如今销售两款都叫 HorizonDB 的产品（Azure HorizonDB 已正式可用，Fabric HorizonDB 处于预览），AWS 在 DuckDB 预览期间也让 Athena 跑在两套引擎上。持续的更名和产品重叠反映出战略摇摆，也让买家困惑。独立厂商的单一平台叙事更容易销售。
 5. **监管与主权。** 欧盟《数据法案》（EU Data Act）的转换规则和主权云要求，提高了超大规模云厂商捆绑策略的成本，并有利于境内或本地部署方案。
-6. **待解问题。** 云收入中数据与分析占多大比例？Databricks 和 Snowflake 的消费中有多少经由云市场流转？Fabric 的客户增长能否转化为数据仓库支出中的大份额？AWS 会如何处置 DuckDB？
+6. **待解问题。** 云收入中数据与分析占多大比例？Databricks 和 Snowflake 的消费中有多少经由云市场流转？Fabric 超过 $2B 的年化运行率能否转化为数据仓库支出中的大份额？Athena on DuckDB 能否如计划在 2027 年正式可用？AWS 是否会兑现承诺开源 DuckDB Scales？作为 OCI 第一方服务的 Snowflake 将如何定价，与 Oracle 自家的 Autonomous AI Lakehouse 相比又如何？
 
 <a id="relevance-to-everpure"></a>
 ## 与 Everpure 的相关性
 
-**竞争。** 超大规模云厂商的对象存储是湖仓和 AI 数据的默认归宿，而 AWS 正在把表（S3 Tables）和向量（S3 Vectors）内置进存储服务。[^s3tables][^reinvent25] 这抬高了任何本地对象存储平台的门槛：它需要具备感知 Iceberg 的管理能力和面向向量的数据管道，而不仅仅是兼容 S3 API。
+**竞争。** 超大规模云厂商的对象存储是湖仓和 AI 数据的默认归宿，而 AWS 正在把表（S3 Tables）、向量（S3 Vectors）和行级流式数据摄取（PutRows）内置进存储服务。[^s3tables][^reinvent25][^s3t-putrows] 这抬高了任何本地对象存储平台的门槛：它需要具备感知 Iceberg 的管理能力、面向向量的数据管道和直接的数据摄取路径，而不仅仅是兼容 S3 API。
 
 **合作。** Everpure Cloud 支持 Azure 原生虚拟机（在 Accelerate 2026 上宣布正式可用）。Everpure 的 Data Intelligence 连接器覆盖对象存储、Databricks、Snowflake、SQL Server 和 Oracle。[^ep-acc26][^ep-di] Everpure 还是 Databricks Storage Ecosystem 的首发合作伙伴，因此运行在超大规模云上的 Databricks 工作空间可以通过 OpenSharing 治理和查询存放在 Everpure 存储上的表。[^storage-eco][^everpure-os]
 
-**逆向趋势。** 数据主权（data sovereignty）和 AI 数据引力正把部分数据推回客户可控的基础设施。超大规模云厂商自己也通过 Oracle Database@ 部署、主权云区域和本地部署版本（Azure Local、Google Distributed Cloud、Oracle Cloud@Customer）承认了这一点 [VERIFY: AWS European Sovereign Cloud 的当前状态]。[^oracle-dbazure]
+**逆向趋势。** 数据主权（data sovereignty）和 AI 数据引力正把部分数据推回客户可控的基础设施。超大规模云厂商自己也通过 Oracle Database@ 部署、主权云区域和本地部署版本（Azure Local、Google Distributed Cloud、Oracle Cloud@Customer，以及 2026 年 11 月正式可用的 Google Spanner Omni）承认了这一点。AWS 于 2026 年 1 月推出了 **European Sovereign Cloud**。[^oracle-dbazure][^aws-esc][^gcp-adc26]
 
 > **存储桥接。** 对超大规模云厂商而言，存储是一种近乎亏本引流的底座，其真正价值在于吸引来的计算。S3 Tables 和 S3 Vectors 把表维护和向量检索推入这一底座。本地对象存储平台的竞争点在于数据必须存放在哪里以及它暴露的元数据，而不在于原始吞吐量。关于 S3 语义和对象存储性能，请参阅配套的 *Everpure Tech Atlas*。
 
@@ -335,7 +356,7 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 | 选项 | 含义 | 为何可能重要 | 注意事项 |
 |---|---|---|---|
 | 可消耗 MACC/EDP 的云市场上架 | 通过 Azure 和 AWS 云市场销售 Everpure Cloud 和 Evergreen 订阅 | 客户可以把已承诺的云预算花在 Everpure 上；获得联合销售渠道 | 云市场费用；货架由超大规模云厂商掌控 |
-| 感知 Iceberg 的本地对象存储层 | 在 FlashBlade 上提供类似 S3 Tables 的托管 Iceberg 维护 | 为主权湖仓匹配超大规模云厂商的功能组合 | 需要目录互操作性（Polaris、Unity、Glue REST） |
+| 感知 Iceberg 的本地对象存储层 | 在 FlashBlade 上提供类似 S3 Tables 的托管 Iceberg 维护，以及类似 PutRows 的直接行写入路径 | 为主权湖仓匹配超大规模云厂商的功能组合 | 需要目录互操作性（Polaris、Unity、Glue REST）和流处理合作伙伴 |
 | 主权 AI 数据定位 | 瞄准无法将 AI 数据放在公有云存储上的受监管客户 | 与 Data Stream 和 Data Intelligence 相契合 | 超大规模云厂商的主权区域正在缩小差距 |
 | 以 Data Intelligence 作为跨云分类器 | 对 S3、ADLS、OneLake 和本地存储中的数据进行分类 | 任何单一云厂商都不提供的中立层 | Purview 和 Knowledge Catalog 是捆绑提供的，近乎免费 |
 
@@ -368,6 +389,8 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 - “Fabric 以专有格式存储数据。” *OneLake 存储的是 Delta/Parquet，并暴露兼容 Iceberg 的元数据。*
 - “超大规模云厂商想干掉 Databricks 和 Snowflake。” *它们通过基础设施、云市场费用和承诺额度消耗从两家身上赚钱。*
 - 把“Dataplex”或“Agentspace”当作现行名称。*它们现在分别叫 Knowledge Catalog 和 Gemini Enterprise。*
+- “AWS 收购了 DuckDB，Athena 现在就跑在它上面。” *AWS 收购的是 DuckLabs 这家公司；DuckDB 在其基金会下保持 MIT 许可。Athena on DuckDB 是公开预览（自 2026-12-01 起），目标在 2027 年正式可用。*
+- “HorizonDB 仍处于预览阶段。” *Azure HorizonDB 已在 Ignite 2026 上正式可用；处于预览的是 Fabric HorizonDB，那是 Fabric 内另一款独立的无服务器 Postgres。*
 
 <a id="key-terms"></a>
 ## 关键术语
@@ -408,10 +431,10 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 [^gartner-dbms]: Gartner, "Market Share: Database Management Systems, Worldwide"（摘要），https://www.gartner.com/en/documents/6494271 与 https://www.gartner.com/en/documents/5441963，2025 年发布；The Register, "Gartner DBMS chart," https://www.theregister.com/2026/04/21/gartner_bamboozling_dbms_chart_shows/，2026-04-21 发布；经由 AI Data Atlas `data/market_sizes.csv`（2024 = $119.7B，+13.4%）；2026-11-01 检索。分析师估算；厂商排名未重新核实 [VERIFY]。
 [^goog-q3]: Alphabet Inc., Form 8-K Exhibit 99.1, "Alphabet Announces Third Quarter 2026 Results," https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm，2026-10-28 发布；经由 `data/public_comps.csv`；2026-11-01 检索。GAAP。
 [^msft-q1]: Runtime Wire, "Microsoft revenue hits $92.3 billion as Azure growth accelerates to 48%," https://runtimewire.com/article/microsoft-revenue-hits-92-3-billion-as-azure-growth-accelerates-to-48，2026-10 发布；24/7 Wall St. 对同一公告的报道；经由 `data/public_comps.csv` 与 `meta/verified-facts.md` 第 3 项（收入 $92.3B +19%，Azure +48%，Microsoft Cloud $63.9B +30%，商业 RPO $677B +73%，资本开支 $39.4B）；2026-11-01 检索。对公司 2026-10-28/29 公告的媒体报道摘要；FY2027 Q1 = 2026 年 7–9 月（Microsoft 财年截至 6 月 30 日）。Azure 金额（~$33.2B）仅见于二手报道 [VERIFY: 需与 Microsoft 投资者关系资料核对]。
-[^amzn-q3]: Amazon.com, Inc., Form 8-K Exhibit 99.1, Q3 2026 results（截至 2026-09-30 的季度），https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm，2026-10-29 发布；经由 `meta/verified-facts.md` 第 2 项；2026-11-01 检索。AWS 分部净销售额 $46.0B（+39%；Q2 2026 为 +37%），GAAP；$184B 年化运行率为公司披露；Amazon 合并净销售额 $201.9B（+12%）。
+[^amzn-q3]: Amazon.com, Inc., Form 8-K Exhibit 99.1, Q3 2026 results（截至 2026-09-30 的季度），https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000038/amzn-20260930xex991.htm，2026-10-29 发布；经由 `meta/verified-facts.md` 第 2 项；2026-11-01 检索。AWS 分部净销售额 $46.0B（+39%；Q2 2026 为 +37%），GAAP；$184B 年化运行率为公司披露；Amazon 合并净销售额 $201.9B（+12%）。AWS 分部营业利润 $17.8B，Q3 2025 为 $11.4B（GAAP 分部）：Amazon, "Amazon.com announces third quarter results," https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report，2026-10-29 发布；2026-12-03 检索。
 [^orcl-q1]: StorageNewsletter, "Oracle fiscal 1Q27 financial results," https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results，2026-09-23 发布；经由 `data/public_comps.csv`；2026-11-01 检索。对 Oracle 公告的媒体报道摘要；FY2027 Q1 = 2026 年 6–8 月。
 [^orcl-fcf]: AI Data Atlas `data/company_financials.csv`，Oracle TTM 经营现金流 $46,940M，资本开支 –$75,660M，FCF –$28,720M（stockanalysis.com，https://stockanalysis.com/stocks/orcl/statistics/），截至 2026-10-20；2026-11-01 检索。输入项为 GAAP；FCF 为非 GAAP。
-[^comps]: AI Data Atlas `data/public_comps.csv`，Amazon、Alphabet、Microsoft 和 Oracle 各行（stockanalysis.com 市值与统计页面，https://stockanalysis.com/stocks/amzn/market-cap/ 等），截至 2026-10-23 至 2026-10-30；2026-11-01 检索。
+[^comps]: AI Data Atlas `data/public_comps.csv`，Amazon、Alphabet、Microsoft 和 Oracle 各行（stockanalysis.com 统计页面，https://stockanalysis.com/stocks/amzn/statistics/ 等），2026-12-02 收盘（市值分别为 $2.84T、$3.59T、$3.54T 和 $334.19B；Oracle EV $466.25B，以 FY2027“至少 $90B”指引下限计 EV/未来 12 个月收入 5.2x）；较早的快照为 2026-10-23 至 2026-10-30（Oracle $382B，5.7x）；2026-12-03 检索。市场数据。
 [^segments]: AI Data Atlas `data/ch28_cloud_segments.csv`（Amazon、Alphabet、Microsoft 和 Oracle 季度公告；2024–2025 年各行由起草者根据公司公告汇编，本次会话未重新抓取 [VERIFY]）；2026-11-01 检索。
 [^history]: 起草者汇编的公司公告，本次会话未重新抓取 [VERIFY: URL]：AWS, "Announcing Amazon S3," https://aws.amazon.com/about-aws/whats-new/2006/03/13/announcing-amazon-s3---simple-storage-service/，2006-03-14；W. Vogels, "Amazon DynamoDB," https://www.allthingsdistributed.com/2012/01/amazon-dynamodb.html，2012-01-18；Microsoft Azure 博客（Cosmos DB，Build 2017），2017-05；Oracle（Exadata，2008；Autonomous Database，OpenWorld 2017；Database@Google Cloud，2024-06；Database@AWS，2024-09）；2026-11-01 检索。
 [^dynamo]: G. DeCandia et al., "Dynamo: Amazon's Highly Available Key-value Store," SOSP 2007, https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf，2007-10 发布；2026-11-01 检索。

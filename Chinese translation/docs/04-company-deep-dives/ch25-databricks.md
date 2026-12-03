@@ -1,14 +1,14 @@
 # 25. Databricks
-> **状态：** 私营 · **总部：** 加利福尼亚州旧金山 · **成立：** 2013 · **最新估值/市值：** $190B 投后估值（公司披露，融资于 2026-08-13 完成交割） · **最后核实：** 2026-11-01
+> **状态：** 私营 · **总部：** 加利福尼亚州旧金山 · **成立：** 2013 · **最新估值/市值：** $190B 投后估值（公司披露，融资于 2026-08-13 完成交割）；媒体报道正以约 $225–232B 进行洽谈（2026 年 11–12 月，尚未完成交割） · **最后核实：** 2026-12-03
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **它是什么。** Databricks 销售一套托管式数据与 AI 平台，该平台构建于存放在客户自有云对象存储中的开放格式之上。它起步于"托管版 Apache Spark"，如今已是数据仓库、ETL 工具、数据治理目录、ML/智能体平台，并自 2025 年起成为一款运营型 Postgres 数据库（Lakebase）。其[湖仓一体（lakehouse）](../glossary.md#lakehouse)的核心主张是：一份数据、多个引擎、一个治理层。
-- **规模。** 公司称，在其财年第二季度（2026 年 5–7 月）**收入年化运行率突破 $7B，同比增长 >80%**。公司还提到数据仓库业务超过 $1.5B、AI 产品超过 $1.4B（截至 2026 年 1 月）、Lakebase 超过 $100M，净收入留存率（NRR）超过 140%。以上全部为**公司披露的、未经审计的年化运行率**。Databricks 为私营公司，不公布 GAAP 财务报表。[^db-7b][^db-54]
-- **估值。** 一轮 $5B 的融资于 2026-08-13 完成交割，**投后估值 $190B（1900 亿美元）**，约为其披露年化运行率的 **27x**。Snowflake 的交易倍数为 **16.9x EV/未来 12 个月收入**（2026-10-30）。两个倍数**不可直接比较**：Databricks 的倍数是私募投后*股权*价值除以未经审计、由公司自行定义的*年化运行率*；而 Snowflake 的倍数是公开市场*企业价值*除以由业绩指引推导的 GAAP 收入（见下文估值桥接）。Databricks 在 20 个月内从 $62B 升至 $190B。[^db-7b][^comps-sf]
+- **规模。** 公司称，在其财年第二季度（2026 年 5–7 月）**收入年化运行率突破 $7B，同比增长 >80%**。公司还提到数据仓库业务超过 $1.5B、AI 产品超过 $1.4B（截至 2026 年 1 月）、Lakebase 超过 $100M，净收入留存率（NRR）超过 140%。以上全部为**公司披露的、未经审计的年化运行率**。Databricks 为私营公司，不公布 GAAP 财务报表。截至 2026-12-03，公司尚未公布财年第三季度（2026 年 8–10 月）的任何数据；11 月，CEO Ali Ghodsi 将增速描述为"每年 70% 到 80%"（媒体报道）。[^db-7b][^db-54][^ghodsi-nov]
+- **估值。** 一轮 $5B 的融资于 2026-08-13 完成交割，**投后估值 $190B（1900 亿美元）**，约为其披露年化运行率的 **27x**。这仍是最近一次已完成交割的估值。此后媒体报道了更高价格的洽谈：约 $225B（WSJ，2026-11-20）和约 $232B，其中 TPG 正洽谈领投一轮 $2–3B 的融资（Bloomberg，2026-12-02）。按这些价格计算，约为 8 月年化运行率的 32–33x（本书计算）。Snowflake 的交易倍数为 **16.6x EV/未来 12 个月收入**（2026-12-02）。两个倍数**不可直接比较**：Databricks 的倍数是私募投后*股权*价值除以未经审计、由公司自行定义的*年化运行率*；而 Snowflake 的倍数是公开市场*企业价值*除以由业绩指引推导的 GAAP 收入（见下文估值桥接）。Databricks 在 20 个月内从 $62B 升至 $190B。[^db-7b][^db-talks][^comps-sf]
 - **控制点是 Unity Catalog，而非文件格式。** Databricks 于 2024 年收购 Tabular（Iceberg 创始人创办的公司，媒体报道约 $2B），平息了格式之争。如今它在开放数据之上叠加的数据治理、无服务器计算和 AI 智能体层面展开竞争。这也意味着它与每一家转售其产品的超大规模云厂商形成竞争。[^tabular]
-- **Everpure 视角。** Databricks 基本只在云端运行，但在 2026 年 6 月，它推出了基于 [OpenSharing](../glossary.md#opensharing) 协议的 **Storage Ecosystem（存储生态）**，从而可以治理和查询本地部署的对象数据。**Everpure 被列为首发合作伙伴**，其面向 FlashBlade/FlashArray 对象存储的 OpenSharing 连接器处于私有预览阶段。这是迄今为止两家公司之间最具体的公开连接点。[^storage-eco][^everpure-os]
+- **Everpure 视角。** Databricks 基本只在云端运行，但在 2026 年 6 月，它推出了基于 [OpenSharing](../glossary.md#opensharing) 协议的 **Storage Ecosystem（存储生态）**，从而可以治理和查询本地部署的对象数据。**Everpure 被列为首发合作伙伴**，其面向 FlashBlade/FlashArray 对象存储的 OpenSharing 连接器处于私有预览阶段。这是迄今为止两家公司之间最具体的公开连接点。截至 2026-12-03，尚未发现正式可用（GA）公告。[^storage-eco][^everpure-os]
 
 <a id="snapshot-table"></a>
 ## 概览表
@@ -16,10 +16,10 @@
 | 项目 | 数值 | 依据 / 日期 |
 |---|---|---|
 | 创始人 | Ali Ghodsi、Andy Konwinski、Ion Stoica、Matei Zaharia、Patrick Wendell、Reynold Xin、Arsalan Tavakoli-Shiraji（七位联合创始人均来自 UC Berkeley 的 AMPLab） | 公开记录[^wiki] |
-| CEO | Ali Ghodsi（自 2016 年起任 CEO；此前任工程副总裁） | 公开记录[^wiki]；截至 2026-11-01 未发现变动 |
+| CEO | Ali Ghodsi（自 2016 年起任 CEO；此前任工程副总裁） | 公开记录[^wiki]；截至 2026-12-03 未发现变动 |
 | 总部 / 成立 | 加利福尼亚州旧金山 / 2013 | 公开记录[^wiki] |
 | 财年 | 截至 1 月 31 日（Q4 = 11 月–次年 1 月；Q2 = 5–7 月） | 公司披露[^db-j] |
-| 收入年化运行率 | **>$7B**，同比 >80%（财年 Q2，2026 年 5–7 月） | 公司披露的年化运行率，未经审计[^db-7b] |
+| 收入年化运行率 | **>$7B**，同比 >80%（财年 Q2，2026 年 5–7 月）；截至 2026-12-03 尚未披露财年 Q3（2026 年 8–10 月）数据 | 公司披露的年化运行率，未经审计[^db-7b] |
 | 最近披露的全年收入 | 约 $2.6B（截至 2025 年 1 月的财年） | 公司披露，经 CNBC 媒体报道[^cnbc-25] |
 | 分业务年化运行率 | 数据仓库 >$1.5B（2026 年 7 月）；AI 产品 >$1.4B（2026 年 1 月）；Lakebase >$100M（2026 年 7 月） | 公司披露的年化运行率[^db-7b][^db-54][^constellation] |
 | 净收入留存率 | >140%（2025–26 年每次更新均如此表述） | 公司披露的 KPI，未披露定义[^db-54] |
@@ -27,9 +27,9 @@
 | 客户 | >20,000 家组织；>60% 的财富 500 强 | 公司披露（官网）[^cust] |
 | 盈利能力 | 按过去 12 个月口径调整后 FCF 为正（自截至 2025 年 1 月的 Q4 起；2026 年 8 月再次确认） | 公司披露，非 GAAP（"调整后"），未给出金额[^db-j][^db-54][^db-7b] |
 | 毛利率 | 非 GAAP 订阅毛利率 >80%（2024 年 10 月所在季度） | 公司披露，非 GAAP[^db-j] |
-| 员工 | 约 10,000–12,000 人 | 基于 LinkedIn/Wikipedia 的估算；非公司披露 [VERIFY: 公司披露的员工人数][^wiki] |
+| 员工 | 合计约 10,000–12,000 人；EMEA 地区 >2,000 人（2026 年 11 月） | 合计数为基于 LinkedIn/Wikipedia 的估算 [VERIFY: 公司披露的员工人数]；EMEA 数字为公司披露[^wiki][^emea] |
 | 已融股权资金 | 从 A 轮到 2026 年 8 月一轮累计约 $25B，另有约 $5.25B 债务（2025 年 1 月）和约 $2B 债务额度（2026 年 2 月） | 本书对 `data/private_funding.csv` 各行的加总；其中很大一部分用于员工流动性 |
-| 最新估值 | $190B 投后估值（2026 年 8 月 13 日；Coatue 领投） | 公司披露[^db-7b] |
+| 最新估值 | $190B 投后估值（2026 年 8 月 13 日；Coatue 领投）。媒体报道洽谈估值约 $225B（2026-11-20）和约 $232B（2026-12-02；TPG 正洽谈领投 $2–3B） | 公司披露（已交割轮次）；媒体报道（洽谈中，尚未交割）[^db-7b][^db-talks] |
 | 知名投资者 | a16z、NEA、Thrive、Insight、Coatue、T. Rowe Price、Franklin Templeton、GIC、MGX、Blackstone；战略投资者 Microsoft、AWS、CapitalG、Salesforce Ventures、NVIDIA、Meta | `data/private_funding.csv`（参与方名单部分待 [VERIFY]）[^funding] |
 
 *图 25.1 — Databricks 的每一个关键指标都是公司披露的下限（"超过 $X"），且基于未披露的年化运行率定义。应将其视为方向上可靠、但未经审计的数据。*
@@ -47,7 +47,7 @@
 
 **第四幕：掌控数据治理（2021–2024）。** [Unity Catalog](../glossary.md#unity-catalog) 于 2021 年发布。它在各工作区之间集中管理权限、数据血缘和审计，后来又扩展到治理文件、ML 模型和函数。2024 年 6 月，Databricks 将其开源（现归属 Linux Foundation），并收购了由 Apache Iceberg 创始人创办的 Tabular。[^uc-oss][^tabular] 这两步合在一起表明，格式选择（Delta vs. [Iceberg](../glossary.md#apache-iceberg)）将不再锁定客户，竞争因此上移到目录层（见[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)和[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。
 
-**第五幕：数据智能与智能体（2023–2026）。** 以 $1.3B 收购 MosaicML（2023）带来了模型训练的专业能力，并演变为 Mosaic AI。[^mosaic] 2023 年 12 月，平台更名为 **Data Intelligence Platform（数据智能平台）**，意指能够理解组织自身数据与语义的 AI。[^dip] Data + AI Summit（DAIS）2025 新增了 **Lakebase**（来自约 $1B Neon 交易的无服务器 Postgres）、**Agent Bricks**（构建并评估智能体）、**Databricks One**（面向业务用户的前端）、**Lakeflow Designer**（无代码 ETL）以及 Free Edition（免费版）。[^dais25][^neon] DAIS 2026（旧金山，6 月 15–18 日）以智能体为核心。会上宣布 Lakebase 正式可用（GA），并推出了从 AI/BI Genie 演化而来的"智能体式同事" **Genie One**。此外还新增了用于治理模型与智能体流量的 **Unity AI Gateway**、品牌名为 **Lakehouse//RT** 的实时引擎、已宣布但尚未交付的 **LTAP**（运营数据与分析数据共用一份副本），以及 **OpenSharing**——Delta Sharing 在 Linux Foundation 下的后继协议，扩展到模型、智能体技能和非结构化数据。[^dais26][^uc-dais26][^opensharing]
+**第五幕：数据智能与智能体（2023–2026）。** 以 $1.3B 收购 MosaicML（2023）带来了模型训练的专业能力，并演变为 Mosaic AI。[^mosaic] 2023 年 12 月，平台更名为 **Data Intelligence Platform（数据智能平台）**，意指能够理解组织自身数据与语义的 AI。[^dip] Data + AI Summit（DAIS）2025 新增了 **Lakebase**（来自约 $1B Neon 交易的无服务器 Postgres）、**Agent Bricks**（构建并评估智能体）、**Databricks One**（面向业务用户的前端）、**Lakeflow Designer**（无代码 ETL）以及 Free Edition（免费版）。[^dais25][^neon] DAIS 2026（旧金山，6 月 15–18 日）以智能体为核心。会上宣布 Lakebase 正式可用（GA），并推出了从 AI/BI Genie 演化而来的"智能体式同事" **Genie One**。此外还新增了用于治理模型与智能体流量的 **Unity AI Gateway**、品牌名为 **Lakehouse//RT** 的实时引擎、已宣布但尚未交付的 **LTAP**（运营数据与分析数据共用一份副本），以及 **OpenSharing**——Delta Sharing 在 Linux Foundation 下的后继协议，扩展到模型、智能体技能和非结构化数据。[^dais26][^uc-dais26][^opensharing] 2026 年 11 月，Databricks 宣布 **Genie** 和 **Genie Ontology** 正式可用（GA）。它还推出了一种"始终在线"（always-on）模式，让 Genie 自主处理复杂任务，以及一个可跨结构化数据和 Drive、Jira、Confluence 等工具中文档进行检索的 Genie Search。这两项均处于预览或 beta 阶段。[^db-genie]
 
 ```mermaid
 timeline
@@ -62,7 +62,7 @@ timeline
     2023 : 收购 MosaicML : 启用数据智能平台品牌
     2024 : 收购 Tabular : Unity Catalog 开源
     2025 : 收购 Neon : Lakebase 预览 : Agent Bricks 与免费版
-    2026 : 推出 Lakewatch 安全产品 : Lakebase GA 与 Genie One : 存储生态与 OpenSharing : 估值 1900 亿美元
+    2026 : 推出 Lakewatch 安全产品 : Lakebase GA 与 Genie One : 存储生态与 OpenSharing : 估值 1900 亿美元 : Genie Ontology GA 与估值超过 2200 亿美元的融资洽谈
 ```
 
 *图 25.2 — 每一幕都扩大了可在同一份开放格式数据上运行的工作负载范围：先是 Spark 作业，然后是 SQL，再到数据治理、模型，最后是运营型数据库和智能体。*
@@ -139,6 +139,16 @@ flowchart TB
 
 **其余产品面。** **Lakeflow** 涵盖数据摄取（Lakeflow Connect，包括通过收购 Arcion 获得的 CDC 技术）、**Lakeflow Spark Declarative Pipelines**（前身为 Delta Live Tables，后为 Lakeflow Declarative Pipelines；2025 年 11 月更名）和编排（Jobs）。**Mosaic AI** 和 **Agent Bricks** 覆盖模型服务、微调、向量检索、评估和智能体构建。**Genie** 将自然语言问题转化为基于 Unity Catalog 元数据、受治理的 SQL。**Databricks Apps** 托管内部数据应用。**Lakewatch**（2026）与 Panther 将湖仓重新包装为安全分析存储，即 SIEM。[^lakewatch][^panther] [第 22 章](../03-ai-data-stack/ch22-agents-and-data.md)解释了为何智能体会提升目录和运营型数据库的价值。
 
+**2026 年 11 月更新。** 秋季的大多数发布并非新增产品，而是扩大了 Databricks 在其他云厂商体系中的覆盖范围：
+
+- Lakebase Postgres 在 Google Cloud 上正式可用（GA）。[^lakebase-gcp]
+- 与 Google Cloud 的双向目录联邦上线（2026-11-17）。Unity Catalog 可以挂载由 Google 管理的 Iceberg 表，BigQuery 及其他引擎也可以无需复制、直接读取由 Unity Catalog 管理的表。[^uc-gcp]
+- 在 Microsoft Ignite（2026-11-17）上，将 Azure Databricks 的 Unity Catalog 托管表原生存储在 OneLake 中的功能正式可用（GA），使 Fabric 体系与 Databricks 体系可以共享同一份物理副本。[^onelake]
+- 发布说明新增了 Databricks 账户之间的跨域 Delta Sharing（GA，2026-11-19）以及面向 Windows 的 Genie One 桌面应用（GA，2026-11-26）。[^adb-relnotes]
+- SAP 表示将把 Lakeflow、Agent Bricks、Unity Gateway 和 Lakebase 加入 SAP Business Data Cloud 内的 SAP Databricks（2026-10-29；未给出时间表）。[^sap-teched26]
+
+这一模式对下文讨论的超大规模云厂商问题很重要。每一项集成都让 Unity Catalog 在竞争对手的体系内更有用，同时也让竞争对手的引擎更容易读取由 Databricks 治理的数据。
+
 <a id="how-it-makes-money"></a>
 ## 盈利模式
 
@@ -172,7 +182,7 @@ flowchart LR
 <a id="gross-margin-and-channel-economics"></a>
 ### 毛利率与渠道经济学
 
-唯一由公司披露的利润率数据点是截至 2024 年 10 月的季度**非 GAAP 订阅毛利率超过 80%**。[^db-j] PitchBook 的估值研究（由 Morningstar 转载）将 80% 视为*乐观*的稳态情景，意味着基准情景低于此值。[^ms] Snowflake 一直在自有云账户中运行全部计算，其报告的非 GAAP 产品毛利率约为 75%（Q2 FY2027）。[^sf-q2] 这是判断全面无服务器化的 Databricks 可能落在何处的一个有用参照。另外两个利润率驱动因素：
+唯一由公司披露的利润率数据点是截至 2024 年 10 月的季度**非 GAAP 订阅毛利率超过 80%**。[^db-j] PitchBook 的估值研究（由 Morningstar 转载）将 80% 视为*乐观*的稳态情景，意味着基准情景低于此值。[^ms] Snowflake 一直在自有云账户中运行全部计算。随着 AI 工作负载增长，其 Q3 FY2027 非 GAAP 产品毛利率为 72.6%，低于 Q2 的 74.7%，并给出 FY2027 全年 73.5% 的指引。[^sf-q3][^sf-q2] 这是判断全面无服务器化、AI 负载占比高的 Databricks 可能落在何处的一个有用参照。另外两个利润率驱动因素：
 
 - **超大规模云厂商云市场与第一方转售。** Azure Databricks 由 Microsoft 销售和计费。在 AWS 和 Google Cloud 上，Databricks 大量通过云市场成交，因此采购可抵扣客户的云承诺消费。这种联合销售模式能加快成交，但要付出收入分成，并使每家超大规模云厂商同时成为渠道伙伴和竞争对手（见[第 40 章](../05-business-and-economics/ch40-gtm-partnerships.md)）。
 - **免费迁移工具即获客成本。** 收购 BladeBridge（2025）后，Databricks 将其数据仓库迁移工具（Lakebridge）对迁移到 Databricks SQL 的场景免费开放。[^bladebridge] 这是为争夺 Teradata、Redshift 和 Snowflake 工作负载而进行的补贴。
@@ -203,11 +213,11 @@ Databricks 是私营公司，因此**没有 GAAP 财务报表**。以下每个�
 
 *图 25.6 — 披露历史。披露节奏与融资同步：几乎每个新数字都伴随着一轮新融资发布。*
 
-**这些数字能对得上吗？** 大致可以。在 >$7B 基础上 >80% 的增速，意味着一年前的基数不超过约 $3.9B；如果两个数字都略高于各自的下限，这与 2025 年同季度披露的">$4B"一致。同样，$5.4B 上 >65% 的增速意味着一年前 ≤$3.3B，与 2025 年 1 月">$3B"的预测一致。内部算术自洽，这是一个好迹象，但这仍不等于审计。CNBC 报道的截至 2025 年 1 月财年约 $2.6B 收入明显低于约 $3B 的期末年化运行率。对一家增速约 60% 的企业而言，这种差距很正常，因为全年收入滞后于期末运行率。[^cnbc-25]
+**这些数字能对得上吗？** 大致可以。在 >$7B 基础上 >80% 的增速，意味着一年前的基数不超过约 $3.9B；如果两个数字都略高于各自的下限，这与 2025 年同季度披露的">$4B"一致。同样，$5.4B 上 >65% 的增速意味着一年前 ≤$3.3B，与 2025 年 1 月">$3B"的预测一致。内部算术自洽，这是一个好迹象，但这仍不等于审计。CNBC 报道的截至 2025 年 1 月财年约 $2.6B 收入明显低于约 $3B 的期末年化运行率。对一家增速约 60% 的企业而言，这种差距很正常，因为全年收入滞后于期末运行率。[^cnbc-25] 按惯常节奏，下一个数据点已经迟到。截至 2026-12-03，公司尚未公布财年 Q3（2026 年 8–10 月）的年化运行率；2025 年的对应数字是在 2025-12-16 随一轮融资一同发布的。在 2026 年 11 月的一期播客中，Ghodsi 将增速描述为"每年 70% 到 80%"（媒体报道）。按字面理解，这意味着相比 Q2 披露的 >80% 没有进一步加速。[^db-48][^ghodsi-nov]
 
-**其他披露指标。** 净收入留存率在 2025–26 年每次更新中均为">140%"。这是一个按客户群组计算的指标（去年客户今年的消费 ÷ 他们去年的消费），Databricks 未披露其定义，也未说明按美元还是按 DBU 计算。[^db-54] Snowflake 按已披露的过去 12 个月产品收入口径报告的数字为 126%。[^sf-q2] 截至 2026 年 1 月，Databricks 有超过 800 家客户年化运行率 >$1M、超过 70 家 >$10M；而 Snowflake 在 2026 年 7 月有 828 家客户过去 12 个月产品收入超过 $1M，因此两者的大客户基数现已相当。但定义不同：Databricks 统计的是年化*运行率* >$1M 的客户，而 Snowflake 统计的是*过去*十二个月的 GAAP 产品收入。对于快速增长的客户，运行率门槛比过去 12 个月门槛更容易达到，因此相对于 Snowflake，Databricks 的数字被美化了。[^db-54][^sf-q2] 自截至 2025 年 1 月的季度起，自由现金流（FCF）按过去 12 个月口径为正，但未给出金额。[^db-j]
+**其他披露指标。** 净收入留存率在 2025–26 年每次更新中均为">140%"。这是一个按客户群组计算的指标（去年客户今年的消费 ÷ 他们去年的消费），Databricks 未披露其定义，也未说明按美元还是按 DBU 计算。[^db-54] Snowflake 按已披露的过去 12 个月产品收入口径报告的数字为 129%（Q3 FY2027，高于此前的 126%）。[^sf-q3] 截至 2026 年 1 月，Databricks 有超过 800 家客户年化运行率 >$1M、超过 70 家 >$10M；而 Snowflake 在 2026 年 10 月有 906 家客户过去 12 个月产品收入超过 $1M，因此两者的大客户基数现已相当。但定义不同：Databricks 统计的是年化*运行率* >$1M 的客户，而 Snowflake 统计的是*过去*十二个月的 GAAP 产品收入。对于快速增长的客户，运行率门槛比过去 12 个月门槛更容易达到，因此相对于 Snowflake，Databricks 的数字被美化了。[^db-54][^sf-q3] 自截至 2025 年 1 月的季度起，自由现金流（FCF）按过去 12 个月口径为正，但未给出金额。[^db-j]
 
-**融资与估值。** 据本书对 `data/private_funding.csv` 的加总，从 2013 年到 2026 年 8 月，Databricks 共募集约 $25B 股权资金，另有债务融资。2024 年以来的各轮融资明确部分用于为员工提供流动性并支付 RSU 预扣税，作为 IPO 的替代。[^db-j][^db-48]
+**融资与估值。** 据本书对 `data/private_funding.csv` 的加总，从 2013 年到 2026 年 8 月，Databricks 共募集约 $25B 股权资金，另有债务融资。2024 年以来的各轮融资明确部分用于为员工提供流动性并支付 RSU 预扣税，作为 IPO 的替代。[^db-j][^db-48] Ghodsi 在 2026 年 11 月表示，保持私营意味着每年都要进行员工要约收购（tender offer）（媒体报道）。[^ghodsi-nov] 下一轮融资似乎正在成形。WSJ 于 2026-11-20 报道了估值约 $225B 的早期洽谈，Bloomberg 则于 2026-12-02 报道称，TPG 正洽谈以约 $232B 的估值领投一轮 $2–3B 的融资。$232B 是投前还是投后估值尚未得到确认，Databricks 也未予置评。[^db-talks]
 
 ![Databricks 各轮融资投后估值折线图：从 2019 年 E 轮的 $2.75B 到 2026 年 8 月的 $190B，2021 至 2023 年间长期持平，2024 年末起急剧上升](../../../docs/assets/charts/databricks_valuation_timeline.png)
 
@@ -225,10 +235,11 @@ Databricks 是私营公司，因此**没有 GAAP 财务报表**。以下每个�
 | 2025 年 8–9 月 | K 轮 | $1B | >$100B | a16z、Insight、MGX、Thrive、WCM | [^db-4b] |
 | 2025 年 12 月–2026 年 2 月 | L 轮（另加约 $2B 债务额度） | 约 $5B | $134B | Insight、Fidelity、J.P. Morgan AM | [^db-48][^db-54] |
 | 2026 年 8 月 | 战略轮 | $5B | $190B | Coatue | [^db-7b] |
+| 2026 年 11–12 月 | 仅为洽谈（尚未交割） | $2–3B（媒体报道） | 约 $225–232B（媒体报道） | TPG 正洽谈领投（Bloomberg） | [^db-talks] |
 
-*图 25.8 — 融资历史（部分轮次；因篇幅省略 B–D 轮）。J 轮以来每一轮的规模相对于公司需求都很大，因为为员工提供流动性是明示的目的之一。*
+*图 25.8 — 融资历史（部分轮次；因篇幅省略 B–D 轮）。J 轮以来每一轮的规模相对于公司需求都很大，因为为员工提供流动性是明示的目的之一。最后一行是媒体报道的洽谈，并非已交割的轮次，也未纳入估值图表。*
 
-> **类比：估值。** 以 $190B 估值对应 >$7B 年化运行率，Databricks 的定价约为**当前年化运行率的 27x**。Snowflake 的交易倍数为 **16.9x EV/未来 12 个月收入**（EV $106.31B ÷ 未来 12 个月收入 $6.30B，截至 2026-10-30，未来 12 个月收入基于 FY2027 业绩指引），或约为其 Q2 FY2027 总收入年化值（$1.55B × 4）的 17x。[^comps-sf][^sf-q2] 要做同口径比较，需将 Databricks 向前滚动。若年化运行率在未来一年增长 50%，从 $7B 增至 $10.5B，则未来 12 个月收入大致为中点，约 $8.75B，倍数约为 **22x 未来 12 个月收入**（本书估算）。按每个百分点增速计算，Databricks 约为 0.34x（27 ÷ 80），Snowflake 约为 0.48x（16.9 ÷ 35）。在这一粗略的增长调整口径下，这一私募估值相对 Snowflake *并不*昂贵。但有三项调整方向相反。(1) $190B 是**投后股权价值**而非 EV，且由通常附带清算优先权的优先股定价，因此高估了普通股的价值。(2) 相对于过去期间的数字，年化运行率会美化快速增长的公司。(3) 债务（一笔 $2.75B 定期贷款加循环信贷额度及后续额度）未被扣除。Palantir 约 70x EV/过去 12 个月收入（70.3x；过去 12 个月口径而非未来 12 个月），过去 12 个月增速约 79%（2026-10-30），表明在 AI 叙事强劲时，公开市场愿为可比增速支付高得多的价格。[^comps-pltr]
+> **类比：估值。** 以 $190B 估值对应 >$7B 年化运行率，Databricks 的定价约为**当前年化运行率的 27x**。Snowflake 的交易倍数为 **16.6x EV/未来 12 个月收入**（EV $106.66B ÷ 未来 12 个月收入 $6.43B，为 2026-12-02 其 Q3 财报发布前的收盘数据，未来 12 个月收入基于 FY2027 业绩指引），或约为其 Q3 FY2027 总收入年化值（$1.735B × 4 = $6.94B）的 15.4x。[^comps-sf][^sf-q3] 要做同口径比较，需将 Databricks 向前滚动。若年化运行率在未来一年增长 50%，从 $7B 增至 $10.5B，则未来 12 个月收入大致为中点，约 $8.75B，倍数约为 **22x 未来 12 个月收入**（本书估算）。按每个百分点增速计算，Databricks 约为 0.34x（27 ÷ 80），Snowflake 约为 0.39x（16.6 ÷ 43）。在这一粗略的增长调整口径下，这一私募估值相对 Snowflake *并不*昂贵。不过，Snowflake 的增长重新加速已使差距收窄（10 月时 Snowflake 约为 0.48x）。若按 12 月洽谈中报道的约 $225–232B 计算，Databricks 约为 8 月年化运行率的 32–33x，即每个百分点增速约 0.40–0.41x，与 Snowflake 大致持平（本书计算）。作为分母的年化运行率已是四个月前的数据：如果增速维持在 80% 左右，当前年化运行率会更高、洽谈倍数会更低，但公司尚未披露更新的数字。[^db-talks] 但有三项调整方向相反。(1) $190B 是**投后股权价值**而非 EV，且由通常附带清算优先权的优先股定价，因此高估了普通股的价值。(2) 相对于过去期间的数字，年化运行率会美化快速增长的公司。(3) 债务（一笔 $2.75B 定期贷款加循环信贷额度及后续额度）未被扣除。Palantir 的估值为 50.7x EV/未来 12 个月收入（以 2026 日历年收入指引作为未来 12 个月的代理值；EV/过去 12 个月收入为 59.4x），2026 年第三季度增速为 96%（GAAP；市场数据截至 2026-12-02），表明在 AI 叙事强劲时，公开市场愿为可比增速支付高得多的价格。[^comps-pltr]
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
@@ -238,6 +249,8 @@ Databricks 称有超过 20,000 家组织使用其产品，包括超过 60% 的�
 **市场进入（GTM）机制。** 其模式是以承诺消费额度合同为基础的企业直销，叠加"先落地、再扩张"的按用量计费模式。公司收入的增长来自客户运行更多工作负载，而不是签下更多席位，因此客户成功团队和解决方案架构师（即"现场工程"，历史上由联合创始人 Arsalan Tavakoli-Shiraji 领导的职能）实际上承担着销售职能。超大规模云厂商渠道颇为特殊。在 Azure 上，Microsoft 将 Databricks 作为第一方服务销售和计费。在 AWS 和 Google Cloud 上，云市场交易让客户可以抵扣云承诺消费。庞大的系统集成商生态（Accenture、Deloitte 以及众多专注于 Databricks 的精品服务商）负责从 Hadoop、Teradata 和本地数据仓库的迁移。
 
 **免费层与开发者漏斗**在 2025–26 年进一步扩大。到 DAIS 2026 时，Free Edition 用户已超过 500,000，现已包含 Lakebase、Agent Bricks 和无服务器 GPU（公司披露，经活动回顾转述）。[^dais26] Lakebase 面向的是新的买方——应用开发者，而收购 Electric（PGlite）将漏斗推进到本地开发和智能体沙箱。[^electric] Data + AI Summit 本身在 2026 年吸引了约 30,000 名参会者（媒体报道），使其成为一个重要的销售活动。[^dais26]
+
+**国际扩张。** 2026 年 11 月，Databricks 表示将在三年内向欧洲和中东投资约 $3B。公司计划将 EMEA 员工人数（目前超过 2,000 人）增加约 50%，并到 2030 年培训约 500,000 名数据与 AI 人才；其中约 $850M 为 3 月已宣布的英国投资承诺。公司另称其加拿大业务增长超过 125%。以上数字均为公司披露。[^emea] 国际扩张是私营公司仍能以快于其收入披露所反映的速度增加产能的领域。这也是数据主权（data sovereignty）规则使本地部署和主权云存储合作伙伴最为重要的领域（见下文"与 Everpure 的相关性"）。
 
 <a id="ma-and-investments"></a>
 ## 并购与投资
@@ -290,11 +303,11 @@ Databricks 同时在四条战线上竞争。**Snowflake** 是争夺分析与 AI 
 | 目录 / 控制点 | Unity Catalog（开源） | Horizon；Apache Polaris（已捐赠） | OneLake 目录；Purview | Knowledge Catalog（原 Dataplex） | Glue / SageMaker Catalog | Ontology | 极简 |
 | 计价单位 | 按 SKU 计的 DBU（按用量计费） | Credits（按用量计费） | 容量单位（预留） | Slots 或扫描字节数 | 实例小时 / 无服务器 RPU | 大型企业合同 | 云端按用量 / 开源 |
 | 运营型数据库 | Lakebase（Neon） | Snowflake Postgres（Crunchy） | Fabric SQL DB、Cosmos DB | AlloyDB、Spanner | Aurora、DSQL | 不适用 | 不适用 |
-| 智能体 / AI 叙事 | Agent Bricks、Genie One、AI Gateway | CoWork（原 Snowflake Intelligence）、Cortex | Fabric IQ、Copilot | Gemini Enterprise、数据智能体 | Bedrock、SageMaker | AIP | MCP / Langfuse |
-| 最新规模指标 | >$7B 年化运行率，>80% 增速（公司披露） | Q2 FY2027 收入 $1.55B，+35%（GAAP） | 包含在 Microsoft 内；未单独披露 | 包含在 Google Cloud 内；未单独披露 | 包含在 AWS 内；未单独披露 | 过去 12 个月收入约 $6.2B，增速约 79%（GAAP） | 估值 $15B（2026 年 1 月，媒体报道） |
-| *可比性说明* | *年化运行率（公司自定义，未经审计）* | *季度 GAAP 总收入* | | | | *过去 12 个月 GAAP 收入* | *私募估值，非收入* |
+| 智能体 / AI 叙事 | Agent Bricks、Genie One、Genie Ontology（2026 年 11 月 GA）、AI Gateway | CoWork（原 Snowflake Intelligence）、Cortex、Business Ontology（预览） | Fabric IQ、Copilot | Gemini Enterprise、数据智能体 | Bedrock、SageMaker | AIP | MCP / Langfuse |
+| 最新规模指标 | >$7B 年化运行率，>80% 增速（公司披露，Q2；最近一次披露） | Q3 FY2027 收入 $1.74B，+43%（GAAP） | 包含在 Microsoft 内；未单独披露 | 包含在 Google Cloud 内；未单独披露 | 包含在 AWS 内；未单独披露 | 过去 12 个月收入约 $7.3B；2026 年第三季度 +96%（GAAP） | 估值 $15B（2026 年 1 月，媒体报道；最近一次定价融资） |
+| *可比性说明* | *年化运行率（公司自定义，未经审计）* | *季度 GAAP 总收入* | | | | *过去 12 个月 GAAP 收入；季度增速* | *私募估值，非收入* |
 
-*图 25.11 — 竞争矩阵。来源：Snowflake Q2 FY2027 财报新闻稿；`data/public_comps.csv`；超大规模云厂商活动总结；Bloomberg 关于 ClickHouse 的报道。[^sf-q2][^comps-pltr][^ignite][^next26][^reinvent][^clickhouse]*
+*图 25.11 — 竞争矩阵。来源：Snowflake Q3 FY2027 财报新闻稿；`data/public_comps.csv`；超大规模云厂商活动总结；Bloomberg 关于 ClickHouse 的报道。[^sf-q3][^comps-pltr][^ignite][^next26][^reinvent][^clickhouse][^db-genie]*
 
 ```mermaid
 quadrantChart
@@ -316,39 +329,39 @@ quadrantChart
 
 *图 25.12 — 定位（作者判断，并非实测数据）。所有厂商都在向右上方移动，这正是开放格式本身已不再能使 Databricks 形成差异化的原因。*
 
-**对比 Snowflake。** Snowflake 盈利能力更强且完全公开披露：Q2 FY2027 GAAP 收入 +35%，非 GAAP 产品毛利率约 75%，NRR 126%。[^sf-q2] 按其自身披露口径，Databricks 的增速是 Snowflake 的两倍多，拥有更强的 ML 和工程业务，并且现在宣称其数据仓库业务已超过 $1.5B。Snowflake 几乎对每一步都作出了回应：以 Iceberg 表和 Polaris 目录对抗 Unity Catalog，以 Crunchy Data 和 Snowflake Postgres 对抗 Neon 和 Lakebase，以 Openflow 对抗 Lakeflow，以 CoWork 对抗 Genie。[第 26 章](ch26-snowflake.md)和[第 27 章](ch27-databricks-vs-snowflake.md)给出了完整比较。
+**对比 Snowflake。** Snowflake 盈利能力更强且完全公开披露：Q3 FY2027 GAAP 收入 +43%（产品收入 +45%），非 GAAP 产品毛利率 72.6%，NRR 129%。[^sf-q3] 按其自身披露口径，Databricks 的增速仍快于 Snowflake（Q2 为 >80%），但已不再是其两倍。它拥有更强的 ML 和工程业务，并且现在宣称其数据仓库业务已超过 $1.5B。Snowflake 几乎对每一步都作出了回应：以 Iceberg 表和 Polaris 目录对抗 Unity Catalog，以 Crunchy Data 和 Snowflake Postgres 对抗 Neon 和 Lakebase，以 Openflow 对抗 Lakeflow，以 CoWork 对抗 Genie，并在 2026 年 11 月以 Business Ontology（预览）对抗 Genie Ontology（GA）。[^ontology-sf] [第 26 章](ch26-snowflake.md)和[第 27 章](ch27-databricks-vs-snowflake.md)给出了完整比较。
 
-**对比超大规模云厂商。** 这是结构性风险。Microsoft 将 Azure Databricks 作为第一方服务销售，参与了 2026 年 2 月完成交割的那轮投资，同时也在力推 **Fabric**：以 OneLake 作为单一存储，Fabric 数据库已 GA，Fabric IQ 语义处于预览阶段。[^funding][^ignite] Fabric 被捆绑进大多数企业已经拥有的 Power BI 资产中。Google 的 **BigQuery** 在 Next '26 上新增了跨云湖仓查询，以及来自 Spanner、AlloyDB 和 Cloud SQL 的原生复制。[^next26] AWS 将 **S3 Tables**（托管 Iceberg）和 S3 Vectors 变成原生存储功能，把"对象存储上的开放表"这一层纳入了存储服务本身。[^reinvent] Databricks 的防御是多云中立性加上更快的产品迭代节奏。每家超大规模云厂商都更愿意自己攫取这部分利润，但无论如何，它们都能赚到底层的计算和存储收入。
+**对比超大规模云厂商。** 这是结构性风险。Microsoft 将 Azure Databricks 作为第一方服务销售，参与了 2026 年 2 月完成交割的那轮投资，同时也在力推 **Fabric**：以 OneLake 作为单一存储，Fabric 数据库已 GA，Fabric IQ 语义处于预览阶段。[^funding][^ignite] Fabric 被捆绑进大多数企业已经拥有的 Power BI 资产中。在 Ignite 2026 上，双方进一步靠拢：Azure Databricks 现在可以将 Unity Catalog 托管表原生存储在 OneLake 中（GA），这让 Fabric 客户更容易采用 Databricks，也让 Databricks 客户更容易在同一份副本上运行 Fabric 引擎。[^onelake] Google 的 **BigQuery** 在 Next '26 上新增了跨云湖仓查询，以及来自 Spanner、AlloyDB 和 Cloud SQL 的原生复制。[^next26] AWS 将 **S3 Tables**（托管 Iceberg）和 S3 Vectors 变成原生存储功能，把"对象存储上的开放表"这一层纳入了存储服务本身。[^reinvent] Databricks 的防御是多云中立性加上更快的产品迭代节奏。每家超大规模云厂商都更愿意自己攫取这部分利润，但无论如何，它们都能赚到底层的计算和存储收入。
 
-**对比 Palantir 与专业厂商。** Palantir（过去 12 个月收入约 $6.2B，过去 12 个月增速约 79%，截至 2026-10-30 约 70x EV/过去 12 个月收入）向高管销售 Ontology 和运营型 AI 应用。它与 Genie 和 Agent Bricks 在应用层的重叠，多于与数据仓库的重叠。[^comps-pltr] ClickHouse（估值 $15B，2026 年 1 月）凭借性价比赢得实时和可观测性工作负载，而 Lakehouse//RT 以及 Panther/Lakewatch 的安全布局显然正瞄准这一细分市场。[^clickhouse][^dais26]
+**对比 Palantir 与专业厂商。** Palantir（过去 12 个月收入约 $7.3B，2026 年第三季度增速 96%，截至 2026-12-02 为 50.7x EV/未来 12 个月收入）向高管销售 Ontology 和运营型 AI 应用。Genie Ontology 于 2026 年 11 月 GA，是直接踏入这一领域的一步。[^db-genie] Palantir 与 Genie 和 Agent Bricks 在应用层的重叠，多于与数据仓库的重叠。[^comps-pltr] ClickHouse（估值 $15B，2026 年 1 月，截至 2026 年 12 月仍是其最近一次定价融资）凭借性价比赢得实时和可观测性工作负载，而 Lakehouse//RT 以及 Panther/Lakewatch 的安全布局显然正瞄准这一细分市场。[^clickhouse][^dais26]
 
 <a id="why-its-winning--bull-case"></a>
 ## 制胜原因 / 看多逻辑
 
-1. **规模化下增长仍在加速。** 报告增速从约 50%（$4B 收入年化运行率，2025 年年中）升至 >80%（$7B 年化运行率，2026 年年中），二者均为公司披露。[^db-4b][^db-7b] 极少有软件公司在超过 $5B 规模后还能重新加速。只要这些数字大致准确，AI 工作负载的顺风就是真实的，并且已体现在消耗量中。
+1. **规模化下增长仍在加速。** 报告增速从约 50%（$4B 收入年化运行率，2025 年年中）升至 >80%（$7B 年化运行率，2026 年年中），二者均为公司披露。[^db-4b][^db-7b] 极少有软件公司在超过 $5B 规模后还能重新加速。只要这些数字大致准确，AI 工作负载的顺风就是真实的，并且已体现在消耗量中。Snowflake 自身在 Q3 FY2027 加速至 45% 的产品收入增速，佐证了这股顺风是全行业性的，而非 Databricks 的会计假象。[^sf-q3]
 2. **它掌握了 AI 数据的控制点。** Unity Catalog 治理表、文件、模型、函数，并自 2026 年起治理 AI 网关流量。智能体需要受治理的上下文和权限，而已经掌握数据血缘和访问策略的公司，自然是执行这些规则的地方。这使 AI 成为第二条增长腿，而非平台的替代品。
 3. **开放格式降低销售摩擦。** "你的数据以开放格式留在你自己的存储桶里"有助于通过安全审查，并降低客户感知到的锁定风险，从而缩短企业销售周期。锁定转移到了目录、数据管道和团队技能上，这些地方黏性更强但更不易察觉。
 4. **平台广度推高净收入留存。** 每个新产品（SQL、Lakeflow、Lakebase、Apps、Lakewatch）都是同一合同上的又一块"电表"。在这一规模下 >140% 的净收入留存率意味着，仅现有客户每年就带来约 40% 的增长。[^db-54]
-5. **资本与"货币"优势。** $190B 的私募股票"货币"，且无需接受季度审视，支撑了"买而非建"策略（16 笔交易）以及通过要约收购留住人才。公开市场的对手若要做到这一点，就必须在众目睽睽之下稀释股东权益。
-6. **按增长调整后的估值站得住脚。** 每个百分点增速约 0.34x 投后价值/年化运行率，而 Snowflake 约为每个百分点 0.48x EV/未来 12 个月收入（分子和分母均不同，因此仅供参考）；再加上 Palantir 的交易倍数接近 70x EV/过去 12 个月收入，看多者可以主张 $190B 已经计入了大幅减速（见上文估值桥接）。
+5. **资本与"货币"优势。** $190B 的私募股票"货币"，无需接受季度审视，且据报道投资者愿以约 $225–232B 的估值入局，支撑了"买而非建"策略（16 笔交易）以及通过要约收购留住人才。公开市场的对手若要做到这一点，就必须在众目睽睽之下稀释股东权益。[^db-talks]
+6. **按增长调整后的估值站得住脚。** 每个百分点增速约 0.34x 投后价值/年化运行率，而 Snowflake 约为每个百分点 0.39x EV/未来 12 个月收入（分子和分母均不同，因此仅供参考）；再加上 Palantir 的交易倍数接近 51x EV/未来 12 个月收入，看多者可以主张 $190B 已经计入了大幅减速。即便按 12 月的洽谈价格（约 0.40–0.41x），Databricks 也只是与 Snowflake 持平（见上文估值桥接）。
 
 <a id="risks--bear-case-and-open-questions"></a>
 ## 风险 / 看空逻辑与待解问题
 
-1. **倍数所假设的增长和利润率未经审计。** 在约 27x 年化运行率下，这一价格需要多年 40%+ 的增长*以及*成熟软件公司的利润率。PitchBook 的分析（由 Morningstar 转载）估计其经营价值更接近 **$68.7B**，折价 64%，并发现即便在 80% 毛利率的乐观情景下也只能达到约 $182B。[^ms] 年化运行率的定义未披露，而 S-1 可能重塑整体图景。
-2. **无服务器稀释毛利率。** 随着工作负载迁移到无服务器，云基础设施成本进入 COGS。对一个自行运行全部计算的平台而言，Snowflake 约 75% 的非 GAAP 产品毛利率是现实的归宿，而这低于 Databricks 在 2024 年引用的 >80% 订阅毛利率。[^db-j][^sf-q2] 与 Snowflake、BigQuery 和 Fabric 在 SQL 上的价格竞争会带来进一步压力。
+1. **倍数所假设的增长和利润率未经审计。** 在约 27x 年化运行率下（按 12 月报道的洽谈价格约为 32–33x），这一价格需要多年 40%+ 的增长*以及*成熟软件公司的利润率。PitchBook 的分析（由 Morningstar 转载）估计其经营价值更接近 **$68.7B**，折价 64%，并发现即便在 80% 毛利率的乐观情景下也只能达到约 $182B。[^ms] 年化运行率的定义未披露，而 S-1 可能重塑整体图景。
+2. **无服务器与 AI 稀释毛利率。** 随着工作负载迁移到无服务器，云基础设施成本进入 COGS。对一个自行运行全部计算的平台而言，Snowflake 的非 GAAP 产品毛利率（Q3 FY2027 为 72.6%，并随 AI 工作负载增长而下滑）是现实的归宿，而这明显低于 Databricks 在 2024 年引用的 >80% 订阅毛利率。[^db-j][^sf-q3] 与 Snowflake、BigQuery 和 Fabric 在 SQL 上的价格竞争会带来进一步压力。
 3. **开放格式是一把双刃剑。** 帮助赢单的开放性，同样让更换引擎变得更便宜。如果客户的表可被 Iceberg 读取并在开放目录中治理，那么 Snowflake、Trino、DuckDB 或某个超大规模云厂商的引擎都可以竞标每一个工作负载。Databricks 收购 Tabular 部分是为了管理这一风险，而 AWS S3 Tables 表明超大规模云厂商可以从底层将表这一层商品化。[^reinvent]
 4. **Microsoft 既是伙伴也是对手。** Azure Databricks 是一个主要渠道，但 Fabric 被捆绑进 Databricks 无法匹敌的存量客户群中。Microsoft 销售薪酬侧重点的变化，可能悄然改变销售线索的流向。没有公开数据显示 Azure 在 Databricks 收入中的占比 [VERIFY: Azure 在收入中的占比]。
-5. **流动性悬置与股权激励费用。** 连续多轮融资为员工要约收购和 RSU 预扣税提供了资金。[^db-j][^db-48] 这表明股权激励费用（SBC）很高，而"FCF 为正"的说法并未扣除这部分。任何 IPO 都会带来规模极大的员工持股解禁。Ghodsi 称 2026 年是"上市的糟糕年份"（媒体报道），他暗示的最早窗口是 2027 年。截至 Morningstar 那篇文章发布时，尚无提交保密 S-1 的报道。[^ipo][^ms]
+5. **流动性悬置与股权激励费用。** 连续多轮融资为员工要约收购和 RSU 预扣税提供了资金。[^db-j][^db-48] 这表明股权激励费用（SBC）很高，而"FCF 为正"的说法并未扣除这部分。任何 IPO 都会带来规模极大的员工持股解禁。Ghodsi 称 2026 年是"上市的糟糕年份"（媒体报道），他暗示的最早窗口是 2027 年。2026 年 11 月，他表示 Databricks 会上市，但不会在当前 AI 股票波动期间上市（媒体报道）。截至 2026 年 11 月下旬，未发现公开的 S-1；保密提交的草案则无从得见。[^ipo][^ms][^ghodsi-nov]
 6. **整合广度与聚焦度。** 2026 年在安全、Postgres 和电子表格领域的五笔交易拉长了产品战线。Lakewatch 使 Databricks 与 Splunk/Cisco、CrowdStrike 和 Palo Alto 正面交锋，而这些厂商在安全领域的积累远比它深厚。
-7. **需持续跟踪的待解问题。** 年化运行率的确切定义是什么？无服务器在 DBU 中的占比是多少，无服务器的毛利率是多少？有多少收入来自 Azure？LTAP 能否交付？Lakebase 是蚕食外部 Postgres 还是带来新增工作负载？S-1 何时提交？
+7. **需持续跟踪的待解问题。** 年化运行率的确切定义是什么？无服务器在 DBU 中的占比是多少，无服务器的毛利率是多少？有多少收入来自 Azure？LTAP 能否交付？Lakebase 是蚕食外部 Postgres 还是带来新增工作负载？正在洽谈的这轮融资能否完成交割、价格多少、附带何种优先权条款，以及同时披露的 Q3 年化运行率是多少？S-1 何时提交？
 
 <a id="relevance-to-everpure"></a>
 ## 与 Everpure 的相关性
 
 > **存储桥接。** Databricks 将对象存储视为商品化的基础层：基于 S3 兼容 API 的 Delta/Iceberg 文件，由 Unity Catalog 决定谁可以读取。性能来自 Photon、缓存和文件布局，而非存储阵列，因此存储厂商的议价筹码在于数据*存放在哪里*（本地、主权环境、靠近 GPU）以及元数据，而不在于为 Databricks SQL 提供的原始吞吐量。有关 S3 语义和 FlashBlade 对象性能，请参见配套的 *Everpure Tech Atlas*。
 
-**Databricks 能在本地部署运行吗？** 不能作为一款产品运行。Databricks 是运行在 AWS、Azure 和 Google Cloud 上的云服务。其官方外部位置文档涵盖云对象存储和 Cloudflare R2，社区讨论帖则描述了将 Unity Catalog 指向 MinIO 等本地 S3 兼容存储的做法——可行但不受官方支持。[^extloc] 混合访问在过去意味着配对集成（例如 2023 年的 Dell ECS 集成）或联邦查询。[^dell-ecs] 这一情况在 2026 年 6 月发生了变化。Databricks 推出了 **Storage Ecosystem（存储生态）**，存储厂商在其对象存储旁运行托管的 **OpenSharing** 服务器。Databricks 工作区随后即可在本地原位发现、治理和查询 Delta 与 Iceberg 表，无需复制。首发合作伙伴为 **Everpure、MinIO 和 Qumulo**。Cohesity、Commvault、HPE、NetApp、Nutanix、Rubrik 和 VAST Data 被列为后续加入者。[^storage-eco] Everpure 自己的博客描述了一款**自 2026 年 6 月 9 日起处于私有预览**的 **OpenSharing 连接器**。它指向 FlashBlade 或 FlashArray 对象存储上的存储桶，并为 Databricks 提供对其中 Iceberg 和 Delta 表的受控访问。[^everpure-os] 各方来源对成熟度的说法不一：Databricks 的页面将其列为首发合作伙伴服务，而 Everpure 的博客称其为预览版。我们未找到正式可用的公告 [VERIFY: Everpure OpenSharing 连接器 GA 状态]。
+**Databricks 能在本地部署运行吗？** 不能作为一款产品运行。Databricks 是运行在 AWS、Azure 和 Google Cloud 上的云服务。其官方外部位置文档涵盖云对象存储和 Cloudflare R2，社区讨论帖则描述了将 Unity Catalog 指向 MinIO 等本地 S3 兼容存储的做法——可行但不受官方支持。[^extloc] 混合访问在过去意味着配对集成（例如 2023 年的 Dell ECS 集成）或联邦查询。[^dell-ecs] 这一情况在 2026 年 6 月发生了变化。Databricks 推出了 **Storage Ecosystem（存储生态）**，存储厂商在其对象存储旁运行托管的 **OpenSharing** 服务器。Databricks 工作区随后即可在本地原位发现、治理和查询 Delta 与 Iceberg 表，无需复制。首发合作伙伴为 **Everpure、MinIO 和 Qumulo**。Cohesity、Commvault、HPE、NetApp、Nutanix、Rubrik 和 VAST Data 被列为后续加入者。[^storage-eco] Everpure 自己的博客描述了一款**自 2026 年 6 月 9 日起处于私有预览**的 **OpenSharing 连接器**。它指向 FlashBlade 或 FlashArray 对象存储上的存储桶，并为 Databricks 提供对其中 Iceberg 和 Delta 表的受控访问。[^everpure-os] 双方都将其描述为预览版。Everpure 的博客称其为私有预览，而一份关于 Databricks 合作伙伴名单的摘要将 MinIO 标为 GA、将 Everpure 标为私有预览。[^partner-list] 2026 年 12 月的更新核查未发现正式可用的公告，也未发现 2026 年 10–11 月有新的 Everpure–Databricks 公告 [VERIFY: Everpure OpenSharing 连接器 GA 状态]。
 
 **基于公开信息，战略团队可能评估的选项：**
 
@@ -388,6 +401,7 @@ quadrantChart
 - "Databricks 可以本地部署运行。" *它是云服务；本地数据通过合作伙伴和 OpenSharing 访问，而不是通过本地安装的 Databricks。*
 - "Everpure 与 Databricks 没有任何关系。" *Everpure 是 2026 年 6 月 Storage Ecosystem 的指定首发合作伙伴（连接器处于私有预览）。*
 - "$190B 是它的市值。" *这是由优先股定价的私募投后估值。*
+- "Databricks 现在价值 $232B。" *这是未完成交割的洽谈中由媒体报道的价格（Bloomberg，2026-12-02）；最近一次已交割的估值为 $190B。*
 
 <a id="key-terms"></a>
 ## 关键术语
@@ -411,15 +425,29 @@ quadrantChart
 - [外部位置（External location）](../glossary.md#external-location) — 将存储路径与凭证绑定的 Unity Catalog 对象。
 - [Apache Spark](../glossary.md#apache-spark) — 诞生于伯克利 AMPLab 的分布式处理引擎。
 - [Agent Bricks](../glossary.md#agent-bricks) — Databricks 用于构建、评估和优化 AI 智能体的工具。
-- [Genie](../glossary.md#genie) — Databricks 的自然语言分析智能体（自 2026 年起为 Genie One）。
+- [Genie](../glossary.md#genie) — Databricks 的自然语言分析智能体（自 2026 年起为 Genie One；Genie Ontology 于 2026 年 11 月 GA）。
+- [本体（Ontology）](../glossary.md#ontology) — 一个受治理的业务对象及其含义的模型；Genie Ontology 将这一理念应用于 Databricks 的智能体。
 - [Lakeflow](../glossary.md#lakeflow) — Databricks 的数据摄取、数据管道与编排套件。
 - [清算优先权（Liquidation preference）](../glossary.md#liquidation-preference) — 在出售公司时，优先股股东先于普通股股东获得偿付的权利。
 - [要约收购（Tender offer）](../glossary.md#tender-offer) — 由公司或投资者组织、向员工和持有人购买现有股份的行为。
+- [投后估值（Post-money valuation）](../glossary.md#post-money-valuation) — 本轮每股价格乘以本轮完成后的完全稀释股数；媒体报道的洽谈在融资交割前并不构成估值。
 
 <a id="sources"></a>
 ## 资料来源
 
 [^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布 2026-08-13；与 IT Brief 交叉核对，https://itbrief.com.au/story/databricks-tops-usd-7-billion-run-rate-after-funding, 2026-08；检索 2026-11-01。公司披露的年化运行率，未经审计。
+[^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布 2026-12-02（付费墙；TPG 正洽谈领投 $2–3B；细节来自 Sulat 摘要，https://news.sulat.com/2026/12/03/databricks-funding-round/, 2026-12-03）；The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布 2026-11-21；检索 2026-12-03。媒体报道的洽谈，并非已交割的轮次；投前还是投后估值尚未确认。倍数（约 32–33x 年化运行率；每个百分点增速约 0.40–0.41x）为本书基于 8 月 >$7B 年化运行率的计算。
+[^ghodsi-nov]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布 2026-11-21（报道 Ghodsi 在 All-In 播客中关于增速、IPO 时间和年度要约收购的言论）；ValueAdd VC, https://valueaddvc.com/blog/databricks-ipo-status-2026-no-s1-190b-valuation, 更新 2026-11-20（EDGAR 检索未发现公开 S-1；该二手来源仅用于佐证）；检索 2026-12-03。媒体报道。
+[^db-genie]: Databricks, "Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex, 发布 2026-11-11；检索 2026-12-03。Genie 和 Genie Ontology GA；always-on 模式、Genie Search 和 Ontology Manager 处于预览或 beta 阶段（公司披露）。
+[^emea]: BigDATAwire (reprint of Databricks release), "Databricks Plans $3B Investment in Europe and the Middle East," https://www.hpcwire.com/bigdatawire/this-just-in/databricks-plans-3b-investment-in-europe-and-the-middle-east/, 发布 2026-11-12（据其他媒体，伦敦新闻稿日期为 2026-11-11）；ITPro, "Databricks to train 500,000 people across EMEA in data and AI by 2030," https://www.itpro.com/business/careers-and-training/databricks-to-train-500-000-people-across-emea-in-data-and-ai-by-2030, 2026-11；Databricks, "Databricks Grows Canadian Business More Than 125%…," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-canadian-business-more-125-commits-training-data-ai, 发布 2026-11（未记录具体日期）；检索 2026-12-03。公司披露。
+[^lakebase-gcp]: Databricks blog, "Lakebase Postgres is now generally available on Google Cloud," https://www.databricks.com/blog/lakebase-postgres-now-generally-available-google-cloud, 发布约 2026-11-02（日期依据搜索摘要）；检索 2026-12-03。
+[^uc-gcp]: Databricks blog, "Advancing Catalog Interoperability with Unity Catalog and Google Cloud's Borderless Lakehouse," https://www.databricks.com/blog/advancing-catalog-interoperability-unity-catalog-and-google-clouds-borderless-lakehouse, 发布 2026-11-17；检索 2026-12-03。
+[^onelake]: Microsoft Fabric blog, "OneLake: The unified foundation for data, context, governance, and AI," https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-the-unified-foundation-for-data-context-governance-and-ai/5423035, 发布 2026-11-17；Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/, 发布 2026-11-17；检索 2026-12-03，通过搜索摘要获取（直接抓取被阻止）。
+[^adb-relnotes]: Microsoft Learn, "Azure Databricks release notes, November 2026," https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/november, 持续更新的文档；检索 2026-12-03。
+[^sap-teched26]: SAP News, "Advancing SAP Lakehouse and New Data Fabric Innovations in SAP Business Data Cloud…," https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/, 发布 2026-10-29；检索 2026-12-03。公司披露的计划；未给出时间表。
+[^sf-q3]: Snowflake via Business Wire (Yahoo Finance syndication), "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://finance.yahoo.com/markets/stocks/articles/snowflake-reports-financial-results-third-210500698.html, 发布 2026-12-02；全文见 StockTitan, https://www.stocktitan.net/news/SNOW/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-ddl6hqg15r56.html；检索 2026-12-03。GAAP 收入；非 GAAP 产品毛利率；NRR 和 $1M 客户数为公司披露的 KPI。Q3 FY2027 = 2026 年 8–10 月。
+[^ontology-sf]: Snowflake via Business Wire, "Snowflake Helps Enterprises Deploy AI Agents with Trusted Business Context and Built-In Controls," https://www.businesswire.com/news/home/20261103628258/en/, 发布 2026-11-03；检索 2026-12-03，通过搜索摘要获取。Business Ontology 处于私有预览阶段。
+[^partner-list]: StartupHub.ai, "Databricks Opens Up On-Prem Storage," https://www.startuphub.ai/ai-news/technology/2026/databricks-opens-up-on-prem-storage, 发布 2026-06（Databricks Storage Ecosystem 合作伙伴名单摘要）；检索 2026-12-03。二手来源。
 [^db-54]: Databricks via Cision/AAP, "Databricks Grows >65% YoY, Surpasses $5.4 Billion Revenue Run-Rate, Doubles Down on Lakebase and Genie," https://www.aap.com.au/aapreleases/cision20260209ae83222, 发布 2026-02-09（另见 https://databricks.com/company/newsroom/press-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate）；检索 2026-11-01。公司披露。
 [^db-48]: Databricks via Cision/AAP, "Databricks Grows >55% YoY, Surpasses $4.8B Revenue Run-Rate, and is Raising >$4B Series L at $134B Valuation," https://www.aap.com.au/aapreleases/cision20251216ae48422, 发布 2025-12-16；Reuters via Yahoo Finance, https://finance.yahoo.com/news/data-analytics-firm-databricks-valued-133536194.html, 2025-12-16；检索 2026-11-01。
 [^db-4b]: Databricks, "Databricks Surpasses $4B Revenue Run-Rate, Exceeding $1B AI Revenue Run-Rate," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-4b-revenue-run-rate-exceeding-1b-ai-revenue, 发布 2025-09-08；检索 2026-11-01。
@@ -433,8 +461,8 @@ quadrantChart
 [^ms]: Morningstar (republishing PitchBook analysis by Harrison Rolfes), "Ahead of an IPO, the Math Behind Databricks' $190 Billion Valuation Doesn't Add Up," https://www.morningstar.com/stocks/ahead-an-ipo-math-behind-databricks-190-billion-valuation-doesnt-add-up, 发布 2026（2026-08-13 之后；未记录确切日期）；检索 2026-11-01。数据取自该文章的搜索摘要。
 [^ipo]: Let's Data Science (summarising Bloomberg Television interview), "Databricks CEO Says Company Won't Go Public This Year," https://letsdatascience.com/news/databricks-ceo-says-company-wont-go-public-this-year-e4312233, 发布 2026-06；检索 2026-11-01。二手来源 [VERIFY: Bloomberg TV 原始视频片段]。
 [^funding]: AI Data Atlas 数据集 `data/private_funding.csv`（16 行 Databricks 数据；各行来源包括 Databricks 新闻稿、VentureBeat 2019-10-22、Global Venturing 2021-08、Kirkland & Ellis 2025-12、FinSMEs 2026-08、TechCrunch 2026-07-17），as_of 2026-11-01。
-[^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.31B，未来 12 个月收入 $6.30B，16.9x；stockanalysis.com 及 Snowflake Q2 FY2027 财报新闻稿），截至 2026-10-30；检索 2026-11-01。
-[^comps-pltr]: AI Data Atlas 数据集 `data/public_comps.csv`，Palantir 行（EV $433.23B，过去 12 个月收入 $6.16B，70.3x，过去 12 个月增速 79%；stockanalysis.com），截至 2026-10-30；检索 2026-11-01。
+[^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.66B，市值 $105.30B，未来 12 个月收入 $6.43B（基于 FY2027 业绩指引），16.6x，增速 43%；stockanalysis.com 2026-12-02 收盘数据，早于盘后发布的 Q3 FY2027 财报；Snowflake Q3 FY2027 财报新闻稿），截至 2026-12-02；检索 2026-12-03。上一次快照（2026-10-30）：16.9x。
+[^comps-pltr]: AI Data Atlas 数据集 `data/public_comps.csv`，Palantir 行（EV $432.63B；未来 12 个月代理值 $8.53B = 2026 日历年收入指引，50.7x；EV/过去 12 个月收入 59.4x，基于过去 12 个月收入 $7.29B；2026 年第三季度 GAAP 收入 $2,313.4M，+96%；stockanalysis.com 及 Palantir 2026 年第三季度财报新闻稿），截至 2026-12-02；检索 2026-12-03。
 [^sf-q2]: Snowflake via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, 发布 2026-09-02；检索 2026-11-01。GAAP 收入；非 GAAP 产品毛利率；NRR 为公司 KPI。FY2027 = 2026 年 2 月–2027 年 1 月。
 [^cust]: Databricks, "Customers," https://www.databricks.com/customers, 无日期；检索 2026-11-01。公司披露。
 [^wiki]: Wikipedia, "Databricks," https://en.wikipedia.org/wiki/Databricks, 访问于 2026-11-01（创始人、成立年份、CEO 沿革；2026 年约 10,000 名员工以及 2025 年 9 月 LinkedIn 显示的 12.3K 均为估算）；检索 2026-11-01。
@@ -470,7 +498,7 @@ quadrantChart
 [^panther]: Databricks, "Databricks Agrees to Acquire Panther, Further Establishing Security…," https://www.databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-panther-further-establishing-security, 发布 2026-06-16；检索 2026-11-01。
 [^electric]: InfoWorld, "Databricks acquires Electric to bring local Postgres databases to agentic apps," https://www.infoworld.com/article/4209184/databricks-acquires-electric-to-bring-local-postgres-databases-to-agentic-apps.html, 发布 2026-08-11；检索 2026-11-01。
 [^rowzero]: TechCrunch, "Databricks buys Row Zero and is scouting for more startups to acquire," https://techcrunch.com/2026/09/24/databricks-buys-row-zero-and-is-scouting-for-more-startups-to-acquire/, 发布 2026-09-24；检索 2026-11-01。
-[^clickhouse]: Bloomberg, "ClickHouse Lands $15 Billion Valuation in AI Database Race," https://bloomberg.com/news/articles/2026-01-16/clickhouse-lands-15-billion-valuation-in-ai-database-race, 发布 2026-01-16；检索 2026-11-01。媒体报道。
+[^clickhouse]: Bloomberg, "ClickHouse Lands $15 Billion Valuation in AI Database Race," https://bloomberg.com/news/articles/2026-01-16/clickhouse-lands-15-billion-valuation-in-ai-database-race, 发布 2026-01-16；检索 2026-11-01。媒体报道。 2026 年 12 月的更新核查未发现更新的定价融资（`meta/refresh-2026-12/r2-private-findings.md`，检索 2026-12-03）。
 [^ignite]: Microsoft Azure blog, "Azure at Microsoft Ignite 2025: all the intelligent cloud news explained," https://azure.microsoft.com/en-us/blog/azure-at-microsoft-ignite-2025-all-the-intelligent-cloud-news-explained/, 发布 2025-11；检索 2026-11-01。
 [^next26]: G-gen, "Next '26: What's new in BigQuery," https://blog.g-gen.co.jp/entry/next-26-whats-new-in-bigquery, 发布 2026-04；检索 2026-11-01。二手来源（Google Cloud 合作伙伴）。
 [^reinvent]: AWS News Blog, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025, 发布 2025-12；检索 2026-11-01。

@@ -1,5 +1,5 @@
 # 15. 数据治理、安全与隐私
-> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 8 章 — 目录与元数据存储](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)
+> **深度：** L2 · **阅读时间：** 约 19 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 8 章 — 目录与元数据存储](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -7,7 +7,7 @@
 - 数据治理（governance）要为每一份数据回答三个问题：*它是什么*、*谁可以出于何种目的使用它*，以及*它流向了哪里*。数据分类（data classification）回答第一个问题，访问策略回答第二个，数据血缘（lineage）回答第三个。每一环都依赖前一环，而大多数失败都始于第一环：没人知道某一列存放着银行卡号，策略就无从保护它。
 - 访问控制已经从**角色**转向**属性**。在[基于角色的访问控制](../glossary.md#role-based-access-control)（RBAC）下，权限逐表授予某个角色。在[基于属性的访问控制](../glossary.md#attribute-based-access-control)（ABAC）下，只需针对数据上的标签和用户的属性编写一条策略（"凡标记为 `pii.email` 的内容一律脱敏，除非 purpose = support"），因此它甚至能覆盖尚不存在的表。Unity Catalog ABAC 已于 2026 年正式发布（GA），Snowflake 的基于标签的脱敏也已 GA。[^uc-abac][^sf-tag]
 - 数据发现（data discovery）与分类引擎本质上是一条数据管道（pipeline）：连接、抽样、检测（模式匹配加校验和、词典、ML 与 LLM 分类器、精确数据指纹），将检测结果归属到具体个人，评定置信度，把标签写入目录，再持续监控漂移。[数据安全态势管理](../glossary.md#data-security-posture-management)（DSPM）在此之上再增加一张地图：谁能访问这些数据、数据在哪里暴露。
-- 该品类正在向更大的安全与数据保护平台整合。Palo Alto 收购了 Dig（2023 年），Proofpoint 同意收购 Normalyze（2024 年），并于 2026 年 10 月同意以约 $6.3B 的交易价值（约 $5.71B 股权价值；尚待完成，预计 2027 年上半年交割）收购 Varonis；Veeam 则完成了对 Securiti 的 $1.725B 收购（2025 年 12 月）。[^dig][^normalyze][^varonis-8k][^securiti] Everpure 以 $125.0M 收购了 1touch（2026 年 5 月交割）。[^ep-10q] Cyera 是坚持独立的一家，媒体报道估值为 $12B。[^cyera-g]
+- 该品类正在向更大的安全与数据保护平台整合。Palo Alto 收购了 Dig（2023 年），Proofpoint 同意收购 Normalyze（2024 年），并于 2026 年 10 月同意以约 $6.3B 的交易价值（约 $5.71B 股权价值；尚待完成，预计 2027 年上半年交割）收购 Varonis；Veeam 则完成了对 Securiti 的 $1.725B 收购（2025 年 12 月）。[^dig][^normalyze][^varonis-8k][^securiti] Everpure 以 $125.0M 收购了 1touch（2026 年 5 月交割）。[^ep-10q] 安全平台如今正以大得多的规模进行收购：2026 年 11 月，CrowdStrike 同意以全股票交易收购 Zscaler（其零信任平台包含数据保护功能），交易价值约 $43.9B（尚待完成）。[^crwd-zs] Cyera 是坚持独立的一家，2026 年 6 月估值为 $12B，9 月完成 $400M 追加融资后估值"超过 $12B"（均为公司披露）；它如今自己也成了收购方（收购 Oasis Security，约 $1B，2026 年）。[^cyera-g][^cyera-ext][^cyera-oasis]
 - 监管创造需求。截至 2026 年 1 月，GDPR 罚款累计约 €7.1B；[^dla] 在 IBM 2025 年的研究中，数据泄露平均成本全球为 $4.44M、美国为 $10.22M；[^ibm] 经 2026 年 AI Omnibus（Regulation (EU) 2026/1744）调整后，EU AI Act 对高风险系统的数据治理义务现定于：独立系统（附件 III）自 2027 年 12 月 2 日起、嵌入产品的系统（附件 I）自 2028 年 8 月 2 日起适用。[^omnibus] AI 智能体（agent）进一步放大了风险，因为它们读取的数据量远超任何分析师。
 
 <a id="why-this-matters-business--everpure-lens"></a>
@@ -228,12 +228,12 @@ sequenceDiagram
 <a id="whos-who"></a>
 ## 主要参与者
 
-| 厂商 | 所有者 / 状态（2026 年 11 月） | 方法 | 结构化 / 非结构化 | 部署方式 | 重要交易或融资 |
+| 厂商 | 所有者 / 状态（2026 年 12 月） | 方法 | 结构化 / 非结构化 | 部署方式 | 重要交易或融资 |
 |---|---|---|---|---|---|
 | Everpure Data Intelligence（原 1touch） | 自 2026-05-07 起为 Everpure 子公司 | 发现、分类、语义上下文；覆盖传输中与静态数据；MCP 接口 | 两者皆可 | 混合；Everpure 与第三方存储、云、SaaS | $125.0M 现金（GAAP，10-Q）[^ep-10q][^ep-oct] |
-| Cyera | 独立，私营 | 无代理云 DSPM 加 DLP | 两者皆可 | SaaS，云优先 | $600M G 轮，估值 $12B（媒体报道，2026 年 6 月）；以 $162M 收购 Trail Security[^cyera-g][^cyera-trail] |
+| Cyera | 独立，私营 | 无代理云 DSPM 加 DLP | 两者皆可 | SaaS，云优先 | $600M G 轮，估值 $12B（公司披露，2026 年 6 月），以及估值超过 $12B 的 $400M 追加融资（2026 年 9 月）；以 $162M 收购 Trail Security，并收购 Oasis Security（约 $1B，媒体报道）[^cyera-g][^cyera-ext][^cyera-trail][^cyera-oasis] |
 | BigID | 独立，私营 | 以身份为中心的发现与隐私 | 两者皆可 | SaaS 或自托管 | E 轮（Riverwood 领投），估值"超过 $1B"（公司披露，2024 年）[^bigid] |
-| Varonis | 上市（VRNS）；待售予 Proofpoint | 文件权限与活动分析；DSPM | 以非结构化为主，正在扩展 | SaaS（由本地部署转型） | $6.3B 交易价值（约 $5.71B 股权价值），每股 $49.75 现金；2026-10-15 宣布，预计 2027 年上半年交割[^varonis-8k] |
+| Varonis | 上市（VRNS）；待售予 Proofpoint | 文件权限与活动分析；DSPM | 以非结构化为主，正在扩展 | SaaS（由本地部署转型） | $6.3B 交易价值（约 $5.71B 股权价值），每股 $49.75 现金；2026-10-15 宣布；股东投票定于 2026-12-22；预计 2027 年上半年交割[^varonis-8k][^varonis-proxy] |
 | Securiti | Veeam（2025-12-11 交割） | 隐私运营加 DSPM（"数据指挥中心"） | 两者皆可 | 混合 | $1.725B[^securiti] |
 | Normalyze | Proofpoint（2024-10-29 达成协议） | 无代理、原地 DSPM 扫描 | 两者皆可 | 云 | 未披露[^normalyze] |
 | Dig Security | Palo Alto Networks（Prisma Cloud） | 无代理 DSPM 加数据检测与响应 | 两者皆可 | 云 | $400M（媒体报道，2023 年）[^dig] |
@@ -247,7 +247,7 @@ sequenceDiagram
 
 *图 15.6 — 独立 DSPM 厂商正被安全、备份以及如今的存储公司收购。Cyera 是仅存的主要资金充裕的独立厂商，而各大云则把"够用"的分类能力捆绑进自己的平台。*
 
-**定位。** 三类玩家在竞争。*安全平台*（Palo Alto、Proofpoint、CrowdStrike、Tenable）收购 DSPM，为其威胁与身份产品增加数据上下文。*数据保护与备份厂商*（Veeam–Securiti、Rubrik–Laminar）收购它，是因为它们本就持有一切数据的副本，希望售卖"了解你的备份里有什么"。*数据平台与云*（Databricks、Snowflake、Microsoft、Google、AWS）把分类内建到目录中，使标签在执行策略的地方生成。Databricks 还在 2023 年收购了 Okera 以获得数据访问治理能力。[^okera] Varonis 的价格，按 $6.3B 交易价值约为其 2026 日历年收入指引的 8.5 倍，按约 $5.71B 股权价值约为 7.7 倍（以 $737M 指引中值计算的估算），是该品类中规模化上市厂商最清晰的公开定价参照。该交易仍待完成。[^varonis-8k] Cyera 的 $12B 估值据报道约为 ARR 的 80 倍（公司对该数字提出异议），是"稀缺成长性"的定价参照。[^cyera-g]
+**定位。** 三类玩家在竞争。*安全平台*（Palo Alto、Proofpoint、CrowdStrike、Tenable）收购 DSPM，为其威胁与身份产品增加数据上下文。*数据保护与备份厂商*（Veeam–Securiti、Rubrik–Laminar）收购它，是因为它们本就持有一切数据的副本，希望售卖"了解你的备份里有什么"。*数据平台与云*（Databricks、Snowflake、Microsoft、Google、AWS）把分类内建到目录中，使标签在执行策略的地方生成。Databricks 还在 2023 年收购了 Okera 以获得数据访问治理能力。[^okera] 各大云在 2026 年下半年继续扩展。Microsoft 预览了面向 Copilot 的 Purview DLP，即使敏感文件未带任何标签也能加以拦截，另外还推出了面向 Windows 终端上 AI 智能体的数据安全控制。[^ignite26] Oracle 的"Deep Trust"架构在数据库内部对每一次 SQL 请求执行相应最终用户的访问规则，声明式的 SQL Assertions 则执行支出上限之类的业务规则，使智能体无法绕开这些规则。[^oracle-deeptrust] Varonis 的价格，按 $6.3B 交易价值约为其 2026 日历年收入指引的 8.5 倍，按约 $5.71B 股权价值约为 7.7 倍（以 $737M 指引中值计算的估算），是该品类中规模化上市厂商最清晰的公开定价参照。该交易仍待完成。Varonis 于 2026-11-16 提交了最终委托书，股东投票定于 2026-12-22，美国反垄断（HSR）申报已于 2026-10-19 提交，此外还需获得澳大利亚、法国、意大利、卢森堡和英国的审批。终止费为：Varonis 应付 $211.7M，Proofpoint 应付 $423.3M。[^varonis-8k][^varonis-proxy] Varonis 的 SaaS ARR 在 2026 年第三季度达到 $774.6M（同比 +42%，公司披露），因此按交易价值计算，价格约为 SaaS ARR 的 8.1 倍（估算）。[^varonis-q3] Cyera 的 $12B 估值据报道约为 ARR 的 80 倍（公司对该数字提出异议），是"稀缺成长性"的定价参照。[^cyera-g] 最大的新信号是 CrowdStrike–Zscaler：每股 Zscaler 股票换 1.135 股 CrowdStrike 股票，约合每股 $260.41，溢价约 34%，预计在 CrowdStrike FY2028 下半年（2027 年 8 月–2028 年 1 月）交割。[^crwd-zs] 同月，CrowdStrike 还收购了 Dreadnode（AI 红队测试，$77.2M，已交割），并同意收购 Fiddler AI（智能体可观测性，$400.0M）。[^crwd-ai] 数据安全、身份与 AI 智能体控制正被整合进少数几个安全平台。
 
 **Everpure 的位置。** Everpure 沿用了备份厂商的逻辑，但起点是主存储，而且价格低得多（$125M，对比 Securiti 的 $1.725B）。基于公开信息，战略团队可能评估的选项包括：
 
@@ -270,18 +270,18 @@ timeline
     2023 : CPRA 施行 : 欧美数据隐私框架通过 : Meta 被罚 12 亿欧元 : 欧盟《数据法》公布
     2024 : 欧盟 AI Act 8 月 1 日生效
     2025 : DORA 1 月 17 日起适用 : AI Act 禁令与 GPAI 义务开始 : 欧盟《数据法》9 月 12 日起适用 : Latombe 对 DPF 的挑战被驳回 : 提出 Digital Omnibus
-    2026 : 加州风险评估规则适用 : AI Omnibus 法规推迟高风险义务 : 12 月 2 日起 AI 内容透明度要求
-    2027 : 加州 ADMT 规则 1 月 1 日起适用 : 《数据法》切换费用取消 : 附件 III 高风险义务 12 月 2 日起适用
-    2028 : 附件 I 高风险义务 8 月 2 日起适用 : 加州首批审计报告到期
+    2026 : 加州风险评估规则适用 : AI Omnibus 法规推迟高风险义务 : 理事会就 GDPR Omnibus 通过谈判授权 : 12 月 2 日起 AI 内容透明度要求
+    2027 : 加州 ADMT 规则 1 月 1 日起适用 : 路易斯安那州和俄克拉何马州法律 1 月 1 日起适用 : 《数据法》切换费用取消 : 附件 III 高风险义务 12 月 2 日起适用
+    2028 : 佛蒙特州法律 1 月 1 日起适用 : 附件 I 高风险义务 8 月 2 日起适用 : 加州首批审计报告到期
 ```
 
 *图 15.7 — 监管是一波一波到来的。每一波（2018 年的 GDPR、2020 年起的美国各州法律、2025 年起的 AI Act）都带来了新一轮的分类与治理支出。*
 
 **三波需求。** *第一波（2016–2019 年）：隐私合规。* GDPR 于 2016 年通过、2018 年 5 月起适用，允许处以最高 €20M 或全球营业额 4% 的罚款，以较高者为准。[^gdpr] 它催生了 DSAR 和删除请求的工作量，BigID、OneTrust 和 Securiti 正是在此基础上建立业务的。加州随后推出 CCPA（2020 年生效）和 CPRA（2023 年施行）。[^ccpa] *第二波（2020–2024 年）：数据主权与云蔓延。* 欧盟法院的 Schrems II 判决（2020 年 7 月）废除了欧美隐私盾，使传输影响评估成为常规工作。[^schrems] 2023 年的数据隐私框架在 2025 年 9 月经受住了欧盟普通法院的第一次挑战，但仍可能被上诉。[^latombe] 中国的《个人信息保护法》（PIPL，2021 年 11 月）增加了数据本地化和跨境传输管控。[^pipl] 与此同时，云迁移让副本散落在各个账户中，云原生 DSPM 应运而生，专门寻找这些副本。*第三波（2025 年起）：AI 与韧性。* 欧盟 AI Act 于 2024 年 8 月生效。[^aiact] 其第 10 条要求高风险系统使用受书面治理约束的训练、验证和测试数据，2026 年的 Omnibus 将这些高风险义务推迟至 2027 年 12 月（独立系统）和 2028 年 8 月（嵌入产品的系统）。[^omnibus] DORA 自 2025 年 1 月起适用于欧盟金融企业，要求进行 ICT 风险管理并建立第三方服务商登记册。[^dora] 欧盟《数据法》自 2025 年 9 月起适用，赋予用户获取联网产品数据的权利，并赋予云客户切换服务商的权利。[^dataact]
 
-在美国，至今仍没有联邦隐私法。根据对 IAPP 追踪表的二手汇总，2026 年约有 20 个州拥有综合性隐私法；具体数量因定义不同而有出入。[^iapp] `[VERIFY: 截至 2026-11 IAPP 统计的拥有综合性隐私法的州数量]` 对跨国企业而言，其实际影响是："个人数据在哪里、属于谁、适用哪部法律"必须由机器持续不断地回答。
+在美国，至今仍没有联邦隐私法。根据对 IAPP 追踪表的二手汇总，2026 年约有 20 个州拥有综合性隐私法；按所用定义不同，各追踪表的统计数量约在 20 到 24 个之间。[^iapp] `[VERIFY: 截至 2026-12 IAPP 统计的拥有综合性隐私法的州数量]` 更多州的法律即将生效：路易斯安那州和俄克拉何马州于 2027-01-01，阿拉巴马州于 2027-05-01，佛蒙特州于 2028-01-01。[^venable-states] 对跨国企业而言，其实际影响是："个人数据在哪里、属于谁、适用哪部法律"必须由机器持续不断地回答。
 
-**下一步。** 欧盟 Digital Omnibus 中的 GDPR 部分于 2025 年 11 月提出，将收窄个人数据的认定范围并增加 AI 处理相关条款，截至 2026 年底仍在谈判中。[^omnibus] 智能体治理（与用途绑定的凭证、MCP 网关、按智能体审计）是下一轮建设重点。Snowflake 同意以约 $110M（主要以股票支付）收购 MCP 网关公司 Natoma（2026 年 5 月宣布；交割情况未核实），表明平台厂商正在进入这一领域。[^natoma]
+**下一步。** 欧盟 Digital Omnibus 中的 GDPR 部分于 2025 年 11 月提出，原本将收窄个人数据的认定范围并增加 AI 处理相关条款。理事会于 2026-10-21 通过了谈判授权。该授权保留了现行的个人数据定义，但新增了一项关于假名化与可识别性的条款，延长了数据泄露通知期限，以各成员国各自的报告入口取代了提案中统一的欧盟事件报告单一入口，并对 cookie 规则进行了现代化改造。欧洲议会尚未形成立场，因此三方谈判尚未开始，GDPR 与《数据法》仍按原样适用。[^omnibus][^council-omnibus] AI Omnibus 是另一部已经生效的独立法规，因此上文所列的 AI Act 日期依然有效。智能体治理（与用途绑定的凭证、MCP 网关、按智能体审计）是下一轮建设重点。Snowflake 收购 MCP 网关公司 Natoma（2026-05-27 宣布，2026-06-03 交割，初步收购对价 $128.3M，主要以股票支付），表明平台厂商正在进入这一领域。[^natoma] 目录厂商也在跟进：Collibra 于 2026 年 10 月收购了 trail ML，用于对照 EU AI Act、ISO 42001 和 NIST AI RMF 检查 AI 系统，并在智能体运行之处执行策略。[^collibra-trail]
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -298,10 +298,11 @@ timeline
 | DSAR 答复期限 | 1 个月，复杂情况可再延 2 个月 | 法规（第 12 条） | GDPR[^gdpr] |
 | Amazon Macie 检查价格 | 每 GB $1.00（标价） | 厂商标价 | AWS，检索于 2026-11-01[^macie] |
 | 完整扫描 1 PB | 按统一 $1/GB 约 $1M；若 2025 年前的用量阶梯仍适用则约 $0.4M | 估算 | 依据 [^macie] 推算 `[VERIFY: 当前阶梯价格]` |
-| Proofpoint–Varonis（待完成） | $6.3B 交易价值（约 $5.71B 股权价值）；约为 CY2026 收入指引的 8.5 倍（按股权价值约 7.7 倍） | 已披露；倍数为估算 | Varonis 8-K 附件 99.1，2026-10-15[^varonis-8k] |
+| Proofpoint–Varonis（待完成；2026-12-22 投票） | $6.3B 交易价值（约 $5.71B 股权价值）；约为 CY2026 收入指引的 8.5 倍（按股权价值约 7.7 倍）；约为 2026 年第三季度 SaaS ARR 的 8.1 倍 | 已披露；倍数为估算 | Varonis 8-K 附件 99.1，2026-10-15；DEFM14A，2026-11-16[^varonis-8k][^varonis-proxy][^varonis-q3] |
+| CrowdStrike–Zscaler（待完成） | 约 $43.9B；每股 ZS 换 1.135 股 CRWD（溢价约 34%） | 已披露 | Zscaler 8-K，2026-11-23[^crwd-zs] |
 | Veeam–Securiti | $1.725B | 公司披露 | Business Wire，2025-12-11[^securiti] |
 | Everpure–1touch | $125.0M 现金 | GAAP，10-Q | Everpure 10-Q，2026-06[^ep-10q] |
-| Cyera 最新一轮融资 | $600M，投后估值 $12B | 媒体报道 | SecurityWeek，2026 年 6 月[^cyera-g] |
+| Cyera 最新定价参照 | $600M，估值 $12B（2026 年 6 月）；$400M 追加融资，估值超过 $12B（2026 年 9 月） | 公司披露 | Cyera，2026 年 6 月；Goldman Sachs，2026-09-22[^cyera-g][^cyera-ext] |
 | DSPM 市场规模 | 无经核实的独立数据；厂商引用 2024 年约 $415M | 厂商引用的估算 | Palo Alto Networks Cyberpedia[^dspm-market] `[VERIFY: 独立的 DSPM 市场规模数据]` |
 
 *图 15.8 — 罚款金额巨大但并不常见。泄露成本和不断增加的 AI 相关事件对预算的推动作用更大。数据上下文类资产的定价参照，从规模化上市厂商约 8 倍收入（Varonis，待被收购），到私募成长轮据报道约 80 倍 ARR（Cyera，公司对该数字提出异议）。*
@@ -391,7 +392,7 @@ timeline
 [^bigid]: Foley & Lardner，"Foley represents Riverwood Capital as lead investor in Series E round for BigID," https://www.foley.com/news/2024/03/foley-represents-riverwood-capital-as-lead-investor-in-series-e-round-for-bigid/，发布 2024-03；检索 2026-11-01。"超过 $1B"的估值为公司披露（依据 `data/private_funding.csv`）。
 [^varonis-8k]: Varonis Systems, Inc.，Form 8-K 附件 99.1（与 Proofpoint 的合并协议），SEC EDGAR，https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm，发布 2026-10-15；检索 2026-11-01。SiliconANGLE，"Proofpoint agrees to buy data security company Varonis for $6.3B in cash," https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/，2026-10-15。收入倍数采用 `data/public_comps.csv` 中 FY2026（日历年）指引 $735–739M 的中值（估算）。根据 `meta/verified-facts.md` 第 14 项，$6.3B 为交易价值，约 $5.71B 为股权价值；预计 2027 年上半年交割。
 [^normalyze]: Proofpoint，"Proofpoint Signs Definitive Agreement to Acquire Normalyze," 新闻稿，https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-signs-definitive-agreement-acquire-normalyze，发布 2024-10-29；检索 2026-11-01。条款未披露。
-[^securiti]: Veeam 经 Business Wire 发布，"Veeam Completes Acquisition of Securiti AI…," https://www.businesswire.com/news/home/20251211040418/en/Veeam-Completes-Acquisition-of-Securiti-AI-to-Create-the-Industrys-First-Trusted-Data-Platform-for-Accelerating-Safe-AI-at-Scale，发布 2025-12-11；检索 2026-11-01。$1.725B 依据交易相关报道；宣布日期 `[VERIFY: Veeam–Securiti 宣布日期，2025 年 10 月]`。
+[^securiti]: Veeam 经 Business Wire 发布，"Veeam Completes Acquisition of Securiti AI…," https://www.businesswire.com/news/home/20251211040418/en/Veeam-Completes-Acquisition-of-Securiti-AI-to-Create-the-Industrys-First-Trusted-Data-Platform-for-Accelerating-Safe-AI-at-Scale，发布 2025-12-11；检索 2026-11-01。$1.725B 依据交易相关报道。于 2025-10-21 宣布：Veeam，"Veeam to acquire Securiti AI," https://www.veeam.com/company/press-release/veeam-to-acquire-securiti-ai.html；TechCrunch，https://techcrunch.com/2025/10/21/veeam-acquires-data-security-company-securiti-ai-for-1-7bn，发布 2025-10-21；检索 2026-12-03。
 [^dig]: Palo Alto Networks，"A Decade of Strategic Acquisitions"（Cyberpedia），https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions，无日期；检索 2026-11-01。$400M 最初为媒体报道（依据 `data/ma_deals.csv`）。
 [^sentra]: Sentra 经 Business Wire 发布的 B 轮公告（Key1 Capital 领投 $50M；累计融资超过 $100M，公司披露），https://www.businesswire.com/news/home/20250422569273/en，发布 2025-04-22；检索 2026-11-01。A 轮：Help Net Security，https://www.helpnetsecurity.com/2023/02/02/sentra-funding/，2023-02-02。
 [^dspm-tuckins]: Tenable Holdings，截至 2024-09-30 季度的 Form 10-Q（Eureka：$29.2M 现金，扣除所获得的 $0.4M 现金），https://www.sec.gov/Archives/edgar/data/1660280/000166028024000153/tenb-20240930.htm，发布 2024-11；SecurityWeek，"CrowdStrike to acquire Flow Security," https://www.securityweek.com/crowdstrike-to-acquire-flow-security，发布 2024-03；Rubrik–Laminar（2023-08 宣布，条款未披露），依据交易追踪汇总 `[VERIFY: Rubrik–Laminar 的一手公告]`；均检索于 2026-11-01。
@@ -427,6 +428,17 @@ timeline
 [^schrems]: Court of Justice of the EU，Case C-311/18，*Data Protection Commissioner v Facebook Ireland and Maximillian Schrems*（"Schrems II"），2020-07-16 判决，https://curia.europa.eu/juris/liste.jsf?num=C-311/18；检索 2026-11-01。
 [^latombe]: IAPP，"European General Court dismisses Latombe challenge, upholds EU-US Data Privacy Framework," https://iapp.org/news/a/european-general-court-dismisses-latombe-challenge-upholds-eu-us-data-privacy-framework，发布 2025-09-03；检索 2026-11-01。案件编号 T-553/23。
 [^pipl]: Stanford DigiChina，"Translation: Personal Information Protection Law of the People's Republic of China — Effective Nov. 1, 2021," https://digichina.stanford.edu/work/translation-personal-information-protection-law-of-the-peoples-republic-of-china-effective-nov-1-2021/，发布 2021-08；检索 2026-11-01。`[VERIFY: 本次会话中未重新抓取该 URL]`
-[^natoma]: Snowflake Inc.，截至 2026-04-30 季度的 Form 10-Q（Natoma Labs，所述对价约 $110M），https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000030/snow-20260430.htm，发布 2026-05/06；检索 2026-11-01（依据 `data/ma_deals.csv`）。
+[^natoma]: Snowflake，"Snowflake Announces Intent to Acquire Natoma, Providing Secure Connectivity For The Agentic Enterprise," 投资者新闻稿，https://investors.snowflake.com/news/news-details/2026/Snowflake-Announces-Intent-to-Acquire-Natoma-Providing-Secure-Connectivity-For-The-Agentic-Enterprise/default.aspx，发布 2026-05-27；Snowflake Inc.，截至 2026-07-31 季度的 Form 10-Q（2026-06-03 交割；初步收购对价 $128.3M，主要以股票支付；另有 $54.4M 限制性股票作为合并后薪酬处理），https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm；检索 2026-12-03。此前的第一季度 10-Q（截至 2026-04-30 的季度）所述金额约为 $110M。
 [^dwork]: C. Dwork, F. McSherry, K. Nissim, A. Smith，"Calibrating Noise to Sensitivity in Private Data Analysis," Theory of Cryptography Conference (TCC 2006)，https://doi.org/10.1007/11681878_14，发布 2006-03；检索 2026-11-01。
 [^nist-abac]: V. Hu et al.，NIST Special Publication 800-162，"Guide to Attribute Based Access Control (ABAC) Definition and Considerations," https://csrc.nist.gov/pubs/sp/800/162/upd2/final，发布 2014-01（2019 年更新）；检索 2026-11-01。
+[^crwd-zs]: Zscaler，Form 8-K / 425 附件 99.1（CrowdStrike 与 Zscaler 联合新闻稿），https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm，发布 2026-11-23；CrowdStrike 8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm，发布 2026-11-23；检索 2026-12-03（经由 `meta/verified-facts.md` 第 23 项）。该价值为按 CrowdStrike 2026-11-20 收盘价计算的企业价值；已披露。交割需获得 Zscaler 股东及监管批准。
+[^crwd-ai]: CrowdStrike，"CrowdStrike to Acquire Fiddler to Deliver Agent Observability," https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/，发布 2026-11-03；CrowdStrike，Dreadnode 新闻稿，https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-dreadnode-advance-ai-trust-and-deliver，发布 2026-11-03；CrowdStrike 截至 2026-10-31 季度的 Form 10-Q（Fiddler 基础对价 $400.0M；Dreadnode 于 2026-11-20 交割，含替代奖励共 $77.2M），https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000038/crwd-20261031.htm；检索 2026-12-03。已披露。
+[^cyera-ext]: Goldman Sachs Asset Management，"Cyera and Goldman Sachs $400M investment," 新闻稿，https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise，发布 2026-09-22；Cyera，"Cyera raises $600 million at $12 billion valuation…," https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era，发布 2026-06；检索 2026-12-03。公司披露。
+[^cyera-oasis]: TechCrunch，"Cyera agrees to acquire Oasis Security for $1B…," https://techcrunch.com/2026/07/28/cyera-agrees-to-acquire-Oasis-Security-for-1B-to-safeguard-proliferating-ai-agents/，发布 2026-07-28；SecurityWeek，"Cyera acquiring Oasis Security in $1 billion deal," https://www.securityweek.com/cyera-acquiring-oasis-security-in-1-billion-deal/，2026-07；检索 2026-12-03。媒体报道，金额经 Cyera 确认；据报道已于 2026 年 9 月完成 [VERIFY: 交割日期]。
+[^varonis-proxy]: Varonis Systems, Inc.，最终委托书（DEFM14A），https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，发布 2026-11-16；检索 2026-12-03。特别股东大会定于 2026-12-22（股权登记日 2026-11-16）；HSR 申报于 2026-10-19 提交，初始等待期定于 2026-11-18 结束（是否已届满未确认）；终止费及境外审批事项依披露内容。
+[^varonis-q3]: Varonis，"Varonis Announces Third Quarter 2026 Financial Results"（Finviz 转载），https://finviz.com/news/414720/varonis-announces-third-quarter-2026-financial-results，发布 2026-11-03；检索 2026-12-03。SaaS ARR 为公司披露；8.1 倍为我们的估算（$6.3B ÷ $774.6M）。
+[^ignite26]: Microsoft，"Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/，发布 2026-11-17；检索 2026-12-03。Purview 相关功能处于预览阶段。
+[^oracle-deeptrust]: Oracle，"Oracle Announces Deep Trust AI Architecture to Help Enterprises Innovate with Confidence," 新闻稿，https://www.oracle.com/news/announcement/ai-world-oracle-announces-deep-trust-ai-architecture-to-help-enterprises-innovate-with-confidence-2026-10-26/，发布 2026-10-26；检索 2026-12-03。
+[^council-omnibus]: Council of the EU，"Digital rulebook: Council agrees position to simplify data protection, privacy and cyber reporting rules," 新闻稿，https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/，发布 2026-10-21；检索 2026-12-03。程序编号 2025/0360(COD)。
+[^venable-states]: Venable LLP，"2026 Mid-Year State Privacy Law Update," https://www.venable.com/insights/publications/2026/07/2026-mid-year-state-privacy-law-update，发布 2026-07；检索 2026-12-03（Louisiana SB 386 / Act 502；Oklahoma SB 546；Alabama；Vermont 的生效日期）。
+[^collibra-trail]: Collibra，"Collibra acquires trail ML to automate AI governance from policy to production," 新闻稿，https://www.collibra.com/company/newsroom/press-releases/collibra-acquires-trail-ml-to-automate-ai-governance-from-policy-to-production，发布 2026-10-05；检索 2026-12-03。条款未披露。

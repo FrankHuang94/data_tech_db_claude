@@ -1,5 +1,5 @@
 # 38. 作为战略的开源
-> **深度：** L2 · **阅读时间：** 约 14 分钟 · **最后核实：** 2026-11-01 · **前置阅读：** [第 35 章 — 商业模式](ch35-business-models.md)，[第 7 章 — 开放表格式](../01-data-systems-foundations/ch07-open-table-formats.md)
+> **深度：** L2 · **阅读时间：** 约 15 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [第 35 章 — 商业模式](ch35-business-models.md)，[第 7 章 — 开放表格式](../01-data-systems-foundations/ch07-open-table-formats.md)
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
@@ -8,7 +8,7 @@
 - 许可证决定了这部分价值有多少会流向他人。宽松许可证（Apache 2.0、MIT、BSD）允许任何人——包括 AWS——将软件作为服务出售。著佐权（copyleft）许可证（GPL、[AGPL](../glossary.md#agpl)）强制要求共享修改后的代码。[源码可用许可证（source-available license）](../glossary.md#source-available-license)（[SSPL](../glossary.md#sspl)、[BSL](../glossary.md#business-source-license)、Elastic License 2.0、RSAL）直接禁止竞争性托管服务，也正因如此不符合 OSI 对开源的定义。
 - 2018 年至 2024 年间，MongoDB、Confluent、Elastic、HashiCorp、Redis 和 Cockroach Labs 相继更换许可证，以阻止云厂商转售其成果。凡是超大规模云厂商有大量收入面临风险之处，它都资助了一个分叉：OpenSearch（2021）、OpenTofu（2023）、Valkey（2024）。随后，Elastic（2024 年 8 月）和 Redis（2025 年 5 月）又重新加入 AGPL 作为可选许可证。[^elastic-agpl][^redis8]
 - 如今，治理与许可证同样重要。由中立基金会持有的项目不能被单一厂商更换许可证。Apache Iceberg 的提交者分布在众多公司，而 Delta Lake 的提交者集中在 Databricks，这一差异帮助决定了表格式之争的结果（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)）。2024 年 Unity Catalog 和 Polaris 的开源，将同一场竞争上移到了目录层（[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)）。
-- 其经济性并不像争论所暗示的那样特殊。开源出身并不能带来可见的估值溢价。MongoDB、Elastic 和 GitLab 的估值为 EV/未来 12 个月收入 4.6–9.0 倍，而专有软件 Snowflake 和 Datadog 为 16.9–21.5 倍（EV ÷ 当年指引，估算，截至 2026-10-02 至 2026-10-30）。增长只能解释部分差距：按[第 37 章](ch37-public-comps-valuation.md)的回归，它约占 Snowflake 与 MongoDB 之间约 8 倍差距中的 1 倍。其余由留存率、按用量计费的可见度和 AI 工作负载敞口解释；许可证并不起作用。[^comps] 毛利率取决于软件的交付方式，而不是许可方式。
+- 其经济性并不像争论所暗示的那样特殊。开源出身并不能带来可见的估值溢价。MongoDB、Elastic 和 GitLab 的估值为 EV/未来 12 个月收入 3.8–6.9 倍，而专有软件 Datadog 和 Snowflake 为 14.1–16.6 倍（EV ÷ 当年指引，估算，截至 2026-12-02）。增长只能解释部分差距：按更新后的[第 37 章](ch37-public-comps-valuation.md)回归，它约占 Snowflake 与 MongoDB 之间约 10 倍差距中的 2 倍。其余由留存率、按用量计费的可见度和 AI 工作负载敞口解释；许可证并不起作用。[^comps] 毛利率取决于软件的交付方式，而不是许可方式。
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（业务视角 + Everpure 视角）
@@ -48,7 +48,7 @@ flowchart LR
 
 - **支持与订阅（Red Hat 模式）。** 所有代码都是开放的，客户为经过认证的构建版本、补丁、赔偿保障和支持付费。这种模式持久但天花板较低，因为无论是否有人付费，产品都是一样的。IBM 在 2019 年以 $34B 收购 Red Hat，是这种模式的巅峰。[^redhat]
 - **开放核心。** 引擎免费，企业所需的功能是专有的：安全、治理、管理工具和部分性能功能。GitLab 是一个清晰的例子，其 Q2 FY2027（2026 年 5 月–7 月）的非 GAAP 毛利率为 86.5%。[^comps] 风险在于界线划错了位置。付费墙圈得太多，社区就会分叉；圈得太少，就没人付费。
-- **托管服务。** 厂商为客户运行软件，并按用量收费。在这里，厂商出售的是运维，而不是代码，这就是为什么运行相同代码的超大规模云厂商会构成直接竞争。MongoDB 74% 的 GAAP 毛利率（Q2 FY2027）承担了这种模式所伴随的云基础设施成本。[^mdb-q2]
+- **托管服务。** 厂商为客户运行软件，并按用量收费。在这里，厂商出售的是运维，而不是代码，这就是为什么运行相同代码的超大规模云厂商会构成直接竞争。MongoDB 在 Q3 FY2027（2026 年 8 月–10 月）约 72.5% 的 GAAP 毛利率（根据已报告毛利的我方计算；Q2 为 74%）承担了这种模式所伴随的云基础设施成本。[^mdb-q3][^mdb-q2]
 
 <a id="licences-at-l2-what-each-one-actually-permits"></a>
 ### L2 层面的许可证：每种许可证实际允许什么
@@ -85,7 +85,7 @@ timeline
     2023 : HashiCorp 于 8 月转向 BSL : OpenTofu 分叉加入 Linux Foundation : Sentry 推出 FSL
     2024 : Redis 于 3 月转向 RSAL 和 SSPL : Valkey 分叉在 Linux Foundation 启动 : Unity Catalog 和 Polaris 开源 : CockroachDB 停止免费 Core 版 : Elastic 加入 AGPL : OpenSearch Software Foundation 成立
     2025 : IBM 完成收购 HashiCorp : OpenTofu 加入 CNCF : Redis 8 加入 AGPL : dbt Fusion 以 ELv2 发布 : MCP 移交 Agentic AI Foundation
-    2026 : Polaris 成为 Apache 顶级项目 : IBM 完成收购 Confluent
+    2026 : Polaris 成为 Apache 顶级项目 : IBM 完成收购 Confluent : OSI 语义规范以 Ossie 之名进入 Apache 孵化器
 ```
 
 *图 38.3 — 许可证变更分两波出现，分别在 2018–2021 年和 2023–2024 年，每次之后都伴随着分叉或部分回调。从 2024 年起，战略动作从限制许可证转向将项目捐赠给基金会。*[^mdb-sspl][^osi-sspl][^cfl][^delta-lf][^elastic-2021][^hashi-bsl][^opentofu-lf][^fsl][^redis-2024][^valkey][^ucoss][^polaris][^crdb-license][^elastic-agpl][^osf][^ibm-hashi][^tofu-cncf][^redis8][^dbt-fusion][^mcp][^comps]
@@ -128,7 +128,7 @@ timeline
 | 商标 | 归 ASF 所有 | 由 LF 或项目专属的 LF 实体持有 | 归公司所有 |
 | 许可证 | 仅 Apache 2.0 | 通常为 Apache 2.0（CNCF 的默认许可证；OpenTofu 的 MPL 需要例外批准） | 由公司自行选择，并可通过 CLA 更改 |
 | 中立性信号 | PMC 和提交者的多样性；ASF 理事会要求项目避免单一厂商控制 | 会员广度和贡献者多样性，但创始厂商仍可能占据主导 | 按其构造本身就没有 |
-| 数据与 AI 示例 | Iceberg、Spark、Kafka、Arrow、Parquet、Hudi、Polaris（2026 年成为顶级项目） | Delta Lake、Unity Catalog OSS、Valkey、OpenSearch、Presto、OpenTofu（CNCF）、MCP（Agentic AI Foundation） | MongoDB、Redis、Elasticsearch、Terraform、CockroachDB |
+| 数据与 AI 示例 | Iceberg、Spark、Kafka、Arrow、Parquet、Hudi、Polaris（2026 年成为顶级项目）、Ossie（孵化中，2026） | Delta Lake、Unity Catalog OSS、Valkey、OpenSearch、Presto、OpenTofu（CNCF）、MCP（Agentic AI Foundation） | MongoDB、Redis、Elasticsearch、Terraform、CockroachDB |
 
 *图 38.5 — 基金会治理。ASF 是最严格的中立性检验，因为投票权掌握在个人手中。Linux Foundation 更灵活、资金更充足，但项目的创始厂商可以继续掌控。厂商控制是唯一可以更换许可证的模式。*[^asf-fy25][^tofu-cncf][^delta-lf][^ucoss][^valkey][^osf][^mcp][^polaris]
 
@@ -156,31 +156,31 @@ AI 模型正以新的形式经历同样的争论。Meta 的 Llama、Mistral、De
 
 *图 38.6 — 选择在于控制代码还是控制标准。源码可用许可证将前者最大化，基金会将后者最大化。*
 
-接下来是经济性比较。无论采用何种许可证，托管服务业务的毛利率都趋于 75% 左右。MongoDB 报告 GAAP 74%、非 GAAP 76%，Elastic 非 GAAP 77%，而专有软件 Snowflake 的非 GAAP 产品毛利率为 74.7%。[^mdb-q2][^estc-q1][^comps] 开源也不能带来估值溢价。
+接下来是经济性比较。无论采用何种许可证，托管服务业务的毛利率都趋于 70% 出头至 75% 左右。在最近一个已报告季度中，MongoDB 的非 GAAP 毛利率为 74.6%（Q3 FY2027），Elastic 非 GAAP 为 77%（Q1 FY2027），而专有软件 Snowflake 的非 GAAP 产品毛利率为 72.6%（Q3 FY2027，低于一年前的 76%，Snowflake 将其归因于毛利率较低的 AI 工作负载）。[^mdb-q3][^estc-q1][^sf-q3] 推动这些数字的不是许可证，而是交付模式和工作负载结构。开源也不能带来估值溢价。
 
 ```mermaid
 xychart-beta
-    title "EV/未来 12 个月收入，开源出身 vs 专有，2026 年 10 月（估算）"
-    x-axis ["Datadog", "Snowflake", "Confluent 交易（过去 12 个月）", "MongoDB", "GitLab", "Elastic"]
-    y-axis "EV / 未来 12 个月收入（倍）" 0 --> 25
-    bar [21.5, 16.9, 9.4, 9.0, 7.2, 4.6]
+    title "EV/未来 12 个月收入，开源出身 vs 专有，2026 年 12 月（估算）"
+    x-axis ["Snowflake", "Datadog", "Confluent 交易（过去 12 个月）", "GitLab", "MongoDB", "Elastic"]
+    y-axis "EV / 未来 12 个月收入（倍）" 0 --> 20
+    bar [16.6, 14.1, 9.4, 6.9, 6.4, 3.8]
 ```
 
-*图 38.7 — 两家专有软件公司（Datadog、Snowflake）的估值约为开源出身公司的两倍。按第 37 章的回归，增速差异（36% 和 35% 对比 15–30%）只能解释这一差距的一小部分；NRR、按用量计费的可见度和 AI 敞口的作用更大。无论如何，该图都不支持开源能带来溢价的观点。Confluent 的柱子并非 EV/未来 12 个月收入：它是 IBM 控制权交易的倍数，即约 $11B EV ÷ FY2025 GAAP 收入 $1,166.7M（2025-12-08 公告，2026-03-17 完成）。数值来自 `data/public_comps.csv`，市场数据截至 2026-10-02 至 2026-10-30。*[^comps]
+*图 38.7 — 两家专有软件公司（Snowflake、Datadog）的估值为开源出身公司的二至四倍。按更新后的第 37 章回归，增速差异（43% 和 35% 对比 17–24%）只能解释这一差距的一小部分；NRR、按用量计费的可见度和 AI 敞口的作用更大。无论如何，该图都不支持开源能带来溢价的观点。Confluent 的柱子并非 EV/未来 12 个月收入：它是 IBM 控制权交易的倍数，即约 $11B EV ÷ FY2025 GAAP 收入 $1,166.7M（2025-12-08 公告，2026-03-17 完成）。数值来自 `data/public_comps.csv`，市场数据截至 2026-12-02（10 月的数值为 Datadog 21.5 倍、Snowflake 16.9 倍、MongoDB 9.0 倍、GitLab 7.2 倍、Elastic 4.6 倍；排名未变）。*[^comps]
 
 <a id="whos-who"></a>
 ## 主要参与者
 
 - **更换过许可证的厂商：** MongoDB（SSPL）、Elastic（SSPL/ELv2/AGPL）、Redis（RSAL/SSPL/AGPL）、Cockroach Labs（Enterprise 许可证）、HashiCorp（BSL，现属 IBM）、Confluent（附加组件采用 Community License，现属 IBM）、ScyllaDB（自 2024 年起源码可用）、dbt Labs（Fusion 组件采用 ELv2）。参见[第 29 章](../04-company-deep-dives/ch29-operational-database-vendors.md)和[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
 - **分叉的赞助方：** AWS（OpenSearch、Valkey 以及 DocumentDB 式的兼容服务）、Google Cloud 和 Oracle（Valkey），以及 OpenTofu 支持者中的 Spacelift、env0、Harness 和 Gruntwork。[^opentofu-lf]
-- **基金会：** ASF（FY2025 有 295 个项目、9,905 名提交者），[^asf-fy25] Linux Foundation 及其旗下的 LF AI & Data、CNCF、OpenSearch Software Foundation 和 Agentic AI Foundation，以及作为定义守护者的 OSI。
-- **坚持宽松许可的参与者：** DuckDB（MIT，隶属 DuckDB Foundation）、PostgreSQL（社区治理），以及在 ASF 项目之上进行销售的 Apache 原生公司，如 Dremio 和 Starburst。
+- **基金会：** ASF（FY2025 有 295 个项目、9,905 名提交者），[^asf-fy25] Linux Foundation 及其旗下的 LF AI & Data、CNCF、OpenSearch Software Foundation 和 Agentic AI Foundation（截至 2026 年 10 月有 305 家成员组织，MongoDB 位列新加入的 Gold 会员之中，基金会披露），[^aaif] 以及作为定义守护者的 OSI。
+- **坚持宽松许可的参与者：** DuckDB（MIT，隶属 DuckDB Foundation）、PostgreSQL（社区治理），以及在 ASF 项目之上进行销售的 Apache 原生公司，如 Dremio 和 Starburst。这里提到的两家宽松许可公司都在 2026 年被收购，而两个项目都保留了原有许可证：SAP 收购了 Dremio，AWS 收购了 DuckLabs，随后基于 DuckDB 重建了 Athena（2026 年 12 月公开预览）。宽松许可让*项目*难以被控制，却让*公司*容易被收购。[^ducklabs][^athena-duckdb]
 - **连续收购方：** IBM 先后收购了 Red Hat（2019）、HashiCorp（2025）、DataStax（2025）和 Confluent（2026）。它是开源出身基础设施最明确的买家。
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
 
-第一个时代（1998–2010）确立了基本词汇。OSI 于 1998 年成立，ASF 成为 Hadoop 时代数据项目的默认归宿，公司靠支持服务赚钱。第二个时代（2010–2018）是开放核心加云。Databricks、Confluent、Elastic 和 MongoDB 围绕宽松许可的核心构建了企业版和托管服务。第三个时代（2018–2024）是上文所述的许可证变更浪潮，由超大规模云厂商的托管服务引发。第四个时代（2024 年起）从限制许可证转向设定标准。厂商将目录和协议捐赠给基金会，超大规模云厂商资助分叉，两家更换过许可证的公司重新加入了 AGPL。"公平源码"试图为延时开放的许可证贴上一个体面的标签。[^fsl] 下一轮值得关注的是：AI 模型许可证、围绕智能体协议治理权的争夺，以及厂商是否会像 dbt Labs 对 Fusion 那样，为 AI 时代的引擎重新引入源码可用条款。[^dbt-fusion][^mcp]
+第一个时代（1998–2010）确立了基本词汇。OSI 于 1998 年成立，ASF 成为 Hadoop 时代数据项目的默认归宿，公司靠支持服务赚钱。第二个时代（2010–2018）是开放核心加云。Databricks、Confluent、Elastic 和 MongoDB 围绕宽松许可的核心构建了企业版和托管服务。第三个时代（2018–2024）是上文所述的许可证变更浪潮，由超大规模云厂商的托管服务引发。第四个时代（2024 年起）从限制许可证转向设定标准。厂商将目录和协议捐赠给基金会，超大规模云厂商资助分叉，两家更换过许可证的公司重新加入了 AGPL。语义层在 2026 年跟进：由 Snowflake 及合作伙伴于 2025 年发起的 Open Semantic Interchange 规范于 7 月以 Apache Ossie 之名进入 Apache 孵化器。[^ossie] 如今，对开源公司的收购往往会终结厂商的托管服务，而项目本身得以延续：2026 年 10 月 Chroma 同意加入 Replit 时，Chroma Cloud 被给予 60 天的关停期，而数据库本身仍采用 Apache 2.0。[^replit-chroma]"公平源码"试图为延时开放的许可证贴上一个体面的标签。[^fsl] 下一轮值得关注的是：AI 模型许可证、围绕智能体协议治理权的争夺，以及厂商是否会像 dbt Labs 对 Fusion 那样，为 AI 时代的引擎重新引入源码可用条款。[^dbt-fusion][^mcp]
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -201,7 +201,7 @@ xychart-beta
 | ASF 规模 | 295 个项目，9,905 名提交者（FY2025，截至 2025 年 4 月 30 日的年度） | 基金会披露 | ASF，2025-08-27[^asf-fy25] |
 | CockroachDB 免费版门槛 | 年收入低于 $10M | 公司披露 | Cockroach Labs，2024-08-15[^crdb-license] |
 | 变更日期延迟 | BSL ≤4 年（HashiCorp：4 年）；FSL 2 年 | 许可证条款 | LWN 2023；TechCrunch 2023[^hashi-bsl][^fsl] |
-| 毛利率，托管服务模式 | MongoDB 74% GAAP / 76% 非 GAAP；Elastic 77% 非 GAAP；GitLab 86.5% 非 GAAP | GAAP / 非 GAAP，最新季度 | 公司公告，2026 年 8 月–9 月[^mdb-q2][^estc-q1][^comps] |
+| 毛利率，托管服务模式 | MongoDB 74.6% 非 GAAP（Q3 FY2027）；Elastic 77% 非 GAAP（Q1 FY2027）；Snowflake 72.6% 非 GAAP 产品（Q3 FY2027）；GitLab 86.5% 非 GAAP（Q2 FY2027） | 非 GAAP，最新已报告季度 | 公司公告，2026 年 8 月–12 月[^mdb-q3][^estc-q1][^sf-q3][^comps] |
 | 免费到付费转化率 | 活跃用户的个位数低段百分比 | 估算（经验法则） | 见注释[^conv-est] |
 
 *图 38.8 — 分叉指标（贡献者、下载量、价差）是领先指标。交易价值表明，更换过许可证的公司仍然可以是 $6–11B 的资产。*
@@ -271,7 +271,7 @@ xychart-beta
 
 [^mdb-atlas]: MongoDB, Inc., Annual Report / Form 10-K for FY2026（2025 年 2 月–2026 年 1 月），https://www.sec.gov/Archives/edgar/data/0001441816/000162828026036431/ars.htm，2026 发布；2026-11-01 检索。Atlas 占 FY2026 收入的 73%，以及 FY2021/FY2026 收入（$590.4M；约 $2.46B，GAAP），见 `data/company_financials.csv` 记录。
 [^mdb-q2]: MongoDB, Inc., "MongoDB, Inc. Announces Second Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial，2026-09-01 发布；2026-11-01 检索。GAAP 毛利率 74%，非 GAAP 76%（Q2 FY2027 = 2026 年 5 月–7 月），依据 `data/company_financials.csv`。
-[^comps]: AI Data Atlas, `data/public_comps.csv`（Datadog、Snowflake、MongoDB、GitLab、Elastic、Confluent 各行；EV/未来 12 个月收入为估算，按各行记录使用财年指引或过去 12 个月代理口径；as_of 日期为 2026-10-02 至 2026-10-30，Confluent 为 2026-03-17）。底层来源包括 stockanalysis.com 统计页面、GitLab Q2 FY2027 公告（https://secure.businesswire.com/news/home/20260901768402/en/GitLab-Reports-Second-Quarter-Fiscal-Year-2027-Financial-Results，2026-09-01）、Snowflake Q2 FY2027 公告（https://www.nasdaq.com/press-release/snowflake-reports-financial-results-second-quarter-fiscal-2027-2026-09-02，2026-09-02）以及 IBM Form 10-Q Q1 2026（https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000038/ibm-20260331.htm）；2026-11-01 检索。IBM–Confluent 于 2026-03-17 完成（EV 约 $11B）。
+[^comps]: AI Data Atlas, `data/public_comps.csv`（Snowflake、Datadog、MongoDB、GitLab、Elastic、Confluent 各行；EV/未来 12 个月收入为估算，以财年指引作为未来 12 个月的代理口径，按各行记录；市场数据为 2026-12-02 收盘，来自 https://stockanalysis.com 统计页面，Confluent 为 2026-03-17）。EV/未来 12 个月收入：Snowflake 16.6 倍（Q3 公告发布前收盘）、Datadog 14.1 倍、GitLab 6.9 倍、MongoDB 6.4 倍、Elastic 3.8 倍；最近一季增速分别为 43%、35%、21%、24%、17%。第 37 章回归已用相同数据更新：EV/NTM ≈ 4.2 + 0.12 × 增速（R² 0.30，n = 23；估算），因此 Snowflake 与 MongoDB 之间 19 个百分点的增速差约解释了约 10.2 倍差距中的 2.3 倍（我方计算）。2026 年 11 月版使用的是 2026-10-02 至 2026-10-30 的数据（Snowflake 16.9 倍、Datadog 21.5 倍、MongoDB 9.0 倍、GitLab 7.2 倍、Elastic 4.6 倍）。IBM–Confluent：IBM Form 10-Q for Q1 2026，https://www.sec.gov/Archives/edgar/data/0000051143/000005114326000038/ibm-20260331.htm；2026-12-03 检索。
 [^estc-q1]: Elastic N.V., "Elastic Reports First Quarter Fiscal 2027 Financial Results"（转载），https://www.01net.it/elastic-reports-first-quarter-fiscal-2027-financial-results/，2026-08-27 发布；2026-11-01 检索。收入 $478M（增长 15%，GAAP）；非 GAAP 总毛利率 77%，订阅毛利率 81%（Q1 FY2027 = 2026 年 5 月–7 月；Elastic 财年截至 4 月 30 日）；FY2027 收入指引 $1.998–2.010B。毛利率数字来自财报电话会议摘要（MarketBeat，https://www.marketbeat.com/instant-alerts/transcript-elastic-q1-earnings-call-highlights-2026-08-27/），媒体报道。
 [^tabular]: TechCrunch, "Databricks reportedly paid $2 billion in Tabular acquisition," https://techcrunch.com/2024/08/14/databricks-reportedly-paid-2-billion-in-tabular-acquisition，2024-08-14 发布；2026-11-01 检索。媒体报道；交易于 2024-06-04 公告。
 [^ibm-hashi]: IBM, "IBM Completes Acquisition of HashiCorp, Creates Comprehensive, End-to-End Hybrid Cloud Platform," https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform，2025-02-27 发布；SiliconANGLE, https://siliconangle.com/2025/02/27/ibm-completes-6-4b-hashicorp-acquisition-following-regulatory-approvals/，2025-02-27 发布；2026-11-01 检索。
@@ -308,3 +308,10 @@ xychart-beta
 [^asf-fy25]: The Apache Software Foundation, FY2025 年度报告要点（财年截至 2025-04-30），2025-08-27 发布，见 ASF News, https://news.apache.org/foundation/entry/the-apache-software-foundation-strengthens-global-open-source-community-with-new-tools-programs-and-contributor-support；2026-11-01 检索 [VERIFY: 年度报告的确切 URL]。基金会披露。
 [^mcp]: Anthropic, "Donating the Model Context Protocol and establishing the Agentic AI Foundation," https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation，2025-12-09 发布；2026-11-01 检索。
 [^osaid]: Open Source Initiative, "Meta's LLaMa license is still not Open Source," https://opensource.org/blog/metas-llama-2-license-is-not-open-source（及后续文章），2023-07 发布 / 2025 更新；Gigazine, "OSAID version 1.0 ... is released," https://gigazine.net/gsc_news/en/20241030-open-source-ai-definition，2024-10-30 发布；2026-11-01 检索。OSAID 1.0 于 2024-10-28 发布。
+[^mdb-q3]: MongoDB, Inc., "MongoDB, Inc. Announces Third Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-third-quarter-fiscal-2027-financial，2026-12-01 发布；2026-12-03 检索（经由 `meta/refresh-2026-12/r1-public-findings.md` 和 `data/public_comps.csv`）。Q3 FY2027 = 2026 年 8 月–10 月。非 GAAP 毛利率 74.6%；GAAP 毛利 $566.9M，收入 $781.7M（约 72.5%，我方计算）。
+[^sf-q3]: Snowflake Inc., Form 8-K exhibit, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，2026-12-02 发布；2026-12-03 检索。Q3 FY2027 = 2026 年 8 月–10 月。非 GAAP 产品毛利率 72.6%（一年前为 76%）；FY2027 指引下调至 73.5%，原因是 AI 工作负载的毛利率较低（公司披露）。
+[^ossie]: Apache Ossie, "Updates," https://ossie.apache.org/updates/，条目日期 2026-07-10（被 Apache 孵化器接纳）；2026-12-03 检索。
+[^aaif]: Linux Foundation, "Agentic AI Foundation Surpasses 300 Members in Less Than One Year," https://www.linuxfoundation.org/press/agentic-ai-foundation-surpasses-300-members-in-less-than-one-year，2026-10-22 发布；2026-12-03 检索。基金会披露（305 家成员）。
+[^replit-chroma]: Runtime Wire, "Chroma joins Replit to build a context layer for company agents," https://runtimewire.com/article/chroma-joins-replit-agent-context，2026-10-23 发布；2026-12-03 检索。交易条款未披露；Chroma Cloud 于 2026-11-22 停止写入、2026-12-22 停止读取；ChromaDB 仍采用 Apache 2.0。
+[^ducklabs]: AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/，2026-08-31 发布；Amazon, "AWS to acquire DuckLabs," https://www.aboutamazon.com/news/company-news/aws-ducklabs，2026-08-26 发布；2026-12-03 检索。DuckDB 仍在 DuckDB Foundation 下采用 MIT 许可；根据 `data/ma_deals.csv`，SAP–Dremio 于 2026-07-06 完成。
+[^athena-duckdb]: GeekWire, "Amazon's DuckDB bet takes shape as AWS rebuilds Athena data service around the popular database," https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/，2026-12-01 发布；2026-12-03 检索。公开预览。
