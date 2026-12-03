@@ -1,0 +1,18 @@
+# December 2026 refresh — chapter-editor brief
+
+You are updating finished chapters of the AI Data Atlas (repo `/home/user/data_tech_db_claude`) from **as of 2026-11-01** to **as of 2026-12-03**. Read `CLAUDE.md` (rules), `meta/style-guide.md`, and these inputs:
+- `meta/refresh-2026-12/r1-public-findings.md` (Q3 results, market data, comps), `r2-private-findings.md` (funding/valuations), `r3-ma-findings.md` (deals and deal-status changes), `r4-product-findings.md` (products, events, Everpure, regulation). Each ends with "Chapters affected" and "Superseded figures".
+- `meta/verified-facts.md` items **23–26** (integrator-verified; they override the findings files where they differ).
+- `data/*.csv` (already merged with the refresh: comps as of ~2026-12-01/02, 168 deals, 117 rounds). Charts in `docs/assets/charts/` were regenerated from them — re-read any chart caption you touch so it still matches the new chart (e.g., the comps regression is now ≈ EV/NTM = 4.2 + 0.12×growth, R² 0.30, per r1 findings; check `python3 scripts/make_charts.py core_comps` output image if needed).
+
+## What to do in each chapter you own
+1. **Update stale facts**: replace superseded numbers (with new footnotes: source URL, publisher, published date, "retrieved 2026-12-03"), deal statuses (pending → closed), product statuses (preview → GA), leadership changes, multiples (with new as-of dates). Keep labels (GAAP / non-GAAP / company-stated run-rate / press-reported / estimate) and explicit fiscal years. Where the old figure is still a useful historical point, keep it and add the new one ("…in Q2 FY2027; Q3 FY2027 product growth accelerated to 45%").
+2. **Add material new developments** relevant to the chapter's scope (1–3 sentences each, sourced), e.g., CrowdStrike–Zscaler, MongoDB–Firebolt, ClickHouse–Xata, Replit–Chroma (Chroma Cloud shutdown), Mercor/LangChain/Modal rounds, Databricks valuation talks (~$225–232B, press-reported; latest closed mark still $190B), Snowflake Q3 FY27, Everpure Q3 FY27 and Analyst Day FY2028 outlook, AWS re:Invent/Athena-on-DuckDB, Azure HorizonDB GA, Snowflake Expedition/Business Ontology, SAP disclosed deal values (Dremio ~€0.5B), Dynatrace–Arize, Domo → Huckleberry.ai, etc. — only where they belong in your chapter.
+3. **Resolve `[VERIFY]` markers** in your chapters when the refresh findings or `verified-facts.md` settle them; you may also use **WebSearch** (budget ≈15–20 searches for your whole assignment) to resolve the highest-impact remaining markers (current numbers, deal values, dates). Never invent; leave a marker if unconfirmed.
+4. Set the chapter header's **Last verified** to `2026-12-03` for chapters you substantively updated.
+5. Keep template headings, footnote integrity (every `[^id]` defined), Mermaid validity, and word counts ≥ the chapter's budget in `meta/outline.md`. Do not shorten chapters.
+6. After each chapter: `python3 scripts/qa_report.py <file>` (Problems = OK), `scripts/lint_mermaid.sh <file>` (0 failures), `python3 scripts/check_links.py <file>`.
+7. Write a short change log `meta/refresh-2026-12/changes-<your-id>.md`: per chapter, bullets "what changed" (one line each) — the integrator uses it for the "What's new" page and the Chinese edition.
+
+Do not edit chapters you don't own, `data/*.csv` (stage corrections in `data/staging/<your-id>-*.csv` if you find CSV errors), `CLAUDE.md`, `PROGRESS.md`, `README.md`, the glossary (stage new terms in `meta/staging/<your-id>-glossary.md`), or anything under `Chinese translation/`. Do not run git.
+Reply in ≤120 words: chapters updated, number of changes, VERIFY markers resolved, anything left open.
