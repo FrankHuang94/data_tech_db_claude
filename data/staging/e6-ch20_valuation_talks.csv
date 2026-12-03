@@ -1,0 +1,2 @@
+company,date,status,reported_valuation_usd_b,basis,source,as_of,notes
+Mercor,2026-07-01,CORRECTION: talks closed (remove row),20,press-reported,https://cryptobriefing.com/nvidia-mercor-ai-data-investment/,2026-12-03,"CORRECTION: the reported ~$20B talks closed as a $750M Series D at $20B on 2026-11-10 (company-stated via Reuters; already in data/private_funding.csv). Remove this row from data/ch20_valuation_talks.csv. scripts/charts/ch20_data_vendor_valuations.py now also drops talks superseded by a later priced round, so the chart is correct either way."

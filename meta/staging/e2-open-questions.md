@@ -1,0 +1,12 @@
+- **AWS–DuckLabs exact closing date** (ch28, ch31). AWS News Blog welcomed DuckLabs on 2026-08-31, but no formal closing release has been found.
+- **re:Invent 2026 status labels** (ch28). Several GA/preview labels from the live re:Invent briefing were inferred from URL slugs: Glue discovery of Horizon/Unity Catalog, AWS Context, Aurora→S3 Tables replication, AWS AI Factories. The "S3 Intelligent-Tiering becomes the default storage class" report could not be confirmed (search 2026-12-03 found only the Dec 2025 S3 Tables Intelligent-Tiering option), so it was not used.
+- **Snowflake–Microsoft multi-year Azure commitment** (ch28). Amount and terms need checking against the full Q3 FY2027 release text.
+- **Azure dollar revenue (~$33.2B)** (ch28). It appears only in secondary coverage and has not been checked against Microsoft IR.
+- **Prefect–Dagster closing date** (ch30). The site banner says it has completed, but no date is published.
+- **Fivetran–Census closing** (ch30). Still no closing announcement as of 2026-12-03.
+- **Informatica net debt at signing** (ch30). Needed for the EV/revenue multiple.
+- **Fivetran + dbt Labs confidential S-1** (ch30). Nothing public was found.
+- **Cloudera–Verta and Cloudera–Octopai dates and terms** (ch31). Taikun is now confirmed for 2025-08-04.
+- **SAP Snowflake and BDC Connect GA status** (ch31). TechEd 2026 lists Snowflake as a BDC Connect partner but does not state GA.
+- **MongoDB permanent CEO** (ch29). Ittycheria is still interim as of 2026-12-03.
+- **Matillion CEO** (ch30). Search shows Matthew Scullion as "CEO, Maia"; his company-CEO title is unconfirmed.

@@ -53,7 +53,7 @@
 
 Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + comparison tables (`scripts/qa_report.py`).
 
-**Totals:** 53/53 chapters drafted · 232,294 prose words · 502 visuals · 346 [VERIFY] markers.
+**Totals:** 53/53 chapters drafted · 232,384 prose words · 502 visuals · 345 [VERIFY] markers.
 
 | Ch | File | Status | Words | Budget | Visuals | VERIFY | Reviewed |
 |---|---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + compa
 | 31 | ch31-analytical-engine-challengers-legacy.md | reviewed | 5,785 | 3000 | 9 | 16 | yes |
 | 32 | ch32-ai-native-data-companies.md | reviewed | 6,417 | 3500 | 12 | 15 | yes |
 | 33 | ch33-governance-catalog-security-companies.md | reviewed | 4,923 | 2500 | 10 | 9 | yes |
-| 34 | ch34-application-giants-data-platforms.md | reviewed | 5,397 | 2000 | 12 | 27 | yes |
+| 34 | ch34-application-giants-data-platforms.md | reviewed | 5,408 | 2000 | 12 | 26 | yes |
 | 35 | ch35-business-models.md | reviewed | 3,881 | 2500 | 9 | 1 | yes |
 | 36 | ch36-unit-economics-kpis.md | reviewed | 4,793 | 2500 | 12 | 1 | yes |
 | 37 | ch37-public-comps-valuation.md | reviewed | 4,964 | 2500 | 17 | 2 | yes |
@@ -101,7 +101,7 @@ Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + compa
 | 39 | ch39-ma-history.md | reviewed | 5,844 | 3500 | 11 | 0 | yes |
 | 40 | ch40-gtm-partnerships.md | reviewed | 3,387 | 2000 | 10 | 7 | yes |
 | 41 | ch41-market-sizing.md | reviewed | 1,845 | 1000 | 7 | 5 | yes |
-| 42 | ch42-history-of-databases.md | reviewed | 4,723 | 3000 | 7 | 10 | yes |
+| 42 | ch42-history-of-databases.md | reviewed | 4,802 | 3000 | 7 | 10 | yes |
 | 43 | ch43-modern-data-stack.md | reviewed | 2,493 | 2000 | 6 | 4 | yes |
 | 44 | ch44-future-trends.md | reviewed | 5,060 | 3000 | 9 | 7 | yes |
 | 45 | ch45-storage-moving-up-the-stack.md | reviewed | 3,476 | 2000 | 9 | 8 | yes |

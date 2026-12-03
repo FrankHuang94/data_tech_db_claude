@@ -1,0 +1,6 @@
+- **Apache Ossie** — the Apache Incubator project (accepted 2026-07-10) that continues the Open Semantic Interchange specification for exchanging semantic-layer definitions between tools; formerly a vendor-led initiative. (ch00-3, ch48)
+- **PureKVA** — Everpure's KV-cache acceleration software on FlashBlade, announced 2026-09-30 for October 2026 availability, which stages inference context into GPU memory (vendor claim: up to 20x faster time-to-first-token). (ch00-3, ch50)
+- **Azure HorizonDB** — Microsoft's scale-out PostgreSQL-compatible database service on Azure, generally available since Ignite (2026-11-17); a Fabric variant is in preview. (ch00-2, ch00-3)
+- **Termination fee** — a fee one party to a merger agreement pays the other if the deal fails for specified reasons (e.g., $1.4B payable by Zscaler to CrowdStrike in specified cases). (ch00-3)
+- **Pre-results close** — a market price taken before a company's after-hours earnings release, so a multiple computed on it does not yet reflect the new results or guidance (e.g., Snowflake's 16.6x on 2026-12-02). (ch00-1, ch00-3)
+- **Refresh edition** — an update of the atlas in place (here 2026-11-01 → 2026-12-03), with changed chapters re-dated "Last verified" and the deltas listed in Ch 0.3. (ch00-1, ch00-3)
