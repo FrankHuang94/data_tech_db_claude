@@ -273,15 +273,17 @@ Snowflake 不断推出让客户现有查询更便宜的改进。更快的引擎�
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
 
-**谁在购买。** Snowflake 的客户集中于大型企业。截至 Q2 FY2027，过去 12 个月产品收入超过 $1M 的客户有 **828** 家（同比 +27%），而 FY2021 年末为 77 家（公司披露 KPI）。[^sf-q2][^sf-10k-hist] 公司每季度还会披露客户中福布斯全球 2000 强企业的数量，并表示这些客户贡献了很大一部分收入 [VERIFY: Q2 FY2027 福布斯全球 2000 强客户数及客户总数]。传统上，其核心买家是 **SQL 分析与财务/BI** 部门，恰好是 Databricks 数据工程和数据科学客户群的镜像。整个 2020 年代，两家公司都在侵入对方的买家阵地（[第 27 章](ch27-databricks-vs-snowflake.md)）。
+**谁在购买。** Snowflake 的客户集中于大型企业。截至 Q3 FY2027，过去 12 个月产品收入超过 $1M 的客户有 **906** 家（同比 +32%，本季度新增 78 家，创纪录），高于 Q2 的 828 家和 FY2021 年末的 77 家（公司披露 KPI）。[^sf-q3][^sf-q2][^sf-10k-hist] 公司每季度还会披露福布斯全球 2000 强客户数：Q3 FY2027 为 841 家，本季度增加 8 家。客户总数同比增长 21%，但财报新闻稿未给出绝对数。Snowflake 曾表示其最大客户贡献了很大一部分收入 [VERIFY: 福布斯全球 2000 强客户的收入占比及客户总数绝对值]。[^sf-q3] 传统上，其核心买家是 **SQL 分析与财务/BI** 部门，恰好是 Databricks 数据工程和数据科学客户群的镜像。整个 2020 年代，两家公司都在侵入对方的买家阵地（[第 27 章](ch27-databricks-vs-snowflake.md)）。
 
 **与用量挂钩的销售。** 由于收入按消耗确认，销售团队的工作并不在签约时结束。Snowflake 将销售薪酬转向用量，按使用量而非仅按订单向销售代表付酬，并组建了庞大的解决方案工程团队来"落地工作负载"（迁移一个数据集市、搭建一条数据管道、上线一个智能体）[VERIFY: 薪酬调整的时间与结构]。代价是，基于订单的上行空间（多年期超大单）对销售代表的重要性下降，因此 RPO 可能落后于收入，正如 2026 年的情况。
 
-**超大规模云厂商渠道。** Snowflake 上架于 AWS、Azure 和 Google Cloud 云市场（marketplace）。通过云市场的采购计入客户的云承诺消费额度，从而消除了一项预算障碍。AWS 是 Snowflake 收入的主要底层云 [VERIFY: 10-K 中按云划分的收入占比]。因此，超大规模云厂商同时是 Snowflake 的供应商（云 COGS）、渠道（云市场）和竞争对手（BigQuery、Redshift、Fabric）（[第 28 章](ch28-hyperscaler-data-platforms.md)、[第 40 章](../05-business-and-economics/ch40-gtm-partnerships.md)）。
+**超大规模云厂商渠道。** Snowflake 上架于 AWS、Azure 和 Google Cloud 云市场（marketplace）。通过云市场的采购计入客户的云承诺消费额度，从而消除了一项预算障碍。FY2026 10-K 称，Snowflake 的绝大部分业务运行在 AWS 上；10-K 未给出按云划分的百分比。[^sf-10k26]因此，超大规模云厂商同时是 Snowflake 的供应商（云 COGS）、渠道（云市场）和竞争对手（BigQuery、Redshift、Fabric）（[第 28 章](ch28-hyperscaler-data-platforms.md)、[第 40 章](../05-business-and-economics/ch40-gtm-partnerships.md)）。
 
-**合作伙伴生态。** 系统集成商（大型全球 SI 以及专注 Snowflake 的精品咨询公司）负责从 Teradata、Oracle 和 Hadoop 迁移。现代数据栈厂商（Fivetran、dbt Labs、Sigma、Hex、Coalesce）都是在 Snowflake 之上成长起来的。**Snowflake Ventures** 投资了其中许多公司，例如 Coalesce 的 B 轮（2024）和 Hex 的 C 轮（2025）。[^coalesce][^hex] Marketplace 和 Native Apps 让 ISV 可以在客户的 Snowflake 账户内销售，因此平台也从合作伙伴的收入中分得一杯羹。Openflow、Snowflake Postgres 和 dbt Projects on Snowflake 表明，Snowflake 如今正在吸收一些过去由合作伙伴销售的功能。[^openflow-ga][^dbt-sf] 应用厂商也成为了一种渠道。在 2025-11-04 的 SAP TechEd 上，SAP 将 Snowflake 列为 SAP Business Data Cloud 的解决方案扩展，形式为 **SAP Snowflake**（由 SAP 管理的 Snowflake 产品，计划于 2026 年 Q1 GA）和 **SAP BDC Connect for Snowflake**（零拷贝共享，计划于 2026 年上半年推出）。这是 SAP 继 SAP Databricks（2025 年 2 月）和 Google BigQuery（2025 年 10 月）之后的第三项此类合作，因此它弥补了相对 Databricks 的差距，而非建立领先 [VERIFY: SAP Snowflake 与 BDC Connect 在 2026 年的交付状态]。[^sap-sf]
+**第四朵云与更深的 Azure 绑定（2026 年末）。** 2026-10-27，在 Oracle AI World 上，Oracle 表示 Snowflake 将成为 OCI 上的原生第一方服务。Oracle 将负责定价、折扣和计费，客户可以用 Oracle Universal Credits 购买。目前尚未公布上线日期或价格。Snowflake 还预览了一款可将变更从 Oracle 数据库中流式导出的 Openflow 连接器。[^oci] Snowflake 的 Q3 财报新闻稿称 Oracle 是首家以第一方服务形式提供 Snowflake 的超大规模云厂商。它还披露了一项为期约五年、与 Azure 上客户需求挂钩的数十亿美元 Azure 消费承诺，且 Microsoft CEO 在 Expedition 2026 上（以预录方式）发表了讲话。[^sf-q3][^expedition] 其影响是双刃的。Snowflake 如今搭上了四大云厂商的商业轨道，OCI 上架让已对 Oracle 作出承诺消费的客户无需新增预算即可购买。但这也加深了它对两家销售竞争性湖仓产品（Oracle Autonomous AI Lakehouse、Microsoft Fabric）的厂商的依赖和支出。
 
-**活动与 TAM。** 一年一度的 Summit（6 月，旧金山）同时也是产品发布会和投资者日。据报道，在 2026 年投资者日上，管理层将其总可服务市场（TAM）测算为目前约 $225B、未来增长至超过 $460B（公司披露，来自一份质量较弱的电话会纪要摘要）[VERIFY: Snowflake IR 演示材料中的数字]。[^tam]
+**合作伙伴生态。** 系统集成商（大型全球 SI 以及专注 Snowflake 的精品咨询公司）负责从 Teradata、Oracle 和 Hadoop 迁移。现代数据栈厂商（Fivetran、dbt Labs、Sigma、Hex、Coalesce）都是在 Snowflake 之上成长起来的。**Snowflake Ventures** 投资了其中许多公司，例如 Coalesce 的 B 轮（2024）和 Hex 的 C 轮（2025）。[^coalesce][^hex] Marketplace 和 Native Apps 让 ISV 可以在客户的 Snowflake 账户内销售，因此平台也从合作伙伴的收入中分得一杯羹。Openflow、Snowflake Postgres 和 dbt Projects on Snowflake 表明，Snowflake 如今正在吸收一些过去由合作伙伴销售的功能。[^openflow-ga][^dbt-sf] 应用厂商也成为了一种渠道。在 2025-11-04 的 SAP TechEd 上，SAP 将 Snowflake 列为 SAP Business Data Cloud 的解决方案扩展，形式为 **SAP Snowflake**（由 SAP 管理的 Snowflake 产品，计划于 2026 年 Q1 GA）和 **SAP BDC Connect for Snowflake**（零拷贝共享，计划于 2026 年上半年推出）。这是 SAP 继 SAP Databricks（2025 年 2 月）和 Google BigQuery（2025 年 10 月）之后的第三项此类合作，因此它弥补了相对 Databricks 的差距，而非建立领先。[^sap-sf] 零拷贝部分率先交付。Snowflake 的 SAP BDC Zerocopy Connector 于 2026-05-04 在 AWS 商业区域 GA，Azure 和 Google Cloud 目标为 2026 年下半年；在 2026 年 10 月的 TechEd 上，SAP 将 Snowflake 列为五家 BDC Connect 零拷贝合作伙伴之一。[^sap-zc][^sap-teched26] 我们未找到由 SAP 管理的 SAP Snowflake 产品本身带有日期的 GA 公告 [VERIFY: SAP Snowflake GA 日期]。
+
+**活动与 TAM。** 一年一度的 Summit（6 月，旧金山）同时也是产品发布会和投资者日。2026 年 11 月，秋季开发者活动 BUILD 被 **Expedition** 取代，后者是一场按区域依次举办的线上活动（2026 年 11 月 3–6 日）。[^expedition] 据报道，在 2026 年投资者日上，管理层将其总可服务市场（TAM）测算为目前约 $225B、未来增长至超过 $460B（公司披露，来自一份质量较弱的电话会纪要摘要）[VERIFY: Snowflake IR 演示材料中的数字]。[^tam]
 
 <a id="ma-and-investments"></a>
 ## 并购与投资
@@ -299,9 +301,11 @@ Snowflake 的并购规模比 Databricks 小，且更多由人才和功能驱动�
 | 2024 年 9 月 | Night Shift Development | 未披露 | 美国公共部门分析 | 设立专门的公共部门业务单元[^nightshift] |
 | 2024 年 11 月 | Datavolo | 未披露 | 基于 Apache NiFi 的多模态数据摄取 | 成为 Openflow[^datavolo] |
 | 2025 年 6 月 | Crunchy Data | $164.5M（10-Q），媒体报道约 $250M（WSJ） | 企业级 Postgres | Snowflake Postgres，2026 年 GA[^crunchy][^crunchy-tc] |
+| 2025 年 11 月 | Datometry（仅技术） | 未披露 | 查询转换软件，让传统数据仓库上的应用可以在 Snowflake 上运行 | 协议收购的是技术而非公司；交割未单独确认[^datometry] |
 | 2025 年 11 月 | Select Star | 未披露 | 元数据发现与数据血缘（lineage） | 并入 Horizon[^selectstar] |
 | 2026 年 1 月 | Observe | $596.2M 初步对价（10-K），媒体报道约 $1B | 基于 Snowflake 存储的可观测性；Snowflake 此前已持股 | 2026-02-02 完成交割；Observe CEO Jeremy Burton 退出 Snowflake 董事会[^sf-observe] |
-| 2026 年 5 月 | Natoma Labs | 声明对价约 $110M，主要为股票（10-Q） | 面向智能体工具访问的企业级 MCP 网关 | 已宣布；交割未确认 [VERIFY][^natoma] |
+| 2026 年 2 月 | TensorStax | 未披露 | 面向数据管道构建等数据工程工作的智能体式 AI | 据 Snowflake 博客已完成；整合情况尚未公开说明[^tensorstax] |
+| 2026 年 5 月 | Natoma Labs | $128.3M 初步购买对价，主要为股票（10-Q，Q2 FY2027；Q1 10-Q 为约 $110M），另有 $54.4M 限制性股票被视为交易后薪酬 | 面向智能体工具访问的企业级 MCP 网关 | 2026-05-27 宣布；2026-06-03 完成交割[^natoma] |
 
 *图 26.13 — 交易表。Snowflake 的模式是买下一项能力，再用 credit 对其重新计量。文件披露的购买对价（10-Q/10-K）是 GAAP 数字；媒体数字往往更高，因为其中包含留任激励、对赌支付（earn-out）或标题企业价值。*
 
@@ -312,8 +316,8 @@ timeline
     2022 : Streamlit，用于 Python 数据应用 : Applica，用于文档 AI
     2023 : Neeva，获取 AI 搜索人才 : Samooha，用于数据洁净室
     2024 : TruEra，用于 LLM 评估 : Night Shift，面向公共部门 : Datavolo，用于数据摄取
-    2025 : Crunchy Data，用于 Postgres : Select Star，用于元数据
-    2026 : Observe，用于可观测性 : Natoma，用于智能体治理
+    2025 : Crunchy Data，用于 Postgres : Select Star，用于元数据 : Datometry 技术，用于迁移
+    2026 : Observe，用于可观测性 : TensorStax，用于智能体式数据工程 : Natoma，用于智能体治理
 ```
 
 *图 26.14 — 交易序列从用户体验（2019–2022）转向 AI 人才与协作（2023），再转向新的数据工作负载（2024–2026）。每一笔交易几乎都一对一地回应了 Databricks 的某个动作。*

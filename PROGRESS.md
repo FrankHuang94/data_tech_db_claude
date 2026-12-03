@@ -53,11 +53,11 @@
 
 Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + comparison tables (`scripts/qa_report.py`).
 
-**Totals:** 53/53 chapters drafted · 233,127 prose words · 502 visuals · 344 [VERIFY] markers.
+**Totals:** 53/53 chapters drafted · 233,130 prose words · 502 visuals · 344 [VERIFY] markers.
 
 | Ch | File | Status | Words | Budget | Visuals | VERIFY | Reviewed |
 |---|---|---|---|---|---|---|---|
-| 0.1 | ch00-1-how-to-use.md | reviewed | 1,896 | 1200 | 5 | 0 | yes |
+| 0.1 | ch00-1-how-to-use.md | reviewed | 1,899 | 1200 | 5 | 0 | yes |
 | 0.2 | ch00-2-market-map.md | reviewed | 2,309 | 1800 | 4 | 0 | yes |
 | 0.3 | ch00-3-whats-new.md | QA pass | 2,111 | 1200 | 7 | 2 | no |
 | 1 | ch01-data-stack-map.md | reviewed | 3,479 | 2200 | 10 | 4 | yes |

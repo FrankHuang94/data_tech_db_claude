@@ -25,11 +25,11 @@ Depth labels used throughout: **L1** vocabulary, **L2** mechanism (default), **L
 ## Contents and progress
 
 <!-- AUTO:CONTENTS START -->
-**53 chapters · 233,127 prose words · 502 visuals · 344 open [VERIFY] markers** (counts from `scripts/qa_report.py`; prose excludes tables, code/Mermaid, captions and footnotes).
+**53 chapters · 233,130 prose words · 502 visuals · 344 open [VERIFY] markers** (counts from `scripts/qa_report.py`; prose excludes tables, code/Mermaid, captions and footnotes).
 
 | Part | Chapter | Prose words | Visuals | [VERIFY] | Reviewed |
 |---|---|---|---|---|---|
-| Part 0 | [0.1 How to Use This Atlas](docs/00-start-here/ch00-1-how-to-use.md) | 1,896 | 5 | 0 | ✓ |
+| Part 0 | [0.1 How to Use This Atlas](docs/00-start-here/ch00-1-how-to-use.md) | 1,899 | 5 | 0 | ✓ |
 | Part 0 | [0.2 The One-Page Market Map](docs/00-start-here/ch00-2-market-map.md) | 2,309 | 4 | 0 | ✓ |
 | Part 0 | [0.3 What's New: December 2026 Refresh](docs/00-start-here/ch00-3-whats-new.md) | 2,111 | 7 | 2 |  |
 | Part 1 | [1. The Data Stack Map](docs/01-data-systems-foundations/ch01-data-stack-map.md) | 3,479 | 10 | 4 | ✓ |
