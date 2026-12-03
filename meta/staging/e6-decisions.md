@@ -1,0 +1,5 @@
+- Dec-2026 refresh (e6): AWS–DuckLabs treated as completed around 2026-08-31 (AWS News Blog "Welcome DuckLabs to the team"), consistent with the merged data/ma_deals.csv row; chapters say "no formal closing release".
+- Dec-2026 refresh (e6): Prefect–Dagster described as completed in H2 2026 on the strength of the dagster.io banner; no closing date stated.
+- Dec-2026 refresh (e6): Athena powered by DuckDB described as public preview from 2026-12-01 (Amazon re:Invent briefing says "available in preview"); speed/cost figures labelled AWS claims as reported by the press; the add-on name "DuckDB Scales" was not used because it could not be confirmed.
+- Dec-2026 refresh (e6): scripts/charts/ch20_data_vendor_valuations.py now drops "talks" rows superseded by a later priced round (Mercor), so Figure 20.7 no longer shows the closed Mercor round as open talks; title/source note updated to Dec 2026.
+- Dec-2026 refresh (e6): S3 Intelligent-Tiering-as-default and Claude-on-premises-via-AI-Factories items from r4 were not used in Part 1–3 chapters because their status was unverified.

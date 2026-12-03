@@ -347,6 +347,11 @@ quadrantChart
 
 Most of this market runs on public cloud. Salesforce runs on Hyperforce (public cloud), Workday on hyperscaler infrastructure and SAP's BDC on hyperscalers [VERIFY: Workday and BDC infrastructure]. The exceptions are where Everpure-type infrastructure can matter: SAP's sovereign-cloud offerings (including Delos Cloud in Germany), ServiceNow's own data centres and self-hosted options, Palantir's on-prem and classified deployments, and Oracle's Cloud@Customer and dedicated regions [VERIFY: SAP sovereign-cloud scope 2026].
 
+Two late-2026 data points sharpen the picture.
+
+- **Most of the data an app-vendor data cloud uses is not copied into it.** Of the 177 trillion records Data 360 ingested in Q3 FY2027, 146 trillion came through Zero Copy (company-stated). The data stays in Snowflake, Databricks or BigQuery, usually on hyperscaler object storage. The storage decision therefore sits with the lakehouse, not with Salesforce. For a storage vendor, that makes the lakehouse partnerships ([Ch 25](ch25-databricks.md), [Ch 26](ch26-snowflake.md)) the route to influence, more than the SaaS vendors themselves.[^crm-q3fy27]
+- **SAP's BDC is moving to open formats.** It now supports native Iceberg with a Polaris-based catalog and owns Dremio's federation engine. Any Iceberg engine can, in principle, read open tables wherever they sit, including on customer-managed S3-compatible storage. SAP has not said publicly whether BDC data products may live on customer-managed storage, so that is the question to ask.[^sap-teched]
+
 **Options a strategy team might evaluate, based on public information:**
 
 | Option | What it would mean | Why it could matter | Watch-outs |
@@ -354,7 +359,7 @@ Most of this market runs on public cloud. Salesforce runs on Hyperforce (public 
 | Deepen the Dremio relationship under SAP | Keep the FlashBlade plus Dremio hybrid-Iceberg design current as Dremio joins BDC (SAP paid ~€0.5B cash; BDC now Iceberg-native with a Polaris-based catalog) | SAP customers wanting SAP data products next to on-prem data gain a supported pattern[^briefing-a][^sap-teched] | SAP may steer Dremio toward BDC in the cloud and narrow third-party channels; SAP guides Dremio and Prior Labs as dilutive, which may limit non-core partner investment |
 | Target sovereign deployments | Position as infrastructure for sovereign SAP, Palantir and Oracle footprints | Sovereignty rules favour local, customer-controlled storage | Provider-led procurement; long cycles |
 | Land shared-out tables on-prem | Be the S3-compatible home for Iceberg/Delta tables that zero-copy links read | Mirrors the Databricks OpenSharing play (Everpure is a launch partner)[^dbx-storage] | App vendors' zero-copy partners today are cloud platforms, not storage |
-| Discover and classify SaaS-derived copies | Extend Data Intelligence (1touch) connectors to the copies of Salesforce, SAP and Workday data | Copies spread with reverse ETL and federation; classification is the governance gap[^briefing-a] | Informatica (Salesforce) and data.world (ServiceNow) now sell similar catalogs |
+| Discover and classify SaaS-derived copies | Extend Data Intelligence (1touch) connectors to the copies of Salesforce, SAP and Workday data, and expose the labels to the vendors' agents through its MCP interface (Oct 2026) | Copies spread with reverse ETL and federation; classification is the governance gap; MCP is the interface Data 360 and Workday-style agents already use[^briefing-a][^sf-df26] | Informatica (Salesforce), Reltio (SAP) and data.world (ServiceNow) now sell overlapping catalog and MDM capability |
 | SaaS data resilience | Partner on backups of SaaS data held outside the SaaS vendor | Salesforce's Own deal shows the value of SaaS data protection[^ma-csv] | Salesforce now competes directly in Salesforce backup |
 
 *Figure 34.12 — Options (public information only). The main threat is indirect: if agents and their data live inside SaaS clouds, less enterprise data lands on customer-owned infrastructure.*

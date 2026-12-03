@@ -388,3 +388,21 @@ Every `[VERIFY: …]` left in the text is listed here with its chapter. Resolve 
 | e1 | ch26: Snowflake absolute total customer count and Forbes Global 2000 revenue share (Q3 FY2027 release gives only +21% total-customer growth and 841 G2000 customers). (e1 refresh) | open |
 | e1 | ch26: Snowflake 2024 convertible-note terms and buyback authorisation sizes (the Sept 2026 $3.75B notes are verified from the 8-K). (e1 refresh) | open |
 | e1 | ch26: Snowflake Q3 FY2027 SBC (~$447M) is derived from the release reconciliation ($470.9M stock-based compensation-related charges less ~$23.7M employer payroll tax); confirm against the 10-Q when filed. (e1 refresh) | open |
+| e2 | AWS–DuckLabs exact closing date** (ch28, ch31). AWS News Blog welcomed DuckLabs on 2026-08-31, but no formal closing release has been found. | open |
+| e2 | re:Invent 2026 status labels** (ch28). Several GA/preview labels from the live re:Invent briefing were inferred from URL slugs: Glue discovery of Horizon/Unity Catalog, AWS Context, Aurora→S3 Tables replication, AWS AI Factories. The "S3 Intelligent-Tiering becomes the default storage class" report could not be confirmed (search 2026-12-03 found only the Dec 2025 S3 Tables Intelligent-Tiering option), so it was not used. | open |
+| e2 | Snowflake–Microsoft multi-year Azure commitment** (ch28). Amount and terms need checking against the full Q3 FY2027 release text. | open |
+| e2 | Azure dollar revenue (~$33.2B)** (ch28). It appears only in secondary coverage and has not been checked against Microsoft IR. | open |
+| e2 | Prefect–Dagster closing date** (ch30). The site banner says it has completed, but no date is published. | open |
+| e2 | Fivetran–Census closing** (ch30). Still no closing announcement as of 2026-12-03. | open |
+| e2 | Informatica net debt at signing** (ch30). Needed for the EV/revenue multiple. | open |
+| e2 | Fivetran + dbt Labs confidential S-1** (ch30). Nothing public was found. | open |
+| e2 | Cloudera–Verta and Cloudera–Octopai dates and terms** (ch31). Taikun is now confirmed for 2025-08-04. | open |
+| e2 | SAP Snowflake and BDC Connect GA status** (ch31). TechEd 2026 lists Snowflake as a BDC Connect partner but does not state GA. | open |
+| e2 | MongoDB permanent CEO** (ch29). Ittycheria is still interim as of 2026-12-03. | open |
+| e2 | Matillion CEO** (ch30). Search shows Matthew Scullion as "CEO, Maia"; his company-CEO title is unconfirmed. | open |
+| e7 | ch00-3: `[VERIFY: Eon Series E terms against a company release or tier-1 report]` — the $250M at $7B post-money (2026-12-01) rests on secondary outlets only (Beinsure); a 2026-11-24 report described talks at ~$6B. (e7 refresh) | open |
+| e7 | ch00-3: `[VERIFY: exact closing date]` for AWS–DuckLabs — treated as completed ~September 2026 from the AWS News Blog roundup of 2026-08-31; no formal closing release found. (e7 refresh) | open |
+| e7 | RESOLVED ch47: `[VERIFY date]` in [^scale] — Dale Chang, Scale Venture Partners, "SaaS Metrics: A History of the Magic Number," https://www.scalevp.com/blog/the-magic-number, published 2020-09-11 (fetched 2026-12-03). Remove the ch47 line from `meta/open-questions.md`. (e7 refresh) | open |
+| e7 | RESOLVED ch50 (Q240 and Databricks vs. Snowflake one-pager): Snowflake's "Work with Amazon S3-compatible storage" page (fetched 2026-12-03) still lists "PureStorage" among 15 vendors that told Snowflake they tested at least some products; Snowflake says it does not test them itself. No FlashBlade-specific certification is published. The same resolution can be applied to Ch 27 and Ch 40 and to `meta/verified-facts.md` #21. (e7 refresh) | open |
+| e7 | RESOLVABLE ch50 (Q251 / deal poster, Pure Storage–Portworx ~$370M): `meta/verified-facts.md` #22 records the value as confirmed by the Ch 39 drafter's live search; the integrator can close the ch50 open-questions line and the matching ch45 line if it agrees. (e7 refresh) | open |
+| e7 | ch50 / ch00-2: Proofpoint–Varonis HSR initial waiting period was scheduled to end 2026-11-18; expiry vs. second request not confirmed (search 2026-12-03 found nothing). Not marked in text because the chapters only state "pending". (e7 refresh) | open |

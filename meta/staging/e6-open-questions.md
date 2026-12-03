@@ -1,0 +1,7 @@
+- ch08: AWS Glue Data Catalog discovery of Snowflake Horizon and Databricks Unity Catalog (re:Invent 2026 briefing) — GA or preview? Briefing gives no status label.
+- ch15: Cyera–Oasis Security (~$1B) closing date — completion reported 2026-09-08 by SecurityBrief UK; no primary closing release found.
+- ch15: IAPP count of US states with comprehensive privacy laws as of 2026-12 (trackers range ~20–24 by definition; FPF counted 21 in April 2026 per secondary coverage).
+- ch09/ch10/ch12: Fivetran–Census closing — no closing announcement found in a 2026-12-03 search; row stays "announced".
+- ch12: Prefect–Dagster closing date — Dagster site says "now part of Prefect" (checked 2026-12-03) but no date is published.
+- ch05/ch07/ch23: AWS–DuckLabs exact closing date — AWS News Blog welcomed the team on 2026-08-31; no formal closing release.
+- ch20: Scale AI 2026 round at ~$20B — only one weak aggregator source found (search 2026-12-03); no closed 2026 round.
