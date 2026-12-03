@@ -2,6 +2,24 @@
 
 > Memory file for the autonomous build. After any context compaction: re-read `CLAUDE.md` and this file, then continue with the next unfinished item.
 
+## 🔄 December 2026 refresh (2026-12-03)
+
+**Status: complete.** The atlas moved from facts as of 2026-11-01 to **facts as of 2026-12-03**.
+
+| Item | 2026-11-01 edition | 2026-12-03 refresh |
+|---|---|---|
+| Chapters | 52 | **53** (new [0.3 What's New](docs/00-start-here/ch00-3-whats-new.md)) |
+| Prose words | 208,622 | **233,130** |
+| Visuals | 484 | **502** (196 Mermaid, 0 render failures) |
+| Open `[VERIFY]` markers | 447 | **344** (≈100 resolved by live search) |
+| M&A deals / funding rounds / comps / financial rows | 146 / 110 / 26 / 192 | **174 / 117 / 26 / 310** |
+| Glossary terms | 712 | **747** |
+| Internal links (English / Chinese) | 0 broken | **0 broken** (4,756 / 4,757) |
+
+**How it was done:** four research sweeps (public results & market data, private markets, M&A and deal status, products/events/Everpure) → `meta/refresh-2026-12/*-findings.md` and staged CSV rows → merged into `data/` → seven chapter editors updated every affected chapter (Last verified 2026-12-03) and resolved `[VERIFY]` items → deal statistics reconciled to the final 174-row dataset → the integrator live-verified the biggest new facts (`meta/verified-facts.md` #23–26: CrowdStrike–Zscaler ≈$43.9B; MongoDB–Firebolt; Everpure Q3 FY2027 +51% and FY2027 guide $5.20–5.21B; Snowflake Q3 FY2027 product revenue +45%, NRR 129%) → the Chinese edition was patched from the English diffs (new 0.3 translated in full; glossary +35 terms) and its print PDF rebuilt. Change logs: `meta/refresh-2026-12/changes-e1…e7.md`.
+
+**Still open after the refresh** (logged in `meta/open-questions.md`): Databricks Q3 run-rate and any new closed round (talks at ~$225–232B are press-reported only); MongoDB permanent CEO; exact closing dates for AWS–DuckLabs, Fivetran–Census, Prefect–Dagster; Proofpoint–Varonis shareholder vote (2026-12-22); Rubrik and GitLab Q3 (not yet reported at refresh time); market caps for SNOW/CRM/C3.ai are pre-earnings closes (2026-12-02).
+
 ## ✅ Completion summary (2026-11-01)
 
 **Status: Definition of Done met**, except the live GitHub Pages deployment, which needs a one-time setting from the repo owner (see below).
