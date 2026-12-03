@@ -186,7 +186,7 @@ Oracle's consolidated numbers are now driven by AI infrastructure, not databases
 
 ![Two-panel chart of MongoDB quarterly GAAP revenue from $368M in Q1 FY2024 to $772M in Q2 FY2027, with year-over-year growth falling to about 13% in Q2 FY2025 and 19% in Q3 FY2026 before rising to 27% in Q4 FY2026 and about 30% in Q2 FY2027](../assets/charts/ch29_mongodb_atlas.png)
 
-*Figure 29.6 — Quarterly view. Growth troughed at 13% in Q2 FY2025 and 19% in Q3 FY2026, then re-accelerated to 27% and ~30%. Q1 FY2027 ($687.6M, +25%) and Q3 FY2027 ($781.7M, +24%) are not yet in the chart's dataset; both are staged for the next chart refresh.[^mdb-q1][^mdb-q3] Source: `data/ch29_mongodb_quarterly.csv`; quarters before Q4 FY2026 are not live-verified but reconcile to 10-K annual totals.*[^mdb-qtr]
+*Figure 29.6 — Quarterly view. Growth troughed at 13% in Q2 FY2025 and 19% in Q3 FY2026, then re-accelerated to 27% and ~30% before easing to 24% in Q3 FY2027 (Q1 FY2027 $687.6M, +25%; Q3 FY2027 $781.7M, +24%).[^mdb-q1][^mdb-q3] Source: `data/ch29_mongodb_quarterly.csv`; quarters before Q4 FY2026 are not live-verified but reconcile to 10-K annual totals.*[^mdb-qtr]
 
 | Metric | Q3 FY2027 (Aug–Oct 2026; latest) | Q2 FY2027 (May–Jul 2026) | Basis | Source |
 |---|---|---|---|---|

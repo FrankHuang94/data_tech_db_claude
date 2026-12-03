@@ -406,3 +406,10 @@ Every `[VERIFY: …]` left in the text is listed here with its chapter. Resolve 
 | e7 | RESOLVED ch50 (Q240 and Databricks vs. Snowflake one-pager): Snowflake's "Work with Amazon S3-compatible storage" page (fetched 2026-12-03) still lists "PureStorage" among 15 vendors that told Snowflake they tested at least some products; Snowflake says it does not test them itself. No FlashBlade-specific certification is published. The same resolution can be applied to Ch 27 and Ch 40 and to `meta/verified-facts.md` #21. (e7 refresh) | open |
 | e7 | RESOLVABLE ch50 (Q251 / deal poster, Pure Storage–Portworx ~$370M): `meta/verified-facts.md` #22 records the value as confirmed by the Ch 39 drafter's live search; the integrator can close the ch50 open-questions line and the matching ch45 line if it agrees. (e7 refresh) | open |
 | e7 | ch50 / ch00-2: Proofpoint–Varonis HSR initial waiting period was scheduled to end 2026-11-18; expiry vs. second request not confirmed (search 2026-12-03 found nothing). Not marked in text because the chapters only state "pending". (e7 refresh) | open |
+| e6 | ch08: AWS Glue Data Catalog discovery of Snowflake Horizon and Databricks Unity Catalog (re:Invent 2026 briefing) — GA or preview? Briefing gives no status label. | open |
+| e6 | ch15: Cyera–Oasis Security (~$1B) closing date — completion reported 2026-09-08 by SecurityBrief UK; no primary closing release found. | open |
+| e6 | ch15: IAPP count of US states with comprehensive privacy laws as of 2026-12 (trackers range ~20–24 by definition; FPF counted 21 in April 2026 per secondary coverage). | open |
+| e6 | ch09/ch10/ch12: Fivetran–Census closing — no closing announcement found in a 2026-12-03 search; row stays "announced". | open |
+| e6 | ch12: Prefect–Dagster closing date — Dagster site says "now part of Prefect" (checked 2026-12-03) but no date is published. | open |
+| e6 | ch05/ch07/ch23: AWS–DuckLabs exact closing date — AWS News Blog welcomed the team on 2026-08-31; no formal closing release. | open |
+| e6 | ch20: Scale AI 2026 round at ~$20B — only one weak aggregator source found (search 2026-12-03); no closed 2026 round. | open |

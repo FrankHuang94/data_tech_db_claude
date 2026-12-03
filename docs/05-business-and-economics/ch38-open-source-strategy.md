@@ -1,5 +1,5 @@
 # 38. Open Source as Strategy
-> **Depth:** L2 · **Reading time:** ~14 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 35 — Business models](ch35-business-models.md), [Ch 7 — Open table formats](../01-data-systems-foundations/ch07-open-table-formats.md)
+> **Depth:** L2 · **Reading time:** ~15 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 35 — Business models](ch35-business-models.md), [Ch 7 — Open table formats](../01-data-systems-foundations/ch07-open-table-formats.md)
 
 ## TL;DR
 

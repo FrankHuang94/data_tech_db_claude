@@ -1,5 +1,5 @@
 # 42. A History of Databases, 1960s–2026
-> **Depth:** L2 · **Reading time:** ~20 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 1 — The data stack map](../01-data-systems-foundations/ch01-data-stack-map.md)
+> **Depth:** L2 · **Reading time:** ~21 min · **Last verified:** 2026-12-03 · **Prerequisites:** [Ch 1 — The data stack map](../01-data-systems-foundations/ch01-data-stack-map.md)
 
 ## TL;DR
 
