@@ -57,6 +57,7 @@ nav:
   - "Part 0 · Start Here":
       - "0.1": 00-start-here/ch00-1-how-to-use.md
       - "0.2": 00-start-here/ch00-2-market-map.md
+      - "0.3": 00-start-here/ch00-3-whats-new.md
   - "Part 1 · Data Systems Foundations":
       - "Ch 1": 01-data-systems-foundations/ch01-data-stack-map.md
       - "Ch 2": 01-data-systems-foundations/ch02-data-models.md

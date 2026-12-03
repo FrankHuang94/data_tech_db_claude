@@ -8,6 +8,7 @@ Word budgets are **prose words** as counted by `scripts/wordcount.py` (excludes 
 |---|---|---|---|
 | 0.1 | `ch00-1-how-to-use.md` | 1,200 | learning-path flowchart; 2h/2d/2w path table; depth-label table |
 | 0.2 | `ch00-2-market-map.md` | 1,800 | **SV-1 market map SVG**; "data industry in 10 diagrams" gallery (links); layer×company table |
+| 0.3 | `ch00-3-whats-new.md` | 1,200 | Dec 2026 refresh: timeline of Nov 2026 events; before/after numbers table; embedded chart |
 
 ## Part 1 — Data Systems Foundations (~16,000) · `docs/01-data-systems-foundations/`
 
