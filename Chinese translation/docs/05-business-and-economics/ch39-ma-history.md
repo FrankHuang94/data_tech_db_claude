@@ -15,7 +15,7 @@
 
 并购是战略变得可见的地方。产品路线图带有理想色彩，财报电话会经过精心编排，但一份签署的合并协议能显示一家公司愿意花多少钱去拥有什么。按时间顺序阅读，本书数据集中的 174 笔交易构成了一张地图，标出了行业认为控制点在哪里。这张地图不断变化：从一体机，到发行版，到 BI 工具，到云数据仓库，到表格式，到目录，如今到了运营型数据库和智能体的上下文。
 
-对企业发展团队而言，这段历史有三个用途。第一，它设定了**价格锚**。当投行推介一个目录或 DSPM（[数据安全态势管理（data security posture management）](../glossary.md#data-security-posture-management)）标的时，相关可比交易是 Securiti（$1.725B）、Varonis（$6.3B 标题金额）、Cyera–Oasis（约 $1B，媒体报道）、Dig Security（约 $400M）和 1touch（$125M），而不是泛软件指数。第二，它提供了**整合证据**。保留品牌的标的（Tableau、Portworx、Kaggle）与被吸收的团队（Neeva、Tabular）表现不同，数据集展示了两种结果。第三，它提供了**关于竞争对手的模式识别**。当 NetApp 收购 GPU 数据处理公司（DataPelago）、Veeam 收购 DSPM 公司（Securiti），而 Everpure 在同一个十二个月内收购 1touch 时，说明存储行业正在集体移动，剩余标的会变得更稀缺、更昂贵。
+对企业发展团队而言，这段历史有三个用途。第一，它设定了**价格锚**。当投行推介一个目录或 DSPM（[数据安全态势管理（data security posture management）](../glossary.md#data-security-posture-management)）标的时，相关可比交易是 Securiti（$1.725B）、Varonis（$6.3B 标题金额）、Cyera–Oasis（约 $1B，媒体报道）、Dig Security（约 $400M）和 1touch（$125M），而不是泛软件指数。第二，它提供了**整合证据**。保留品牌的标的（Tableau、Portworx、Kaggle）与被吸收的团队（Neeva、Tabular）表现不同，数据集展示了两种结果。第三，它提供了**关于竞争对手的模式识别**。当 NetApp 收购 GPU 数据处理公司（DataPelago）和一家 AI 存储元数据专业公司（PEAK:AIO）、Veeam 收购 DSPM 公司（Securiti），而 Everpure 在同一个十二个月内收购 1touch 时，说明存储行业正在集体移动，剩余标的会变得更稀缺、更昂贵。
 
 Everpure 自身的交易史很短，也很好解读。Portworx（$370M，2020 年）买下了 Kubernetes 数据服务，1touch（$125M，2026 年）买下了数据发现、分类和语义上下文。[^portworx][^1touch] 两者都是阵列*之上*的层，能让阵列更有价值，又不与客户选定的数据平台竞争。这正是本章末尾"收购"一栏应有的框架，该栏仅使用公开信息。
 
@@ -29,21 +29,21 @@ Everpure 自身的交易史很短，也很好解读。Portworx（$370M，2020 �
 
 该文件有三个特性对基于它的任何分析都很重要：
 
-1. **披露稀少且有偏。** 在 143 笔交易中，55 笔（38%）有公司披露的金额，19 笔（13%）有媒体报道的金额，69 笔（48%）没有金额。大型收购方的小型补强收购几乎从不披露，因为价格低于会迫使其在 10-Q 中披露的重要性门槛。有金额交易的中位数为 **$825M**，*公司披露*交易的中位数为 **$1.05B**。两个数字描述的都是露出水面的冰山一角，而不是典型交易。[^ma-csv]
-2. **金额口径混杂。** 有些行是股权价值（Splunk，$28B），有些是企业价值（Confluent，约 $11B），有些是合并后公司的数字（Cloudera–Hortonworks，$5.2B 合并股权价值），还有一行是少数股权投资（Meta–Scale AI）。像"按年份统计金额"图表那样将它们加总，只是衡量活跃度的粗略指标，而不是市场规模估算。
-3. **私有标的的媒体报道价格往往偏高。** Snowflake 的 10-Q 显示 Crunchy Data 的对价为 $164.5M，而媒体报道约为 $250M；其 10-K 显示 Observe 的对价为 $596.2M，而媒体报道约为 $1B。[^crunchy][^observe] 在相关文件出现之前，应将媒体数字视为上限。
+1. **披露稀少且有偏。** 在 174 笔交易中，71 笔（41%）有公司披露的金额，21 笔（12%）有媒体报道的金额，82 笔（47%）没有金额。大型收购方的小型补强收购几乎从不披露，因为价格低于会迫使其在 10-Q 中披露的重要性门槛。有金额交易的中位数为 **$883M**，*公司披露*交易的中位数为 **$1.05B**。两个数字描述的都是露出水面的冰山一角，而不是典型交易。[^ma-csv]
+2. **金额口径混杂。** 有些行是股权价值（Splunk，$28B），有些是企业价值（Confluent，约 $11B），有些是合并后公司的数字（Cloudera–Hortonworks，$5.2B 合并股权价值），还有一行是少数股权投资（Meta–Scale AI）。全股票交易又多了一层复杂性：CrowdStrike–Zscaler 的约 $43.9B 是按 CrowdStrike 宣布前股价计算的企业价值，在交易完成之前，实际实现的价值会随该股价波动。[^crwd-zs] 像"按年份统计金额"图表那样将它们加总，只是衡量活跃度的粗略指标，而不是市场规模估算。
+3. **私有标的的媒体报道价格往往偏高。** Snowflake 的 10-Q 显示 Crunchy Data 的对价为 $164.5M，而媒体报道约为 $250M；其 10-K 显示 Observe 的对价为 $596.2M，而媒体报道约为 $1B。[^crunchy][^observe] CrowdStrike 的 10-Q 显示 Dreadnode 的总对价为 $77.2M，而 WSJ 报道约为 $95M。[^crwd-fd] 在相关文件出现之前，应将媒体数字视为上限。
 
-![堆叠柱状图，按类别组展示本书数据集中每年的交易数量，从 2010 年的 3 笔增至 2025 年的 32 笔和 2026 年截至 10 月的 22 笔，近年以 AI 和数据治理类别为主](../../../docs/assets/charts/ma_deals_per_year.png)
+![堆叠柱状图，按类别组展示本书数据集中每年的交易数量，包含 2007 年的三笔 BI 交易，2010 年为 3 笔，随后增至 2025 年的 38 笔和 2026 年截至 11 月的 44 笔，近年以 AI、数据治理与安全以及可观测性类别为主](../../../docs/assets/charts/ma_deals_per_year.png)
 
-*图 39.1 — 本精选文件中按宣布年份统计的交易数量，因此应将其视为一种模式，而非全量统计。整个 2010 年代活跃度持平，在 2020–2022 年估值热潮期间变少（卖方更愿意做风险投资融资而非退出），随后从 2023 年起急剧上升，因为 AI 对每一项数据资产重新定价。来源：`data/ma_deals.csv`。*
+*图 39.1 — 本精选文件中按宣布年份统计的交易数量，因此应将其视为一种模式，而非全量统计。整个 2010 年代活跃度持平，在 2020–2022 年估值热潮期间变少（卖方更愿意做风险投资融资而非退出），随后从 2023 年起急剧上升，因为 AI 对每一项数据资产重新定价。2026 年已是文件中交易最多的一年（截至 11 月共 44 笔）。来源：`data/ma_deals.csv`，检索于 2026-12-03。*
 
-![柱状图，按宣布年份汇总公司披露或媒体报道的交易金额，峰值分别为 2018 年约 $47B、2023 年约 $43B 和 2025 年约 $48B](../../../docs/assets/charts/ma_value_per_year.png)
+![柱状图，自 2007 年起按宣布年份汇总公司披露或媒体报道的交易金额，峰值分别为 2018 年约 $47B、2023 年约 $43B、2025 年约 $50B 和 2026 年约 $63B](../../../docs/assets/charts/ma_value_per_year.png)
 
-*图 39.2 — 金额呈尖峰状，由一两笔巨型交易决定：2018 年的 Red Hat 和 MuleSoft，2023 年的 Splunk，以及 2025 年的 Scale AI、Confluent 和 Informatica。2026 年的柱子偏低，部分原因是 2026 年大多数交易是未披露金额的补强收购，部分原因是 Proofpoint–Varonis 是迄今文件中唯一一笔数十亿美元级的交易。*
+*图 39.2 — 金额呈尖峰状，由一两笔巨型交易决定：2018 年的 Red Hat 和 MuleSoft，2023 年的 Splunk，2025 年的 Scale AI、Confluent 和 Informatica，以及 2026 年的 CrowdStrike–Zscaler。这一笔待完成的全股票交易约占 2026 年总额的 70%（约 $63B 中的约 $43.9B，为我们的计算）。如果没有它，2026 年将是大量未披露金额的补强收购加上少数几笔 $0.4–6.3B 交易的一年。*
 
-![气泡时间线，以对数刻度展示 2010 至 2026 年按金额排名前 22 的交易，IBM–Red Hat、Cisco–Splunk、Salesforce–Tableau 和 Meta–Scale AI 是最大的气泡](../../../docs/assets/charts/ma_top_deals_timeline.png)
+![气泡时间线，以对数刻度展示 2007 至 2026 年按金额排名前 22 的交易，CrowdStrike–Zscaler、IBM–Red Hat、Cisco–Splunk 和 Salesforce–Tableau 是最大的气泡](../../../docs/assets/charts/ma_top_deals_timeline.png)
 
-*图 39.3 — 最大的交易集中在三个时间窗口（2010–2011、2018–2019、2023–2026）。除私募股权私有化外，最大的买方几乎总是应用、网络或基础设施领域的老牌厂商，而不是数据原生公司。*
+*图 39.3 — 最大的交易集中在三个时间窗口（2007–2011、2018–2019、2023–2026）。除私募股权私有化外，最大的买方几乎总是应用、网络、安全或基础设施领域的老牌厂商，而不是数据原生公司。最新也是最大的气泡 CrowdStrike–Zscaler，是一个安全平台收购另一个安全平台。*
 
 <a id="the-five-eras"></a>
 ### 五个时代
@@ -55,7 +55,7 @@ timeline
     2015 至 2019 : 私募私有化与 BI 整合 : Informatica 和 Qlik 被私有化 : Salesforce 收购 MuleSoft 和 Tableau : Cloudera 与 Hortonworks 合并
     2020 至 2022 : 云热潮与补强收购 : Pure Storage 收购 Portworx : Fivetran 收购 HVR : Snowflake 收购 Streamlit
     2023 至 2024 : AI 人才与格式控制权 : Databricks 收购 MosaicML 和 Tabular : Snowflake 收购 Neeva : Cisco 收购 Splunk
-    2025 至 2026 : 整合浪潮 : Salesforce 收购 Informatica : IBM 收购 Confluent : Fivetran 与 dbt Labs 合并 : Everpure 收购 1touch
+    2025 至 2026 : 整合浪潮 : Salesforce 收购 Informatica : IBM 收购 Confluent : Fivetran 与 dbt Labs 合并 : Everpure 收购 1touch : CrowdStrike 同意收购 Zscaler
 ```
 
 *图 39.4 — 每个时代的标志性交易都买下了当时看起来是控制点的那一层。每隔几年，控制点就沿技术栈向上移动一次。*
@@ -68,11 +68,17 @@ timeline
 
 **2023–2024：AI 人才与格式控制权。** ChatGPT 为一切重新定价。Databricks 于 2023 年 6 月以 $1.3B（主要为股票，含留任激励）收购 MosaicML。MosaicML 是一家模型训练初创公司，后来成为 Mosaic AI。[^mosaic] Snowflake 以 $185.4M 收购 Neeva，其联合创始人 Sridhar Ramaswamy 于 2024 年 2 月成为 Snowflake CEO。[^neeva] 接着是格式控制权之争。2024 年 6 月，Databricks 收购了由 Apache Iceberg 创建者创立的公司 Tabular，报道价格约为 $2B，而这家公司总共只融资约 $37M。[^tabular] Cisco 完成了这个时代最大的交易 Splunk，每股 $157（约 $28B 股权价值），使机器数据和可观测性成为一项网络安全业务。[^splunk] 与存储相邻的整合也已开始：Cohesity 同意与 Veritas 的数据保护业务合并，合并后价值约 $7B。[^cohesity]
 
-**2025–2026：整合浪潮。** 文件中 143 笔交易里有 54 笔落在这 22 个月内。大型交易是应用和基础设施厂商直接收购数据控制点。Salesforce 收购 Informatica（约 $8B 股权价值，每股 $25，2025 年 11 月完成；到 Q2 FY2027，Informatica 在 $2.4B 的 Data 360 ARR 中贡献了 $1.1B，公司披露[^crm-q2]）；IBM 收购 Confluent（约 $11B EV，每股现金 $31，2025 年 12 月宣布，2026 年 3 月完成；约为 Confluent FY2025 GAAP 收入 $1,166.7M 的 9.4 倍）；Thoma Bravo 旗下的 Proofpoint 同意收购 Varonis（每股 $49.75，约 $6.3B 标题金额，约 $5.71B 股权价值，预计 2027 年上半年完成）。[^infa-2025][^confluent][^varonis] 现代数据栈内部合并：Fivetran 与 dbt Labs 以全股票方式合并，于 2026 年 6 月完成，合并后年度经常性收入（ARR）"接近 $600M"（公司披露）；Prefect 同意收购 Dagster Labs。[^fivetran-dbt][^prefect] 各平台竞相争夺运营型数据库：Databricks 收购了 Neon（约 $1B，媒体报道）、Mooncake 和 Electric，Snowflake 收购了 Crunchy Data。AI 基础设施买方收购软件层：CoreWeave 收购 Weights & Biases（约 $1.7B，媒体报道），Nscale 同意收购 Anyscale（约 $1.65B，媒体报道）。[^wandb][^ma-csv] 技术栈顶端的引擎易主。SAP 收购 Dremio（2026 年 7 月完成，金额未披露），AWS 同意收购 DuckDB 背后的公司 DuckLabs，同时让该项目在 DuckDB Foundation 下继续采用 MIT 许可。[^dremio][^ducklabs] 存储与数据保护厂商收购数据智能：Veeam–Securiti（$1.725B）、Everpure–1touch（$125M）和 NetApp–DataPelago（金额未披露）。[^securiti][^1touch][^datapelago]
+**2025–2026：整合浪潮。** 文件中 174 笔交易里有 82 笔落在这 23 个月内（2025 年 1 月至 2026 年 11 月）。大型交易是应用和基础设施厂商直接收购数据控制点。Salesforce 收购 Informatica（约 $8B 股权价值，每股 $25，2025 年 11 月完成；到 Q2 FY2027，Informatica 在 $2.4B 的 Data 360 ARR 中贡献了 $1.1B，公司披露；在 Q3 FY2027 又贡献了 $470M 收入，GAAP[^crm-q2][^crm-q3]）；IBM 收购 Confluent（约 $11B EV，每股现金 $31，2025 年 12 月宣布，2026 年 3 月完成；约为 Confluent FY2025 GAAP 收入 $1,166.7M 的 9.4 倍）；Thoma Bravo 旗下的 Proofpoint 同意收购 Varonis（每股 $49.75，约 $6.3B 标题金额，约 $5.71B 股权价值；股东投票定于 2026 年 12 月 22 日；预计 2027 年上半年完成）。[^infa-2025][^confluent][^varonis][^varonis-proxy] 现代数据栈内部合并：Fivetran 与 dbt Labs 以全股票方式合并，于 2026 年 6 月完成，合并后年度经常性收入（ARR）"接近 $600M"（公司披露）；Prefect 收购了 Dagster Labs（2026 年 7 月宣布；Dagster 官网现称其已成为 Prefect 的一部分，完成日期未公布）。[^fivetran-dbt][^prefect] 各平台竞相争夺运营型数据库：Databricks 收购了 Neon（约 $1B，媒体报道）、Mooncake 和 Electric，Snowflake 收购了 Crunchy Data。AI 基础设施买方收购软件层：CoreWeave 收购 Weights & Biases（约 $1.7B，媒体报道），Nscale 同意以 $1.65B 的 Nscale 股权收购 Anyscale（在 Nscale 的 S-1 中披露；交易完成与 Nscale 自身的 IPO 挂钩）。[^wandb][^nscale] 技术栈顶端的引擎易主。SAP 收购 Dremio（2026 年 7 月完成；其半年报后来披露现金对价约 €0.5B，按我们的换算约合 $590M），同时收购了主数据厂商 Reltio（总对价 €1,076M，约合 $1.27B）和表格模型实验室 Prior Labs（约 €0.4B 现金）。[^dremio][^sap-h1] AWS 收购了 DuckDB 背后的公司 DuckLabs，同时让该项目在 DuckDB Foundation 下继续采用 MIT 许可。[^ducklabs] 存储与数据保护厂商收购数据智能：Veeam–Securiti（$1.725B）、Everpure–1touch（$125M）、NetApp–DataPelago 和 NetApp–PEAK:AIO（两者金额均未披露）。[^securiti][^1touch][^datapelago][^netapp-peak]
 
-![双面板水平条形图：左侧按类别组展示交易数量，分为公司披露、媒体报道和未披露金额三类；右侧按组汇总已知交易金额，应用厂商/存储/基础设施组以 $54B 居首，可观测性与 BI 组为 $53B](../../../docs/assets/charts/ch39_deals_by_category.png)
+**2026 年秋季的集中爆发。** 文件中有 12 笔交易宣布于 2026 年 10 月 15 日至 12 月 3 日之间，有金额者合计约 $55B（为我们的加总；大部分来自一笔交易）。安全平台占据主导。CrowdStrike 同意以全股票方式收购 Zscaler，换股比例为每股 Zscaler 换 1.135 股 CrowdStrike，约合每股 $260，溢价约 34%，对应企业价值约 $43.9B（公司披露）；预计在 CrowdStrike FY2028 下半年（2027 年 8 月–2028 年 1 月）完成。[^crwd-zs] 在同样的六周内，CrowdStrike 同意收购 Fiddler AI（智能体可观测性，基础对价 $400.0M），并收购了 Dreadnode（AI 红队测试，$77.2M，11 月 20 日完成）；Palo Alto Networks 则同意以 $4.5B 股票收购 Applied Compute，这是一个面向开放权重模型的后训练与推理平台。[^crwd-fd][^panw-ac] 两家买方合计披露的金额约为 $48.9B（为我们的加总）。
 
-*图 39.5 — 数量和金额讲述的是不同的故事。数据管道和数据库在数量上领先，但大多是未披露金额的补强收购。金额集中在少数巨型交易（Red Hat、Splunk、Tableau）以及私募股权私有化中，因为上市标的必须披露。格式与目录是金额最低的组之一，却是最具战略意义的组之一。来源：`scripts/charts/ch39_deals_by_category.py`，基于 `data/ma_deals.csv` 及 ch39 暂存修正。*
+数据库继续走向融合。运营型数据库 MongoDB 收购了分析引擎 Firebolt，价格未披露，以色列媒体称其远低于 Firebolt 2022 年 $1.4B 的估值。[^mdb-firebolt] 分析引擎 ClickHouse 收购了面向智能体的 Postgres 公司 Xata，同一天其 Managed Postgres 服务正式发布（GA）。[^ch-xata]
+
+单点产品或被吸收，或被逐步关停。Replit 同意引入 Chroma，并在 60 天内关停 Chroma Cloud，这是 2022–23 年向量数据库（vector database）这批公司中的首个退出案例。[^replit-chroma] Apple 与 Ascend.io 达成许可加聘用交易，Ascend.io 正在逐步关停其数据管道产品。[^apple-ascend] 可观测性厂商继续收购 AI 遥测能力：Dynatrace 于 10 月 1 日完成对 Arize 的收购（$915M），Elastic 同意收购 HoneyHive，Cribl 收购了 Tero。[^dt-arize][^ma-csv]
+
+![双面板水平条形图：左侧按类别组展示交易数量，分为公司披露、媒体报道和未披露金额三类，可观测性与 BI 组以 33 笔居首；右侧按组汇总已知交易金额，可观测性与 BI 组以 $70B 居首，应用厂商/存储/基础设施组为 $58B，数据与 AI 安全组为 $55B](../../../docs/assets/charts/ch39_deals_by_category.png)
+
+*图 39.5 — 数量和金额讲述的是不同的故事。可观测性与 BI、数据管道、数据库和 AI 各有 28–33 笔交易，大多是未披露金额的补强收购。金额集中在少数巨型交易（Red Hat、Splunk、Tableau，以及如今数据与 AI 安全组中的 Zscaler）以及私募股权私有化中，因为上市标的必须披露。格式与目录是金额最低的组，却是最具战略意义的组之一。来源：`scripts/charts/ch39_deals_by_category.py`，基于 `data/ma_deals.csv`（174 笔交易），检索于 2026-12-03。*
 
 <a id="seven-patterns-and-the-deals-behind-them"></a>
 ### 七种模式及其背后的交易

@@ -1,31 +1,31 @@
 # 33. 数据治理、数据目录与数据安全公司
-> **状态：** 上市与非上市公司混合 · **总部：** 各不相同（美国、比利时、以色列）· **成立：** 2005–2021 年 · **最新估值/市值：** Cyera 投后估值 $12B（媒体报道，2026 年 6 月）；Varonis 同意以约 $6.3B 交易价值 / 约 $5.71B 股权价值出售给 Proofpoint（已披露，尚待完成，2026 年 10 月）· **最后核实：** 2026-11-01
+> **状态：** 上市与非上市公司混合 · **总部：** 各不相同（美国、比利时、以色列）· **成立：** 2005–2021 年 · **最新估值/市值：** Cyera 投后估值"超过 $12B"（公司披露；2026 年 6 月 G 轮，2026 年 9 月估值持平的扩展融资）；Varonis 同意以约 $6.3B 交易价值 / 约 $5.71B 股权价值出售给 Proofpoint（已披露，尚待完成；股东投票定于 2026-12-22）· **最后核实：** 2026-12-03
 
 <a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **两类业务，同一个问题。** *业务数据目录*厂商（Collibra、Alation、Atlan、data.world、Informatica 的目录产品）帮助人们找到并信任数据。*数据安全*厂商，即由 Cyera、BigID、Varonis、Securiti、Sentra 等组成的[数据安全态势管理（DSPM）](../glossary.md#data-security-posture-management)阵营，负责找出敏感数据以及谁能接触到它们。两者的起点都是数据发现与数据分类。[第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)和[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)讲解了其机制；本章讨论的是这些公司、它们的价格以及买家是谁。
-- **数据目录正遭受挤压。** Databricks Unity Catalog、Snowflake Horizon、Microsoft Purview 和 Google 的 Knowledge Catalog（原 Dataplex）把"够用"的数据治理（governance）捆绑进平台账单。独立厂商的估值标记已经过时：Collibra $5.25B（2021 年）、Alation $1.7B（2022 年）、Atlan $750M（2024 年）。两家独立厂商归入了应用软件厂商：ServiceNow 同意收购 data.world（2025 年 5 月，条款未披露；未找到完成日期），Salesforce 收购了 Informatica（约 $8B，2025 年 11 月完成）。[^collibra][^alation][^atlan][^dataworld][^infa-close]
-- **安全领域正在整合，而且价格更高。** Proofpoint 同意以约 **$6.3B** 交易价值（约 **$5.71B** 股权价值）收购 Varonis，按标题金额计算约为 2026 日历年收入指引的 **8.5 倍**，按股权价值计算约为 7.7 倍（估算）。Veeam 以 **$1.725B** 收购 Securiti。Palo Alto 收购了 Dig（约 $400M，媒体报道），Proofpoint 收购了 Normalyze。仅存的主要独立厂商 Cyera 在 19 个月内投后估值从 $3B 升至 **$12B**（媒体报道）。[^varonis-8k][^securiti][^dig][^normalyze][^cyera-g]
-- **四类买家，四种不同动机。** 安全平台希望为其威胁与身份产品获得数据上下文。备份厂商希望销售"了解你的副本里有什么"。应用软件厂商希望为自己的智能体获得受治理的数据。存储厂商作为最新入场的买家，希望在承载每一个字节的那一层完成分类。
-- **Everpure 的动作规模小、时机早。** 以 **$125.0M** 现金收购 1touch（2026-02-23 宣布，2026-05-07 完成，GAAP，依据 10-Q），约占 Everpure **$43.79B** 市值（2026-10-01）的 **0.3%**。这只是 Veeam 和 Proofpoint 所付价格的一小部分，买到的是数据发现与分类的核心能力，而不附带安全销售团队。[^ep-10q][^ep-comps]
+- **数据目录正遭受挤压。** Databricks Unity Catalog、Snowflake Horizon、Microsoft Purview 和 Google 的 Knowledge Catalog（原 Dataplex）把"够用"的数据治理（governance）捆绑进平台账单。独立厂商的估值标记已经过时：Collibra $5.25B（2021 年）、Alation $1.7B（2022 年）、Atlan $750M（2024 年）。独立厂商如今通过收购 AI 治理功能来保持竞争力（Alation–Numbers Station，2025 年；Collibra–trail ML，2026 年 10 月）。两家独立厂商归入了应用软件厂商：ServiceNow 收购了 data.world（2025 年 5 月宣布；据 ServiceNow，于 2025 年第三季度完成），Salesforce 收购了 Informatica（约 $8B，2025 年 11 月完成）。[^collibra][^alation][^atlan][^alation-ns][^collibra-trail][^dataworld][^infa-close]
+- **安全领域正在整合，价格更高，规模也更大。** Proofpoint 同意以约 **$6.3B** 交易价值（约 **$5.71B** 股权价值）收购 Varonis，按标题金额计算约为 2026 日历年收入指引的 **8.5 倍**，按股权价值计算约为 7.7 倍（估算）；Varonis 股东将于 2026-12-22 投票。Veeam 以 **$1.725B** 收购 Securiti。Palo Alto 收购了 Dig（约 $400M，媒体报道），Proofpoint 收购了 Normalyze。仅存的主要独立厂商 Cyera 在 19 个月内投后估值从 $3B 升至"超过 **$12B**"，在 2026 年 9 月一笔 $400M 的扩展融资中维持了这一价格，并以约 **$1B** 收购了 Oasis Security。随后在 2026-11-23，**CrowdStrike 同意以全股票交易收购 Zscaler**，企业价值约 **$43.9B**，是本图谱中规模最大的安全交易。收购 DSPM 的安全平台自身也在整合。[^varonis-8k][^varonis-proxy][^securiti][^dig][^normalyze][^cyera-g][^cyera-gext][^cyera-oasis][^crwd-zs]
+- **四类买家，四种不同动机。** 安全平台希望为其威胁与身份产品获得数据上下文，如今也在收购 AI 智能体工具（CrowdStrike–Fiddler、Palo Alto–Applied Compute）。备份厂商希望销售"了解你的副本里有什么"。应用软件厂商希望为自己的智能体获得受治理的数据。存储厂商作为最新入场的买家，希望在承载每一个字节的那一层完成分类。[^crwd-ai][^panw-ac]
+- **Everpure 的动作规模小、时机早。** 以 **$125.0M** 现金收购 1touch（2026-02-23 宣布，2026-05-07 完成，GAAP，依据 10-Q），约占 Everpure **$37.19B** 市值（2026-12-02）的 **0.3%**。这只是 Veeam、Cyera 和 Proofpoint 所付价格的一小部分，买到的是数据发现与分类的核心能力，而不附带安全销售团队。自 2026 年 9 月起，该产品（Data Intelligence）通过 MCP 向智能体开放其目录和敏感度标签。[^ep-10q][^ep-comps][^ep-dm]
 
 <a id="snapshot-table"></a>
 ## 概览表
 
-| 公司 | 类别 | 成立 / 总部 | CEO（公开记录） | 状态，2026 年 11 月 | 最新估值标记（口径，日期） | 已披露的业务进展（标签） |
+| 公司 | 类别 | 成立 / 总部 | CEO（公开记录） | 状态，2026 年 12 月 | 最新估值标记（口径，日期） | 已披露的业务进展（标签） |
 |---|---|---|---|---|---|---|
 | Collibra | 业务数据目录与数据治理 | 2008 年 / Brussels 与 New York | Felix Van de Maele | 非上市 | 投后估值 $5.25B，G 轮（媒体报道，2021 年 11 月）[^collibra] | 2021 年以来未找到 |
 | Alation | 业务数据目录 | 2012 年 / Redwood City, CA | Satyen Sangani | 非上市 | $1.7B，E 轮（媒体报道，2022 年 11 月）[^alation] | 累计融资 $340M（媒体报道） |
 | Atlan | 主动元数据目录 | 2019 年 / New York 与 Singapore | Prukalpa Sankar | 非上市 | $750M，C 轮（公司披露，2024 年 5 月）[^atlan] | 未披露 ARR |
-| data.world | 知识图谱（knowledge graph）目录 | 2016 年 / Austin, TX | 不适用 | ServiceNow（2025 年 5 月宣布协议；未找到完成日期）[^dataworld] | 未披露 | 不适用 |
-| Cyera | DSPM 加 DLP | 2021 年 / New York 与 Tel Aviv | Yotam Segev | 非上市 | 投后估值 $12B，G 轮（媒体报道，2026 年 6 月）[^cyera-g] | 隐含约 80 倍 ARR（媒体报道，公司予以否认） |
+| data.world | 知识图谱（knowledge graph）目录 | 2016 年 / Austin, TX | 不适用 | ServiceNow（2025 年 5 月宣布；据 ServiceNow 于 2025 年第三季度完成 [VERIFY: 完成的具体日期]）[^dataworld][^now-dw-close] | 未披露 | 不适用 |
+| Cyera | DSPM 加 DLP、AI 智能体身份 | 2021 年 / New York 与 Tel Aviv | Yotam Segev | 非上市；收购了 Oasis Security（约 $1B，2026 年） | 投后估值"超过 $12B"，G 轮（2026 年 6 月）及 $400M 扩展融资（2026 年 9 月），公司披露[^cyera-g][^cyera-gext] | G 轮隐含约 80 倍 ARR（媒体报道，公司予以否认） |
 | BigID | 数据发现、隐私、DSPM | 2016 年 / New York | Dimitri Sirota | 非上市 | "超过 $1B"，E 轮（公司披露，2024 年 3 月）[^bigid] | 未披露 |
-| Varonis（VRNS） | 数据安全、访问治理 | 2005 年 / New York 地区；2014 年 IPO | Yaki Faitelson | 上市；出售给 Proofpoint 尚待完成 | 约 $6.3B 交易价值、约 $5.71B 股权价值，每股 $49.75 现金（已披露，2026 年 10 月）[^varonis-8k] | Q2 2026 收入 $180.0M，+18%（GAAP）；SaaS ARR $726.0M（公司披露）[^varonis-q2] |
+| Varonis（VRNS） | 数据安全、访问治理 | 2005 年 / New York 地区；2014 年 IPO | Yaki Faitelson | 上市；出售给 Proofpoint 尚待完成（2026-12-22 投票） | 约 $6.3B 交易价值、约 $5.71B 股权价值，每股 $49.75 现金（已披露，2026 年 10 月）[^varonis-8k] | Q3 2026 收入 $189.5M，+17%（GAAP）；SaaS ARR $774.6M，+42%（公司披露）[^varonis-q3] |
 | Securiti | 隐私运营、DSPM、AI 治理 | 2018–19 年 / San Jose, CA | Rehan Jalil（现任 Veeam 安全与 AI 总裁） | Veeam（2025 年 12 月完成） | $1.725B（已披露）[^securiti] | 约 600 名员工加入 Veeam（公司披露） |
 | Sentra | 云 DSPM | 2021 年 / Tel Aviv 与 New York | 不适用 | 非上市 | B 轮 $50M（估值未披露，2025 年 4 月）[^sentra] | 累计融资 >$100M（公司披露） |
 | Immuta | 策略执行（ABAC） | 2015 年 / Boston | 不适用 | 非上市 | E 轮 $100M（估值未披露，2022 年 6 月）[^immuta] | 未披露 |
-| 1touch | 数据发现、分类、语义上下文 | 不适用 [VERIFY: 成立年份与总部] | 不适用 | Everpure（2026 年 5 月完成） | $125.0M 现金（GAAP，10-Q）[^ep-10q] | 未披露 |
+| 1touch | 数据发现、分类、语义上下文 | 2017 年 / New York，研发位于以色列[^onetouch-profile] | 不适用 | Everpure（2026 年 5 月完成） | $125.0M 现金（GAAP，10-Q）[^ep-10q] | 未披露 |
 
 *图 33.1 — 概览。独立数据目录厂商的估值标记已有三到五年历史，而安全厂商的估值标记来自 2025–26 年。这一落差用一张表概括了本章的核心论点。成立、总部和 CEO 单元格来自公开的公司简介和 2025 年以前已确定的知识（经审阅者核对），本次会话未重新抓取。[^bg] [VERIFY: 2025 年中以来的 CEO 变动]*
 
@@ -44,11 +44,11 @@ timeline
     2022 : Immuta 完成 1 亿美元 E 轮融资 : Alation 以 17 亿美元估值融资
     2023 : Databricks 收购 Okera : Rubrik 收购 Laminar : Palo Alto 收购 Dig
     2024 : CrowdStrike 收购 Flow : Databricks 收购 Tabular : Tenable 收购 Eureka : Cyera 收购 Trail : Proofpoint 收购 Normalyze
-    2025 : Datadog 收购 Metaplane : ServiceNow 收购 data.world : Salesforce 同意收购 Informatica，11 月完成 : Snowflake 收购 Select Star : Veeam 完成收购 Securiti
-    2026 : Everpure 收购 1touch : Snowflake 同意收购 Natoma : Cyera 估值达 120 亿美元 : Proofpoint 同意收购 Varonis : Boomi 收购 Elementary
+    2025 : Datadog 收购 Metaplane : Alation 收购 Numbers Station : ServiceNow 收购 data.world : Commvault 收购 Satori : Salesforce 同意收购 Informatica，11 月完成 : Snowflake 收购 Select Star : Veeam 完成收购 Securiti
+    2026 : Everpure 收购 1touch : Snowflake 收购 Natoma : Cyera 估值达 120 亿美元 : Cyera 收购 Oasis : Collibra 收购 trail ML : Proofpoint 同意收购 Varonis : Boomi 收购 Elementary : CrowdStrike 同意收购 Zscaler
 ```
 
-*图 33.2 — 交易时间线。2023–24 年的小型 DSPM 补强收购之后，是 2025–26 年的大型平台交易。资料来源：`data/ma_deals.csv` 与 `data/private_funding.csv`。[^okera][^dspm-tuckins][^dig][^tabular][^cyera-trail][^normalyze][^metaplane][^dataworld][^infa-close][^select-star][^securiti][^ep-10q][^natoma][^cyera-g][^varonis-8k][^boomi]*
+*图 33.2 — 交易时间线。2023–24 年的小型 DSPM 补强收购之后，是 2025–26 年的大型平台交易，最终以一家安全平台收购另一家安全平台收尾（CrowdStrike–Zscaler，尚待完成）。资料来源：`data/ma_deals.csv` 与 `data/private_funding.csv`。[^okera][^dspm-tuckins][^dig][^tabular][^cyera-trail][^normalyze][^metaplane][^alation-ns][^dataworld][^commvault-satori][^infa-close][^select-star][^securiti][^ep-10q][^natoma][^cyera-g][^cyera-oasis][^collibra-trail][^varonis-8k][^boomi][^crwd-zs]*
 
 <a id="product-and-technology"></a>
 ## 产品与技术
@@ -63,23 +63,23 @@ timeline
 
 | 厂商 | 类别 | 所有者 / 状态 | 最新估值或交易（口径，日期） | 商业模式 | 结构化 / 非结构化 | 部署方式 | AI 定位 |
 |---|---|---|---|---|---|---|---|
-| Collibra | 业务数据目录、数据治理 | 独立 | $5.25B（媒体报道，2021 年）[^collibra] | 企业订阅 | 以结构化为主 | SaaS | AI 用例与模型的治理 |
-| Alation | 业务数据目录 | 独立 | $1.7B（媒体报道，2022 年）[^alation] | 企业订阅 | 以结构化为主 | SaaS，部分自管 | 数据目录作为智能体上下文；Numbers Station 交易 [VERIFY][^bg] |
+| Collibra | 业务数据目录、数据治理 | 独立 | $5.25B（媒体报道，2021 年）[^collibra] | 企业订阅 | 以结构化为主 | SaaS | AI 用例与模型的治理；trail ML（2026 年 10 月）增加了 AI 治理自动化[^collibra-trail] |
+| Alation | 业务数据目录 | 独立 | $1.7B（媒体报道，2022 年）[^alation] | 企业订阅 | 以结构化为主 | SaaS，部分自管 | 数据目录作为智能体上下文；收购了 Numbers Station（2025 年 5 月，未披露）[^alation-ns] |
 | Atlan | 主动元数据目录 | 独立 | $750M（公司披露，2024 年）[^atlan] | 平台订阅 | 以结构化为主 | SaaS | 面向智能体的元数据"上下文层" |
-| data.world | 知识图谱目录 | ServiceNow（已达成协议；未找到完成日期） | 未披露（2025-05 宣布）[^dataworld] | 正被并入 Workflow Data Fabric | 结构化 | SaaS | 为 LLM 答案提供语义锚定（[第 14 章](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)） |
+| data.world | 知识图谱目录 | ServiceNow（2025 年第三季度完成） | 未披露（2025-05 宣布）[^dataworld][^now-dw-close] | 正被并入 Workflow Data Fabric | 结构化 | SaaS | 为 LLM 答案提供语义锚定（[第 14 章](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)） |
 | Informatica CDGC | 数据管理套件中的目录 | Salesforce | 约 $8B 股权价值（已披露，2025-11-18 完成）[^infa-close] | 池化消费单位（IPU）[^infa-ipu] | 结构化 | SaaS、混合 | 为 Data 360（原 Data Cloud）和 Agentforce 供数；计入 Data 360 ARR[^crm-q2fy27] |
-| Microsoft Purview | 数据目录加数据安全 | Microsoft | 捆绑 | 按用户（M365）加按用量 | 两者；在 M365 中最深 | 云 | 面向 AI 的 DSPM、Copilot 监督[^purview-dspm] |
-| Google Knowledge Catalog | 平台目录 | Google | 捆绑 | 按用量计费 | 以结构化为主 | 云 | 为 Gemini 智能体提供上下文[^gcp-kc] |
+| Microsoft Purview | 数据目录加数据安全 | Microsoft | 捆绑 | 按用户（M365）加按用量 | 两者；在 M365 中最深 | 云 | 面向 AI 的 DSPM、Copilot 监督；针对未加标签文件的 Copilot DLP 及智能体数据安全（预览版，2026 年 11 月）[^purview-dspm][^ignite26] |
+| Google Knowledge Catalog | 平台目录 | Google | 捆绑 | 按用量计费 | 以结构化为主 | 云 | 为 Gemini 智能体提供上下文；语义模型正式发布，并与 Atlan 和 Collibra 实现元数据联邦（2026 年 11 月）[^gcp-kc][^gcp-adc26] |
 | Unity Catalog | 平台目录 | Databricks | 捆绑在 DBU 中 | 平台消费 | 两者（表、卷、模型） | 云 | 面向智能体流量的 Unity AI Gateway[^uc-2026] |
-| Snowflake Horizon | 平台目录 | Snowflake | 捆绑在 credits 中 | 平台消费 | 以结构化为主 | 云 | Select Star 与 Natoma 交易[^select-star][^natoma] |
-| Cyera | DSPM 加 DLP | 独立 | $12B（媒体报道，2026-06）[^cyera-g] | 订阅 | 两者 | SaaS，无代理 | 面向 AI 数据流的 DLP（Trail）[^cyera-trail] |
+| Snowflake Horizon | 平台目录 | Snowflake | 捆绑在 credits 中 | 平台消费 | 以结构化为主 | 云 | Select Star 与 Natoma 交易；Business Ontology（私有预览版，2026 年 11 月）[^select-star][^natoma][^snow-ontology] |
+| Cyera | DSPM 加 DLP | 独立 | 超过 $12B（公司披露，2026-06；2026-09 估值持平的扩展融资）[^cyera-g][^cyera-gext] | 订阅 | 两者 | SaaS，无代理 | 面向 AI 数据流的 DLP（Trail）；AI 智能体与非人类身份（Oasis）[^cyera-trail][^cyera-oasis] |
 | BigID | 数据发现、隐私、DSPM | 独立 | "超过 $1B"（公司披露，2024 年）[^bigid] | 订阅 | 两者 | SaaS 或自托管 | AI 数据治理 |
-| Varonis | 数据安全、访问治理 | Proofpoint（尚待完成） | 约 $6.3B 交易价值；约 $5.71B 股权价值（已披露，2026-10）[^varonis-8k] | SaaS 订阅 | 以非结构化为主，正在扩展 | SaaS（由本地部署转换而来） | Copilot 与 AI 智能体访问风险 |
+| Varonis | 数据安全、访问治理 | Proofpoint（尚待完成；2026-12-22 投票） | 约 $6.3B 交易价值；约 $5.71B 股权价值（已披露，2026-10）[^varonis-8k] | SaaS 订阅 | 以非结构化为主，正在扩展 | SaaS（由本地部署转换而来） | Copilot 与 AI 智能体访问风险 |
 | Securiti | 隐私运营、DSPM | Veeam | $1.725B（已披露，2025-12）[^securiti] | 订阅，现为交叉销售 | 两者 | 混合 | 基于备份数据的 AI 数据治理 |
 | Sentra | 云 DSPM | 独立 | 未披露（B 轮 $50M，2025 年）[^sentra] | 订阅 | 两者 | 云 | AI 数据暴露监控 |
 | Normalyze | 云 DSPM | Proofpoint | 未披露（2024 年）[^normalyze] | 并入套件 | 两者 | 云 | Proofpoint 数据安全的一部分 |
 | Dig Security | 云 DSPM、DDR | Palo Alto Networks | 约 $400M（媒体报道，2023 年）[^dig] | 并入 Prisma Cloud | 两者 | 云 | Prisma Cloud 与 Cortex 的一部分 |
-| 1touch | 数据发现、分类、上下文 | Everpure | $125.0M 现金（GAAP，2026 年）[^ep-10q] | 现为 Everpure Data Intelligence | 两者 | 混合，含第三方存储 | MCP 接口（2026 年 10 月）[^ep-oct] |
+| 1touch | 数据发现、分类、上下文 | Everpure | $125.0M 现金（GAAP，2026 年）[^ep-10q] | 现为 Everpure Data Intelligence | 两者 | 混合，含第三方存储 | 面向智能体和安全工具的原生 MCP 接口（2026-09-30 宣布，2026 年 10 月上市）[^ep-oct][^ep-dm] |
 | Immuta | 策略执行 | 独立 | 未披露（E 轮 $100M，2022 年）[^immuta] | 订阅 | 结构化 | 叠加于平台之上的 SaaS | 智能体数据供给 |
 | Privacera | 策略执行（Ranger 一脉） | 独立 | 未披露（B 轮 $50M，2021 年）[^privacera] | 订阅 | 结构化 | SaaS 或自托管 | AI 访问治理 |
 
@@ -114,45 +114,63 @@ timeline
 <a id="varonis-a-saas-transition-then-a-sale"></a>
 ### Varonis：先 SaaS 转型，再被出售
 
-大约自 2023 年起，Varonis 一直在把客户从自托管软件的永久许可和定期许可转换为 SaaS。这种转换掩盖了增长：当客户迁移时，原先在定期许可下一次性确认的收入变成了按期确认的 SaaS 收入。2026 年第二季度（2026 年 4–6 月；Varonis 按日历年报告），总收入为 **$180.0M**，较 $152.2M 增长 18%（GAAP）。SaaS 收入为 **$171.7M**，约占总收入的 95%。SaaS ARR 为 **$726.0M**，增长 52%，但剔除转换因素后仅增长约 25%（公司披露）。非 GAAP 毛利率从一年前的 80.6% 降至 **77.7%**，原因是托管成本转移到了 Varonis 自己的账上。[^varonis-q2]
+大约自 2023 年起，Varonis 一直在把客户从自托管软件的永久许可和定期许可转换为 SaaS。这种转换掩盖了增长：当客户迁移时，原先在定期许可下一次性确认的收入变成了按期确认的 SaaS 收入。2026 年第二季度（2026 年 4–6 月；Varonis 按日历年报告），总收入为 **$180.0M**，较 $152.2M 增长 18%（GAAP）。SaaS 收入为 **$171.7M**，约占总收入的 95%。SaaS ARR 为 **$726.0M**，增长 52%，但剔除转换因素后仅增长约 25%（公司披露）。非 GAAP 毛利率从一年前的 80.6% 降至 **77.7%**，原因是托管成本转移到了 Varonis 自己的账上。[^varonis-q2] 2026 年第三季度（7–9 月），收入为 **$189.5M**，增长 17%（GAAP；相对于 $161.6M，为我们的计算），SaaS ARR 达到 **$774.6M**，增长 42%，剔除转换因素后约增长 24%（公司披露）。定期许可收入几乎消失（$1.2M，一年前为 $24.8M），因此转型已接近完成。由于交易尚待完成，公司没有举行电话会议，也未给出指引。[^varonis-q3]
 
-由 Thoma Bravo 持有的 Proofpoint 于 2026-10-15 同意以**每股 $49.75 现金**收购 Varonis。这相当于约 **$6.3B** 的交易价值（标题金额）和约 **$5.71B** 的股权价值，预计于 2027 年上半年完成。[^varonis-8k] 按每股 $49.75 计算，$5.71B 大致对应 1.15 亿股，因此约 $0.6B 的差额很可能反映的是可转换票据和其他稀释性证券，而不是从股权价值到企业价值的调整（我们的推断）。以 Varonis 2026 日历年收入指引中值（$735–739M）计算，标题价格约为收入的 **8.5 倍**、SaaS ARR 的约 **8.7 倍**；按股权价值计算分别约为 **7.7 倍**和 **7.9 倍**（均为估算）。要得到干净的 EV/收入倍数，需要看 8-K 中对可转债和净现金的处理。[VERIFY: $6.3B 交易价值与 $5.71B 股权价值之间的调节]
+由 Thoma Bravo 持有的 Proofpoint 于 2026-10-15 同意以**每股 $49.75 现金**收购 Varonis。这相当于约 **$6.3B** 的交易价值（标题金额）和约 **$5.71B** 的股权价值，预计于 2027 年上半年完成。[^varonis-8k] 最终委托书（2026-11-16 提交）对这两个数字进行了调节。Proofpoint 预计总共需要约 **$6.315B**，涵盖合并对价、偿还 Varonis 部分现有债务、Varonis 可转换票据的应付款项以及交易费用。它计划以 $3.861B 的承诺股权、最多 $1.25B 的承诺债务以及双方公司的账面现金来提供资金。[^varonis-proxy] 因此，标题金额是一个资金来源与用途的合计数，而不是企业价值。
+
+各口径下的估值（均为估算，我们的计算）：
+
+- **标题金额，$6.3B：** 约为 Varonis 2026 日历年收入指引中值（$735–739M）的 **8.5 倍**，约为第三季度 SaaS ARR 的 **8.1 倍**。
+- **股权价值，$5.71B：** 分别约为 **7.7 倍**和 **7.4 倍**。
+- **粗略的企业价值：** 从股权价值中扣除约 $0.41B 的净现金（据 stockanalysis 2026-12-02 数据，现金及投资 $938M 减去债务 $528M），得到约 $5.3B，约为指引收入的 **7.2 倍**。[^comps]
+
+**交易流程。**
+
+- **投票：** Varonis 股东将于 **2026-12-22** 召开线上特别股东大会进行投票（股权登记日 2026-11-16）。批准需要获得已发行股份的过半数，因此弃权等同于投反对票。
+- **反垄断：** HSR 申报已于 2026-10-19 提交。此外还需在澳大利亚、法国、意大利、卢森堡和英国获得反垄断及外国投资审批。
+- **终止费：** Varonis 需支付 $211.7M，Proofpoint 需支付 $423.3M。
+- **市场定价：** VRNS 于 2026-12-02 收于 $49.19，与要约价的价差约为 1.1%。市场预期交易将会完成。[^varonis-proxy][^comps]
 
 <a id="cyera-the-scarcity-mark"></a>
 ### Cyera：稀缺性定价
 
-Cyera 在 19 个月内完成的四轮定价融资，描绘出本图谱中最陡峭的估值曲线之一。
+Cyera 在 19 个月内完成的四轮定价融资，描绘出本图谱中最陡峭的估值曲线之一。第五次融资打破了这一模式。
 
 ```mermaid
 xychart-beta
-    title "Cyera 各轮投后估值，十亿美元（媒体报道）"
-    x-axis ["D 轮 2024年11月", "E 轮 2025年6月", "F 轮 2026年1月", "G 轮 2026年6月"]
+    title "Cyera 各轮投后估值，十亿美元"
+    x-axis ["D 轮 2024年11月", "E 轮 2025年6月", "F 轮 2026年1月", "G 轮 2026年6月", "G 轮扩展 2026年9月"]
     y-axis "十亿美元" 0 --> 14
-    bar [3, 6, 9, 12]
+    bar [3, 6, 9, 12, 12]
 ```
 
-*图 33.5 — Cyera 的估值在 19 个月内翻了两番，各轮融资额分别为 $300M、$540M、$400M 和 $600M。所有数值均为媒体报道，E 轮的领投方尚未确认。资料来源：`data/private_funding.csv`。[^cyera-d][^cyera-e][^cyera-f][^cyera-g]*
+*图 33.5 — Cyera 的估值在 19 个月内翻了两番，各轮融资额分别为 $300M、$540M、$400M 和 $600M，随后保持持平：由 Goldman Sachs Alternatives 领投的 $400M G 轮扩展融资（2026 年 9 月）定价为"超过 $12B"，媒体报道称每股价格未变。D 轮至 F 轮的数值为媒体报道（E 轮领投方未确认）；G 轮及其扩展融资为公司披露。资料来源：`data/private_funding.csv`。[^cyera-d][^cyera-e][^cyera-f][^cyera-g][^cyera-gext]*
 
-媒体报道称 G 轮估值约为 80 倍 ARR，而 Cyera 的发言人对这一数字提出异议。[^cyera-g] 二手资料给出的 ARR 数字相互矛盾，因此我们不列出任何数字。按我们对 CSV 各行的加总，Cyera 已累计融资超过 $2.3B，超过 Securiti 的全部出售价格。其中一部分资金用于收购，例如 Trail Security（$162M，现金加股票）。[^cyera-trail]
+媒体报道称 G 轮估值约为 80 倍 ARR，而 Cyera 的发言人对这一数字提出异议。[^cyera-g] 二手资料给出的 ARR 数字相互矛盾，因此我们不列出任何数字。按我们对 CSV 各行的加总，Cyera 已累计融资超过 **$2.7B**，其中约 $1.4B 来自 2026 年的三次融资，超过 Securiti 的全部出售价格。这些资金正被用于收购：Trail Security（$162M，现金加股票，2024 年）和 **Oasis Security**（2026-07-28 以意向书形式宣布；约 $1B，这一金额经 Cyera 向 SecurityWeek 确认，据 Calcalist 其中约 $700M 为现金）。据报道，该交易已于 2026 年 9 月完成 [VERIFY: Oasis 交易完成日期]。[^cyera-trail][^cyera-gext][^cyera-oasis] Oasis 负责保护非人类身份：接触数据的服务账户、API 密钥和 AI 智能体。收购它使 Cyera 既是收购标的，也成为整合者。一项稀缺资产在约 $1B 收购的同时进行一轮估值持平的跟投，这是在退出之前拓宽护城河，而不是追逐更高的估值。这也意味着未来的买家将继承两项整合工作：Trail 和 Oasis（我们的解读）。
 
 <a id="precedent-multiples"></a>
 ### 先例交易倍数
 
 | 交易或估值标记 | 日期 | 价值 | 倍数 | 倍数口径 | 标签 |
 |---|---|---|---|---|---|
-| Proofpoint–Varonis | 2026-10-15（尚待完成） | 约 $6.3B 交易价值；约 $5.71B 股权价值[^varonis-8k] | 约 8.5 倍 CY2026 收入指引（按股权价值约 7.7 倍）；约 8.7 倍 SaaS ARR | $6.3B（或 $5.71B）÷ $737M 中值；÷ $726.0M SaaS ARR | 估算（我们的计算） |
-| Varonis 宣布后的交易价格 | 2026-11-01 | EV 约 $5.26B[^comps] | 7.1 倍 EV/未来 12 个月收入 | 未来 12 个月代理值 = 全年指引中值 | 估算；按交易价差交易 |
-| Cyera G 轮 | 2026-06 | 投后估值 $12B[^cyera-g] | 约 80 倍 ARR | 媒体报道；公司提出异议 | 媒体报道 |
-| Salesforce–Informatica | 2025-11-18（已完成） | 约 $8B 股权[^infa-close] | 约 4.9 倍 CY2024 收入 | $8B ÷ 约 $1.64B CY2024 收入 [VERIFY: Informatica FY2024 GAAP 收入] | 估算 |
+| Proofpoint–Varonis | 2026-10-15（尚待完成；2026-12-22 投票） | 约 $6.3B 交易价值；约 $5.71B 股权价值[^varonis-8k][^varonis-proxy] | 约 8.5 倍 CY2026 收入指引（按股权价值约 7.7 倍；按粗略 EV 约 7.2 倍）；约 8.1 倍第三季度 SaaS ARR | $6.3B（或 $5.71B，或约 $5.3B）÷ $737M 中值；÷ $774.6M SaaS ARR | 估算（我们的计算） |
+| Varonis 宣布后的交易价格 | 2026-12-02 | EV 约 $5.26B[^comps] | 7.1 倍 EV/未来 12 个月收入 | 未来 12 个月代理值 = 全年指引中值；交易价格较要约价低约 1.1% | 估算；按交易价差交易 |
+| CrowdStrike–Zscaler（相邻领域：零信任安全平台） | 2026-11-23（尚待完成） | 约 $43.9B 企业价值，全股票[^crwd-zs] | 此处未计算 | 本图谱数据集中无 Zscaler 收入 | 已披露价值 |
+| Palo Alto–Applied Compute（相邻领域：模型后训练） | 2026-11-18（尚待完成） | $4.5B，全股票[^panw-ac] | 约 45 倍年化运行率 | $4.5B ÷ $100M 年化运行率（公司披露，2026 年 11 月） | 估算 |
+| Cyera–Oasis Security | 2026-07-28（据报道于 2026 年 9 月完成） | 约 $1B（公司向媒体确认）[^cyera-oasis] | 无法计算 | 未披露 Oasis 收入 | 媒体报道 |
+| Dynatrace–Arize（相邻领域：AI 可观测性） | 2026-10-01（已完成） | $915M（已披露）[^dt-arize] | 无法计算 | Dynatrace FY2027 ARR 增长指引中约 200 个基点来自 Arize（公司披露） | 已披露价值 |
+| CrowdStrike–Fiddler（相邻领域：智能体可观测性） | 2026-11-03（尚待完成） | $400.0M 基础对价（已披露）[^crwd-ai] | 无法计算 | 未披露收入 | 已披露价值 |
+| Cyera G 轮及扩展融资 | 2026-06 与 2026-09 | 投后估值超过 $12B[^cyera-g][^cyera-gext] | G 轮约 80 倍 ARR | 媒体报道；公司提出异议 | 倍数为媒体报道；估值为公司披露 |
+| Salesforce–Informatica | 2025-11-18（已完成） | 约 $8B 股权[^infa-close] | 约 4.9 倍 CY2024 收入 | $8B ÷ $1.64B CY2024 GAAP 收入[^infa-fy24] | 估算 |
 | Veeam–Securiti | 2025-12-11（已完成） | $1.725B[^securiti] | 无法计算 | 未披露 Securiti 收入 | 仅有披露价值 |
 | Palo Alto–Chronosphere（相邻领域：可观测性） | 2025-11-19 | $3.35B[^chronosphere] | 约 21 倍 ARR | 媒体报道（Calcalist） | 媒体报道 |
 | Databricks–Tabular（目录控制权） | 2024-06 | 约 $2B[^tabular] | 每名员工约 $50M（约 40 名员工） | 价格 ÷ 员工数；无收入 | 媒体报道；估算 |
 | Palo Alto–Dig | 2023-10 | 约 $400M[^dig] | 无法计算 | 尚未形成收入规模的初创公司 | 媒体报道 |
-| Everpure–1touch | 2026-05-07（已完成） | $125.0M 现金[^ep-10q] | 约占收购方市值的 0.3% | $125.0M ÷ $43.79B（2026-10-01） | 估算（我们的计算） |
+| Everpure–1touch | 2026-05-07（已完成） | $125.0M 现金[^ep-10q] | 约占收购方市值的 0.3% | $125.0M ÷ $37.19B（2026-12-02） | 估算（我们的计算） |
 | Tenable–Eureka | 2024-06 | $29.2M 现金[^dspm-tuckins] | 无法计算 | 补强收购 | GAAP（10-Q） |
-| 作为参照的上市可比公司 | 2026-10 | Rubrik 16.0 倍、Everpure 8.5 倍、Commvault 5.3 倍 EV/未来 12 个月收入[^comps] | — | 未来 12 个月代理值依据 `data/public_comps.csv` | 估算 |
+| 作为参照的上市可比公司 | 2026-12-02 | Rubrik 12.1 倍、Everpure 7.0 倍、Commvault 5.1 倍、Dynatrace 5.8 倍 EV/未来 12 个月收入[^comps] | — | 未来 12 个月代理值依据 `data/public_comps.csv` | 估算 |
 
-*图 33.6 — 先例交易倍数。规模化、增长较慢的资产以 5–9 倍收入成交（Informatica、Varonis），而稀缺的高增长 DSPM 则按期权价值定价（Cyera）。大多数补强收购不披露收入，因此其"倍数"实际上是为团队和技术支付的价格。*
+*图 33.6 — 先例交易倍数。规模化、增长较慢的资产以 5–9 倍收入成交（Informatica、Varonis）。稀缺的高增长 DSPM 按期权价值定价（Cyera）。被安全平台收购的 AI 模型类资产则以数十倍的年化运行率成交（Applied Compute 约 45 倍）。大多数补强收购不披露收入，因此其"倍数"实际上是为团队和技术支付的价格。2026 年 10 月至 12 月间上市公司估值倍数下降（Rubrik 从 16.0 倍降至 12.1 倍；Everpure 从 8.5 倍降至 7.0 倍），因此与交易中的可比公司相比，先例交易如今显得更贵。*
 
 > **类比：金融。** 把 Varonis 和 Cyera 看作同一条曲线的两端。Varonis 约 8.5 倍的价格来自一位现金流型买家（Thoma Bravo 旗下平台），它为一个已完成转换、公司披露 SaaS 续约率超过 90% 的 SaaS 客户群付费。[^varonis-q2] Cyera 据报道约 80 倍的价格，则是成长型股权投资对最后一家大型独立厂商的定价，更接近于一份看涨期权，押注它会成为每个安全平台最终都需要的资产。战略买家应以 Varonis 而非 Cyera 作为校准基准。
 
