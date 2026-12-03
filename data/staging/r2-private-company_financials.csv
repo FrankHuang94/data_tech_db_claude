@@ -1,0 +1,3 @@
+company,ticker,fiscal_period,period_end,fy_definition,metric,value,unit,basis,source,as_of
+Modal Labs,private,run-rate at Series D (Oct 2026),2026-10-14,n/a (private),revenue_run_rate,1000,USD_m (lower bound: >$1B),"company-stated run-rate (CEO blog, via press)","TheNextWeb https://thenextweb.com/news/modal-750m-series-d-15-75bn-valuation, published 2026-10-14",2026-12-03
+Modal Labs,private,run-rate May 2026,2026-05-31,n/a (private),revenue_run_rate,300,USD_m (approx.),"company-stated run-rate (approx., via press); month-level date [VERIFY]","TheNextWeb https://thenextweb.com/news/modal-750m-series-d-15-75bn-valuation, published 2026-10-14",2026-12-03
