@@ -1915,7 +1915,7 @@ timeline
 | Non-GAAP gross margin | 69.9% | 69.2% | Non-GAAP |
 | FY2027 revenue guide | $5.03–5.07B | $5.20–5.21B | Company guidance |
 
-*Figure 50.15a — Two quarters of Everpure numbers. Hardware drove the acceleration while subscription growth held near 20%, which is why the software share of revenue fell. Sources: Q2 and Q3 FY2027 releases.[^ep-q2][^ep-q3]*
+*Figure 50.15a — Two quarters of Everpure numbers. Product revenue drove the acceleration while subscription growth held near 20%, which is why the software share of revenue fell. Sources: Q2 and Q3 FY2027 releases.[^ep-q2][^ep-q3]*
 
 <details markdown="1">
 <summary>Q235: When did Pure Storage become Everpure, and what is the ticker?</summary>

@@ -6,12 +6,12 @@
 - **This edition moves the atlas from 2026-11-01 to 2026-12-03.** Market data is now the 2026-12-02 close, `data/ma_deals.csv` holds 168 deals (146 before) and `data/private_funding.csv` holds 117 rounds (110 before). Chapters that changed carry "Last verified: 2026-12-03".[^ma-csv][^funding-csv][^comps-dec]
 - **Results were strong and multiples fell.** Snowflake's product revenue grew 45% in Q3 FY2027 and Everpure's revenue grew 51%, yet most data and infrastructure software multiples compressed during November. Snowflake ended at 16.6x EV/NTM revenue, Datadog at 14.1x and Everpure at about 7.0x (estimates, 2026-12-02).[^sf-q3][^ep-q3][^comps-dec]
 - **Security platforms became the largest buyers.** CrowdStrike agreed to buy Zscaler at about $43.9B enterprise value (disclosed; pending), now the largest deal in the dataset. Palo Alto Networks agreed to pay $4.5B for Applied Compute.[^crwd-zs][^panw-ac]
-- **Operational and analytical databases kept converging.** MongoDB bought the analytics engine Firebolt and ClickHouse bought the Postgres company Xata. Replit absorbed Chroma and is shutting Chroma Cloud, the first exit in the 2022–23 vector-database cohort.[^mdb-fb][^ch-xata][^chroma]
+- **Operational and analytical databases kept converging.** MongoDB bought the analytics engine Firebolt and ClickHouse bought the Postgres company Xata. Chroma agreed to join Replit, which is shutting Chroma Cloud: the first exit in the 2022–23 vector-database cohort.[^mdb-fb][^ch-xata][^chroma]
 - **The last closed Databricks mark is still $190B.** The WSJ (2026-11-20) and Bloomberg (2026-12-02) reported talks at about $225B and $232B. Both are press-reported, and no round has closed.[^db-wsj][^db-bbg]
 
 ## Why this matters
 
-This industry reprices monthly. In about five weeks, Snowflake, MongoDB, Salesforce and Everpure reported a quarter. The deal file gained 22 rows and eight existing deals changed status. AWS and Microsoft held their main annual conferences, and Snowflake held its own. A reader who quotes the November edition would now be wrong on Snowflake's guidance, on Everpure's multiple and on who owns DuckDB.
+This industry reprices monthly. In about five weeks, Snowflake, MongoDB, Salesforce and Everpure reported a quarter. The deal file gained 22 rows, and seven existing rows were corrected for status, value or process. AWS and Microsoft held their main annual conferences, and Snowflake held its own. A reader who quotes the November edition would now be wrong on Snowflake's guidance, on Everpure's multiple and on who owns DuckDB.
 
 This page is the change log, written for someone who already read the atlas. Each item gives the new fact with its label, then a link to the chapter that now covers it. Two lessons recur. Strong operating results did not stop multiples from compressing, so a multiple needs its date as well as its basis. And many "pending" deals in the November edition have since closed. Before quoting a deal, check its status.
 
@@ -59,7 +59,7 @@ The table puts the numbers that moved side by side. Each row keeps its label, be
 
 **Salesforce** grew revenue 13% to $11.63B in Q3 FY2027 (GAAP), including $470M from Informatica. It did not update the combined Agentforce and Data 360 ARR it had given in Q2 (about $3.9B, company-stated), so that remains the last disclosed figure. Instead it reported a new segment, "Data 360, Platform & Other", at $3.70B, up 26% in constant currency.[^crm-q3] See [Ch 34](../04-company-deep-dives/ch34-application-giants-data-platforms.md).
 
-Elsewhere, Palantir grew 96% (GAAP, Q3 2026) and raised its FY2026 guide to $8.53B.[^pltr-q3] Datadog grew 35% but guided Q4 to about 25%, and its multiple fell from 21.5x to 14.1x.[^ddog-q3][^comps-dec] NetApp grew 35% on all-flash demand while its non-GAAP gross margin fell to 66.5%.[^ntap-q2] C3.ai withdrew its FY2027 guidance ([Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md), [Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md), [Ch 45](../06-history-and-future/ch45-storage-moving-up-the-stack.md)).
+Elsewhere, Palantir grew 96% (GAAP, Q3 2026) and raised its FY2026 guide to $8.53B.[^pltr-q3] Datadog grew 35% but guided Q4 to about 25%, and its multiple fell from 21.5x to 14.1x.[^ddog-q3][^comps-dec] NetApp grew 35% on all-flash demand while its non-GAAP gross margin fell to 66.5%.[^ntap-q2] C3.ai withdrew its FY2027 guidance[^c3] ([Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md), [Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md), [Ch 45](../06-history-and-future/ch45-storage-moving-up-the-stack.md)).
 
 The comps regression flattened. EV/NTM revenue against growth now fits at about 4.2 + 0.12 × growth with an R² of 0.30 across 23 companies. In November it was 4.1 + 0.19 × growth with an R² of 0.38 across 24 (estimate; Palantir excluded both times).[^comps-dec] Growth explains even less of the spread than before ([Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md)).
 
@@ -83,9 +83,9 @@ The private marks moved more than the public ones. **Mercor** raised $750M at $2
 
 **Security buyers moved to the top of the size table.** CrowdStrike agreed to buy Zscaler in an all-stock deal worth about $43.9B of enterprise value. Holders receive 1.135 CrowdStrike shares per Zscaler share, about a 34% premium. Closing is expected in the second half of CrowdStrike's FY2028 (Aug 2027–Jan 2028).[^crwd-zs] CrowdStrike also agreed to buy Fiddler AI ($400.0M, disclosed) and closed Dreadnode ($77.2M).[^crwd-fd] Palo Alto Networks agreed to buy Applied Compute, a post-training and inference platform, for $4.5B in stock.[^panw-ac] Agent observability and model adaptation are now being bought as security features ([Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md), [Ch 21](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md), [Ch 39](../05-business-and-economics/ch39-ma-history.md)).
 
-**Databases bought across the OLTP–OLAP line.** MongoDB acquired Firebolt (closed 2026-11-16, terms undisclosed). Calcalist reports the price was well below Firebolt's $1.4B 2022 valuation (press-reported).[^mdb-fb] ClickHouse bought Xata and made its own Managed Postgres generally available the same day.[^ch-xata] Replit absorbed Chroma. Chroma Cloud stopped accepting writes on 2026-11-22 and stops serving reads on 2026-12-22, while the open-source database stays Apache 2.0.[^chroma] See [Ch 29](../04-company-deep-dives/ch29-operational-database-vendors.md), [Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md), [Ch 23](../03-ai-data-stack/ch23-real-time-analytics-htap.md) and [Ch 18](../03-ai-data-stack/ch18-embeddings-and-vector-search.md).
+**Databases bought across the OLTP–OLAP line.** MongoDB acquired Firebolt (closed 2026-11-16, terms undisclosed). Calcalist reports the price was well below Firebolt's $1.4B 2022 valuation (press-reported).[^mdb-fb] ClickHouse bought Xata and made its own Managed Postgres generally available the same day.[^ch-xata] Chroma agreed to join Replit (terms undisclosed). Chroma Cloud stopped accepting writes on 2026-11-22 and stops serving reads on 2026-12-22, while the open-source database stays Apache 2.0.[^chroma] See [Ch 29](../04-company-deep-dives/ch29-operational-database-vendors.md), [Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md), [Ch 23](../03-ai-data-stack/ch23-real-time-analytics-htap.md) and [Ch 18](../03-ai-data-stack/ch18-embeddings-and-vector-search.md).
 
-**Pipelines, quality and governance.** Cribl bought Tero ([Ch 13](../02-pipelines-and-governance/ch13-data-quality-observability-lineage.md)), and Collibra bought trail ML for AI governance ([Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)).[^cribl][^collibra] Apple took a licence-and-hire deal with Ascend.io, which is winding down its pipeline service ([Ch 12](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)).[^apple-ascend] Elastic agreed to buy HoneyHive ([Ch 21](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)).[^elastic] NetApp completed PEAK:AIO, adding AI metadata services next to its arrays ([Ch 45](../06-history-and-future/ch45-storage-moving-up-the-stack.md)).[^ntap-peak]
+**Pipelines, quality and governance.** Cribl bought Tero ([Ch 13](../02-pipelines-and-governance/ch13-data-quality-observability-lineage.md)), and Collibra bought trail ML for AI governance ([Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)).[^cribl][^collibra] Apple took a licence-and-hire deal with Ascend.io (press-reported), which is winding down its pipeline service ([Ch 12](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)).[^apple-ascend] Elastic agreed to buy HoneyHive ([Ch 21](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)).[^elastic] NetApp completed PEAK:AIO, adding AI metadata services next to its arrays ([Ch 45](../06-history-and-future/ch45-storage-moving-up-the-stack.md)).[^ntap-peak]
 
 ```mermaid
 flowchart LR
@@ -94,7 +94,7 @@ flowchart LR
         A2["Prefect and Dagster"]
         A3["Snowflake and Natoma"]
         A4["Progress and Domo assets"]
-        A5["Dynatrace and Arize"]
+        A5["ServiceNow and data.world"]
         A6["Proofpoint and Varonis"]
         A7["Nscale and Anyscale"]
     end
@@ -103,7 +103,7 @@ flowchart LR
         C2["Dagster part of Prefect"]
         C3["Natoma closed, 128.3M dollars"]
         C4["Domo is now Huckleberry.ai"]
-        C5["Arize closed, 915M dollars"]
+        C5["data.world closed in Q3 2025"]
     end
     subgraph P["Still pending"]
         P1["Varonis vote on 2026-12-22"]
@@ -120,7 +120,7 @@ flowchart LR
     A7 --> P2
 ```
 
-*Figure 0.3.5 — Deal status, then and now. Five November "pending" labels became "closed". Two deals are still pending, and two large new ones joined them. Source: `data/ma_deals.csv` rows as of 2026-12-03.*
+*Figure 0.3.5 — Deal status, then and now. Five November "pending" or "closing not found" labels became "closed". Two deals are still pending, and two large new ones joined them. Dynatrace–Arize is not shown because the November edition had missed the deal altogether (see the corrections table). Source: `data/ma_deals.csv` rows as of 2026-12-03.*
 
 The status changes are as follows:
 
@@ -146,13 +146,13 @@ SAP's half-year report put a value on Dremio (cash of about €0.5B, roughly $59
 - **Databricks** launched an "always-on" Genie and made Genie and Genie Ontology generally available ([Ch 25](../04-company-deep-dives/ch25-databricks.md)).[^db-genie] **Google** made semantic-model support in its Knowledge Catalog generally available ([Ch 8](../01-data-systems-foundations/ch08-catalogs-and-metastores.md)).[^gcp]
 - **Standards.** The 2026-07-28 MCP specification made the protocol core stateless ([Ch 22](../03-ai-data-stack/ch22-agents-and-data.md)).[^mcp] The Open Semantic Interchange became Apache Ossie, now in the Apache Incubator ([Ch 14](../02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)).[^ossie] Kafka reached 4.3.2, still without diskless topics ([Ch 11](../02-pipelines-and-governance/ch11-streaming-and-event-platforms.md)).[^kafka]
 
-The pattern is semantic. Snowflake, Databricks, Google, Microsoft, Oracle and SAP each shipped or previewed an ontology or semantic catalog for agents within six weeks. That supports the atlas's claim that meaning, not storage or compute, is the contested layer ([Ch 44](../06-history-and-future/ch44-future-trends.md)).
+The pattern is semantic. Between late October and mid-November, Snowflake, Databricks, Google, Microsoft, Oracle and SAP each shipped, previewed or announced an ontology or semantic catalog for agents.[^ignite][^oracle-aiw][^sap-teched] That supports the atlas's claim that meaning, not storage or compute, is the contested layer ([Ch 44](../06-history-and-future/ch44-future-trends.md)).
 
 ## Everpure
 
-Everpure's Q3 FY2027 (quarter ended 2026-11-01) was the strongest in the atlas's records. Revenue was $1,459.8M, up 51% (GAAP). Product revenue rose 77% to $947.8M, helped by hyperscaler DirectFlash shipments. Subscription ARR reached $2.2B (+20%, company-stated) and RPO $4.2B (+44%).[^ep-q3] The FY2027 revenue guide rose for the third time, to $5.20–5.21B, and the non-GAAP operating-income guide to $1.08–1.09B (company guidance). A design win at a second top-five hyperscaler was "secured", with shipments expected around mid-2027.[^ep-q3][^ep-call]
+Everpure's Q3 FY2027 (quarter ended 2026-11-01) was the strongest in the atlas's records. Revenue was $1,459.8M, up 51% (GAAP). Product revenue rose 77% to $947.8M, while subscription services revenue grew 19% to $512.0M. Subscription ARR reached $2.2B (+20%, company-stated) and RPO $4.2B (+44%).[^ep-q3] The FY2027 revenue guide rose for the third time, to $5.20–5.21B, and the non-GAAP operating-income guide to $1.08–1.09B (company guidance). A design win at a second top-five hyperscaler was "secured", with shipments expected around mid-2027.[^ep-q3][^ep-call]
 
-The cost of that mix is margin. Non-GAAP gross margin fell to 69.2% from 74.1% a year earlier, and the market cap ended November at $37.19B against $43.79B in the November edition. EV/NTM revenue fell from about 8.5x to about 7.0x (estimate).[^ep-q3][^comps-dec] Read that against the comps chart above. The market is paying for growth from hyperscale hardware at a hardware multiple, so it has not yet re-rated the stock for data software.
+The cost of that mix is margin. Non-GAAP gross margin fell to 69.2% from 74.1% a year earlier, and the market cap was $37.19B at the 2026-12-02 close, against $43.79B in the November edition. EV/NTM revenue fell from about 8.5x to about 7.0x (estimate).[^ep-q3][^comps-dec] Read that against the comps chart above. Most of the growth came from product revenue, and the market appears to be paying a hardware multiple for it. It has not yet re-rated the stock for data software.
 
 Two items were missed in November. At the 2026-09-23 Financial Analyst Meeting, Everpure gave a preliminary FY2028 outlook (FY2028 ≈ Feb 2027–Jan 2028) of $7.0–7.3B revenue and $1.7–1.9B non-GAAP operating income. It also named four growth vectors, one of them "Modern Data Software", and targeted about 20% of revenue from the three new vectors by FY2030 (company-stated).[^ep-fam] On 2026-09-30 it added native MCP access to Data Intelligence, so agents can query its data catalogs, and announced PureKVA on FlashBlade for KV-cache staging (vendor claims).[^ep-dm] [Ch 45](../06-history-and-future/ch45-storage-moving-up-the-stack.md) carries the detail. Options remain framed as ones a strategy team might evaluate, based on public information.
 
@@ -247,3 +247,6 @@ The thesis did not change either, and the month's evidence supports it. Value is
 [^ossie]: Apache Ossie (incubating), "Updates," https://ossie.apache.org/updates/, entry dated 2026-07-10; retrieved 2026-12-03.
 [^kafka]: Apache Kafka, "Apache Kafka 4.3.2 Release Announcement," https://kafka.apache.org/blog/2026/10/23/apache-kafka-4.3.2-release-announcement/, published 2026-10-23; retrieved 2026-12-03.
 [^omnibus]: Council of the EU, "Digital rulebook: Council agrees position to simplify data protection, privacy and cyber reporting rules," https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/, published 2026-10-21; retrieved 2026-12-03.
+[^c3]: C3.ai, Inc., Form 8-K Exhibit 99.1 (Q2 FY2027 results), https://www.sec.gov/Archives/edgar/data/0001577526/000157752626000186/ex991-fy27xq2earnings.htm, published 2026-12-02; retrieved 2026-12-03. FY2027 guidance withdrawn; C3.ai FY ends Apr 30.
+[^oracle-aiw]: Oracle press release, "Oracle Advances Autonomous AI Lakehouse with Business Semantic Layer and Expanded Support for Iceberg Data," https://www.oracle.com/news/announcement/ai-world-oracle-advances-autonomous-ai-lakehouse-with-business-semantic-layer-and-expanded-support-for-iceberg-data-2026-10-26/, published 2026-10-26; retrieved 2026-12-03. Semantic layer announced for delivery "within 12 months".
+[^sap-teched]: SAP News, "Advancing SAP Lakehouse and New Data Fabric Innovations in SAP Business Data Cloud…," https://news.sap.com/2026/10/sap-lakehouse-new-data-fabric-innovations-sap-bdc-autonomous-enterprise/, published 2026-10-29; retrieved 2026-12-03. BDC Ontology Manager introduced; native Iceberg and a Polaris-based catalog.

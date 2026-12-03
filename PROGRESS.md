@@ -53,13 +53,13 @@
 
 Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + comparison tables (`scripts/qa_report.py`).
 
-**Totals:** 53/53 chapters drafted · 233,017 prose words · 502 visuals · 344 [VERIFY] markers.
+**Totals:** 53/53 chapters drafted · 233,045 prose words · 502 visuals · 344 [VERIFY] markers.
 
 | Ch | File | Status | Words | Budget | Visuals | VERIFY | Reviewed |
 |---|---|---|---|---|---|---|---|
 | 0.1 | ch00-1-how-to-use.md | reviewed | 1,896 | 1200 | 5 | 0 | yes |
 | 0.2 | ch00-2-market-map.md | reviewed | 2,301 | 1800 | 4 | 0 | yes |
-| 0.3 | ch00-3-whats-new.md | QA pass | 2,039 | 1200 | 7 | 2 | no |
+| 0.3 | ch00-3-whats-new.md | QA pass | 2,065 | 1200 | 7 | 2 | no |
 | 1 | ch01-data-stack-map.md | reviewed | 3,479 | 2200 | 10 | 4 | yes |
 | 2 | ch02-data-models.md | reviewed | 3,297 | 1900 | 7 | 3 | yes |
 | 3 | ch03-database-internals.md | reviewed | 4,485 | 2300 | 10 | 1 | yes |
@@ -108,5 +108,5 @@ Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + compa
 | 46 | ch46-talking-with-data-people.md | reviewed | 4,038 | 2200 | 7 | 0 | yes |
 | 47 | ch47-diligence-checklist.md | reviewed | 3,832 | 2000 | 6 | 0 | yes |
 | 48 | ch48-question-bank.md | reviewed | 8,386 | 2000 | 15 | 0 | yes |
-| 49 | ch49-explain-in-30-seconds.md | reviewed | 4,747 | 1500 | 7 | 0 | yes |
+| 49 | ch49-explain-in-30-seconds.md | reviewed | 4,749 | 1500 | 7 | 0 | yes |
 | 50 | ch50-self-test-cheat-sheets.md | reviewed | 13,950 | 1300 | 21 | 0 | yes |
