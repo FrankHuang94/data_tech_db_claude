@@ -110,6 +110,7 @@
 
 尽管两家存储公司的 40 法则得分位居前四分之一，它们却是整个数据集中负残差最大的两家。这是最清晰的线索：市场折价的是它们增长和现金流的*来源*，而不是其水平。
 
+<a id="what-moved-between-the-october-and-december-snapshots"></a>
 ### 10 月与 12 月两次快照之间发生了什么变化
 
 | 公司 | 上一版 EV/未来 12 个月收入（截至日期） | EV/未来 12 个月收入，2026-12-02 | 变动 | 发生了什么 |
@@ -127,9 +128,10 @@
 
 *图 37.2 — 估值下调范围广泛，但并不均匀。给出更低增速指引的按用量计费软件公司（Datadog、MongoDB）和按席位计费的平台（ServiceNow）跌幅最大。Snowflake 是唯一增速加快的按用量计费公司，其倍数保持稳定。增长最快的基础设施公司（NetApp、Everpure）尽管上调了指引，倍数仍然下跌；它们业绩发布中的共同因素是毛利率下降，而非增速放缓。资料来源：`data/public_comps.csv`（此前快照取自本章 2026-11-01 版所发布的数据；当前数据取 2026-12-02 收盘）；公司公告。[^comps][^ddog][^mdb][^ep-q3]*
 
+<a id="evntm-against-growth-the-regression"></a>
 ### EV/未来 12 个月收入对增速：回归分析
 
-![2026-12-02 收盘时 24 家上市数据与基础设施公司的 EV/未来 12 个月收入对最新季度收入增速散点图。Palantir 以 51 倍和 96% 增速远高于主体集群。Snowflake、Datadog 和 Rubrik 位于一条平缓的虚线回归线上方。增速 51% 的 Everpure 和增速 35% 的 NetApp 明显位于回归线下方，C3.ai 以 −29% 的增速位于最左侧](../assets/charts/comps_ev_ntm_vs_growth.png)
+![2026-12-02 收盘时 24 家上市数据与基础设施公司的 EV/未来 12 个月收入对最新季度收入增速散点图。Palantir 以 51 倍和 96% 增速远高于主体集群。Snowflake、Datadog 和 Rubrik 位于一条平缓的虚线回归线上方。增速 51% 的 Everpure 和增速 35% 的 NetApp 明显位于回归线下方，C3.ai 以 −29% 的增速位于最左侧](../../../docs/assets/charts/comps_ev_ntm_vs_growth.png)
 
 *图 37.3 — 增长能换来倍数，但不如一个月前那样可靠。Palantir 和已被收购的 Confluent 被剔除，Domo 现为现金壳公司，没有倍数。拟合线为 EV/未来 12 个月收入 ≈ 4.2 + 0.12 × 增速 %，R² = 0.30（n = 23）。Everpure (P) 位于回归线下方约 3.3 倍处，上一版为 2.8 倍。资料来源：`data/public_comps.csv`，图表 SV-14。*
 
@@ -157,9 +159,10 @@
 
 按指引口径做增长调整后，Palantir 如今每个百分点的价格约为 0.53 倍，高于 Datadog（0.40 倍）和 Snowflake（0.39 倍），原因是后两者被下调了估值，而 Palantir 没有。按年化的第四季度指引计算，它每个百分点约为 0.43 倍，与两者接近。由于 Palantir 的财年仅剩一个季度，以财年指引作为代理几乎就是一个过去的数字，这对增长最快的公司低估分母最多。这种溢价能否持续，是看多与看空之争的焦点，回归分析无法给出答案。对于支撑数据平台组的两家公司，[第 26 章](../04-company-deep-dives/ch26-snowflake.md)介绍了 Snowflake 的按用量计费模式，[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)比较了其公开市场倍数与 Databricks 的私募估值倍数。
 
+<a id="group-medians-and-growth-adjusted-multiples"></a>
 ### 同业组中位数与增长调整倍数
 
-![2026-12-02 收盘时按同业组列示的 EV/未来 12 个月收入中位数水平条形图，每家公司以圆点标示：云数据与分析平台 11.0 倍，数据安全与保护 7.1 倍，运营型数据库 6.4 倍，超大规模云厂商 6.3 倍，可观测性与搜索 5.8 倍，应用平台 4.8 倍，存储与基础设施最低，为 3.7 倍，其中 Everpure 以 7.0 倍突出显示](../assets/charts/ch37_multiples_by_group.png)
+![2026-12-02 收盘时按同业组列示的 EV/未来 12 个月收入中位数水平条形图，每家公司以圆点标示：云数据与分析平台 11.0 倍，数据安全与保护 7.1 倍，运营型数据库 6.4 倍，超大规模云厂商 6.3 倍，可观测性与搜索 5.8 倍，应用平台 4.8 倍，存储与基础设施最低，为 3.7 倍，其中 Everpure 以 7.0 倍突出显示](../../../docs/assets/charts/ch37_multiples_by_group.png)
 
 *图 37.4 — 各组中位数介于 3.7 倍至 11.0 倍之间（上一版为 5.7–10.6 倍）。由于 NetApp 和 Nutanix 的倍数各自下跌超过 30%，存储组的中位数如今是最低的。组内离散度仍然很大：在大多数组中，龙头的倍数是中位数的两到三倍。Everpure 在存储组中居首，倍数接近该组中位数的两倍。除云数据与分析组（被 Snowflake 和 Palantir 抬高）外，它等于或高于其他每一组的中位数。资料来源：`data/public_comps.csv`；脚本 `scripts/charts/ch37_multiples_by_group.py`。*
 
@@ -181,6 +184,7 @@
 
 *图 37.5 — 2026-12-02 收盘时的增长调整倍数。高 NRR 的软件平台如今每个增长百分点对应 0.3–0.55 倍（10 月为 0.4–0.6 倍）。硬件或资本开支密集型的基础设施公司对应 0.10–0.17 倍（10 月为 0.17–0.22 倍）。Databricks 的数字使用公司披露的年化运行率和增速；相关谈判为媒体报道，且尚未完成。资料来源：`data/public_comps.csv`；公司公告。[^comps][^db][^db-talks]*
 
+<a id="why-the-market-pays-what-it-pays"></a>
 ### 市场为何给出这样的定价
 
 ```mermaid
@@ -216,6 +220,7 @@ flowchart LR
 
 **AI 溢价**是真实存在的，但具有选择性。它流向了收入明显随 AI 工作负载增长的公司，而不是整个软件类别。
 
+<a id="private-marks-versus-public-multiples"></a>
 ### 私募估值与公开市场倍数
 
 | 公司 | 最新估值 | 日期 | 口径 | 收入参照（口径） | 隐含倍数 |
@@ -235,11 +240,11 @@ flowchart LR
 
 *图 37.7 — 私募估值与隐含倍数。倍数为本书根据所引分子和分母计算得出。每一个倍数都把投后股权价值与年化运行率或 ARR 分母混在一起，因此都不能与公开市场的 EV/未来 12 个月收入直接比较。上一版沿用的 Supabase "$10.65B" 数字仅有单一来源，现已撤回。Modal 属于 AI 算力而非数据存储；它被列入作为 AI 基础设施的参照点，其每美元年化运行率的定价远低于数据存储公司的估值。资料来源：`data/private_funding.csv`。[^db][^db-talks][^vast][^mercor][^modal][^ch][^temporal][^cyera][^supa][^snorkel][^langchain][^fivetran]*
 
-![数据与 AI 数据公司（不含 Databricks）最新私募估值水平条形图。VAST Data 以 $30B 居首，其后为 Scale AI $29B、Mercor $20B、Modal Labs $15.8B、ClickHouse $15B、Temporal $12.6B、Cyera $12B 和 Supabase $10.5B。Glean $7.2B 和 Eon $7B 紧随其后，Fivetran、Collibra、Cockroach Labs 和 dbt Labs 等 2021–2022 年估值位于更靠后位置，LangChain 以 $3B 接近末尾](../assets/charts/private_marks_latest.png)
+![数据与 AI 数据公司（不含 Databricks）最新私募估值水平条形图。VAST Data 以 $30B 居首，其后为 Scale AI $29B、Mercor $20B、Modal Labs $15.8B、ClickHouse $15B、Temporal $12.6B、Cyera $12B 和 Supabase $10.5B。Glean $7.2B 和 Eon $7B 紧随其后，Fivetran、Collibra、Cockroach Labs 和 dbt Labs 等 2021–2022 年估值位于更靠后位置，LangChain 以 $3B 接近末尾](../../../docs/assets/charts/private_marks_latest.png)
 
 *图 37.8 — 私募排行榜把 2026 年末的估值与 2021–2022 年从未重新定价的陈旧估值（Fivetran、Collibra、Cockroach Labs、dbt Labs）混在一起。陈旧估值是对未来一轮融资的期权，而不是价格。排名前四的估值中有三家如今是 AI 劳动力或 AI 算力公司（Scale AI、Mercor、Modal），而不是数据存储公司。Eon 的估值（$7B，2026-12-01）仅有二手媒体来源 [VERIFY: 将 Eon $7B E 轮与公司新闻稿或一线媒体报道核对]。资料来源：`data/private_funding.csv`。*
 
-![Databricks 各轮投后估值折线图，2021 年至 2023 年持平于约 $38–43B，随后在 2024 年末升至 $62B，2025 年 12 月升至 $134B，2026 年 8 月升至 $190B](../assets/charts/databricks_valuation_timeline.png)
+![Databricks 各轮投后估值折线图，2021 年至 2023 年持平于约 $38–43B，随后在 2024 年末升至 $62B，2025 年 12 月升至 $134B，2026 年 8 月升至 $190B](../../../docs/assets/charts/databricks_valuation_timeline.png)
 
 *图 37.9 — Databricks 的估值在 20 个月内增长两倍，从 2024 年 12 月的 $62B 升至 2026 年 8 月的 $190B。同期其年化运行率从约 $3B（公司在 $62B 轮次时给出的截至 2025 年 1 月季度的预测）升至超过 $7B（公司披露）。年化运行率倍数从约 21 倍升至约 27 倍，因此重估中约四分之三来自收入增长，四分之一来自倍数提升（本书对数分解）。媒体报道的约 $225–232B 谈判估值未在图中标出，因为截至 2026-12-03 尚无轮次完成。资料来源：`data/private_funding.csv`；见[第 25 章](../04-company-deep-dives/ch25-databricks.md)。*
 
@@ -257,6 +262,7 @@ flowchart LR
 
 > **类比：作为期权的清算优先权。** 1 倍非参与型优先股的回报是其本金与按转换后普通股价值两者中的较高者。这相当于普通股加上一个行权价为发行价的看跌期权。在 $190B 的轮次中，如果公司以 $300B 退出，这个看跌期权处于深度价外；如果以 $100B 退出，则处于深度价内。[OPM 反推法](../glossary.md#opm-backsolve)对这个看跌期权进行显式定价，这就是 409A 普通股估值远低于标题轮次价格的原因。Firebolt 展示了这一看跌期权被行使的情形：当退出价格远低于最近一轮时，优先股持有人先收回投资，普通股股东承担差额。
 
+<a id="precedent-transactions"></a>
 ### 先例交易
 
 | 公告日期 | 收购方 → 目标公司 | 交易价值（口径） | 倍数 | 倍数口径 | 交易时目标公司增速 |
@@ -298,6 +304,7 @@ flowchart LR
 
 这笔交易还延续了第 33 章和第 39 章所追踪的一个模式。在大约六周内，安全平台向数据、AI 和安全资产投入了约 $48.9B：Zscaler、Applied Compute、Fiddler 和 Dreadnode（本书对已披露金额的加总）。[^crwd-zs][^panw] 对数据资产的卖方而言，手握高倍数股票的安全公司如今已成为竞购方的一部分，它们可以在高于现金交易区间的价格成交，而这一价格*对它们自己*来说并不显得昂贵。
 
+<a id="design-choices-and-trade-offs"></a>
 ## 设计选择与权衡
 
 | 方法 | 适用情形 | 误导之处 | 用途 |
@@ -324,6 +331,7 @@ flowchart LR
 
 按毛利口径，Everpure 如今的估值*高于* MongoDB，但其增速是后者的两倍多，因此按每个增长百分点计，它仍是三者中最便宜的。剩余的折价关乎持续性和收入结构，而不仅仅是毛利率。
 
+<a id="whos-who"></a>
 ## 主要参与者
 
 | 在估值讨论中的角色 | 公司 | 为何重要 |
@@ -339,6 +347,7 @@ flowchart LR
 
 *图 37.13 — 谁在设定参照价格。对于这一领域的任何标的，报价区间来自 PE、战略买家和安全平台这几行，而不是私募估值锚这一行。*
 
+<a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
 
 ```mermaid
@@ -377,6 +386,7 @@ Clouded Judgement（Altimeter 数据）追踪的云软件 EV/未来 12 个月收
 
 2026 年的教训仍然是**分化**，但分界线更加细致。市场为*加速中*的 AI 数据工作负载敞口付费，比如产品收入增速 45%、NRR 上升的 Snowflake。对于伴随增速指引放缓（Datadog、MongoDB）或毛利率下降（NetApp、Everpure）的 AI 敞口，市场则会下调估值。它继续对按席位计费的应用折价，这就是为什么应用平台组（中位数 4.8 倍）尽管利润率相近甚至更好，估值仍低于运营型数据库组和分析组。
 
+<a id="worked-example-pricing-a-1b-data-security-business"></a>
 ### 算例：为一家 $1B 的数据安全业务定价
 
 以一个示意性标的为例：过去 12 个月收入 $1.0B，增速 30%，毛利率 80%。这意味着未来 12 个月收入约为 $1.3B。按 2026-12-02 收盘时的数据，它在公开市场上能获得多少倍数？
@@ -398,6 +408,7 @@ Clouded Judgement（Altimeter 数据）追踪的云软件 EV/未来 12 个月收
 - **控制权先例如今位于公开市场区间之内或之上，**而不是之下。因此，有耐心的卖方更有理由等待战略买家或安全平台竞购方，而不是接受公开市场的参照价格。
 - **同一业务的私募轮次定价仍可能远高于两者，**正如 Cyera 约 80 倍 ARR 的估值所示。图 37.10 中没有任何战略买家为规模化资产支付过这样的价格。
 
+<a id="everpure-lens-what-a-re-rating-would-require"></a>
 ### Everpure 视角：重估需要什么条件
 
 Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季度）是真实的，但其构成解释了折价。
@@ -427,6 +438,7 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 
 存储同业展示了反向的力量。NetApp 35% 的增速如今只换来 3.5 倍的估值，因为投资者预期全闪存需求和定价会回归正常，而毛利率将持续承压。
 
+<a id="numbers-that-matter"></a>
 ## 关键数字
 
 | 指标 | 数值 | 口径 | 来源 / 日期 |
@@ -453,12 +465,14 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 
 *图 37.17 — 关键数字。每个倍数都附有截至日期和口径。当一份材料省略了口径时，要追问。*
 
+<a id="storage-bridge"></a>
 ## 存储桥接
 
 存储厂商面临结构性的倍数上限。它们的毛利率中包含 NAND、控制器和机箱，而且其增长暴露于投资者会折价的元器件价格周期。增速 35% 的 NetApp 交易在 3.5 倍，增速 51% 的 Everpure 交易在 7.0 倍。Rubrik 销售运行在他人硬件上的数据保护软件，即便在估值下调 24% 之后，仍交易在 12.1 倍。
 
 2026 年 11 月让这一点更加清晰。两家存储厂商都实现了多年来最快的增长并上调了指引，而两者的倍数都下跌了。在两份业绩发布中，随着收入结构向产品倾斜，毛利率都朝不利方向移动。配套的 *Everpure Tech Atlas* 介绍了硬件经济学。这里的估值要点是：向技术栈上层延伸，只有在改变了投资者所建模的收入结构时，才会改变倍数。
 
+<a id="conversation-playbook"></a>
 ## 对话手册
 
 **向产品经理提的三个问题（定价与收入质量）**
@@ -485,10 +499,12 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 - "Zscaler 以 11 倍成交，所以数据安全资产值 11 倍。" 这是两家高倍数公司之间的全股票交易。现金买家支付的是 5–9 倍。
 - "私募轮次决定了价格。" 它决定的是一类带下行保护的优先股的价格，而 Firebolt 表明，退出价格可以比该轮估值低多少。
 
+<a id="going-deeper"></a>
 ## 深入阅读
 
 > **深入（L3）。** 用对数形式拟合回归（ln EV/未来 12 个月收入对增速和 FCF 利润率），以降低异方差和离群值的影响。加入毛利率项，检验利润率是否能解释基础设施公司的残差。按 2026-12-02 的数据，负残差最大的两家公司 NetApp 和 Everpure，也正是毛利率同比降幅最大的两家，这是一个可检验的假设。改用年化的下一季度指引重新拟合（`data/public_comps.csv` 的备注列给出了高增长公司的这一数据），看看 Palantir 和 Everpure 的位置有多少是口径造成的假象。对于私募估值，复现一次 OPM 反推：将每类股份的回报建模为退出股权价值上的看涨价差期权，求解使最近一轮优先股定价成立的股权价值，再读出普通股价值。Damodaran 的年度行业倍数数据集和 Meritech 的上市可比公司页面，可作为与 `data/public_comps.csv` 交叉核对的有用工具。
 
+<a id="key-terms"></a>
 ## 关键术语
 
 - [未来 12 个月收入倍数（NTM revenue multiple）](../glossary.md#ntm-revenue-multiple) — 企业价值除以未来 12 个月收入，通常来自公司指引或市场一致预期。
@@ -510,6 +526,7 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 - [倍数压缩（Multiple compression）](../glossary.md#multiple-compression) — 与基本面无关的估值倍数下降。
 - [二级出售（Secondary sale）](../glossary.md#secondary-sale) — 现有持有人出售股份，公司没有获得新资金。
 
+<a id="sources"></a>
 ## 资料来源
 
 [^comps]: AI Data Atlas 数据集 `data/public_comps.csv`。市值和 EV 取自 Stock Analysis 统计页面（例如 https://stockanalysis.com/stocks/ddog/statistics/），2026-12-02 收盘，数据源自 S&P Global；增速、利润率和指引取自各行所引的各公司最新业绩新闻稿；除 Teradata 外，每一行的 FCF 利润率 = TTM FCF ÷ TTM 收入；检索 2026-12-03。此前快照的倍数（2026-10-01 至 2026-10-30）取自本章 2026-11-01 版所发布的数据。Datadog 2026-08-06 的股价下跌：Datadog Q2 2026 新闻稿，https://www.sec.gov/Archives/edgar/data/0001561550/000162828026053829/ex-991x20260630x8k.htm，发布 2026-08-06；检索 2026-11-01。

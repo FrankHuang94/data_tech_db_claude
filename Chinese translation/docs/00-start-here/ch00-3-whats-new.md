@@ -1,6 +1,7 @@
 # 0.3 新增内容：2026 年 12 月更新
 > **深度：** L1 · **阅读时间：** 约 10 分钟 · **最后核实：** 2026-12-03 · **前置阅读：** [0.1 如何使用本图谱](ch00-1-how-to-use.md)、[0.2 一页纸市场地图](ch00-2-market-map.md)
 
+<a id="tldr"></a>
 ## 要点速览（TL;DR）
 
 - **本版将图谱的时点从 2026-11-01 推进至 2026-12-03。** 市场数据现为 2026-12-02 收盘数据，`data/ma_deals.csv` 收录 174 笔交易（此前为 146 笔），`data/private_funding.csv` 收录 117 轮融资（此前为 110 轮）。有改动的章节均标注"最后核实：2026-12-03"。[^ma-csv][^funding-csv][^comps-dec]
@@ -9,6 +10,7 @@
 - **运营型数据库与分析型数据库持续融合。** MongoDB 收购了分析引擎 Firebolt，ClickHouse 收购了 Postgres 公司 Xata。Chroma 同意加入 Replit，而 Replit 将关闭 Chroma Cloud：这是 2022–23 年向量数据库（vector database）一代公司中的首个退出案例。[^mdb-fb][^ch-xata][^chroma]
 - **Databricks 最近一次完成交割的估值仍为 $190B。** WSJ（2026-11-20）和 Bloomberg（2026-12-02）分别报道了约 $225B 和 $232B 估值的融资谈判。两者均为媒体报道，且尚无任何一轮融资完成交割。[^db-wsj][^db-bbg]
 
+<a id="why-this-matters"></a>
 ## 为何重要
 
 这个行业每个月都在重新定价。大约五周之内，Snowflake、MongoDB、Salesforce 和 Everpure 各自公布了一个季度的业绩。交易文件新增 28 笔交易，另有七条既有记录在状态、金额或交易流程上得到更正。AWS 和 Microsoft 举办了各自最重要的年度大会，Snowflake 也举办了自己的大会。若读者仍引用 11 月版的内容，那么在 Snowflake 的业绩指引、Everpure 的估值倍数以及 DuckDB 归谁所有这几个问题上，现在都会出错。
@@ -17,6 +19,7 @@
 
 对 Everpure（原 Pure Storage；NYSE: P）而言，本次更新带来了一个创纪录的季度：收入 $1.46B，增长 51%，非 GAAP 营业利润率创纪录地达到 23.6%（公司披露）。本次更新还补上了一项此前遗漏的内容：2026 年 9 月的 Financial Analyst Meeting（金融分析师会议）给出了初步的 FY2028 展望。[^ep-q3][^ep-fam] 即便如此，按 2026-12-02 收盘价计算，其市值比 11 月版所用的 2026-10-01 快照低约 15%，与软件同行之间的估值倍数差距也进一步扩大（[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)、[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）。
 
+<a id="market-and-results"></a>
 ## 市场与业绩
 
 ```mermaid
@@ -63,10 +66,11 @@ timeline
 
 可比公司回归线变得更平坦。EV/未来 12 个月收入对增速的拟合现约为 4.2 + 0.12 × 增速，在 23 家公司中 R² 为 0.30。11 月时为 4.1 + 0.19 × 增速，在 24 家公司中 R² 为 0.38（估算；两次均剔除 Palantir）。[^comps-dec] 增速对估值差异的解释力比以前更弱（[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）。
 
-![截至 2026-12-02 约 25 家上市数据与基础设施软件公司的 EV/未来 12 个月收入与最近一季收入增速散点图：Palantir 约 51x，为离群值；Snowflake 为 16.6x、增速 43%，位于拟合线上方；Everpure 为 7.0x、增速 51%，远低于拟合线](../assets/charts/comps_ev_ntm_vs_growth.png)
+![截至 2026-12-02 约 25 家上市数据与基础设施软件公司的 EV/未来 12 个月收入与最近一季收入增速散点图：Palantir 约 51x，为离群值；Snowflake 为 16.6x、增速 43%，位于拟合线上方；Everpure 为 7.0x、增速 51%，远低于拟合线](../../../docs/assets/charts/comps_ev_ntm_vs_growth.png)
 
 *图 0.3.3 — 本次更新后的可比公司散点图。除 Palantir 外，Everpure 是样本中增长最快的公司，但其估值却位于拟合线下方，残差约为 −3.3x（估算）。资料来源：`data/public_comps.csv`，2026-12-02 收盘。*
 
+<a id="private-markets"></a>
 ## 私募市场
 
 私募估值的变动大于公开市场。**Mercor** 于 2026-11-10 以 $20B 估值融资 $750M，是其 2025 年 10 月估值的两倍。该估值为公司披露，Mercor 未说明这是投前还是投后估值。[^mercor] 参见[第 20 章](../03-ai-data-stack/ch20-training-data-supply-chain.md)和[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)。**LangChain** 以 $3B 估值融资 $300M，由 CapitalG 领投（公司披露，2026-11-13）。[^langchain] **Modal Labs** 于 10 月以 $15.75B 估值融资 $750M，并称其年化运行率（run-rate）超过 $1B（估值为媒体报道；年化运行率为公司披露）。[^modal] 两者均在[第 21 章](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)中介绍。
@@ -75,10 +79,11 @@ timeline
 
 **Cyera** 于 9 月完成一笔 $400M 的扩展融资，"估值超过 $12B"，11 月版遗漏了这一轮。该数字为公司披露。[^cyera-gs] **Eon** 是一家云备份公司，目前将备份数据作为 AI 数据源进行销售，据报道以 $7B 估值融资 $250M。只有二手渠道刊载了这一报道 [VERIFY: 依据公司公告或一线媒体报道核实 Eon E 轮融资条款]。[^eon] 参见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
 
-![不含 Databricks 的数据与 AI 数据公司最新私募估值水平条形图，位居前列的是 VAST Data（$30B）、Scale AI（$29B）、Mercor（$20B）、Modal Labs（$15.8B）和 ClickHouse（$15B）](../assets/charts/private_marks_latest.png)
+![不含 Databricks 的数据与 AI 数据公司最新私募估值水平条形图，位居前列的是 VAST Data（$30B）、Scale AI（$29B）、Mercor（$20B）、Modal Labs（$15.8B）和 ClickHouse（$15B）](../../../docs/assets/charts/private_marks_latest.png)
 
 *图 0.3.4 — 本次更新后的最新私募估值。Mercor、Modal 和 LangChain 为新增或上调。Eon 的条形仅基于一则未经证实的报道。若干 2021–22 年的估值（Fivetran、Collibra、Cockroach Labs、dbt Labs、Starburst）此后从未重新定价。资料来源：`data/private_funding.csv`。*
 
+<a id="ma-and-deal-status"></a>
 ## 并购与交易状态
 
 **安全领域买家跃居交易规模榜首。** CrowdStrike 同意以全股票交易（all-stock）收购 Zscaler，企业价值约 $43.9B。Zscaler 股东每股可获得 1.135 股 CrowdStrike 股票，溢价约 34%。交易预计在 CrowdStrike FY2028 下半年（2027 年 8 月–2028 年 1 月）完成。[^crwd-zs] CrowdStrike 还同意收购 Fiddler AI（$400.0M，已披露），并完成了对 Dreadnode 的收购（$77.2M）。[^crwd-fd] Palo Alto Networks 同意以 $4.5B 股票收购后训练与推理平台 Applied Compute。[^panw-ac] 智能体（agent）可观测性（observability）与模型适配如今正被作为安全功能收购（[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)、[第 21 章](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)、[第 39 章](../05-business-and-economics/ch39-ma-history.md)）。
@@ -134,10 +139,11 @@ flowchart LR
 
 SAP 的半年报对 Dremio（现金约 €0.5B，按我们的换算约合 $590M，估算）、Reltio（€1,076M）和 Prior Labs（约 €0.4B）给出了价值。[^sap-h1] 参见[第 39 章](../05-business-and-economics/ch39-ma-history.md)和[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)。
 
-![2007 至 2026 年最大数据基础设施交易的气泡图（对数刻度）：CrowdStrike–Zscaler 约 $44B，现为最大交易，高于 IBM–Red Hat 和 Cisco–Splunk；Proofpoint–Varonis 和 Palo Alto–Applied Compute 位列 2026 年交易之中](../assets/charts/ma_top_deals_timeline.png)
+![2007 至 2026 年最大数据基础设施交易的气泡图（对数刻度）：CrowdStrike–Zscaler 约 $44B，现为最大交易，高于 IBM–Red Hat 和 Cisco–Splunk；Proofpoint–Varonis 和 Palo Alto–Applied Compute 位列 2026 年交易之中](../../../docs/assets/charts/ma_top_deals_timeline.png)
 
 *图 0.3.6 — CrowdStrike–Zscaler 现居交易图榜首。这是一笔带有数据保护成分的安全交易，而非纯粹的数据层交易，因此应按照本图谱解读 Cisco–Splunk 的方式来解读它：一笔处于数据类别边缘的交易（[第 39 章](../05-business-and-economics/ch39-ma-history.md)）。资料来源：`data/ma_deals.csv`（已披露或媒体报道的金额）。*
 
+<a id="products-and-platforms"></a>
 ## 产品与平台
 
 - **AWS re:Invent** 推出了 Amazon Athena on DuckDB 公开预览版，这是 DuckLabs 交易后的首款产品。AWS 计划在 2027 年内将 DuckDB 引入 EMR 和 Redshift（[第 28 章](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md)、[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）。[^aws-reinvent] S3 Tables 新增了 PutRows API，可将数据行直接流式写入 Iceberg 表（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)、[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)）。[^s3-putrows]
@@ -156,6 +162,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 
 11 月版遗漏了两项内容。在 2026-09-23 的 Financial Analyst Meeting 上，Everpure 给出了初步的 FY2028 展望（FY2028 ≈ 2027 年 2 月–2028 年 1 月）：收入 $7.0–7.3B，非 GAAP 营业利润 $1.7–1.9B。公司还提出了四个增长方向，其中之一是"Modern Data Software"，并设定目标：到 FY2030，三个新方向约贡献收入的 20%（公司披露）。[^ep-fam] 2026-09-30，公司为 Data Intelligence 增加了原生 MCP 访问，使智能体能够查询其数据目录，并发布了基于 FlashBlade、用于 KV 缓存暂存的 PureKVA（厂商宣称）。[^ep-dm] [第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)载有详细内容。各项可选方案仍按照"战略团队基于公开信息可能评估的选项"来表述。
 
+<a id="corrections-to-the-november-edition"></a>
 ## 对 11 月版的更正
 
 | 11 月版的说法 | 更正为 | 依据 | 章节 |
@@ -171,12 +178,14 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 
 *图 0.3.7 — 更正。大部分是 11 月版梳理时遗漏的状态变化，原因是这些变化发生在其检索时间窗口之前，或是被悄然宣布。其余则是来源薄弱的数据，现已由正式文件中的数据取代。*
 
+<a id="what-did-not-change"></a>
 ## 未发生变化的内容
 
 若干锚点保持不变。Databricks 最近一次完成交割的估值仍为 $190B，最近一次公布的年化运行率仍超过 $7B（公司披露，2026 年 8 月）。在新一轮融资完成交割或公布新数据之前，这两个数字都不应被覆盖。[^db-aug] MongoDB 仍由临时 CEO 掌舵。[^mdb-q3] Proofpoint–Varonis 和 Nscale–Anyscale 仍待完成。[^varonis-proxy][^nscale] Gartner 的 DBMS 市场规模数据没有变化，欧盟《数据法》（EU Data Act）的各项日期也没有变化。关于欧盟《数字综合法案》（Digital Omnibus），欧盟理事会已通过其立场，但欧洲议会尚未通过，因此 GDPR 仍按现行文本适用（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。[^omnibus]
 
 核心论点同样没有改变，而本月的证据支持这一论点。价值正在向目录、语义上下文和智能体访问迁移。单点工具不断被吸收：Chroma Cloud 即将关闭，Ascend.io 正在逐步关停，Firebolt 的售价仅为其最近一次估值的一小部分。存储厂商不断收购紧邻数据字节的元数据层，正如 NetApp 收购 PEAK:AIO 那样。[市场地图](ch00-2-market-map.md)已根据上述所有权变化重新标注。
 
+<a id="key-terms"></a>
 ## 关键术语
 
 - [企业价值](../glossary.md#enterprise-value) — 股权价值加债务减现金；CrowdStrike–Zscaler 标题金额的计算口径。
@@ -192,6 +201,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 - [Model Context Protocol](../glossary.md#model-context-protocol) — 智能体与数据之间的连接标准，其 2026-07-28 修订版移除了协议会话。
 - [订阅 ARR](../glossary.md#subscription-arr) — Everpure 的经常性收入 KPI（Q3 FY2027 为 $2.2B）。
 
+<a id="sources"></a>
 ## 资料来源
 
 [^ma-csv]: AI Data Atlas 数据集 `data/ma_deals.csv`（174 笔交易，为最终行数：171 笔日期在 2010 年至 2026-11-23 之间，另加三笔 2007 年的 BI 交易；在 2026-12-03 合并时发现的一条重复 Rocket Software–Vertica 记录已删除；每行都载有各自的来源 URL、金额口径和状态），于 2026-12-03 由本次更新的暂存文件合并而成；检索 2026-12-03。ServiceNow–data.world 一行引用 ServiceNow 新闻中心，https://www.servicenow.com/de/company/media/press-room/workflow-data-fabric-ai-agents.html（于 Q3 2025 完成；未注明具体日期）。

@@ -60,6 +60,7 @@ Everpure 在这里的公开定位是合作。FlashBlade 有与 Dremio（现归 S
 
 备份供应商从另一侧抵达了同一层。备份保存着所有数据的一份已建索引、带版本的副本，因此对其分类成本很低。Rubrik 于 2023 年 8 月收购了 Laminar（DSPM），交易条款未披露 [VERIFY: 一手新闻稿]。Veeam 于 2025 年 10 月宣布收购 Securiti，并于 2025 年 12 月以 $1.725B 完成交易，Securiti 的创始人出任 Veeam 安全与 AI 总裁。[^dspm-tuckins][^securiti] Everpure 的智能控制平面包括网络异常检测和合规报告。[^ep-cp] 结果是竞合关系（coopetition）。备份供应商在 Everpure 阵列上是合作伙伴，在数据智能领域则是竞争对手。双方都希望自己的标签成为记录系统。
 
+<a id="everpures-own-frame-four-growth-vectors"></a>
 ### Everpure 自己的框架：四个增长向量
 
 自 2026 年 9 月以来，公开记录中有了 Everpure 自己关于增长来源的地图。值得把它与七层技术栈对照阅读，因为这四个向量并不都是向上层延伸。其中两个是*横向*拓展到新的存储买家。

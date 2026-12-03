@@ -1,7 +1,7 @@
 <!-- 由 scripts/zh_postprocess.py 根据 docs/glossary.md 自动生成，请勿在此编辑。 -->
 # 术语表
 
-> **共 712 个术语**，按 A–Z 排列。每个词条给出一条 L1 定义（一句可直接用于交流的话），并链接到详细讲解该术语的章节。本文件由 `scripts/build_glossary.py` 根据各章撰稿人提交的内容自动生成；如需修改，请编辑 `meta/glossary-terms.md` 或 `meta/glossary-extra.md`，而不是本文件。
+> **共 747 个术语**，按 A–Z 排列。每个词条给出一条 L1 定义（一句可直接用于交流的话），并链接到详细讲解该术语的章节。本文件由 `scripts/build_glossary.py` 根据各章撰稿人提交的内容自动生成；如需修改，请编辑 `meta/glossary-terms.md` 或 `meta/glossary-extra.md`，而不是本文件。
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [Z](#z)
 
@@ -52,6 +52,11 @@ Databricks 推出的工具集，用于在受治理的企业数据上构建、评
 
 AI 智能体存放在上下文窗口之外、并可在后续步骤或会话中调取的信息。*参见 [第 22 章](docs/03-ai-data-stack/ch22-agents-and-data.md)。*
 
+<a id="agent-observability"></a>
+### 智能体可观测性（Agent observability）
+
+用于跟踪、评估并解释 AI 智能体和模型在生产环境中行为（输入、工具调用、输出、漂移）的工具；2026 年被安全和可观测性平台收购，例如 CrowdStrike–Fiddler、Dynatrace–Arize。*参见 [第 39 章](docs/05-business-and-economics/ch39-ma-history.md)。*
+
 <a id="agent2agent-protocol"></a>
 ### Agent2Agent 协议（Agent2Agent protocol）
 
@@ -76,6 +81,11 @@ Linux Foundation 旗下的定向基金，由 Anthropic、Block 和 OpenAI 共同
 ### 智能体式 RAG（Agentic RAG）
 
 把检索作为一种工具开放给 AI 智能体反复调用，智能体不断改写查询、切换数据源，直到获得足够证据。*参见 [第 19 章](docs/03-ai-data-stack/ch19-retrieval-architectures.md)。*
+
+<a id="agentic-work-unit"></a>
+### 智能体工作单元（Agentic work unit）
+
+Salesforce 自定义的用量指标，用于衡量其 AI 智能体完成的工作量，自 FY2027 起披露（Q3 FY2027 为 7.2B），与此同时公司停止披露 Agentforce + Data 360 的 ARR；不可在厂商之间比较。*参见 [第 44 章](docs/06-history-and-future/ch44-future-trends.md)。*
 
 <a id="agentless-scanning"></a>
 ### 无代理扫描（Agentless scanning）
@@ -116,6 +126,11 @@ GNU Affero 通用公共许可证，一种经 OSI 认可的著佐权（copyleft�
 ### 分析工程（Analytics engineering）
 
 将软件工程实践（版本控制、代码评审、CI、测试）应用于 SQL 数据转换的专业领域。*参见 [第 12 章](docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md)。*
+
+<a id="annual-contract-value-acv"></a>
+### 年度合同价值（Annual contract value (ACV)）
+
+客户合同的年化价值，通常按某一期间的新增 ACV 或净新增 ACV 披露；ServiceNow、Workday 等软件厂商以 AI ACV 目标作为公司披露的 KPI，替代 AI 收入。*参见 [第 34 章](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md)。*
 
 <a id="annual-recurring-revenue"></a>
 ### 年度经常性收入（Annual recurring revenue）
@@ -161,6 +176,11 @@ GNU Affero 通用公共许可证，一种经 OSI 认可的著佐权（copyleft�
 ### Apache ORC
 
 Optimized Row Columnar（优化行列式），由 Hortonworks 与 Facebook 于 2013 年合作创建的列式文件格式，用于加速 Hive。*参见 [第 06 章](docs/01-data-systems-foundations/ch06-file-formats.md)。*
+
+<a id="apache-ossie"></a>
+### Apache Ossie
+
+Open Semantic Interchange（OSI）项目自 Apache Software Foundation 于 2026-07-10 将其接纳进入孵化器以来使用的名称；规范、社区和使命均未改变。建议在现有的“Open Semantic Interchange”词条中补充“自 2026 年 7 月起为 Apache Ossie（孵化中）”。（第 14 章、第 08 章）
 
 <a id="apache-parquet"></a>
 ### Apache Parquet
@@ -212,6 +232,11 @@ IBM 于 1992 年提出的基于预写日志的恢复算法，包含分析、重�
 
 基于 gRPC 的协议，用于在服务之间流式传输 Arrow 记录批次，无需逐行序列化。*参见 [第 06 章](docs/01-data-systems-foundations/ch06-file-formats.md)。*
 
+<a id="athena-powered-by-duckdb"></a>
+### Athena powered by DuckDB
+
+基于 DuckDB 引擎重建的 Amazon Athena 版本，自 2026-12-01 起公开预览，计划于 2027 年正式发布（GA）；这是 AWS 收购 DuckLabs 后推出的首款产品。（第 28 章、第 31 章）
+
 <a id="atlas"></a>
 ### Atlas
 
@@ -227,10 +252,20 @@ MongoDB 的全托管、按用量计费的数据库服务，运行在 AWS、Azure
 
 一种在请求时根据用户、数据、操作和上下文的属性来决定是否授予访问权限的模型。*参见 [第 15 章](docs/02-pipelines-and-governance/ch15-governance-security-privacy.md)。*
 
+<a id="aws-context"></a>
+### AWS Context
+
+AWS 在 re:Invent 2026 推出的服务，免费构建一张图谱，描绘企业数据如何在 Aurora、RDS、DynamoDB、Athena、Redshift 和 S3 Tables 之间相互关联，供智能体和分析师作为上下文使用。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
+
 <a id="azure-consumption-commitment"></a>
 ### Azure 消费承诺（Azure Consumption Commitment）
 
 Microsoft 的承诺消费额度协议（MACC），标注为“Azure benefit eligible”的云市场采购可 100% 计入该承诺。*参见 [第 40 章](docs/05-business-and-economics/ch40-gtm-partnerships.md)。*
+
+<a id="azure-horizondb"></a>
+### Azure HorizonDB
+
+Microsoft 的横向扩展、兼容 PostgreSQL 的托管数据库服务；在 Ignite 2025 上预览，自 Ignite 2026（2026-11-17）起正式可用，其 AI 功能和 Fabric 镜像仍处于预览阶段。（第 28 章、第 29 章）
 
 ## B
 
@@ -339,6 +374,11 @@ Lucene、Elasticsearch 和 OpenSearch 所使用的标准关键词相关性打分
 
 SAP 的数据服务（2025 年），将应用数据打包为带语义的数据产品，并内嵌 Databricks。*参见 [第 34 章](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md)。*
 
+<a id="business-ontology"></a>
+### Business Ontology
+
+Snowflake 在 Horizon Context 内设立的一层受治理的、经批准的业务含义；由语义视图计算这些定义，且只有经批准的定义才会提供给 CoWork 和 CoCo 智能体（私有预览，2026 年 11 月）。*参见 [第 26 章](docs/04-company-deep-dives/ch26-snowflake.md)。*
+
 <a id="business-source-license"></a>
 ### 商业源代码许可证（Business Source License）
 
@@ -380,6 +420,11 @@ NVIDIA 针对 GPU 优化的图向量索引，属于 cuVS 库的一部分。*参�
 ### 按容量计费（Capacity-based pricing）
 
 按预留的处理容量计费，而不是按移动的数据量计费。*参见 [第 10 章](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md)。*
+
+<a id="capped-call"></a>
+### 上限看涨期权（Capped call）
+
+发行人在发行可转换票据的同时买入的一组期权，用于抵消股价处于转换价格与更高的上限价格之间时产生的稀释。*参见 [第 26 章](docs/04-company-deep-dives/ch26-snowflake.md)。*
 
 <a id="cardinality-estimation"></a>
 ### 基数估计（Cardinality estimation）
@@ -495,6 +540,11 @@ Parquet 中某一行组（row group）内单列的连续字节，进一步划分
 ### 列式存储（Columnar storage）
 
 将每一列的值连续存放，使分析查询只需读取所需的列。*参见 [第 05 章](docs/01-data-systems-foundations/ch05-analytical-engines.md)。*
+
+<a id="committed-arr"></a>
+### 承诺 ARR（Committed ARR）
+
+由厂商自行定义的、已签署合同的经常性承诺的年化价值，可能领先于已确认收入；例如 VAST Data 在 2026 年 4 月 F 轮融资时公司披露的“超过 $500M 承诺 ARR”。并非 GAAP 指标，也不可在公司之间比较。*参见 [第 32 章](docs/04-company-deep-dives/ch32-ai-native-data-companies.md)。*
 
 <a id="committed-spend"></a>
 ### 承诺消费额度（Committed spend）
@@ -645,6 +695,11 @@ Rockset 的设计：将每个字段同时存入行索引、列索引和搜索索
 ### 对话式分析（Conversational analytics）
 
 在 BI 工具或数据平台内，基于受治理数据进行自然语言问答。*参见 [第 14 章](docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md)。*
+
+<a id="convertible-senior-notes"></a>
+### 可转换优先票据（Convertible senior notes）
+
+持有人可在股价高于设定的转换价格时将其转换为发行人股票的债务；Snowflake 于 2024 年发行了 0% 票据，并于 2026 年 9 月再发行 $3.75B。*参见 [第 26 章](docs/04-company-deep-dives/ch26-snowflake.md)。*
 
 <a id="coopetition"></a>
 ### 竞合（Coopetition）
@@ -1008,6 +1063,11 @@ Databricks 的开放表格式：Parquet 数据文件加上 JSON 事务日志，�
 
 本知识库用于标示讲解深入程度的标记：L1（术语）、L2（机制）或 L3（实现）。*参见 [第 00.1 章](docs/00-start-here/ch00-1-how-to-use.md)。*
 
+<a id="design-win"></a>
+### 设计导入（Design win）
+
+客户决定将供应商的组件或技术集成到自己的产品或基础设施中，随后会带来批量出货；例如 Everpure 的 DirectFlash 在两家前五大超大规模云厂商获得的设计导入。（第 40 章、第 45 章）
+
 <a id="dictionary-encoding"></a>
 ### 字典编码（Dictionary encoding）
 
@@ -1087,6 +1147,11 @@ Microsoft 的驻留 SSD 的图向量索引，将压缩向量保存在 DRAM 中�
 ### DPU 小时（DPU-hour）
 
 AWS Glue 的计费单位：一个数据处理单元（DPU）的算力运行一小时。*参见 [第 10 章](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md)。*
+
+<a id="duckdb-scales"></a>
+### DuckDB Scales
+
+AWS 为 DuckDB 推出的分布式扩展组件，可将大型查询拆分到多个节点上执行，随 Athena on DuckDB 一同发布，计划于 2027 年开源。（第 28 章、第 31 章）
 
 <a id="ducklake"></a>
 ### DuckLake
@@ -1245,10 +1310,20 @@ Everpure 的存储即服务产品（Evergreen//One），按预留承诺加按需
 
 Oracle 的软硬件一体化数据库设备，将 SQL 过滤下推至通过 RDMA 互联的存储服务器。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
 
+<a id="exchange-ratio"></a>
+### 换股比例（Exchange ratio）
+
+在换股交易中，每股目标公司股票可换得的收购方股票数量（在 2026 年的协议中为每股 Zscaler 股票换 1.135 股 CrowdStrike 股票），因此交易价格随收购方自身股价变动。*参见 [第 37 章](docs/05-business-and-economics/ch37-public-comps-valuation.md)。*
+
 <a id="execution-accuracy"></a>
 ### 执行准确率（Execution accuracy）
 
 一种文本转 SQL 基准指标：生成的 SQL 与参考查询返回相同结果的问题所占比例。*参见 [第 22 章](docs/03-ai-data-stack/ch22-agents-and-data.md)。*
+
+<a id="exit-to-mark-ratio"></a>
+### 退出价与账面估值比（Exit-to-mark ratio）
+
+私营公司的收购价格除以其最近一轮私募投后估值；用于快速检验风险投资的账面估值是否现实（例如 2026 年 SAP–Dremio 约为 0.3x）。*参见 [第 31 章](docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)。*
 
 <a id="experiment-tracking"></a>
 ### 实验追踪（Experiment tracking）
@@ -1296,6 +1371,11 @@ Snowflake 中将 Iceberg 表指向客户自有对象存储（包括 S3 兼容存
 ### 无晶圆厂（Fabless）
 
 只设计芯片、租用制造产能的半导体公司；本书用作 Databricks 和 Snowflake 的类比。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
+
+<a id="fabric-horizondb"></a>
+### Fabric HorizonDB
+
+Microsoft Fabric 内一个独立的无服务器 PostgreSQL 数据库，可在数秒内完成预配、空闲时自动暂停，并以 Delta 表形式镜像到 OneLake（预览，2026 年 11 月）。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
 
 <a id="fail-safe"></a>
 ### 故障安全期（Fail-safe）
@@ -1414,6 +1494,11 @@ Snowflake 新一代虚拟仓库，采用更快的硬件和软件，沿用相同�
 
 Databricks 的自然语言分析智能体，可将问题转换为受治理的 SQL，2026 年扩展为 Genie One。*参见 [第 25 章](docs/04-company-deep-dives/ch25-databricks.md)。*
 
+<a id="genie-ontology"></a>
+### Genie Ontology
+
+Databricks 为其 Genie 智能体使用的受治理业务概念模型；自 2026-11-11 起正式可用。*参见 [第 25 章](docs/04-company-deep-dives/ch25-databricks.md)。*
+
 <a id="global-namespace"></a>
 ### 全局命名空间（Global namespace）
 
@@ -1515,6 +1600,11 @@ Apache Hive 基于 Thrift、以关系型数据库为后端的服务，记录表�
 ### Horizon Catalog
 
 Snowflake 内置的数据与 AI 对象数据治理、数据发现和访问控制层。*参见 [第 27 章](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md)。*
+
+<a id="horizon-context"></a>
+### Horizon Context
+
+Snowflake 对 Horizon Catalog 中存放受治理业务上下文（如语义视图和 Business Ontology）那一部分的命名（2026 年 11 月）。*参见 [第 26 章](docs/04-company-deep-dives/ch26-snowflake.md)。*
 
 <a id="hot-spot"></a>
 ### 热点（Hot spot）
@@ -1717,6 +1807,11 @@ dbt 用于宏、控制流以及 ref() 等函数的 Python 模板语言。*参见
 
 Google Cloud 的数据治理与元数据目录，2026 年由 Dataplex Universal Catalog 更名而来。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
 
+<a id="knowledge-engine"></a>
+### 知识引擎（Knowledge engine）
+
+厂商用语，指一种托管检索服务：摄取文档、持续维护其索引，并返回可直接供智能体使用的上下文，而非原始的向量匹配结果；例如 Pinecone Nexus（2026 年 8 月 GA）。*参见 [第 32 章](docs/04-company-deep-dives/ch32-ai-native-data-companies.md)。*
+
 <a id="knowledge-graph"></a>
 ### 知识图谱（Knowledge graph）
 
@@ -1788,6 +1883,11 @@ LanceDB 的开放列式文件格式及表层，专为快速随机访问、版本
 ### 致命三要素（Lethal trifecta）
 
 在同一个智能体中同时具备以下三者的危险组合：可访问私有数据、接触不可信内容、拥有向外发送数据的通道。*参见 [第 22 章](docs/03-ai-data-stack/ch22-agents-and-data.md)。*
+
+<a id="licence-and-hire-deal"></a>
+### 授权加招聘交易（Licence-and-hire deal）
+
+一种类似收购的交易：买方取得初创公司技术的非独家授权并聘用其团队，而不收购公司本身，往往使该初创公司随后逐步关停（例如 2026 年 10 月 Apple–Ascend.io）。*参见 [第 30 章](docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md)。*
 
 <a id="license-and-hire"></a>
 ### 授权加招聘（License-and-hire）
@@ -2168,6 +2268,11 @@ Meta 的开源列式文件格式，面向超宽的机器学习特征表。*参�
 
 加回股权激励费用、收购无形资产摊销及其他公司自定义项目后的营业利润率。*参见 [第 36 章](docs/05-business-and-economics/ch36-unit-economics-kpis.md)。*
 
+<a id="non-human-identity"></a>
+### 非人类身份（Non-human identity）
+
+无需人员每次登录即可访问系统和数据的机器凭据，例如服务账户、API 密钥、令牌或 AI 智能体；保护此类身份在 2026 年成为一个数据安全品类（例如 Cyera 以约 $1B 收购 Oasis Security）。*参见 [第 33 章](docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md)。*
+
 <a id="normalization"></a>
 ### 规范化（Normalization）
 
@@ -2492,6 +2597,11 @@ Databricks 用 C++ 编写的向量化查询引擎，对其支持的算子取代 
 
 在向量检索之前先施加元数据过滤；结果精确，但可能使图索引碎片化。*参见 [第 18 章](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md)。*
 
+<a id="pre-results-close"></a>
+### 业绩发布前收盘价（Pre-results close）
+
+在公司盘后发布财报之前取得的市场价格，因此基于该价格计算的倍数尚未反映新的业绩或指引（例如 Snowflake 在 2026-12-02 的 16.6x）。（第 00.1 章、第 00.3 章）
+
 <a id="precedent-transaction"></a>
 ### 先例交易（Precedent transaction）
 
@@ -2582,10 +2692,20 @@ NVIDIA 在 GTC 2025 上发布的工具，用于对 Spark 作业进行 GPU 加速
 
 Iceberg 用于存放辅助数据块（例如统计摘要草图和 v3 删除向量）的文件格式。*参见 [第 07 章](docs/01-data-systems-foundations/ch07-open-table-formats.md)。*
 
+<a id="purekva"></a>
+### PureKVA
+
+Everpure 运行在 FlashBlade 上的 KV 缓存加速软件，于 2026-09-30 发布、计划 2026 年 10 月上市，可将推理上下文预置到 GPU 显存中（厂商声称：首 token 时间最高加快 20x）。（第 00.3 章、第 50 章）
+
 <a id="purpose-limitation"></a>
 ### 目的限制（Purpose limitation）
 
 要求个人数据仅为特定且相容的目的而收集和使用的原则。*参见 [第 15 章](docs/02-pipelines-and-governance/ch15-governance-security-privacy.md)。*
+
+<a id="putrows-s3-tables"></a>
+### PutRows（S3 Tables）
+
+Amazon S3 Tables 的一个 API（2026 年 11 月），应用可通过它将行数据直接流式写入 Apache Iceberg 表，无需任何数据摄取基础设施；写入的行约一分钟后即可查询（AWS 披露）。（第 07 章、第 09 章、第 11 章、第 24 章）
 
 ## Q
 
@@ -2696,6 +2816,11 @@ NVIDIA 的一款插件，可在用户无需修改代码的情况下，将 Spark 
 
 在真实的 k 个最近邻中，近似索引实际返回的比例。*参见 [第 18 章](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md)。*
 
+<a id="reciprocal-cloud-commitment"></a>
+### 互惠云承诺（Reciprocal cloud commitment）
+
+一种安排：数据平台向云厂商承诺多年期基础设施支出，而该云厂商则转售并联合销售该平台；例如 Snowflake 对 AWS 的五年期 $6B 承诺及其对 Azure 的承诺。*参见 [第 40 章](docs/05-business-and-economics/ch40-gtm-partnerships.md)。*
+
 <a id="reciprocal-rank-fusion"></a>
 ### 倒数排名融合（Reciprocal rank fusion）
 
@@ -2720,6 +2845,11 @@ NVIDIA 的一款插件，可在用户无需修改代码的情况下，将 Spark 
 ### 客户参考访谈（Reference call）
 
 尽职调查中与被评估公司现有客户进行的访谈，最好是与日常实际使用者交谈。*参见 [第 46 章](docs/07-conversation-toolkit/ch46-talking-with-data-people.md)。*
+
+<a id="refresh-edition"></a>
+### 更新版（Refresh edition）
+
+对本知识库进行的原地更新（此处为 2026-11-01 → 2026-12-03），发生变化的章节会重新标注“最后核实”日期，变更内容列于第 0.3 章。（第 00.1 章、第 00.3 章）
 
 <a id="reinforcement-learning-from-ai-feedback"></a>
 ### 基于 AI 反馈的强化学习（Reinforcement learning from AI feedback）
@@ -2882,6 +3012,11 @@ AWS 的单可用区、低延迟 S3 存储类别，使用目录存储桶（direct
 ### S3 Tables
 
 AWS 托管的 Apache Iceberg 表，存放在 S3 的“表存储桶”（table bucket）中，提供自动压缩合并和快照清理。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
+
+<a id="s3-tables-putrows"></a>
+### S3 Tables PutRows
+
+Amazon S3 Tables 的一个 API（2026-11-29），使应用能够将行数据直接写入 S3 中的 Apache Iceberg 表，约一分钟后即可查询，无需单独的流处理或数据摄取基础设施。（第 28 章、第 30 章）
 
 <a id="s3-vectors"></a>
 ### S3 Vectors
@@ -3123,6 +3258,11 @@ Dagster 的核心抽象：在代码中声明的数据资产，连同其上游依
 
 公开源代码但限制其使用的许可证，通常禁止提供具有竞争性的托管服务；按 OSI 的定义不属于开源。*参见 [第 29 章](docs/04-company-deep-dives/ch29-operational-database-vendors.md)。*
 
+<a id="sources-and-uses"></a>
+### 资金来源与用途（Sources and uses）
+
+一张交易融资表，将完成收购所需的资金（股权收购价、需偿还或结清的债务、可转换票据、费用）与其资金来源（股权、债务、账上现金）一一对应；它解释了为何标题中的“交易价值”可能高于股权价值，例如 Proofpoint–Varonis（约 $6.3B 对比约 $5.71B）。*参见 [第 33 章](docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md)。*
+
 <a id="sovereign-cloud"></a>
 ### 主权云（Sovereign cloud）
 
@@ -3142,6 +3282,11 @@ Dagster 的核心抽象：在代码中声明的数据资产，连同其上游依
 ### SPANN
 
 Microsoft 基于聚类的十亿级向量索引，质心保存在内存中，倒排列表（posting list）保存在磁盘上。*参见 [第 18 章](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md)。*
+
+<a id="spanner-omni"></a>
+### Spanner Omni
+
+Google Cloud Spanner 的可部署版本，适用于混合云、边缘及其他云环境；自 2026 年 11 月起正式可用。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
 
 <a id="sparse-primary-index"></a>
 ### 稀疏主索引（Sparse primary index）
@@ -3163,6 +3308,11 @@ SPANN 的一种易于更新的扩展，可就地重新平衡聚类；turbopuffer
 ### SQL
 
 结构化查询语言（Structured Query Language），源自 IBM 的 System R 的声明式查询语言，1986 年由 ANSI 首次标准化。*参见 [第 42 章](docs/06-history-and-future/ch42-history-of-databases.md)。*
+
+<a id="sql-assertion"></a>
+### SQL 断言（SQL assertion）
+
+由数据库在每个事务上强制执行的声明式规则（例如支出上限），使用户和 AI 智能体都无法绕过；属于 Oracle 的 Deep Trust AI Architecture（2026 年 10 月）的一部分。*参见 [第 28 章](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md)。*
 
 <a id="sspl"></a>
 ### SSPL
@@ -3193,6 +3343,11 @@ Apache Pinot 的一种索引，针对选定的维度组合预先聚合指标，�
 ### 状态存储（State store）
 
 数据管道记录其处理进度（游标值、日志偏移量）之处，使其能够在不留空缺、不产生重复的情况下恢复运行。*参见 [第 10 章](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md)。*
+
+<a id="stateless-mcp"></a>
+### 无状态 MCP（Stateless MCP）
+
+2026-07-28 发布的 Model Context Protocol 修订版，取消了协议层会话和 initialize 握手，使每个请求自带版本和能力信息；服务器因而可以部署在普通的负载均衡器和网关之后。建议将其补充到现有的“Model Context Protocol”词条中。*参见 [第 22 章](docs/03-ai-data-stack/ch22-agents-and-data.md)。*
 
 <a id="static-data-masking"></a>
 ### 静态数据脱敏（Static data masking）
@@ -3266,6 +3421,11 @@ Iceberg 的 JSON 根文件，保存表的模式、分区规范、属性和快照
 
 Confluent 的一项功能，可将 Kafka 主题物化为对象存储中的 Apache Iceberg（或 Delta Lake）表，从而省去单独的 ETL 作业。*参见 [第 30 章](docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md)。*
 
+<a id="tabular-foundation-model"></a>
+### 表格基础模型（Tabular foundation model）
+
+一种预训练模型，无需针对每项任务单独训练，即可直接基于业务表格的行和列进行预测（分类、回归、时间序列预测）；例如 Prior Labs（2026 年被 SAP 收购）和 Kumo AI（2026 年被 NVIDIA 收购）。（第 32 章、第 34 章）
+
 <a id="tag-based-policy"></a>
 ### 基于标签的策略（Tag-based policy）
 
@@ -3306,6 +3466,11 @@ Confluent 的一项功能，可将 Kafka 主题物化为对象存储中的 Apach
 
 有期限的软件许可（例如 MongoDB Enterprise Advanced），其许可部分在 ASC 606 下于期初一次性确认为收入。*参见 [第 29 章](docs/04-company-deep-dives/ch29-operational-database-vendors.md)。*
 
+<a id="termination-fee"></a>
+### 终止费（Termination fee）
+
+并购协议一方在交易因特定原因失败时向另一方支付的费用（例如在特定情形下 Zscaler 须向 CrowdStrike 支付 $1.4B）。*参见 [第 00.3 章](docs/00-start-here/ch00-3-whats-new.md)。*
+
 <a id="text-to-sql"></a>
 ### 文本转 SQL（Text-to-SQL）
 
@@ -3320,6 +3485,11 @@ TensorFlow 用于存放训练样本的顺序记录流文件格式。*参见 [第
 ### 分层存储（Tiered storage）
 
 将较旧的日志段从 broker 磁盘卸载到对象存储，同时将近期数据保留在本地（Kafka KIP-405）。*参见 [第 11 章](docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md)。*
+
+<a id="time-to-first-token-ttft"></a>
+### 首 token 时间（Time to first token (TTFT)）
+
+从提交提示词到收到模型首个输出 token 的延迟；主要由提示词处理阶段决定，而 KV 缓存复用可以缩短这一阶段。*参见 [第 45 章](docs/06-history-and-future/ch45-storage-moving-up-the-stack.md)。*
 
 <a id="time-travel"></a>
 ### 时间旅行（Time travel）
@@ -3370,6 +3540,11 @@ Kafka 中具名的数据流，由一个或多个分区组成。*参见 [第 11 �
 ### 训练–服务偏差（Training-serving skew）
 
 模型在训练时看到的特征值与其在生产环境中接收到的特征值之间的不一致。*参见 [第 21 章](docs/03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)。*
+
+<a id="translytical"></a>
+### 事务分析一体化（Translytical）
+
+厂商用语（Microsoft 用于描述 Fabric HorizonDB），指在同一份数据上同时运行事务型和分析型查询；是 HTAP 的营销同义词。建议在现有的“HTAP”词条中增加交叉引用。*参见 [第 23 章](docs/03-ai-data-stack/ch23-real-time-analytics-htap.md)。*
 
 <a id="trigger-based-cdc"></a>
 ### 基于触发器的 CDC（Trigger-based CDC）

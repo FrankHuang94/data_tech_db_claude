@@ -81,6 +81,7 @@ sequenceDiagram
 
 结构性风险在于：一个承诺额度几近耗尽的客户，或一个改变销售激励的超大规模云厂商，可以在需求没有任何明显变化的情况下拖慢厂商的销售管道。这正是[第 25 章](../04-company-deep-dives/ch25-databricks.md)将 Databricks 通过 Azure 销售的收入占比列为待解问题的原因。
 
+<a id="reciprocal-commitments-the-platform-buys-the-cloud-and-the-cloud-sells-the-platform"></a>
 ### 互惠承诺：平台购买云，云销售平台
 
 最大的数据平台如今会与转售其产品的云厂商签订消费承诺。云厂商得到一个有保障的基础设施客户，平台则得到云厂商的销售队伍，并在其客户的承诺预算中占据一席之地。截至 2026 年 12 月，Snowflake 已与四大云厂商中的三家达成此类安排。

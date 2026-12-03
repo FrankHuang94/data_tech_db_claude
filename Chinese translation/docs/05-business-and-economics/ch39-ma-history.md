@@ -192,6 +192,8 @@ flowchart LR
 ## 历史与发展轨迹
 
 <a id="the-30-deals-that-mattered-most"></a>
+
+<a id="the-33-deals-that-mattered-most"></a>
 ### 最重要的 33 笔交易
 
 | 日期 | 收购方 | 标的 | 类别 | 金额（口径） | 逻辑 | 结果 |

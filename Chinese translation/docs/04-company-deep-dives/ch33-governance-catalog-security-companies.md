@@ -252,6 +252,7 @@ flowchart LR
 
 Dig 成为 Prisma Cloud DSPM 的一部分。Okera 团队被并入 Unity Catalog 的数据治理团队。Metaplane 成为 Datadog 的数据可观测性产品。Securiti 的创始人出任 Veeam 安全与 AI 总裁，这表明它是一条产品线而非一项功能。1touch 在交割后六周内以 Everpure Data Intelligence 的名义重新发布，到 2026 年 10 月已具备原生 MCP 接口。[^dig][^okera][^metaplane][^securiti][^ep-cw][^ep-dm] 这一群体中尚无任何交易公开减值。整合风险反而体现为交易后独立产品路线图的放缓，而这一点从外部很难看清。
 
+<a id="the-autumn-2026-wave-platforms-buying-platforms-and-ai-tooling-as-a-security-feature"></a>
 ### 2026 年秋季的整合浪潮：平台收购平台，AI 工具成为安全功能
 
 2026 年 7 月至 11 月间，整合的规模发生了变化。有三项动向对本章至关重要。
