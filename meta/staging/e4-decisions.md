@@ -1,0 +1,3 @@
+- ch37 (Dec 2026 refresh): the comps table's FCF-margin and Rule-of-40 columns now use the refreshed CSV's uniform TTM FCF ÷ TTM revenue basis for every row (Teradata: Q3 quarter), replacing the mixed company-defined bases of the 2026-11-01 edition; company-defined figures are cited in the text.
+- ch37: regression reported on the CSV as merged (n = 23; Palantir, Confluent and the Domo/Huckleberry shell excluded); the prior-edition multiples are quoted from the 2026-11-01 chapter text for the "what moved" table rather than reconstructed from CSV history.
+- ch36: the Q2 FY2027 Snowflake worked example is kept as the teaching case; Q3 FY2027 is added as a parallel rerun table (Figure 36.6) and the three-company comparison (Figure 36.7) moves to Q3.

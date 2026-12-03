@@ -1,0 +1,2 @@
+- **Exchange ratio** — in a stock-for-stock deal, the number of acquirer shares each target share receives (1.135 CrowdStrike shares per Zscaler share in the 2026 agreement), so the price moves with the acquirer's own stock. (ch37)
+- **Agentic Work Unit** — Salesforce's usage metric for discrete tasks executed by AI agents and AI-powered features in production (7.2B in Q3 FY2027); reported in place of an agent ARR figure from Q3 FY2027. (ch35)

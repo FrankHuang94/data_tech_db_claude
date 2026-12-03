@@ -1,0 +1,3 @@
+- ch37: Eon $250M Series E at $7B post-money (2026-12-01) rests on secondary press only (Beinsure; earlier reports of ~$6B talks); confirm against a company release or tier-1 report before the private-marks chart caption drops its [VERIFY].
+- ch37: Databricks talks (~$225B WSJ 2026-11-20; ~$232B pre-money Bloomberg 2026-12-02, TPG to lead) are unclosed; update the private-marks table, Figure 37.9 and the ~32–34x multiple when a round closes, and check pre- vs post-money.
+- ch36: data/ch36_rule_of_40.csv (Figure 36.4) is still a snapshot of quarters ending Jun–Aug 2026; Q3 values (SNOW ~66 guide basis, MDB ~46, DDOG ~56, PLTR ~149 on adjusted FCF, P ~64 estimate, NTAP ~50, NTNX ~42, WDAY ~37) are in the ch36 text, not the chart.
