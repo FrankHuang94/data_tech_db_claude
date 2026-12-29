@@ -401,7 +401,7 @@ Everpure's 51% growth (GAAP total revenue, Q3 FY2027, quarter ended 2026-11-01) 
 - **Revenue mix.** Product revenue grew **77%** to $947.8M, about 65% of the quarter. Subscription services grew **19%** to $512.0M.[^ep-q3]
 - **What drove product demand.** In Q2, management attributed part of it to historic industry price increases and to hyperscale commitments.
 - **Hyperscale timing.** A second top-five hyperscaler design win was secured in Q3. Shipments are expected around mid-calendar 2027, with minimal FY2027 contribution (company-stated; timing per the press-reported call transcript).
-- **Gross margin.** Non-GAAP gross margin fell to **69.2%** from 74.1% a year earlier as product mix rose.
+- **Gross margin.** Non-GAAP gross margin fell to **69.2%** from 74.1% a year earlier. Both segments' own margins fell (product 72.9% to 67.3%, subscription services 75.5% to 72.6%); the shift toward product explains only about 0.3 points (our arithmetic; segment figures sourced in [Ch 36](ch36-unit-economics-kpis.md)).
 - **Cash flow.** Free cash flow recovered to **+$264.8M** (18.1% of revenue) after **−$238M** in Q2, and FY2026 FCF was $616M (16.8% of $3.66B revenue).[^ep-q2][^ep-10k]
 - **Outlook.** Management raised FY2027 revenue guidance to $5.20–5.21B (+42%). At its 2026-09-23 Financial Analyst Meeting it gave a preliminary FY2028 outlook of $7.0–7.3B revenue and $1.7–1.9B non-GAAP operating income, which the company says is not formal guidance.[^ep-fam]
 
