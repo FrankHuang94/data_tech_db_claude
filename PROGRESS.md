@@ -2,6 +2,26 @@
 
 > Memory file for the autonomous build. After any context compaction: re-read `CLAUDE.md` and this file, then continue with the next unfinished item.
 
+## ✅ Source check of all [VERIFY] claims (2026-12-30)
+
+**Status: complete.** All 344 markers in the chapters were checked against sources that were opened, not read from search snippets.
+
+| Verdict | Claims |
+|---|---|
+| Confirmed | 110 |
+| Corrected | 78 |
+| Missing detail filled in | 121 |
+| Press-reported only, labelled so | 13 |
+| Not disclosed, stated so | 16 |
+| Removed | 2 |
+| Still open | 4 |
+
+- **Evidence:** `meta/verify-2026-12/results.csv` (finding, source URL, short quote, publisher, date per claim). Every quote was matched by script against the page. Rules: `meta/verify-2026-12/brief.md`.
+- **Limits:** sites that refuse automated readers (Gartner, snowflake.com, Business Wire and others) were respected; the fact was taken from an open source or left open.
+- **Newer facts carried through both languages:** Databricks $236B / >$8B run-rate (2026-12-16), Proofpoint–Varonis closed (2026-12-28), Oracle Q2 FY2027 (2026-12-14). Market prices still date from 2026-12-02.
+- **Deal file:** four closed deals added (178 rows); medians recomputed.
+- **Not covered:** 89 rows in `data/*.csv` still carry a marker (list in `meta/open-questions.md`).
+
 ## 📘 Chinese executive overview (2026-12-29)
 
 `Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf`: 68 A4 pages (55 text pages plus 13 illustrated 图解 pages added 2026-12-30), one topic per page, written for fast learning (not an excerpt of the 1,006-page book). Text facts are the atlas's own, as of 2026-12-03; the 图解 pages were drawn from primary sources opened on 2026-12-30.
@@ -81,60 +101,60 @@
 
 Words = prose words (`scripts/wordcount.py`). Visuals = Mermaid + images + comparison tables (`scripts/qa_report.py`).
 
-**Totals:** 53/53 chapters drafted · 233,130 prose words · 502 visuals · 344 [VERIFY] markers.
+**Totals:** 53/53 chapters drafted · 235,585 prose words · 502 visuals · 4 [VERIFY] markers.
 
 | Ch | File | Status | Words | Budget | Visuals | VERIFY | Reviewed |
 |---|---|---|---|---|---|---|---|
-| 0.1 | ch00-1-how-to-use.md | reviewed | 1,899 | 1200 | 5 | 0 | yes |
-| 0.2 | ch00-2-market-map.md | reviewed | 2,309 | 1800 | 4 | 0 | yes |
-| 0.3 | ch00-3-whats-new.md | QA pass | 2,111 | 1200 | 7 | 2 | no |
-| 1 | ch01-data-stack-map.md | reviewed | 3,479 | 2200 | 10 | 4 | yes |
-| 2 | ch02-data-models.md | reviewed | 3,297 | 1900 | 7 | 3 | yes |
-| 3 | ch03-database-internals.md | reviewed | 4,485 | 2300 | 10 | 1 | yes |
-| 4 | ch04-distributed-databases.md | reviewed | 4,464 | 2000 | 10 | 5 | yes |
-| 5 | ch05-analytical-engines.md | reviewed | 3,534 | 2200 | 8 | 1 | yes |
-| 6 | ch06-file-formats.md | reviewed | 2,993 | 1800 | 7 | 2 | yes |
-| 7 | ch07-open-table-formats.md | reviewed | 3,663 | 2000 | 9 | 1 | yes |
-| 8 | ch08-catalogs-and-metastores.md | reviewed | 2,894 | 1600 | 6 | 9 | yes |
-| 9 | ch09-pipeline-patterns.md | reviewed | 3,650 | 2000 | 10 | 3 | yes |
-| 10 | ch10-ingestion-and-integration.md | reviewed | 2,859 | 1900 | 8 | 8 | yes |
-| 11 | ch11-streaming-and-event-platforms.md | reviewed | 3,787 | 2200 | 10 | 4 | yes |
-| 12 | ch12-transformation-and-orchestration.md | reviewed | 3,396 | 1900 | 7 | 2 | yes |
-| 13 | ch13-data-quality-observability-lineage.md | reviewed | 3,544 | 1800 | 8 | 5 | yes |
-| 14 | ch14-semantic-layers-and-bi.md | reviewed | 3,180 | 2000 | 7 | 5 | yes |
-| 15 | ch15-governance-security-privacy.md | reviewed | 4,824 | 2200 | 8 | 10 | yes |
-| 16 | ch16-ai-data-lifecycle.md | reviewed | 3,820 | 2200 | 6 | 1 | yes |
-| 17 | ch17-unstructured-data-processing.md | reviewed | 3,243 | 2100 | 10 | 11 | yes |
-| 18 | ch18-embeddings-and-vector-search.md | reviewed | 4,600 | 2600 | 11 | 6 | yes |
-| 19 | ch19-retrieval-architectures.md | reviewed | 3,874 | 2200 | 11 | 5 | yes |
-| 20 | ch20-training-data-supply-chain.md | reviewed | 3,718 | 2200 | 8 | 19 | yes |
-| 21 | ch21-ml-platforms-feature-stores-llmops.md | reviewed | 3,592 | 2100 | 9 | 0 | yes |
-| 22 | ch22-agents-and-data.md | reviewed | 4,660 | 2400 | 10 | 2 | yes |
-| 23 | ch23-real-time-analytics-htap.md | reviewed | 3,670 | 2000 | 9 | 9 | yes |
-| 24 | ch24-data-meets-compute-and-storage.md | reviewed | 3,869 | 2200 | 11 | 3 | yes |
-| 25 | ch25-databricks.md | reviewed | 6,247 | 4500 | 13 | 6 | yes |
-| 26 | ch26-snowflake.md | reviewed | 7,570 | 4500 | 16 | 22 | yes |
-| 27 | ch27-databricks-vs-snowflake.md | reviewed | 4,556 | 2500 | 11 | 9 | yes |
-| 28 | ch28-hyperscaler-data-platforms.md | reviewed | 6,760 | 3500 | 11 | 24 | yes |
-| 29 | ch29-operational-database-vendors.md | reviewed | 5,353 | 3000 | 11 | 28 | yes |
-| 30 | ch30-data-movement-streaming-companies.md | reviewed | 5,046 | 3000 | 10 | 18 | yes |
-| 31 | ch31-analytical-engine-challengers-legacy.md | reviewed | 5,785 | 3000 | 9 | 16 | yes |
-| 32 | ch32-ai-native-data-companies.md | reviewed | 6,417 | 3500 | 12 | 15 | yes |
-| 33 | ch33-governance-catalog-security-companies.md | reviewed | 4,932 | 2500 | 10 | 9 | yes |
-| 34 | ch34-application-giants-data-platforms.md | reviewed | 5,553 | 2000 | 12 | 26 | yes |
-| 35 | ch35-business-models.md | reviewed | 4,360 | 2500 | 9 | 0 | yes |
-| 36 | ch36-unit-economics-kpis.md | reviewed | 4,793 | 2500 | 12 | 1 | yes |
-| 37 | ch37-public-comps-valuation.md | reviewed | 4,968 | 2500 | 17 | 2 | yes |
-| 38 | ch38-open-source-strategy.md | reviewed | 3,490 | 2000 | 8 | 6 | yes |
-| 39 | ch39-ma-history.md | reviewed | 5,844 | 3500 | 11 | 0 | yes |
-| 40 | ch40-gtm-partnerships.md | reviewed | 3,387 | 2000 | 10 | 7 | yes |
-| 41 | ch41-market-sizing.md | reviewed | 1,845 | 1000 | 7 | 5 | yes |
-| 42 | ch42-history-of-databases.md | reviewed | 4,802 | 3000 | 7 | 10 | yes |
-| 43 | ch43-modern-data-stack.md | reviewed | 2,493 | 2000 | 6 | 4 | yes |
-| 44 | ch44-future-trends.md | reviewed | 5,060 | 3000 | 9 | 7 | yes |
-| 45 | ch45-storage-moving-up-the-stack.md | reviewed | 3,476 | 2000 | 9 | 8 | yes |
-| 46 | ch46-talking-with-data-people.md | reviewed | 4,044 | 2200 | 7 | 0 | yes |
+| 0.1 | ch00-1-how-to-use.md | reviewed | 1,922 | 1200 | 5 | 0 | yes |
+| 0.2 | ch00-2-market-map.md | reviewed | 2,291 | 1800 | 4 | 0 | yes |
+| 0.3 | ch00-3-whats-new.md | QA pass | 2,232 | 1200 | 7 | 0 | no |
+| 1 | ch01-data-stack-map.md | reviewed | 3,486 | 2200 | 10 | 0 | yes |
+| 2 | ch02-data-models.md | reviewed | 3,310 | 1900 | 7 | 0 | yes |
+| 3 | ch03-database-internals.md | reviewed | 4,482 | 2300 | 10 | 0 | yes |
+| 4 | ch04-distributed-databases.md | reviewed | 4,455 | 2000 | 10 | 0 | yes |
+| 5 | ch05-analytical-engines.md | reviewed | 3,536 | 2200 | 8 | 0 | yes |
+| 6 | ch06-file-formats.md | reviewed | 3,029 | 1800 | 7 | 1 | yes |
+| 7 | ch07-open-table-formats.md | reviewed | 3,663 | 2000 | 9 | 0 | yes |
+| 8 | ch08-catalogs-and-metastores.md | reviewed | 2,903 | 1600 | 6 | 0 | yes |
+| 9 | ch09-pipeline-patterns.md | reviewed | 3,647 | 2000 | 10 | 0 | yes |
+| 10 | ch10-ingestion-and-integration.md | reviewed | 2,849 | 1900 | 8 | 0 | yes |
+| 11 | ch11-streaming-and-event-platforms.md | reviewed | 3,806 | 2200 | 10 | 0 | yes |
+| 12 | ch12-transformation-and-orchestration.md | reviewed | 3,492 | 1900 | 7 | 0 | yes |
+| 13 | ch13-data-quality-observability-lineage.md | reviewed | 3,563 | 1800 | 8 | 0 | yes |
+| 14 | ch14-semantic-layers-and-bi.md | reviewed | 3,219 | 2000 | 7 | 0 | yes |
+| 15 | ch15-governance-security-privacy.md | reviewed | 4,802 | 2200 | 8 | 0 | yes |
+| 16 | ch16-ai-data-lifecycle.md | reviewed | 3,837 | 2200 | 6 | 0 | yes |
+| 17 | ch17-unstructured-data-processing.md | reviewed | 3,243 | 2100 | 10 | 0 | yes |
+| 18 | ch18-embeddings-and-vector-search.md | reviewed | 4,612 | 2600 | 11 | 0 | yes |
+| 19 | ch19-retrieval-architectures.md | reviewed | 3,910 | 2200 | 11 | 1 | yes |
+| 20 | ch20-training-data-supply-chain.md | reviewed | 3,892 | 2200 | 8 | 0 | yes |
+| 21 | ch21-ml-platforms-feature-stores-llmops.md | reviewed | 3,606 | 2100 | 9 | 0 | yes |
+| 22 | ch22-agents-and-data.md | reviewed | 4,666 | 2400 | 10 | 0 | yes |
+| 23 | ch23-real-time-analytics-htap.md | reviewed | 3,685 | 2000 | 9 | 0 | yes |
+| 24 | ch24-data-meets-compute-and-storage.md | reviewed | 3,869 | 2200 | 11 | 0 | yes |
+| 25 | ch25-databricks.md | reviewed | 6,264 | 4500 | 13 | 0 | yes |
+| 26 | ch26-snowflake.md | reviewed | 7,747 | 4500 | 16 | 0 | yes |
+| 27 | ch27-databricks-vs-snowflake.md | reviewed | 4,642 | 2500 | 11 | 0 | yes |
+| 28 | ch28-hyperscaler-data-platforms.md | reviewed | 7,004 | 3500 | 11 | 0 | yes |
+| 29 | ch29-operational-database-vendors.md | reviewed | 5,531 | 3000 | 11 | 0 | yes |
+| 30 | ch30-data-movement-streaming-companies.md | reviewed | 5,246 | 3000 | 10 | 0 | yes |
+| 31 | ch31-analytical-engine-challengers-legacy.md | reviewed | 5,921 | 3000 | 9 | 0 | yes |
+| 32 | ch32-ai-native-data-companies.md | reviewed | 6,546 | 3500 | 12 | 0 | yes |
+| 33 | ch33-governance-catalog-security-companies.md | reviewed | 5,007 | 2500 | 10 | 0 | yes |
+| 34 | ch34-application-giants-data-platforms.md | reviewed | 5,891 | 2000 | 12 | 0 | yes |
+| 35 | ch35-business-models.md | reviewed | 4,367 | 2500 | 9 | 0 | yes |
+| 36 | ch36-unit-economics-kpis.md | reviewed | 4,793 | 2500 | 12 | 0 | yes |
+| 37 | ch37-public-comps-valuation.md | reviewed | 5,034 | 2500 | 17 | 0 | yes |
+| 38 | ch38-open-source-strategy.md | reviewed | 3,526 | 2000 | 8 | 0 | yes |
+| 39 | ch39-ma-history.md | reviewed | 5,848 | 3500 | 11 | 0 | yes |
+| 40 | ch40-gtm-partnerships.md | reviewed | 3,457 | 2000 | 10 | 0 | yes |
+| 41 | ch41-market-sizing.md | reviewed | 1,843 | 1000 | 7 | 2 | yes |
+| 42 | ch42-history-of-databases.md | reviewed | 4,806 | 3000 | 7 | 0 | yes |
+| 43 | ch43-modern-data-stack.md | reviewed | 2,493 | 2000 | 6 | 0 | yes |
+| 44 | ch44-future-trends.md | reviewed | 5,085 | 3000 | 9 | 0 | yes |
+| 45 | ch45-storage-moving-up-the-stack.md | reviewed | 3,513 | 2000 | 9 | 0 | yes |
+| 46 | ch46-talking-with-data-people.md | reviewed | 4,036 | 2200 | 7 | 0 | yes |
 | 47 | ch47-diligence-checklist.md | reviewed | 3,839 | 2000 | 6 | 0 | yes |
-| 48 | ch48-question-bank.md | reviewed | 8,386 | 2000 | 15 | 0 | yes |
-| 49 | ch49-explain-in-30-seconds.md | reviewed | 4,749 | 1500 | 7 | 0 | yes |
-| 50 | ch50-self-test-cheat-sheets.md | reviewed | 13,961 | 1300 | 21 | 0 | yes |
+| 48 | ch48-question-bank.md | reviewed | 8,400 | 2000 | 15 | 0 | yes |
+| 49 | ch49-explain-in-30-seconds.md | reviewed | 4,750 | 1500 | 7 | 0 | yes |
+| 50 | ch50-self-test-cheat-sheets.md | reviewed | 13,989 | 1300 | 21 | 0 | yes |

@@ -8,7 +8,7 @@
 - **高可能性、近期的判断：** 智能体成为企业数据增长最快的消费者。OLTP、OLAP、向量与搜索持续向"Postgres + 湖仓一体（lakehouse）"平台收敛。Iceberg 成为默认的存储契约，而目录（catalog）攫取租金。对象存储（object storage）成为几乎所有引擎之下的底座。厂商在席位计费之外再加装按用量计费的计量器。
 - **中等可能性的判断：** GPU 加速的 SQL 与 ETL 只会在少数大型作业中成为主流。数据主权（data sovereignty）需求增长，但其中大部分会流向超大规模云厂商的"主权云"，而不是本地部署（on-prem）。
 - **与市场共识相反的判断：** 独立的向量数据库（vector database）不会成长为一个规模庞大的独立品类，SQL 也不会消失。智能体正在成为 SQL 的一个重要的新*编写者*（估算；尚无厂商披露其占比）。
-- **2026 年 12 月更新的变化：** 证据朝着这些论点的方向移动，没有任何可能性标签发生变化。每个主要平台现在都推出了本体或语义上下文产品（Databricks Genie Ontology 已 GA；Snowflake Business Ontology 处于私有预览；Google 语义模型已 GA）。引擎收敛新增两笔交易（MongoDB–Firebolt、ClickHouse–Xata），Azure HorizonDB 也已 GA。整合蔓延到安全平台（CrowdStrike–Zscaler，约 $43.9B 企业价值，待完成）。据媒体报道，Databricks 正以约 $225–232B 的估值洽谈融资，而其最近一轮已完成融资的估值为 $190B；Snowflake 的产品收入增速重新加速至 45%。[^genie-ga][^sf-ontology][^gcp-kc][^crwd-zs][^db-talks][^sf-q3]
+- **2026 年 12 月更新的变化：** 证据朝着这些论点的方向移动，没有任何可能性标签发生变化。每个主要平台现在都推出了本体或语义上下文产品（Databricks Genie Ontology 已 GA；Snowflake Business Ontology 处于私有预览；Google 语义模型已 GA）。引擎收敛新增两笔交易（MongoDB–Firebolt、ClickHouse–Xata），Azure HorizonDB 也已 GA。整合蔓延到安全平台（CrowdStrike–Zscaler，约 $43.9B 企业价值，待完成）。Databricks 于 2026-12-16 宣布以 $236B 估值融资 $4B，高于 8 月的 $190B；Snowflake 的产品收入增速重新加速至 45%。[^genie-ga][^sf-ontology][^gcp-kc][^crwd-zs][^db-dec26][^sf-q3]
 - **对 Everpure 而言：** 胜算最高的几项趋势（对象存储作为底座、受治理的智能体访问、数据层的语义上下文）与公司的公开举措相吻合：Data Intelligence（1touch，自 2026 年 10 月起提供 MCP 接口）、Data Stream、PureKVA，以及面向 Databricks Storage Ecosystem 的 OpenSharing 连接器（私有预览）。详细的选项分析见[第 45 章](ch45-storage-moving-up-the-stack.md)。
 
 <a id="why-this-matters-business--everpure-lens"></a>
@@ -170,7 +170,7 @@ flowchart LR
 
 **论点。** 到 2029 年，记录数据含义的那一层（语义模型、本体、数据分类与数据血缘）将是决定智能体准确率的关键所在，并变得与目录同样具有战略意义。
 
-**当下证据。** 在 data.world 2023 年的研究中，当数据以知识图谱（knowledge graph）形式表示时，GPT-4 在企业问题上的准确率从 16.7% 升至 54.2%。[^dw-bench] dbt 的 2026 年基准测试报告称，语义层（Semantic Layer）准确率为 98–100%，而文本转 SQL 为 84–90%（厂商自行测试）。[^dbt-bench] Open Semantic Interchange 于 2025 年 9 月启动，并于 2026 年 1 月定稿其规范。[^osi-launch][^osi-v1] Microsoft 于 2025 年预览了 Fabric IQ，并在 Ignite 2026 上使其部分功能在 Copilot 和 Fabric 应用中 GA。[^ignite25][^ignite26] Databricks 在 DAIS 2026 上宣布了 Genie Ontology，并于 2026 年 11 月 11 日将其 GA。[^dais26][^genie-ga] Snowflake 在 Horizon 中加入了 Business Ontology（私有预览，2026 年 11 月），Google 则在其 Knowledge Catalog 中将语义模型支持 GA，覆盖 BigQuery、Looker、Databricks、Snowflake、dbt 和 SAP。[^sf-ontology][^gcp-kc] Open Semantic Interchange 规范于 2026 年 7 月以 Apache Ossie 之名进入 Apache 孵化器。[^ossie] 本体厂商 Palantir 的估值约为 51 倍 EV/未来 12 个月收入（基于 FY2026 指引，2026-12-02）。[^comps] 数据智能资产价格昂贵：Cyera 估值 $12B（私募轮，公司披露），Varonis 约 $6.3B（交易价值，待完成，股东投票定于 2026-12-22；股权价值约 $5.71B），Securiti $1.725B（已披露），以及 Everpure 收购 1touch 的 $125.0M（GAAP 现金对价）。[^cyera-g][^varonis-8k][^securiti][^ep-10q]
+**当下证据。** 在 data.world 2023 年的研究中，当数据以知识图谱（knowledge graph）形式表示时，GPT-4 在企业问题上的准确率从 16.7% 升至 54.2%。[^dw-bench] dbt 的 2026 年基准测试报告称，语义层（Semantic Layer）准确率为 98–100%，而文本转 SQL 为 84–90%（厂商自行测试）。[^dbt-bench] Open Semantic Interchange 于 2025 年 9 月启动，并于 2026 年 1 月定稿其规范。[^osi-launch][^osi-v1] Microsoft 于 2025 年预览了 Fabric IQ，并在 Ignite 2026 上使其部分功能在 Copilot 和 Fabric 应用中 GA。[^ignite25][^ignite26] Databricks 在 DAIS 2026 上宣布了 Genie Ontology，并于 2026 年 11 月 11 日将其 GA，12 月更名为 Unity Ontology。[^dais26][^genie-ga] Snowflake 在 Horizon 中加入了 Business Ontology（私有预览，2026 年 11 月），Google 则在其 Knowledge Catalog 中将语义模型支持 GA，覆盖 BigQuery、Looker、Databricks、Snowflake、dbt 和 SAP。[^sf-ontology][^gcp-kc] Open Semantic Interchange 规范于 2026 年 7 月以 Apache Ossie 之名进入 Apache 孵化器。[^ossie] 本体厂商 Palantir 的估值约为 51 倍 EV/未来 12 个月收入（基于 FY2026 指引，2026-12-02）。[^comps] 数据智能资产价格昂贵：Cyera 估值 $12B（私募轮，公司披露），Varonis 约 $6.3B（交易价值；股权价值约 $5.71B；2026-12-28 完成），Securiti $1.725B（已披露），以及 Everpure 收购 1touch 的 $125.0M（GAAP 现金对价）。[^cyera-g][^varonis-8k][^securiti][^ep-10q]
 
 **机制。** 就这项任务而言，前沿模型日益可以互换，上下文却不能。一个知道"净收入"是扣除退款后的定义、知道某列包含个人数据、知道某张表已被弃用的智能体，会给出正确且安全的答案。谁维护这份上下文，谁就会在每一次智能体调用时被征询。
 
@@ -181,15 +181,15 @@ flowchart LR
 
 **论点。** 战略买家持续吞并技术栈的中间层，少数已具规模的独立公司在 2027 至 2029 年间上市。
 
-**当下证据。** IBM 于 2026 年 3 月完成对 Confluent 的收购（约 $11B），Salesforce 于 2025 年 11 月完成对 Informatica 的收购（约 $8B），Fivetran 与 dbt Labs 合并（合并后 ARR"接近 $600M"，公司披露），SAP 收购 Dremio（2026 年 7 月完成；据其半年报，现金对价约 €0.5B），AWS 收购了 DuckLabs，Proofpoint 同意收购 Varonis。[^ibm-cflt][^infa-close][^fivetran-dbt][^sap-dremio][^aws-duck][^varonis-8k] 2026 年末节奏加快。CrowdStrike 同意以全股票交易收购 Zscaler，企业价值约 $43.9B（已披露，待完成），这是本 Atlas 数据集中规模最大的安全平台整合。MongoDB 收购了 Firebolt，ClickHouse 收购了 Xata，Replit 同意吸纳 Chroma 并关闭其云服务，这是 2022–23 年那批向量数据库初创公司中的首个退出。[^crwd-zs][^mdb-firebolt][^ch-xata][^replit-chroma] Databricks 最近一轮已完成融资的估值为 $190B，约为其公司披露的 >$7B 年化运行率的 27 倍。2026 年 11 月和 12 月，WSJ 和 Bloomberg 先后报道其正就新一轮融资进行洽谈，估值先为约 $225B、后为约 $232B，TPG 正商谈领投（媒体报道，尚未完成；约为 8 月年化运行率的 33 倍，系我们的计算）。[^db-7b][^db-talks] Snowflake 的产品收入增速连续第四个季度加速，Q3 FY2027（2026 年 8–10 月，GAAP）达到 45%，NRR 为 129%；在财报发布前的 2026-12-02，其 EV/未来 12 个月收入为 16.6 倍。[^sf-q3][^comps-sf] PitchBook 的分析认为 Databricks 的经营价值更接近 $68.7B（估算）。[^ms] ClickHouse（$15B，媒体报道；ARR >$250M，公司披露）、VAST（$30B，公司披露）和 Cyera（$12B）是下一批候选者。[^ch-seriesd][^ch-arr][^vast-f][^cyera-g]
+**当下证据。** IBM 于 2026 年 3 月完成对 Confluent 的收购（约 $11B），Salesforce 于 2025 年 11 月完成对 Informatica 的收购（约 $8B），Fivetran 与 dbt Labs 合并（合并后 ARR"接近 $600M"，公司披露），SAP 收购 Dremio（2026 年 7 月完成；据其半年报，现金对价约 €0.5B），AWS 收购了 DuckLabs，Proofpoint 收购了 Varonis（2026 年 12 月完成）。[^ibm-cflt][^infa-close][^fivetran-dbt][^sap-dremio][^aws-duck][^varonis-8k] 2026 年末节奏加快。CrowdStrike 同意以全股票交易收购 Zscaler，企业价值约 $43.9B（已披露，待完成），这是本 Atlas 数据集中规模最大的安全平台整合。MongoDB 收购了 Firebolt，ClickHouse 收购了 Xata，Replit 同意吸纳 Chroma 并关闭其云服务，这是 2022–23 年那批向量数据库初创公司中的首个退出。[^crwd-zs][^mdb-firebolt][^ch-xata][^replit-chroma] Databricks 于 2026 年 8 月以 $190B 估值完成一轮融资，约为其公司披露的 >$7B 年化运行率的 27 倍。在媒体先后报道约 $225B 和约 $232B 的洽谈之后，它于 2026-12-16 宣布以 $236B 估值融资 $4B，由 TPG 领投，约为其已超过 $8B、增速超过 70% 的年化运行率的 29.5 倍（公司披露；倍数为我们的计算）。[^db-7b][^db-talks][^db-dec26] Snowflake 的产品收入增速连续第四个季度加速，Q3 FY2027（2026 年 8–10 月，GAAP）达到 45%，NRR 为 129%；在财报发布前的 2026-12-02，其 EV/未来 12 个月收入为 16.6 倍。[^sf-q3][^comps-sf] PitchBook 的分析认为 Databricks 的经营价值更接近 $68.7B（估算）。[^ms] ClickHouse（$15B，媒体报道；ARR >$250M，公司披露）、VAST（$30B，公司披露）和 Cyera（$12B）是下一批候选者。[^ch-seriesd][^ch-arr][^vast-f][^cyera-g]
 
 | 情景 | Databricks 结果 | 整合模式 | 表明其正在发生的路标 | 估算概率（作者） |
 |---|---|---|---|---|
-| **看多** | 2027–28 年以不低于 2026 年末私募洽谈中讨论的约 $225–232B 的估值上市；经审计的增速 ≥50%、毛利率接近 80%，验证了私募估值 | IPO 带动整个品类重新估值；ClickHouse、Fivetran + dbt 和 Cyera 于 2028 年前上市；Snowflake 估值上修 | 公开的 S-1 披露经审计的利润率；锁定期表现强劲；后续出现更多 S-1 | 约 25% |
-| **基准** | 2027–28 年以约 $150–230B 上市；无服务器 COGS 显示毛利率低于 80% | 稳定的战略并购（超大规模云厂商、SAP、Salesforce、IBM、安全平台）；另有一两家公司 IPO | 年化运行率增速向 50% 放缓；S-1 中披露利润率；上市前进行更多要约收购 | 约 50% |
-| **看空** | 推迟到 2028 年以后，或以低于最近一轮已完成融资估值（$190B）的价格上市；估值倍数向 Snowflake 收敛 | IPO 窗口关闭；独立公司以更低倍数出售给战略买家；向量与目录纯业务公司被并入平台 | 增速低于 40%；下调估值的要约收购；AI 支出回落；与 Fabric 和 BigQuery 的价格竞争加剧 | 约 25% |
+| **看多** | 2027–28 年以不低于 2026 年 12 月 $236B 私募估值的价格上市；经审计的增速 ≥50%、毛利率接近 80%，验证了私募估值 | IPO 带动整个品类重新估值；ClickHouse、Fivetran + dbt 和 Cyera 于 2028 年前上市；Snowflake 估值上修 | 公开的 S-1 披露经审计的利润率；锁定期表现强劲；后续出现更多 S-1 | 约 25% |
+| **基准** | 2027–28 年以约 $150–230B 上市，低于 2026 年 12 月的估值；无服务器 COGS 显示毛利率低于 80% | 稳定的战略并购（超大规模云厂商、SAP、Salesforce、IBM、安全平台）；另有一两家公司 IPO | 年化运行率增速向 50% 放缓；S-1 中披露利润率；上市前进行更多要约收购 | 约 50% |
+| **看空** | 推迟到 2028 年以后，或以明显低于 2026 年 8 月估值（$190B）的价格上市；估值倍数向 Snowflake 收敛 | IPO 窗口关闭；独立公司以更低倍数出售给战略买家；向量与目录纯业务公司被并入平台 | 增速低于 40%；下调估值的要约收购；AI 支出回落；与 Fabric 和 BigQuery 的价格竞争加剧 | 约 25% |
 
-*图 44.4 — Databricks IPO 与整合情景。概率和估值区间均为作者估算；2026 年 12 月更新上调了看多与基准情景的估值区间，以反映媒体报道的融资洽谈，但概率保持不变。Ghodsi 曾称 2026 年不是上市的好年份，并于 2026 年 11 月表示 Databricks 会上市，但不会在当前的 AI 波动期内上市（均为媒体报道）。截至 2026-12-03 我们未发现公开的 S-1。保密递交的文件不会公开可见。*[^ipo][^db-talks][^ms]
+*图 44.4 — Databricks IPO 与整合情景。概率和估值区间均为作者估算；2026 年 12 月更新根据媒体报道的融资洽谈上调了看多与基准情景的估值区间，随后看多门槛又改为 2026-12-16 宣布的 $236B。概率保持不变。Ghodsi 曾称 2026 年不是上市的好年份，并于 2026 年 11 月表示 Databricks 会上市，但不会在当前的 AI 波动期内上市（均为媒体报道）。截至 2026-12-03 我们未发现公开的 S-1。保密递交的文件不会公开可见。*[^ipo][^db-talks][^db-dec26][^ms]
 
 **判断。** 可能性：高（整合；2026 年 12 月复核，并因 CrowdStrike–Zscaler 而得到强化）。对于 2028 年底前 Databricks IPO，图 44.4 中的情景隐含约 75% 的概率（看多加基准），处于"高"区间的下沿；看空情景即该论点失败之处。以更高估值完成新一轮私募融资是一把双刃剑：它验证了估值，但也降低了尽快上市的必要性。时间：近期至中期。**赢家：** 拥有分销能力的买家（超大规模云厂商、应用巨头、安全平台）。**输家：** 处于被吸收品类中、规模不足的独立公司。**路标：** Databricks 公开 S-1；媒体报道的这轮融资是否完成、以何种估值完成；对已具规模的独立公司的私有化（take-private）或战略收购要约；对平台交易的反垄断审查，首先是 CrowdStrike–Zscaler。**证伪条件：** 出现一波以溢价倍数上市的独立 IPO 且没有战略收购，或反垄断机构阻止平台收购。**Everpure 启示：** 数据分类、目录与数据移动领域的标的正在由安全和应用买家定价。存储买家的优势在于与数据路径的整合，而不是价格。
 
@@ -283,7 +283,7 @@ flowchart BT
 | T5 非结构化数据可查询 | 高 | 近期–中期 | 具备 AI 函数的平台、Lance、内容平台 | 独立解析 API | AI 函数消费占比 |
 | T6 主权数据 | 中–高 | 近期–中期 | 主权区域、本地湖仓、进入 NVIDIA 设计的存储 | 纯云平台 | 主权 SKU；AI 工厂交易 |
 | T7 语义控制点 | 中–高 | 近期–中期 | 平台语义层、Palantir、DSPM 领先者 | 仅有仪表板的 BI | 产品中的 OSI；数据分类并购 |
-| T8 整合与 IPO | 高 / 高（下沿，约 75%） | 近期–中期 | 战略收购方、安全平台 | 规模不足的独立公司 | Databricks S-1 与新一轮融资；收购退出 |
+| T8 整合与 IPO | 高 / 高（下沿，约 75%） | 近期–中期 | 战略收购方、安全平台 | 规模不足的独立公司 | Databricks S-1；收购退出 |
 | T9 按用量计费 | 高 / 低–中 | 中期 | 原生按用量计费的厂商 | 以席位为主的应用 | 续约中的 credit 池 |
 | T10 对象存储底座 | 高 | 近期 | S3 与完整 API 兼容 S3 的存储 | 本地磁盘无共享架构 | 本地条件写入与向量 API |
 
@@ -298,7 +298,7 @@ timeline
     2020 : S3 实现强一致性
     2024 : Databricks 收购 Tabular : S3 条件写入 : S3 Tables 发布 : MCP 发布
     2025 : Databricks 收购 Neon : Snowflake 收购 Crunchy Data : OSI 启动 : MCP 捐赠给 AAIF : S3 Vectors GA
-    2026 : Polaris 成为顶级项目 : IBM 完成收购 Confluent : Fivetran 与 dbt 完成合并 : Databricks 估值 1900 亿美元 : AWS 收购 DuckLabs : Proofpoint 将收购 Varonis : MongoDB 收购 Firebolt : CrowdStrike 将收购 Zscaler
+    2026 : Polaris 成为顶级项目 : IBM 完成收购 Confluent : Fivetran 与 dbt 完成合并 : Databricks 估值 2360 亿美元 : AWS 收购 DuckLabs : Proofpoint 收购 Varonis : MongoDB 收购 Firebolt : CrowdStrike 将收购 Zscaler
 ```
 
 *图 44.8 — 这些预测是对一条有日期可考的轨迹的外推。2024 至 2026 年间，行业先是买格式，然后买 Postgres，再买上下文，而对象存储则在底层不断获得数据库特性。*[^mcp-launch][^tabular][^s3-cond][^s3tables][^neon-dbx][^crunchy][^osi-launch][^mcp-donate][^s3-vectors][^polaris-tlp][^ibm-cflt][^fivetran-dbt][^db-7b][^aws-duck][^varonis-8k][^mdb-firebolt][^crwd-zs]
@@ -313,9 +313,9 @@ timeline
 | MCP SDK 月下载量 / 活跃服务器 | >97M / >10,000 | 公司披露 | Anthropic，2025-12-09[^mcp-donate] |
 | 文本转 SQL 准确率，Spider 1.0 对比 Spider 2.0 | 91.2% 对比 21.3% | 学术论文 | Lei et al.，2025-03[^spider2] |
 | 由智能体创建的 Neon 数据库 | >80% | 公司披露 | 2025-05[^neon-dbx] |
-| Databricks 年化运行率与增速 | >$7B，同比 >80%（财季 Q2，2026 年 5–7 月） | 公司披露的年化运行率，未经审计 | Databricks，2026-08-13[^db-7b] |
-| Databricks 估值 | $190B 投后估值（约 27 倍年化运行率） | 最近一轮已完成的私募估值；倍数为估算 | Databricks，2026-08-13[^db-7b] |
-| Databricks 融资洽谈 | 约 $225B（WSJ）→ 约 $232B（Bloomberg；TPG 领投） | 媒体报道，尚未完成 | 2026-11-20 与 2026-12-02[^db-talks] |
+| Databricks 年化运行率与增速 | >$8B，同比 >70%（财季 Q3，2026 年 8–10 月）；Q2 为 >$7B、>80% | 公司披露的年化运行率，未经审计 | Databricks，2026-12-16[^db-dec26][^db-7b] |
+| Databricks 估值 | $236B（约 29.5 倍年化运行率） | 最新私募估值，公司披露；未说明投前或投后；倍数为估算 | Databricks，2026-12-16[^db-dec26] |
+| Databricks 2026 年 8 月融资 | $190B 投后估值（当时约 27 倍年化运行率） | 公司披露；倍数为估算 | Databricks，2026-08-13[^db-7b] |
 | Snowflake EV/未来 12 个月收入 | 16.6x（2026-10-30 为 16.9x） | 市场数据；未来 12 个月收入取自指引；财报发布前收盘价 | `public_comps.csv`，2026-12-02[^comps-sf] |
 | Snowflake 产品收入增速，Q3 FY2027 | +45%（$1.68B；连续第四个季度加速）；NRR 129% | GAAP；NRR 为公司披露 | Snowflake 8-K，2026-12-02[^sf-q3] |
 | CrowdStrike–Zscaler | 约 $43.9B EV，全股票 | 已披露，待完成 | 8-K，2026-11-23[^crwd-zs] |
@@ -360,7 +360,7 @@ timeline
 - "向量数据库是下一个重要的数据库品类。"向量检索已经成了一项功能；独立厂商只能融到小额资金。
 - "开放格式意味着没有锁定。"锁定已经转移到目录及其策略上。
 - "GPU 将在 SQL 上取代 CPU。"大多数查询规模小且受 I/O 限制。
-- "Databricks 值 $190B，所以它的 IPO 也会以这个价格定价。"基于优先股的私募估值并不是公开的企业价值，而新闻中约 $232B 的数字是媒体报道的洽谈，并非已完成的融资轮。
+- "Databricks 值 $236B，所以它的 IPO 也会以这个价格定价。"基于优先股的私募估值并不是公开的企业价值，而且新闻稿未说明 $236B 是投前还是投后。
 - "主权就意味着本地部署。"超大规模云厂商也在销售主权区域。
 
 <a id="going-deeper"></a>
@@ -446,7 +446,7 @@ timeline
 [^ignite25]: Microsoft Azure blog, "Azure at Microsoft Ignite 2025: all the intelligent cloud news explained," https://azure.microsoft.com/en-us/blog/azure-at-microsoft-ignite-2025-all-the-intelligent-cloud-news-explained/, 发布于 2025-11; 检索于 2026-11-01. Fabric IQ 处于预览阶段。
 [^comps]: AI Data Atlas 数据集 `data/public_comps.csv`：Palantir EV/未来 12 个月收入 50.7x（以 FY2026 日历年指引中值 $8.532B 作为未来 12 个月代理值；EV $432.6B；截至 2026-12-02，stockanalysis.com）；2026 年 11 月版使用的是 EV/过去 12 个月收入 70.3x（2026-10-30）。Salesforce 市值同比下跌约 21%（2026-10-30），Workday 同比下跌约 27%（2026-10-16），引自第 34 章； 检索于 2026-12-03.
 [^cyera-g]: Cyera 新闻稿, "Cyera Raises $600 Million at $12 Billion Valuation…," https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era, 发布于 2026-06; Goldman Sachs Asset Management 新闻稿（Cyera $400M 投资，"valued at over $12 billion"）, https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise, 发布于 2026-09-22; SecurityWeek, https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/amp/, 2026-06; 检索于 2026-12-03（经由 `meta/refresh-2026-12/r2-private-findings.md`）. 公司披露。
-[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 （与 Proofpoint 的合并协议）, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, 发布于 2026-10-15; SiliconANGLE, https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/, 2026-10-15; 检索于 2026-11-01. 已披露；待完成。
+[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 （与 Proofpoint 的合并协议）, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, 发布于 2026-10-15; SiliconANGLE, https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/, 2026-10-15; 检索于 2026-11-01. 已披露。2026-12-28 完成：Proofpoint 新闻稿，https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis，发布 2026-12-28；股东于 2026-12-22 批准：Varonis Form 8-K，https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm；检索 2026-12-30。
 [^securiti]: Veeam via Business Wire, "Veeam Completes Acquisition of Securiti AI…," https://www.businesswire.com/news/home/20251211040418/en/, 发布于 2025-12-11; 检索于 2026-11-01. $1.725B 为已披露数字。
 [^ep-10q]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03 （1touch 于 2026-05-07 完成交割；现金对价 $125.0M）, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm, 发布于 2026-06; 检索于 2026-11-01. GAAP 披露。
 [^ibm-cflt]: Stock Titan （IBM 新闻稿）, "IBM Completes Acquisition of Confluent…," https://www.stocktitan.net/news/IBM/ibm-completes-acquisition-of-confluent-making-real-time-data-the-lbuwdbharsqe.html, 发布于 2026-03-17; ChannelWeb UK, https://www.channelweb.co.uk/news-network/2026/ibm-completes-11bn-confluent-acquisition, 2026-03; 检索于 2026-11-01. 约 $11B 企业价值，依据 `data/ma_deals.csv`.
@@ -476,6 +476,7 @@ timeline
 [^gcp-kc]: Google Cloud blog, "What's new across Google's Agentic Data Cloud," https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud, 发布于 2026-11-04; 检索于 2026-12-03. Knowledge Catalog 中的语义模型支持已 GA；准确率与 token 相关说法为 Google 所称。
 [^ossie]: Apache Ossie, "Updates," https://ossie.apache.org/updates/, 条目日期 2026-07-10（被 Apache 孵化器接纳）及 2026-08-12; 检索于 2026-12-03.
 [^crwd-zs]: CrowdStrike 与 Zscaler 联合新闻稿, Form 8-K Ex. 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, 发布于 2026-11-23; 检索于 2026-12-03（据 `meta/verified-facts.md` 第 23 项）. 全股票交易，按 CrowdStrike 2026-11-20 收盘价计企业价值约 $43.9B；预计于 CrowdStrike FY2028 下半年（2027 年 8 月–2028 年 1 月）完成。
+[^db-dec26]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。
 [^db-talks]: TheNextWeb, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布于 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布于 2026-12-02（付费墙；细节经由 Sulat, https://news.sulat.com/2026/12/03/databricks-funding-round/, 2026-12-03）; 检索于 2026-12-03（经由 `meta/refresh-2026-12/r2-private-findings.md`）. 媒体报道的洽谈，并非已完成的融资轮；投前还是投后估值尚未确认。Ghodsi 关于 IPO 的言论（All-In 播客）据 TheNextWeb。约 33x = $232B ÷ >$7B 年化运行率，系我们的计算。
 [^sf-q3]: Snowflake Inc., Form 8-K 附件, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布于 2026-12-02; 全文转载见 https://www.stocktitan.net/news/SNOW/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-ddl6hqg15r56.html; 检索于 2026-12-03. Q3 FY2027 = 2026 年 8–10 月（财年截至 1 月 31 日）。产品收入 $1.68B（+45%，GAAP）；NRR 129%（公司披露）；FY2027 非 GAAP 产品毛利率指引 73.5%（原为 74%）。
 [^aws-reinvent26]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, 发布于 2026-11-30（持续更新）; 检索于 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）. 公司披露的使用量说法。
@@ -483,7 +484,7 @@ timeline
 [^mcp-ga]: Snowflake release notes, "Nov 04, 2025: Snowflake-managed MCP server (General availability)," https://docs.snowflake.com/release-notes/2025/other/2025-11-04-cortex-agents-mcp, 发布于 2025-11-04; Databricks release notes, 2026 年 1 月（托管 MCP 服务器进入公开预览，2026-01-27）, https://docs.databricks.com/aws/en/release-notes/product/2026/january, 以及 2026 年 9 月（Genie One MCP 服务器 GA，2026-09-25）, https://docs.databricks.com/en/release-notes/product/2026/september.html; 检索于 2026-12-03. 截至 2026-12-03 未找到 Databricks 托管 MCP 达到 GA 的发布说明。
 [^ignite26]: Microsoft, "Microsoft Ignite 2026 Book of News," https://news.microsoft.com/events/ignite/2026/book-of-news/, 发布于 2026-11-17; 检索于 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）. Azure HorizonDB GA；Fabric HorizonDB 预览；Fabric IQ 集成在 Copilot 和 Fabric 应用中 GA。
 [^ch-xata]: ClickHouse blog, "Managed Postgres GA and the Xata acquisition," https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition, 发布于 2026-11-09; 检索于 2026-12-03. 条款未披露。
-[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, 发布于 2026-11-17; 检索于 2026-12-03（据 `meta/verified-facts.md` 第 24 项）. 条款未披露。
+[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, 发布于 2026-11-17; 检索于 2026-12-03（据 `meta/verified-facts.md` 第 24 项）. 价格：约 $164M 现金，已扣除约 $85M 所获现金（已披露），MongoDB Form 10-Q 附注 12，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm，检索 2026-12-30。
 [^replit-chroma]: Runtime Wire, "Chroma joins Replit to build a context layer for company agents," https://runtimewire.com/article/chroma-joins-replit-agent-context, 发布于 2026-10-23; 检索于 2026-12-03. 条款未披露；Chroma Cloud 关停（2026-11-22 停止写入，2026-12-22 停止读取）。
 [^athena-duckdb]: GeekWire, "Amazon's DuckDB bet takes shape as AWS rebuilds Athena data service around the popular database," https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/, 发布于 2026-12-01; Amazon re:Invent 2026 简报（见上方 aws-reinvent26）; 检索于 2026-12-03. 公开预览。
 [^uc-gcp]: Databricks blog, "Advancing Catalog Interoperability with Unity Catalog and Google Cloud's Borderless Lakehouse," https://www.databricks.com/blog/advancing-catalog-interoperability-unity-catalog-and-google-clouds-borderless-lakehouse, 发布于 2026-11-17; 检索于 2026-12-03.

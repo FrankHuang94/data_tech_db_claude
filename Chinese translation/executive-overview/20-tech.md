@@ -343,7 +343,7 @@ src: 产品状态截至 2026-12-03；Apache Polaris 2026 年成为顶级项目�
 |---|---|---|
 | 回答什么 | 表在哪、当前版本是哪个、谁能读 | 这是什么数据、归谁管、能不能信 |
 | 在不在读写路径上 | **在**，挂了就查不了数 | 不在，挂了只是查不到说明 |
-| 代表 | Unity Catalog、Horizon / Polaris、AWS Glue、BigLake | Collibra、Alation、Atlan |
+| 代表 | Unity Catalog、Horizon / Polaris、AWS Glue、Google Lakehouse（原 BigLake） | Collibra、Alation、Atlan |
 | 买家 | 数据平台团队 | 首席数据官、治理办公室 |
 | 处境 | 平台必争，常常免费附送 | 被平台的“够用版”挤压 |
 

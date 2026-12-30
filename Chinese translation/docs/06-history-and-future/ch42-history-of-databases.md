@@ -256,7 +256,7 @@ flowchart LR
 | PostgreSQL | 2（Postgres 1986） | 开源，新应用的默认选择 | 许可证足够宽松，所有云厂商都能托管；扩展机制吸收新的数据类型[^postgres][^pgvector] |
 | MongoDB | 4 | 上市公司；FY2026 收入约 $2.46B | 转向 Atlas 托管服务和 SSPL 许可证[^mdb-q4][^mdb-sspl] |
 | Cloudera / Hortonworks / MapR | 5 | 合并、被私有化或资产被出售 | 基于共享免费代码的本地部署订阅[^ma-hortonworks][^ma-mapr][^ma-cloudera] |
-| Databricks | 6 | 私营公司；年化运行率 >$7B，估值 $190B（媒体报道其正以约 $232B 估值洽谈融资，2026 年 12 月） | 从第一天起就只做云上交付[^constellation][^db-talks] |
+| Databricks | 6 | 私营公司；年化运行率 >$8B，估值 $236B（公司披露，2026 年 12 月；此前媒体报道洽谈估值约 $232B） | 从第一天起就只做云上交付[^db-dec26][^db-talks] |
 | Snowflake | 7 | 上市公司；FY2026 产品收入 $4.47B | 存算分离加按用量计费[^sf-fy26] |
 | Pinecone 及同类公司 | 9 | 私营公司；据报道 Pinecone 于 2025 年曾探讨出售；Chroma 于 2026 年加入 Replit 并关闭其云服务 | 品类在大约三年内被在位者吸收[^pinecone-b][^pinecone-sale][^replit-chroma] |
 
@@ -289,7 +289,7 @@ flowchart LR
 | Snowflake IPO | 每股 $120，募资约 $3.4B | 招股说明书 | 2020-09-15 定价，2020-09-16 上市交易[^sf-ipo] |
 | Snowflake FY2026 产品收入（Feb 2025–Jan 2026） | $4,472.3M | GAAP | 2026-02-25[^sf-fy26] |
 | Snowflake 市值 | $105.30B（其 Q3 FY2027 业绩发布前的收盘值） | 市场数据 | 2026-12-02[^comps-snow] |
-| Databricks 收入年化运行率 / 估值 | >$7B / $190B | 公司披露 | 2026-08-13[^constellation] |
+| Databricks 收入年化运行率 / 估值 | >$8B / $236B | 公司披露 | 2026-12-16[^db-dec26] |
 | MongoDB FY2026 收入（Feb 2025–Jan 2026） | 约 $2.46B，+23% | GAAP | 2026-03-02[^mdb-q4] |
 | Pinecone B 轮估值 | 约 $750M | 媒体报道 | 2023-04-27[^pinecone-b] |
 | Databricks–Neon | 约 $1B | 媒体报道 | 2025-05-15[^neon-deal] |
@@ -404,6 +404,7 @@ flowchart LR
 [^nsdi]: M. Zaharia et al., "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing," USENIX NSDI 2012, https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia，发布于 2012-04；检索于 2026-11-01。
 [^spark-tlp]: Apache Spark, "Spark becomes top-level Apache project," https://spark.apache.org/news/spark-becomes-tlp.html，发布于 2014-02-27；检索于 2026-12-30。
 [^wiki]: Wikipedia, "Databricks," https://en.wikipedia.org/wiki/Databricks，访问于 2026-11-01（创始人和创立年份；仅云上交付的战略，如第 25 章所述）；检索于 2026-11-01。
+[^db-dec26]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。
 [^constellation]: Databricks press release, "Databricks grows 80% YoY, surpasses $7B revenue run-rate," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布于 2026-08-13；Constellation Research, https://www.constellationr.com/insights/news/databricks-hits-7-billion-revenue-run-rate-q2-190-billion-valuation，发布于 2026-08；检索于 2026-11-01。公司披露的年化运行率和估值。
 [^dremel]: S. Melnik et al., "Dremel: Interactive Analysis of Web-Scale Datasets," PVLDB 3(1), https://research.google/pubs/pub36632/，发布于 2010；检索于 2026-11-01。
 [^dremel20]: S. Melnik et al., "Dremel: A Decade of Interactive SQL Analysis at Web Scale," PVLDB 13(12), https://www.vldb.org/pvldb/vol13/p3461-melnik.pdf，发布于 2020；检索于 2026-11-01。
@@ -446,6 +447,6 @@ flowchart LR
 [^newsql]: A. Pavlo and M. Aslett, "What's Really New with NewSQL?," *ACM SIGMOD Record* 45(2), https://doi.org/10.1145/3003665.3003674，发布于 2016-06；检索于 2026-11-01（经典引用，未实时抓取）。该文将这一术语的创造归功于 Aslett 2011 年的 451 Group 报告。
 [^hadoop-capital]: Intel 对 Cloudera 的投资（2014-03-31 宣布；约 $740M 换取约 18% 股份，媒体报道），以及 Hortonworks（2014-12-12，Nasdaq）和 Cloudera（2017-04-28，NYSE）的 IPO；来自当时公司新闻稿和媒体报道的确定公开记录，本次会话未重新打开（审阅者已核定，2026-11-01）。
 [^replit-chroma]: Runtime Wire, "Chroma joins Replit to build a context layer for company agents," https://runtimewire.com/article/chroma-joins-replit-agent-context，发布于 2026-10-23；Dealroom, https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/，发布于 2026-10-28；检索于 2026-12-03。交易条款未披露。
-[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。交易条款未披露。
+[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。价格：约 $164M 现金，已扣除约 $85M 所获现金（已披露），MongoDB Form 10-Q 附注 12，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm，检索 2026-12-30。
 [^ch-xata]: ClickHouse blog, "Managed Postgres GA and the Xata acquisition," https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition，发布于 2026-11-09；检索于 2026-12-03。交易条款未披露。
-[^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding，发布于 2026-12-02（付费墙；经由 `meta/refresh-2026-12/r2-private-findings.md`）；检索于 2026-12-03。媒体报道的洽谈，并非已完成的融资轮；$190B（2026 年 8 月）仍是最近一次已完成融资的估值。
+[^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding，发布于 2026-12-02（付费墙；经由 `meta/refresh-2026-12/r2-private-findings.md`）；检索于 2026-12-03。媒体报道的洽谈，已被 2026-12-16 宣布的 $236B 融资取代。

@@ -6,7 +6,7 @@ This atlas is a GitHub-hosted knowledge base of 50 chapters plus a three-chapter
 
 **简体中文参考译本 (Simplified Chinese reference translation):** [`Chinese translation/`](Chinese%20translation/README.md), same structure as this repo, plus a print-ready PDF: [`AI-Data-Atlas-zh.pdf`](Chinese%20translation/AI-Data-Atlas-zh.pdf) (A4, 1,006 pages; refreshed 2026-12-03).
 
-**Short on time? 高管速览 (Chinese executive overview):** [`AI-Data-Atlas-zh-executive-overview.pdf`](Chinese%20translation/AI-Data-Atlas-zh-executive-overview.pdf) condenses the whole atlas into 68 one-topic pages (A4, data as of 2026-12-03), including 13 illustrated pages (图解) that draw the ideas words alone do not explain well.
+**Short on time? 高管速览 (Chinese executive overview):** [`AI-Data-Atlas-zh-executive-overview.pdf`](Chinese%20translation/AI-Data-Atlas-zh-executive-overview.pdf) condenses the whole atlas into 68 one-topic pages (A4, data as of 2026-12-03, sources checked 2026-12-30), including 13 illustrated pages (图解) that draw the ideas words alone do not explain well.
 
 It reads on github.com (Mermaid renders natively) and as an MkDocs Material site (`mkdocs serve`, or the GitHub Pages workflow in `.github/workflows/deploy.yml`).
 
@@ -27,63 +27,63 @@ Depth labels used throughout: **L1** vocabulary, **L2** mechanism (default), **L
 ## Contents and progress
 
 <!-- AUTO:CONTENTS START -->
-**53 chapters · 233,130 prose words · 502 visuals · 344 open [VERIFY] markers** (counts from `scripts/qa_report.py`; prose excludes tables, code/Mermaid, captions and footnotes).
+**53 chapters · 235,585 prose words · 502 visuals · 4 open [VERIFY] markers** (counts from `scripts/qa_report.py`; prose excludes tables, code/Mermaid, captions and footnotes).
 
 | Part | Chapter | Prose words | Visuals | [VERIFY] | Reviewed |
 |---|---|---|---|---|---|
-| Part 0 | [0.1 How to Use This Atlas](docs/00-start-here/ch00-1-how-to-use.md) | 1,899 | 5 | 0 | ✓ |
-| Part 0 | [0.2 The One-Page Market Map](docs/00-start-here/ch00-2-market-map.md) | 2,309 | 4 | 0 | ✓ |
-| Part 0 | [0.3 What's New: December 2026 Refresh](docs/00-start-here/ch00-3-whats-new.md) | 2,111 | 7 | 2 |  |
-| Part 1 | [1. The Data Stack Map](docs/01-data-systems-foundations/ch01-data-stack-map.md) | 3,479 | 10 | 4 | ✓ |
-| Part 1 | [2. Data Models](docs/01-data-systems-foundations/ch02-data-models.md) | 3,297 | 7 | 3 | ✓ |
-| Part 1 | [3. How a Database Works Inside](docs/01-data-systems-foundations/ch03-database-internals.md) | 4,485 | 10 | 1 | ✓ |
-| Part 1 | [4. Distributed Databases](docs/01-data-systems-foundations/ch04-distributed-databases.md) | 4,464 | 10 | 5 | ✓ |
-| Part 1 | [5. Analytical Engines](docs/01-data-systems-foundations/ch05-analytical-engines.md) | 3,534 | 8 | 1 | ✓ |
-| Part 1 | [6. File Formats: From CSV to Parquet, Arrow and Lance](docs/01-data-systems-foundations/ch06-file-formats.md) | 2,993 | 7 | 2 | ✓ |
-| Part 1 | [7. Open Table Formats: Iceberg, Delta Lake and Hudi](docs/01-data-systems-foundations/ch07-open-table-formats.md) | 3,663 | 9 | 1 | ✓ |
-| Part 1 | [8. Catalogs and Metastores: The New Control Point](docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md) | 2,894 | 6 | 9 | ✓ |
-| Part 2 | [9. Pipeline Patterns](docs/02-pipelines-and-governance/ch09-pipeline-patterns.md) | 3,650 | 10 | 3 | ✓ |
-| Part 2 | [10. Ingestion and Integration](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md) | 2,859 | 8 | 8 | ✓ |
-| Part 2 | [11. Streaming and Event Platforms](docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md) | 3,787 | 10 | 4 | ✓ |
-| Part 2 | [12. Transformation and Orchestration](docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md) | 3,396 | 7 | 2 | ✓ |
-| Part 2 | [13. Data Quality, Observability and Lineage](docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md) | 3,544 | 8 | 5 | ✓ |
-| Part 2 | [14. Semantic Layers and BI](docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md) | 3,180 | 7 | 5 | ✓ |
-| Part 2 | [15. Governance, Security and Privacy](docs/02-pipelines-and-governance/ch15-governance-security-privacy.md) | 4,824 | 8 | 10 | ✓ |
-| Part 3 | [16. The AI Data Lifecycle](docs/03-ai-data-stack/ch16-ai-data-lifecycle.md) | 3,820 | 6 | 1 | ✓ |
-| Part 3 | [17. Unstructured Data Processing](docs/03-ai-data-stack/ch17-unstructured-data-processing.md) | 3,243 | 10 | 11 | ✓ |
-| Part 3 | [18. Embeddings and Vector Search](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md) | 4,600 | 11 | 6 | ✓ |
-| Part 3 | [19. Retrieval Architectures: RAG, Hybrid Search, GraphRAG and Context Engineering](docs/03-ai-data-stack/ch19-retrieval-architectures.md) | 3,874 | 11 | 5 | ✓ |
-| Part 3 | [20. The Training-Data Supply Chain](docs/03-ai-data-stack/ch20-training-data-supply-chain.md) | 3,718 | 8 | 19 | ✓ |
-| Part 3 | [21. ML Platforms, Feature Stores and LLMOps](docs/03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md) | 3,592 | 9 | 0 | ✓ |
-| Part 3 | [22. Agents and Data](docs/03-ai-data-stack/ch22-agents-and-data.md) | 4,660 | 10 | 2 | ✓ |
-| Part 3 | [23. Real-Time Analytics and HTAP](docs/03-ai-data-stack/ch23-real-time-analytics-htap.md) | 3,670 | 9 | 9 | ✓ |
-| Part 3 | [24. Where the Data Stack Meets Compute and Storage](docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md) | 3,869 | 11 | 3 | ✓ |
-| Part 4 | [25. Databricks](docs/04-company-deep-dives/ch25-databricks.md) | 6,247 | 13 | 6 | ✓ |
-| Part 4 | [26. Snowflake](docs/04-company-deep-dives/ch26-snowflake.md) | 7,570 | 16 | 22 | ✓ |
-| Part 4 | [27. Databricks vs. Snowflake: Head-to-Head](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md) | 4,556 | 11 | 9 | ✓ |
-| Part 4 | [28. Hyperscaler Data Platforms: AWS, Google, Microsoft and Oracle](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md) | 6,760 | 11 | 24 | ✓ |
-| Part 4 | [29. Operational Database Vendors](docs/04-company-deep-dives/ch29-operational-database-vendors.md) | 5,353 | 11 | 28 | ✓ |
-| Part 4 | [30. Data Movement and Streaming Companies](docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md) | 5,046 | 10 | 18 | ✓ |
-| Part 4 | [31. Analytical Engine Challengers and Legacy Platforms](docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md) | 5,785 | 9 | 16 | ✓ |
-| Part 4 | [32. AI-Native Data Companies](docs/04-company-deep-dives/ch32-ai-native-data-companies.md) | 6,417 | 12 | 15 | ✓ |
-| Part 4 | [33. Governance, Catalog and Data-Security Companies](docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md) | 4,932 | 10 | 9 | ✓ |
-| Part 4 | [34. Data Platforms of the Application Giants](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md) | 5,553 | 12 | 26 | ✓ |
-| Part 5 | [35. Business Models: Consumption, Subscription, Open Core and Managed Cloud](docs/05-business-and-economics/ch35-business-models.md) | 4,360 | 9 | 0 | ✓ |
-| Part 5 | [36. Unit Economics and KPIs](docs/05-business-and-economics/ch36-unit-economics-kpis.md) | 4,793 | 12 | 1 | ✓ |
-| Part 5 | [37. Public Comps and Valuation](docs/05-business-and-economics/ch37-public-comps-valuation.md) | 4,968 | 17 | 2 | ✓ |
-| Part 5 | [38. Open Source as Strategy](docs/05-business-and-economics/ch38-open-source-strategy.md) | 3,490 | 8 | 6 | ✓ |
-| Part 5 | [39. M&A History of the Data Industry, 2010–2026](docs/05-business-and-economics/ch39-ma-history.md) | 5,844 | 11 | 0 | ✓ |
-| Part 5 | [40. Go-to-Market and Partnerships](docs/05-business-and-economics/ch40-gtm-partnerships.md) | 3,387 | 10 | 7 | ✓ |
-| Part 5 | [41. Market Sizing and Growth Drivers](docs/05-business-and-economics/ch41-market-sizing.md) | 1,845 | 7 | 5 | ✓ |
-| Part 6 | [42. A History of Databases, 1960s–2026](docs/06-history-and-future/ch42-history-of-databases.md) | 4,802 | 7 | 10 | ✓ |
-| Part 6 | [43. The Modern Data Stack: Rise, Unbundling and Rebundling](docs/06-history-and-future/ch43-modern-data-stack.md) | 2,493 | 6 | 4 | ✓ |
-| Part 6 | [44. Future Trends, 2026–2032](docs/06-history-and-future/ch44-future-trends.md) | 5,060 | 9 | 7 | ✓ |
-| Part 6 | [45. Implications for a Storage Company Moving Up the Stack](docs/06-history-and-future/ch45-storage-moving-up-the-stack.md) | 3,476 | 9 | 8 | ✓ |
-| Part 7 | [46. Talking with Data-Platform PMs, Engineers, Partners and Founders](docs/07-conversation-toolkit/ch46-talking-with-data-people.md) | 4,044 | 7 | 0 | ✓ |
+| Part 0 | [0.1 How to Use This Atlas](docs/00-start-here/ch00-1-how-to-use.md) | 1,922 | 5 | 0 | ✓ |
+| Part 0 | [0.2 The One-Page Market Map](docs/00-start-here/ch00-2-market-map.md) | 2,291 | 4 | 0 | ✓ |
+| Part 0 | [0.3 What's New: December 2026 Refresh](docs/00-start-here/ch00-3-whats-new.md) | 2,232 | 7 | 0 |  |
+| Part 1 | [1. The Data Stack Map](docs/01-data-systems-foundations/ch01-data-stack-map.md) | 3,486 | 10 | 0 | ✓ |
+| Part 1 | [2. Data Models](docs/01-data-systems-foundations/ch02-data-models.md) | 3,310 | 7 | 0 | ✓ |
+| Part 1 | [3. How a Database Works Inside](docs/01-data-systems-foundations/ch03-database-internals.md) | 4,482 | 10 | 0 | ✓ |
+| Part 1 | [4. Distributed Databases](docs/01-data-systems-foundations/ch04-distributed-databases.md) | 4,455 | 10 | 0 | ✓ |
+| Part 1 | [5. Analytical Engines](docs/01-data-systems-foundations/ch05-analytical-engines.md) | 3,536 | 8 | 0 | ✓ |
+| Part 1 | [6. File Formats: From CSV to Parquet, Arrow and Lance](docs/01-data-systems-foundations/ch06-file-formats.md) | 3,029 | 7 | 1 | ✓ |
+| Part 1 | [7. Open Table Formats: Iceberg, Delta Lake and Hudi](docs/01-data-systems-foundations/ch07-open-table-formats.md) | 3,663 | 9 | 0 | ✓ |
+| Part 1 | [8. Catalogs and Metastores: The New Control Point](docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md) | 2,903 | 6 | 0 | ✓ |
+| Part 2 | [9. Pipeline Patterns](docs/02-pipelines-and-governance/ch09-pipeline-patterns.md) | 3,647 | 10 | 0 | ✓ |
+| Part 2 | [10. Ingestion and Integration](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md) | 2,849 | 8 | 0 | ✓ |
+| Part 2 | [11. Streaming and Event Platforms](docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md) | 3,806 | 10 | 0 | ✓ |
+| Part 2 | [12. Transformation and Orchestration](docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md) | 3,492 | 7 | 0 | ✓ |
+| Part 2 | [13. Data Quality, Observability and Lineage](docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md) | 3,563 | 8 | 0 | ✓ |
+| Part 2 | [14. Semantic Layers and BI](docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md) | 3,219 | 7 | 0 | ✓ |
+| Part 2 | [15. Governance, Security and Privacy](docs/02-pipelines-and-governance/ch15-governance-security-privacy.md) | 4,802 | 8 | 0 | ✓ |
+| Part 3 | [16. The AI Data Lifecycle](docs/03-ai-data-stack/ch16-ai-data-lifecycle.md) | 3,837 | 6 | 0 | ✓ |
+| Part 3 | [17. Unstructured Data Processing](docs/03-ai-data-stack/ch17-unstructured-data-processing.md) | 3,243 | 10 | 0 | ✓ |
+| Part 3 | [18. Embeddings and Vector Search](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md) | 4,612 | 11 | 0 | ✓ |
+| Part 3 | [19. Retrieval Architectures: RAG, Hybrid Search, GraphRAG and Context Engineering](docs/03-ai-data-stack/ch19-retrieval-architectures.md) | 3,910 | 11 | 1 | ✓ |
+| Part 3 | [20. The Training-Data Supply Chain](docs/03-ai-data-stack/ch20-training-data-supply-chain.md) | 3,892 | 8 | 0 | ✓ |
+| Part 3 | [21. ML Platforms, Feature Stores and LLMOps](docs/03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md) | 3,606 | 9 | 0 | ✓ |
+| Part 3 | [22. Agents and Data](docs/03-ai-data-stack/ch22-agents-and-data.md) | 4,666 | 10 | 0 | ✓ |
+| Part 3 | [23. Real-Time Analytics and HTAP](docs/03-ai-data-stack/ch23-real-time-analytics-htap.md) | 3,685 | 9 | 0 | ✓ |
+| Part 3 | [24. Where the Data Stack Meets Compute and Storage](docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md) | 3,869 | 11 | 0 | ✓ |
+| Part 4 | [25. Databricks](docs/04-company-deep-dives/ch25-databricks.md) | 6,264 | 13 | 0 | ✓ |
+| Part 4 | [26. Snowflake](docs/04-company-deep-dives/ch26-snowflake.md) | 7,747 | 16 | 0 | ✓ |
+| Part 4 | [27. Databricks vs. Snowflake: Head-to-Head](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md) | 4,642 | 11 | 0 | ✓ |
+| Part 4 | [28. Hyperscaler Data Platforms: AWS, Google, Microsoft and Oracle](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md) | 7,004 | 11 | 0 | ✓ |
+| Part 4 | [29. Operational Database Vendors](docs/04-company-deep-dives/ch29-operational-database-vendors.md) | 5,531 | 11 | 0 | ✓ |
+| Part 4 | [30. Data Movement and Streaming Companies](docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md) | 5,246 | 10 | 0 | ✓ |
+| Part 4 | [31. Analytical Engine Challengers and Legacy Platforms](docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md) | 5,921 | 9 | 0 | ✓ |
+| Part 4 | [32. AI-Native Data Companies](docs/04-company-deep-dives/ch32-ai-native-data-companies.md) | 6,546 | 12 | 0 | ✓ |
+| Part 4 | [33. Governance, Catalog and Data-Security Companies](docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md) | 5,007 | 10 | 0 | ✓ |
+| Part 4 | [34. Data Platforms of the Application Giants](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md) | 5,891 | 12 | 0 | ✓ |
+| Part 5 | [35. Business Models: Consumption, Subscription, Open Core and Managed Cloud](docs/05-business-and-economics/ch35-business-models.md) | 4,367 | 9 | 0 | ✓ |
+| Part 5 | [36. Unit Economics and KPIs](docs/05-business-and-economics/ch36-unit-economics-kpis.md) | 4,793 | 12 | 0 | ✓ |
+| Part 5 | [37. Public Comps and Valuation](docs/05-business-and-economics/ch37-public-comps-valuation.md) | 5,034 | 17 | 0 | ✓ |
+| Part 5 | [38. Open Source as Strategy](docs/05-business-and-economics/ch38-open-source-strategy.md) | 3,526 | 8 | 0 | ✓ |
+| Part 5 | [39. M&A History of the Data Industry, 2010–2026](docs/05-business-and-economics/ch39-ma-history.md) | 5,848 | 11 | 0 | ✓ |
+| Part 5 | [40. Go-to-Market and Partnerships](docs/05-business-and-economics/ch40-gtm-partnerships.md) | 3,457 | 10 | 0 | ✓ |
+| Part 5 | [41. Market Sizing and Growth Drivers](docs/05-business-and-economics/ch41-market-sizing.md) | 1,843 | 7 | 2 | ✓ |
+| Part 6 | [42. A History of Databases, 1960s–2026](docs/06-history-and-future/ch42-history-of-databases.md) | 4,806 | 7 | 0 | ✓ |
+| Part 6 | [43. The Modern Data Stack: Rise, Unbundling and Rebundling](docs/06-history-and-future/ch43-modern-data-stack.md) | 2,493 | 6 | 0 | ✓ |
+| Part 6 | [44. Future Trends, 2026–2032](docs/06-history-and-future/ch44-future-trends.md) | 5,085 | 9 | 0 | ✓ |
+| Part 6 | [45. Implications for a Storage Company Moving Up the Stack](docs/06-history-and-future/ch45-storage-moving-up-the-stack.md) | 3,513 | 9 | 0 | ✓ |
+| Part 7 | [46. Talking with Data-Platform PMs, Engineers, Partners and Founders](docs/07-conversation-toolkit/ch46-talking-with-data-people.md) | 4,036 | 7 | 0 | ✓ |
 | Part 7 | [47. Technical and Business Diligence Checklist for a Data-Infrastructure Target](docs/07-conversation-toolkit/ch47-diligence-checklist.md) | 3,839 | 6 | 0 | ✓ |
-| Part 7 | [48. Question Bank: 154 Questions](docs/07-conversation-toolkit/ch48-question-bank.md) | 8,386 | 15 | 0 | ✓ |
-| Part 7 | [49. Explain It in 30 Seconds](docs/07-conversation-toolkit/ch49-explain-in-30-seconds.md) | 4,749 | 7 | 0 | ✓ |
-| Part 7 | [50. Self-Test and Cheat Sheets](docs/07-conversation-toolkit/ch50-self-test-cheat-sheets.md) | 13,961 | 21 | 0 | ✓ |
+| Part 7 | [48. Question Bank: 154 Questions](docs/07-conversation-toolkit/ch48-question-bank.md) | 8,400 | 15 | 0 | ✓ |
+| Part 7 | [49. Explain It in 30 Seconds](docs/07-conversation-toolkit/ch49-explain-in-30-seconds.md) | 4,750 | 7 | 0 | ✓ |
+| Part 7 | [50. Self-Test and Cheat Sheets](docs/07-conversation-toolkit/ch50-self-test-cheat-sheets.md) | 13,989 | 21 | 0 | ✓ |
 <!-- AUTO:CONTENTS END -->
 
 ## How the numbers work

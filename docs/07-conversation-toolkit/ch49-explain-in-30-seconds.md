@@ -221,7 +221,7 @@ pie title "One-liners by category (71 total)"
 
 **32. RBAC vs ABAC.** Role-based access control (RBAC) grants permissions to roles; attribute-based access control (ABAC) decides each request from attributes such as sensitivity tag, region and purpose. RBAC sprawls into thousands of roles at scale while ABAC scales through tags, like office keys versus a badge reader that checks clearance. ([Ch 15](../02-pipelines-and-governance/ch15-governance-security-privacy.md))
 
-**33. DSPM.** Data security posture management (DSPM) continuously finds where sensitive data lives, who can reach it and how exposed it is, across clouds, SaaS and on-premises stores. It is the inventory count before the audit, and Proofpoint's pending Varonis deal, announced October 2026 at ~$6.3B transaction value (~$5.71B equity value; holders vote 2026-12-22, close expected 1H 2027), prices the category.[^varonis] ([Ch 15](../02-pipelines-and-governance/ch15-governance-security-privacy.md), [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md))
+**33. DSPM.** Data security posture management (DSPM) continuously finds where sensitive data lives, who can reach it and how exposed it is, across clouds, SaaS and on-premises stores. It is the inventory count before the audit, and Proofpoint's purchase of Varonis at ~$6.3B transaction value (~$5.71B equity value; announced October 2026, closed 2026-12-28) prices the category.[^varonis] ([Ch 15](../02-pipelines-and-governance/ch15-governance-security-privacy.md), [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md))
 
 **34. Data classification.** Labelling data by type and sensitivity (email address, card number, health record) so policies attach to the label rather than to each table. Classifiers combine patterns, checksums and ML models, and the rules follow the label like hazmat placards on containers. ([Ch 15](../02-pipelines-and-governance/ch15-governance-security-privacy.md))
 
@@ -277,7 +277,7 @@ pie title "One-liners by category (71 total)"
 
 **58. EV/NTM revenue.** Enterprise value divided by expected next-twelve-months revenue, the EV/EBITDA of companies without meaningful EBITDA yet. At the 2 December 2026 close Snowflake traded near 16.6x and Palantir near 51x (FY2026 guidance basis), both on guidance-derived NTM estimates.[^comps] ([Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md))
 
-**59. Run-rate vs ARR.** A revenue run-rate annualizes the latest quarter or month of all revenue, consumption included; annual recurring revenue (ARR) annualizes contracted subscription value. Databricks' ">$7B revenue run-rate" (company-stated, August 2026) is neither ARR nor audited GAAP revenue, just as one strong month of fab output is not a signed long-term agreement.[^db-7b] ([Ch 25](../04-company-deep-dives/ch25-databricks.md), [Ch 36](../05-business-and-economics/ch36-unit-economics-kpis.md))
+**59. Run-rate vs ARR.** A revenue run-rate annualizes the latest quarter or month of all revenue, consumption included; annual recurring revenue (ARR) annualizes contracted subscription value. Databricks' ">$8B revenue run-rate" (company-stated, December 2026) is neither ARR nor audited GAAP revenue, just as one strong month of fab output is not a signed long-term agreement.[^db-7b] ([Ch 25](../04-company-deep-dives/ch25-databricks.md), [Ch 36](../05-business-and-economics/ch36-unit-economics-kpis.md))
 
 **60. Open core.** Giving away an open-source core and selling proprietary features, hosting or support around it, as Databricks (Spark), Confluent (Kafka) and MongoDB did. It builds adoption cheaply, like a free reference design that sells chips, but a hyperscaler can host the free core too. ([Ch 38](../05-business-and-economics/ch38-open-source-strategy.md))
 
@@ -285,7 +285,7 @@ pie title "One-liners by category (71 total)"
 
 ## Companies
 
-**62. Databricks.** The lakehouse company, founded by Apache Spark's creators, selling data engineering, warehousing, governance (Unity Catalog), Postgres (Lakebase) and AI tooling on open formats. In August 2026 it stated a revenue run-rate above $7B growing more than 80%, and raised $5B at a $190B valuation (company-stated).[^db-7b] Talks at about $225–232B were press-reported in late 2026, not closed.[^db-talks] ([Ch 25](../04-company-deep-dives/ch25-databricks.md))
+**62. Databricks.** The lakehouse company, founded by Apache Spark's creators, selling data engineering, warehousing, governance (Unity Catalog), Postgres (Lakebase) and AI tooling on open formats. In December 2026 it stated a revenue run-rate above $8B growing more than 70%, and announced $4B of funding at a $236B valuation, up from $190B in August (company-stated).[^db-7b] The press had reported talks at about $225–232B in the weeks before.[^db-talks] ([Ch 25](../04-company-deep-dives/ch25-databricks.md))
 
 **63. Snowflake.** The cloud data warehouse that commercialized storage-compute separation, now expanding into Iceberg, Postgres and AI agents (Snowflake CoWork). Product revenue was $1.68B in Q3 FY2027 (Aug–Oct 2026), up 45% (GAAP), and the FY2027 product revenue guide was raised a third time, to $6,232M (company guidance).[^sf-q3] ([Ch 26](../04-company-deep-dives/ch26-snowflake.md), [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md))
 
@@ -295,7 +295,7 @@ pie title "One-liners by category (71 total)"
 
 **66. ClickHouse.** An open-source columnar database from Yandex, built for very fast real-time analytics: the high-clock-speed part of the market. Its company reached a press-reported $15B valuation in January 2026 and stated more than $250M ARR in May 2026.[^ch-seriesd][^ch-arr] ([Ch 23](../03-ai-data-stack/ch23-real-time-analytics-htap.md), [Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md))
 
-**67. DuckDB.** An in-process analytical database ("SQLite for analytics") that runs inside a laptop, notebook or application with no server, the edge chip of the data world. AWS bought DuckLabs, the company behind it (announced August 2026, completed around September, terms undisclosed), and put Amazon Athena on DuckDB into preview in December; DuckDB stays MIT-licensed under the DuckDB Foundation.[^aws-duck] ([Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md))
+**67. DuckDB.** An in-process analytical database ("SQLite for analytics") that runs inside a laptop, notebook or application with no server, the edge chip of the data world. AWS bought DuckLabs, the company behind it (announced August 2026, completed September 2026, terms undisclosed), and put Amazon Athena on DuckDB into preview in December; DuckDB stays MIT-licensed under the DuckDB Foundation.[^aws-duck] ([Ch 31](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md))
 
 **68. Confluent.** The company founded by Kafka's creators, selling managed Kafka and Flink. FY2025 (calendar) revenue was $1,166.7M, up 21% (GAAP), including $624M from Confluent Cloud, and IBM completed its ~$11B acquisition on 17 March 2026.[^cflt][^ibm-close] ([Ch 30](../04-company-deep-dives/ch30-data-movement-streaming-companies.md))
 
@@ -347,8 +347,8 @@ These are the only figures in this chapter. Each is dated and labelled; quote th
 
 | Metric | Value | Basis and period | Entry |
 |---|---|---|---|
-| Databricks revenue run-rate | >$7B, >80% growth | Company-stated run-rate, August 2026 | 59, 62 |
-| Databricks valuation | $190B ($5B round); talks at ~$225–232B | Company-stated, private round closed 2026-08-13; talks press-reported, Nov–Dec 2026 | 62 |
+| Databricks revenue run-rate | >$8B, >70% growth | Company-stated run-rate, December 2026 | 59, 62 |
+| Databricks valuation | $236B ($4B round); $190B in August | Company-stated, private round announced 2026-12-16; pre- or post-money not stated | 62 |
 | Snowflake product revenue | $1.68B, +45% | GAAP, Q3 FY2027 (Aug–Oct 2026) | 63 |
 | Snowflake NRR | 129% | Company KPI, Q3 FY2027 | 54 |
 | Snowflake RPO | $9.57B, +21% (from $9.77B at FY2026 year-end) | GAAP, Q3 FY2027 | 55 |
@@ -366,7 +366,7 @@ These are the only figures in this chapter. Each is dated and labelled; quote th
 
 | People say | What is actually true | Why it matters | Entry |
 |---|---|---|---|
-| "ARR of $7B" for Databricks | It is a company-stated **revenue run-rate** (annualized recent revenue, consumption included), not ARR and not GAAP revenue | Applying an ARR multiple to a consumption run-rate overstates durability | 59 |
+| "ARR of $8B" for Databricks | It is a company-stated **revenue run-rate** (annualized recent revenue, consumption included), not ARR and not GAAP revenue | Applying an ARR multiple to a consumption run-rate overstates durability | 59 |
 | "Data lake" and "lakehouse" as synonyms | A lakehouse is a lake **plus** a table format and a catalog that provide transactions and governance | The value, and the vendor lock-in, sits in the metadata layer | 10 |
 | "Vector database" for any vector search | A vector **index** is a data structure. A vector **database** is a full system built around one | Most incumbents now ship vector indexes, which squeezes standalone vector databases | 39 |
 | "Zero-ETL means no copies" | It means no **pipeline you build**. Data is still replicated and stored twice | Storage and egress costs do not disappear | 27 |
@@ -422,7 +422,7 @@ These are the only figures in this chapter. Each is dated and labelled; quote th
 
 [^cflt]: Confluent, Inc., Form 10-K for fiscal year 2025 (calendar; ended 2025-12-31), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm, published 2026-02; Business Wire, "Confluent Announces Fourth Quarter and Fiscal Year 2025 Financial Results," https://www.businesswire.com/news/home/20260210008002/en/Confluent-Announces-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results, published 2026-02-10; retrieved 2026-11-01. GAAP total revenue $1,166.7M (+21%); Confluent Cloud $624M (+27%) (`meta/verified-facts.md` #1).
 
-[^varonis]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 (merger agreement with Proofpoint), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, published 2026-10-15; retrieved 2026-11-01. $49.75/share cash; ~$6.3B is the headline transaction value and ~$5.71B the equity value; close expected 1H 2027 (`data/ma_deals.csv`; `meta/verified-facts.md` #14).
+[^varonis]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 (merger agreement with Proofpoint), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, published 2026-10-15; retrieved 2026-11-01. $49.75/share cash; ~$6.3B is the headline transaction value and ~$5.71B the equity value; closed 2026-12-28 (https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis, retrieved 2026-12-30) (`data/ma_deals.csv`; `meta/verified-facts.md` #14).
 
 [^aiact]: Regulation (EU) 2024/1689 (Artificial Intelligence Act), EUR-Lex, https://eur-lex.europa.eu/eli/reg/2024/1689/oj, published 2024-07-12 (in force 2024-08-01; Article 10 on data and data governance); retrieved 2026-11-01 (via Ch 15).
 
@@ -442,7 +442,7 @@ These are the only figures in this chapter. Each is dated and labelled; quote th
 
 [^comps]: AI Data Atlas dataset `data/public_comps.csv`, Snowflake row (EV $106.66B; NTM revenue $6.43B, an estimate grossed up from FY2027 product revenue guidance; 16.6x) and Palantir row (EV $432.63B; NTM revenue $8.532B from FY2026 guidance midpoint; 50.7x), stockanalysis.com, https://stockanalysis.com/stocks/snow/statistics/ and https://stockanalysis.com/stocks/pltr/statistics/, close of 2026-12-02 (Snowflake's price predates its after-hours Q3 release); retrieved 2026-12-03. Estimates.
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; retrieved 2026-11-01. Company-stated run-rate, unaudited; $5B round at $190B valuation company-stated (`data/private_funding.csv`; `meta/verified-facts.md` #8).
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year, published 2026-12-16; retrieved 2026-12-30. Company-stated and unaudited; $4B at a $236B valuation, led by TPG. The release does not say whether $236B is pre- or post-money. Multiples on it are our arithmetic. Previous release: https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13 (>$7B, >80% growth; $190B post-money).
 
 [^goog-q3]: Alphabet Inc., Form 8-K Exhibit 99.1, "Alphabet Announces Third Quarter 2026 Results," https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm, published 2026-10-28; retrieved 2026-11-01. GAAP segment revenue, including AI compute and TPU sales (via Ch 28; `meta/verified-facts.md` #4).
 

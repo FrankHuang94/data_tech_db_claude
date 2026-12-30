@@ -15,7 +15,7 @@
 
 在数据行业从事企业发展（corporate development）工作的人，每周大部分时间都在进行这样的对话：对方比你更了解产品。Databricks 的合作伙伴经理了解 Storage Ecosystem 计划。创始人了解客户流失队列。客户的架构师知道到底是哪个目录（catalog）持有授权。你不可能比他们知道得更多，但你可以比他们问得更好。一个精准的问题表明你理解其中的机制。它还能让回避变得显而易见，并为你当月会见的五家公司提供可比较的依据。
 
-提问还能保护你的信誉。前面各章的"不要这样说"清单中，大多数是新人可能出于善意说出的陈述："Databricks 的收入是 $7B"、"Snowflake 已经盈利"、"Iceberg 意味着没有锁定"。把同样的观点转化为一个问题（"你们披露的年化运行率是如何定义的？"），就能在不冒风险的情况下获得信息。本问题库正是有意按这种方式构建的。
+提问还能保护你的信誉。前面各章的"不要这样说"清单中，大多数是新人可能出于善意说出的陈述："Databricks 的收入是 $8B"、"Snowflake 已经盈利"、"Iceberg 意味着没有锁定"。把同样的观点转化为一个问题（"你们披露的年化运行率是如何定义的？"），就能在不冒风险的情况下获得信息。本问题库正是有意按这种方式构建的。
 
 对于 Everpure（前身为 Pure Storage；NYSE：P，原代码 PSTG）而言，这些对话集中在三个地方。第一是 Databricks、Snowflake、各超大规模云厂商和 NVIDIA 的合作伙伴团队，问题围绕认证、凭证分发（credential vending）和联合销售（co-sell）。第二是 Data Intelligence（基于收购 1touch 构建的产品）附近的标的公司和创始人，问题围绕分类准确率、买方和可比公司。第三是正在决定其湖仓一体（lakehouse）表和 AI 检索层放在何处的客户。本问题库对这三类对话有所侧重，但对任何数据行业会谈都依然有用。
 
@@ -265,7 +265,7 @@ flowchart TB
 
 **54.** 你们每分类 1 TB 数据的扫描成本是多少，抽样如何改变了毛利率（gross margin）？ *[Topic: governance · Audience: CFO/Finance, Engineer]* — *关注点：* 将首次扫描与增量扫描分开，并承认在准确率上的权衡。
 
-**55.** 买方是谁，首席数据官还是首席信息安全官？这如何改变销售周期和竞争对手组合？ *[Topic: governance · Audience: PM, Partner manager]* — *关注点：* 清楚地认识到态势管理工具卖给安全团队，而目录则向数据团队销售数据管理（stewardship）能力。安全平台正在快速整合：Proofpoint 于 2026 年 10 月同意收购 Varonis，CrowdStrike 于 11 月同意以约 $43.9B 的企业价值收购 Zscaler（公司披露，尚待完成）。[^crwd-zs]
+**55.** 买方是谁，首席数据官还是首席信息安全官？这如何改变销售周期和竞争对手组合？ *[Topic: governance · Audience: PM, Partner manager]* — *关注点：* 清楚地认识到态势管理工具卖给安全团队，而目录则向数据团队销售数据管理（stewardship）能力。安全平台正在快速整合：Proofpoint 收购了 Varonis（2026 年 10 月签约，2026-12-28 完成），CrowdStrike 于 11 月同意以约 $43.9B 的企业价值收购 Zscaler（公司披露，尚待完成）。[^crwd-zs]
 
 **56.** 你们的产品在 GDPR 框架下如何对待经过令牌化（tokenization）或假名化的数据？ *[Topic: governance · Audience: Customer, Engineer]* — *关注点：* 认识到只要有人能够重新识别，假名化数据通常仍属于个人数据。
 
@@ -335,7 +335,7 @@ flowchart TB
 
 **73.** 目前有多大比例的 DBU 运行在无服务器（serverless）模式上，无服务器 SQL 的毛利率与传统 Jobs 计算相比如何？ *[Topic: Databricks & Snowflake · Audience: PM, CFO/Finance]* — *关注点：* 一个方向和一个机制，例如来自预热资源池和引擎效率的利用率提升。
 
-**74.** 你们披露的收入年化运行率是如何定义的，净收入留存是按金额计算还是按 DBU 计算？ *[Topic: Databricks & Snowflake · Audience: CFO/Finance]* — *关注点：* 具体算法：季度乘以四，还是期末月份乘以十二。2026 年 8 月公布的 >$7B 数字是公司披露的、未经审计的年化运行率，而不是 GAAP 收入。[^db-7b]
+**74.** 你们披露的收入年化运行率是如何定义的，净收入留存是按金额计算还是按 DBU 计算？ *[Topic: Databricks & Snowflake · Audience: CFO/Finance]* — *关注点：* 具体算法：季度乘以四，还是期末月份乘以十二。2026 年 12 月公布的 >$8B 数字是公司披露的、未经审计的年化运行率，而不是 GAAP 收入。[^db-7b]
 
 **75.** 对于 Databricks Storage Ecosystem 中的存储合作伙伴，Unity Catalog 在本地部署环境中治理哪些内容（权限、数据血缘、审计），共享服务器的服务水平由谁负责？ *[Topic: Databricks & Snowflake · Audience: Partner manager, Engineer]* — *关注点：* 在目录负责执行的内容与存储合作伙伴必须保证的内容之间做出清晰的划分。该计划于 2026-06-10 宣布。[^dbx-storage]
 
@@ -366,7 +366,7 @@ flowchart TB
 
 | 你可能听到的回答 | 为何应当警惕 | 追问 |
 |---|---|---|
-| "Databricks 的收入是 $7B。" | 这是公司披露的、未经审计的年化运行率，而不是 GAAP 收入。[^db-7b] | "年化运行率是如何计算的？" |
+| "Databricks 的收入是 $8B。" | 这是公司披露的、未经审计的年化运行率，而不是 GAAP 收入。[^db-7b] | "年化运行率是如何计算的？" |
 | "Snowflake 已经盈利。" | 仅在非 GAAP 口径下成立；Q3 FY2027 的 GAAP 营业利润率为 −12.9%。[^sf-q3] | "这一差距中有多少来自股权激励费用？" |
 | "一个 DBU 比一个积分便宜。" | 这两个单位计量的工作量不同。 | "这个工作负载在两个平台上每个完成作业的成本分别是多少？" |
 
@@ -383,7 +383,7 @@ flowchart TB
 
 **89.** 你们的目录是用于治理其他引擎读取的数据，还是只治理你们自己引擎读取的数据？ *[Topic: hyperscalers & apps · Audience: PM, Engineer]* — *关注点：* 具名的 Iceberg REST 端点、凭证分发，以及一份受支持的外部引擎清单。
 
-**90.** 当你们的引擎写入一张 S3 Tables 或 BigLake Iceberg 表时，Databricks 或 Snowflake 也能安全地写入它吗？ *[Topic: hyperscalers & apps · Audience: Engineer]* — *关注点：* 由目录协调的提交，以及经过写入认证（而不仅是读取认证）的引擎。
+**90.** 当你们的引擎写入一张 S3 Tables 或 Google Lakehouse（原 BigLake）Iceberg 表时，Databricks 或 Snowflake 也能安全地写入它吗？ *[Topic: hyperscalers & apps · Audience: Engineer]* — *关注点：* 由目录协调的提交，以及经过写入认证（而不仅是读取认证）的引擎。
 
 **91.** 零 ETL 或镜像如何处理模式变更和删除，端到端延迟是多少？ *[Topic: hyperscalers & apps · Audience: Engineer, Customer]* — *关注点：* 对 CDC 路径、其局限性以及源端模式变更时会发生什么的清晰描述。
 
@@ -471,7 +471,7 @@ flowchart TB
 
 **117.** 今年的增长中哪部分来自价格，哪部分来自用量？ *[Topic: valuation & M&A · Audience: CFO/Finance]* — *关注点：* 将标价变动和成本转嫁与使用量增长区分开来。投资者资本化的是后者，而不是前者。
 
-**118.** 当你把一轮私募融资与一个公开市场倍数进行比较时，你如何针对优先权、年化运行率与 GAAP 的差异、股权价值与企业价值的差异以及流动性不足进行调整？ *[Topic: valuation & M&A · Audience: CFO/Finance]* — *关注点：* 全部四项调整。Databricks 的 $190B 是一个以公司披露的年化运行率为参照的优先股投后价格，而不是一个 EV/未来 12 个月收入倍数。[^db-7b] 2026 年底关于以约 $225–232B 估值洽谈融资的消息属于媒体报道，在一轮融资完成交割之前，它们根本算不上一个价格。[^db-talks]
+**118.** 当你把一轮私募融资与一个公开市场倍数进行比较时，你如何针对优先权、年化运行率与 GAAP 的差异、股权价值与企业价值的差异以及流动性不足进行调整？ *[Topic: valuation & M&A · Audience: CFO/Finance]* — *关注点：* 全部四项调整。Databricks 的 $236B（2026 年 12 月）是一个以公司披露的年化运行率为参照的优先股价格，而不是一个 EV/未来 12 个月收入倍数，新闻稿也未说明它是投前还是投后。[^db-7b] 此前数周媒体报道的约 $225–232B 洽谈，在该轮融资宣布之前根本算不上一个价格。[^db-talks]
 
 **119.** 当你为一家态势管理或目录类标的公司做基准比较时，你使用哪些可比公司，为什么选它们？ *[Topic: valuation & M&A · Audience: CFO/Finance, Founder/CEO]* — *关注点：* 将平台型交易与能力补强型收购（tuck-in）区分开，并说明每笔交易的价值口径。
 
@@ -619,11 +619,11 @@ flowchart TB
 
 这些问题综合了第 1–45 章的"对话手册"部分；这些章节中的脚注为每一项底层论断提供了出处。本章引用的数字出处如下。
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布 2026-08-13；与 IT Brief 交叉核对，https://itbrief.com.au/story/databricks-tops-usd-7-billion-run-rate-after-funding, 2026-08；检索 2026-11-01。公司披露的年化运行率，未经审计；投后估值 $190B（公司披露）。
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。此前的新闻稿：https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13（>$7B，增速 >80%；投后估值 $190B）。
 
 [^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布 2026-12-02；检索 2026-12-03。GAAP 与非 GAAP 营业利润率均按标注；NRR 为公司披露的 KPI。Q3 FY2027 = 2026 年 8 月–10 月（来自第 26 章）。
 [^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布 2026-11-21；Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布 2026-12-02（付费墙）；检索 2026-12-03。媒体报道的融资洽谈（来自第 25 章）。
-[^crwd-zs]: CrowdStrike Holdings and Zscaler, 联合新闻稿, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, 发布 2026-11-23；检索 2026-12-03。公司披露，全股票交易，尚待完成；Proofpoint–Varonis 依据 `data/ma_deals.csv`（Varonis 8-K，2026-10-15）。
+[^crwd-zs]: CrowdStrike Holdings and Zscaler, 联合新闻稿, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, 发布 2026-11-23；检索 2026-12-03。公司披露，全股票交易，尚待完成；Proofpoint–Varonis 依据 `data/ma_deals.csv`（Varonis 8-K，2026-10-15）；完成公告：https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis，2026-12-28，检索 2026-12-30。
 [^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, 发布 2026-10-28；检索 2026-12-03。条款未披露。
 [^ossie]: Apache Ossie (incubating), "Updates," https://ossie.apache.org/updates/, 条目日期 2026-07-10；检索 2026-12-03。
 

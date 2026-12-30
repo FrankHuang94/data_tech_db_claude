@@ -13,7 +13,7 @@
 
 A corporate-development professional in the data industry spends much of the week in conversations where the other side knows the product better than you do. A partner manager at Databricks knows the Storage Ecosystem programme. A founder knows the churn cohort. A customer architect knows which catalog actually holds the grants. You will not out-know them. You can out-ask them. A precise question shows you understand the mechanism. It also makes evasion visible, and it gives you something comparable across the five companies you meet that month.
 
-Questions also protect credibility. Most of the "Don't say this" lists in earlier chapters are statements a newcomer might make in good faith: "Databricks' revenue is $7B", "Snowflake is profitable", "Iceberg means no lock-in". The same point turned into a question ("How do you define the run-rate you disclose?") gets the information without the risk. The bank is built that way on purpose.
+Questions also protect credibility. Most of the "Don't say this" lists in earlier chapters are statements a newcomer might make in good faith: "Databricks' revenue is $8B", "Snowflake is profitable", "Iceberg means no lock-in". The same point turned into a question ("How do you define the run-rate you disclose?") gets the information without the risk. The bank is built that way on purpose.
 
 For Everpure (formerly Pure Storage; NYSE: P, formerly PSTG), the conversations cluster in three places. The first is partner teams at Databricks, Snowflake, the hyperscalers and NVIDIA, where the questions are about certification, credential vending and co-sell. The second is targets and founders near Data Intelligence, the product built from the 1touch acquisition, where the questions are about classification accuracy, buyer and comparables. The third is customers deciding where their lakehouse tables and AI retrieval tiers will live. The bank weights those three, but it stays useful for any data-industry meeting.
 
@@ -254,7 +254,7 @@ Background: [Ch 13 — Data quality, observability and lineage](../02-pipelines-
 
 **54.** What is your scanning cost per terabyte classified, and how has sampling changed gross margin? *[Topic: governance · Audience: CFO/Finance, Engineer]* — *Listen for:* first scan separated from incremental scans, and the accuracy trade-off admitted.
 
-**55.** Who is the buyer, the chief data officer or the chief information security officer, and how does that change the sales cycle and the competitor set? *[Topic: governance · Audience: PM, Partner manager]* — *Listen for:* clarity that posture-management tools sell to security teams while catalogs sell stewardship to data teams. Security platforms are consolidating fast: Proofpoint agreed to buy Varonis in October 2026, and CrowdStrike agreed to buy Zscaler in November for about $43.9B of enterprise value (disclosed, pending).[^crwd-zs]
+**55.** Who is the buyer, the chief data officer or the chief information security officer, and how does that change the sales cycle and the competitor set? *[Topic: governance · Audience: PM, Partner manager]* — *Listen for:* clarity that posture-management tools sell to security teams while catalogs sell stewardship to data teams. Security platforms are consolidating fast: Proofpoint bought Varonis (agreed October 2026, closed 2026-12-28), and CrowdStrike agreed to buy Zscaler in November for about $43.9B of enterprise value (disclosed, pending).[^crwd-zs]
 
 **56.** How does your product treat tokenized or pseudonymised data under GDPR? *[Topic: governance · Audience: Customer, Engineer]* — *Listen for:* recognition that pseudonymised data generally remains personal data if anyone can re-identify it.
 
@@ -320,7 +320,7 @@ Background: [Ch 25 — Databricks](../04-company-deep-dives/ch25-databricks.md),
 
 **73.** What share of DBUs now runs on serverless, and how does the gross margin on serverless SQL compare with classic Jobs compute? *[Topic: Databricks & Snowflake · Audience: PM, CFO/Finance]* — *Listen for:* a direction and a mechanism, such as utilisation gains from warm pools and engine efficiency.
 
-**74.** How do you define the revenue run-rate you disclose, and does net retention count dollars or DBUs? *[Topic: Databricks & Snowflake · Audience: CFO/Finance]* — *Listen for:* the arithmetic, quarter times four or exit month times twelve. The >$7B figure from August 2026 is a company-stated, unaudited run-rate, not GAAP revenue.[^db-7b]
+**74.** How do you define the revenue run-rate you disclose, and does net retention count dollars or DBUs? *[Topic: Databricks & Snowflake · Audience: CFO/Finance]* — *Listen for:* the arithmetic, quarter times four or exit month times twelve. The >$8B figure from December 2026 is a company-stated, unaudited run-rate, not GAAP revenue.[^db-7b]
 
 **75.** For storage partners in the Databricks Storage Ecosystem, what does Unity Catalog govern on-premises (permissions, lineage, audit), and who owns the sharing server's service level? *[Topic: Databricks & Snowflake · Audience: Partner manager, Engineer]* — *Listen for:* a clean split between what the catalog enforces and what the storage partner must guarantee. The programme was announced on 2026-06-10.[^dbx-storage]
 
@@ -350,7 +350,7 @@ Background: [Ch 25 — Databricks](../04-company-deep-dives/ch25-databricks.md),
 
 | Answer you may hear | Why it should worry you | Follow-up |
 |---|---|---|
-| "Databricks' revenue is $7B." | It is a company-stated, unaudited run-rate, not GAAP revenue.[^db-7b] | "How is the run-rate calculated?" |
+| "Databricks' revenue is $8B." | It is a company-stated, unaudited run-rate, not GAAP revenue.[^db-7b] | "How is the run-rate calculated?" |
 | "Snowflake is profitable." | Only on a non-GAAP basis; GAAP operating margin was −12.9% in Q3 FY2027.[^sf-q3] | "How much of the gap is stock-based compensation?" |
 | "A DBU is cheaper than a credit." | The units meter different amounts of work. | "What does this workload cost per finished job on each?" |
 
@@ -366,7 +366,7 @@ Background: [Ch 28 — Hyperscaler data platforms](../04-company-deep-dives/ch28
 
 **89.** Is your catalog meant to govern data that other engines read, or only data your own engines read? *[Topic: hyperscalers & apps · Audience: PM, Engineer]* — *Listen for:* named Iceberg REST endpoints, credential vending and a list of supported external engines.
 
-**90.** When your engine writes an S3 Tables or BigLake Iceberg table, can Databricks or Snowflake write to it safely too? *[Topic: hyperscalers & apps · Audience: Engineer]* — *Listen for:* catalog-mediated commits, and engines certified for writes, not just reads.
+**90.** When your engine writes an S3 Tables or Google Lakehouse (ex-BigLake) Iceberg table, can Databricks or Snowflake write to it safely too? *[Topic: hyperscalers & apps · Audience: Engineer]* — *Listen for:* catalog-mediated commits, and engines certified for writes, not just reads.
 
 **91.** How does zero-ETL or mirroring handle schema changes and deletes, and what is the end-to-end lag? *[Topic: hyperscalers & apps · Audience: Engineer, Customer]* — *Listen for:* a clear description of the CDC path, its limits, and what happens on a source schema change.
 
@@ -450,7 +450,7 @@ Background: [Ch 37 — Public comps and valuation](../05-business-and-economics/
 
 **117.** Which part of this year's growth is price and which is volume? *[Topic: valuation & M&A · Audience: CFO/Finance]* — *Listen for:* list-price changes and pass-through separated from usage growth. Investors capitalize the second, not the first.
 
-**118.** When you compare a private round with a public multiple, how do you adjust for preferences, run-rate versus GAAP, equity versus enterprise value and illiquidity? *[Topic: valuation & M&A · Audience: CFO/Finance]* — *Listen for:* all four adjustments. Databricks' $190B is a post-money price of preferred stock set against a company-stated run-rate, not an EV/NTM revenue multiple.[^db-7b] The late-2026 reports of talks at about $225–232B are press-reported, and until a round closes they are not a price at all.[^db-talks]
+**118.** When you compare a private round with a public multiple, how do you adjust for preferences, run-rate versus GAAP, equity versus enterprise value and illiquidity? *[Topic: valuation & M&A · Audience: CFO/Finance]* — *Listen for:* all four adjustments. Databricks' $236B (December 2026) is a price of preferred stock set against a company-stated run-rate, not an EV/NTM revenue multiple, and the release does not say whether it is pre- or post-money.[^db-7b] The $225–232B talks the press reported in the weeks before were not a price at all until the round was announced.[^db-talks]
 
 **119.** When you benchmark a posture-management or catalog target, which comparables do you use, and why those? *[Topic: valuation & M&A · Audience: CFO/Finance, Founder/CEO]* — *Listen for:* platform deals separated from capability tuck-ins, with the value basis of each.
 
@@ -591,11 +591,11 @@ Background: [Ch 47 — Diligence checklist](ch47-diligence-checklist.md), [Ch 32
 
 The questions synthesize the "Conversation playbook" sections of Chapters 1–45; footnotes in those chapters source each underlying claim. Figures quoted in this chapter are sourced below.
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; cross-checked with IT Brief, https://itbrief.com.au/story/databricks-tops-usd-7-billion-run-rate-after-funding, 2026-08; retrieved 2026-11-01. Company-stated run-rate, unaudited; $190B post-money valuation (company-stated).
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year, published 2026-12-16; retrieved 2026-12-30. Company-stated and unaudited; $4B at a $236B valuation, led by TPG. The release does not say whether $236B is pre- or post-money. Multiples on it are our arithmetic. Previous release: https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13 (>$7B, >80% growth; $190B post-money).
 
 [^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, published 2026-12-02; retrieved 2026-12-03. GAAP and non-GAAP operating margins as labelled; NRR is a company-stated KPI. Q3 FY2027 = Aug–Oct 2026 (via Ch 26).
 [^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, published 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, published 2026-12-02 (paywalled); retrieved 2026-12-03. Press-reported talks (via Ch 25).
-[^crwd-zs]: CrowdStrike Holdings and Zscaler, joint release, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, published 2026-11-23; retrieved 2026-12-03. Disclosed, all-stock, pending; Proofpoint–Varonis per `data/ma_deals.csv` (Varonis 8-K, 2026-10-15).
+[^crwd-zs]: CrowdStrike Holdings and Zscaler, joint release, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, published 2026-11-23; retrieved 2026-12-03. Disclosed, all-stock, pending; Proofpoint–Varonis per `data/ma_deals.csv` (Varonis 8-K, 2026-10-15); completion: https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis, 2026-12-28, retrieved 2026-12-30.
 [^chroma]: Dealroom, "Replit buys Chroma to give its agents memory, shuts cloud in 60 days," https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, published 2026-10-28; retrieved 2026-12-03. Terms undisclosed.
 [^ossie]: Apache Ossie (incubating), "Updates," https://ossie.apache.org/updates/, entry dated 2026-07-10; retrieved 2026-12-03.
 

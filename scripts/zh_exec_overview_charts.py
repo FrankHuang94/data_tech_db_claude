@@ -78,7 +78,7 @@ def runrate() -> str:
         if r["company"] == "Snowflake" and r["metric"] == "product_revenue" and r["fiscal_period"].startswith("Q"):
             sf[r["period_end"]] = f(r["value"]) * 4 / 1000
     sf = sorted(sf.items())
-    w, h, l, b, top = 700, 235, 40, 34, 16
+    w, h, l, b, top = 700, 235, 40, 34, 24
 
     def X(d):
         y, m, _ = d.split("-")
@@ -100,7 +100,7 @@ def runrate() -> str:
         for d, v in series:
             o.append(f'<circle cx="{X(d):.1f}" cy="{Y(v):.1f}" r="4.2" fill="{c}" stroke="#fff" stroke-width="1.6"/>')
     for d, v in db:
-        o.append(t(X(d) - 4, Y(v) - 9, f"${v:g}B" if d < "2026-07" else ">$7B", 10, "end", INK, 700))
+        o.append(t(X(d) - 4, Y(v) - 9, f"${v:g}B" if d < "2026-07" else f">${v:g}B", 10, "end", INK, 700))
     for d, v in sf:
         o.append(t(X(d) + (5 if d < "2026-10" else 8), Y(v) + 16, f"${v:.2f}B", 10, "start" if d < "2026-10" else "middle", INK))
     x = w - 158
@@ -113,7 +113,7 @@ def runrate() -> str:
 
 def dbx_valuation() -> str:
     pts = [("2019-10", 6.2), ("2021-02", 28), ("2021-08", 38), ("2023-09", 43), ("2024-12", 62), ("2025-08", 100),
-           ("2025-12", 134), ("2026-08", 190)]
+           ("2025-12", 134), ("2026-08", 190), ("2026-12", 236)]
     src = {(r["date"][:7], f(r["post_money_valuation_usd_b"])) for r in rows("private_funding") if r["company"] == "Databricks"}
     for p in pts:
         assert p in src, f"Databricks round {p} not in private_funding.csv"
@@ -123,11 +123,11 @@ def dbx_valuation() -> str:
     o.append(f'<line x1="20" x2="{w - 20}" y1="{h - b}" y2="{h - b}" stroke="#9aa5af"/>')
     for i, (d, v) in enumerate(pts):
         x = 20 + step * i + (step - bw) / 2
-        hh = (h - b - top) * v / 200
-        o.append(bar_v(x, h - b, bw, hh, BLUE if d < "2026-08" else VERM))
+        hh = (h - b - top) * v / 240
+        o.append(bar_v(x, h - b, bw, hh, BLUE if d < "2026-12" else VERM))
         o.append(t(x + bw / 2, h - b - hh - 5, f"${v:g}B", 11, "middle", weight=700))
         o.append(t(x + bw / 2, h - b + 15, d, 10, "middle", MUTED))
-    return svg(w, h, "".join(o), "Databricks 历轮投后估值柱状图")
+    return svg(w, h, "".join(o), "Databricks 历轮估值柱状图")
 
 
 def snow_growth() -> str:
@@ -271,7 +271,7 @@ def private_marks() -> str:
         v = f(r["post_money_valuation_usd_b"])
         if v and (r["company"] not in best or r["date"] > best[r["company"]][1]):
             best[r["company"]] = (v, r["date"], r["valuation_basis"])
-    skip = {"Snowflake", "Databricks", "Dremio", "Firebolt", "Weights & Biases", "dbt Labs", "Eon"}
+    skip = {"Snowflake", "Databricks", "Dremio", "Firebolt", "Weights & Biases", "dbt Labs"}
     items = sorted(((k, *v) for k, v in best.items() if k not in skip), key=lambda x: -x[1])[:12]
     zh = {"company-stated": "公司披露", "press-reported": "媒体报道"}
     ex = {"Scale AI": "隐含，Meta 购入 49%"}
@@ -289,7 +289,7 @@ def ma_years() -> str:
     o = [f'<line x1="10" x2="{w - 10}" y1="{h - b}" y2="{h - b}" stroke="#9aa5af"/>']
     for i, y in enumerate(ys):
         v = yr.get(y, 0)
-        hh = (h - b - 18) * v / 46
+        hh = (h - b - 18) * v / 48
         x = 10 + st * i + (st - 24) / 2
         o.append(bar_v(x, h - b, 24, hh, VERM if y >= "2025" else BLUE) + t(x + 12, h - b - hh - 4, v, 11, "middle", weight=700))
         o.append(t(x + 12, h - 6, y, 10, "middle", MUTED))

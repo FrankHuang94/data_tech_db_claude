@@ -13,6 +13,7 @@ def make():
 
     # Databricks valuation step-ups
     db = d[d["company"].str.lower().str.startswith("databricks") & d["val"].notna()].sort_values("dt")
+    db = db[~db["round"].astype(str).str.contains("term sheet")]  # plot the close, not the term sheet
     fig, ax = plt.subplots(figsize=(10, 5))
     ax.plot(db["dt"], db["val"], marker="o", color=PALETTE["vermillion"])
     last = None
@@ -22,9 +23,9 @@ def make():
         label = re.sub(r" [(].*", "", str(r["round"])).replace(" final close + debt", "").replace(" completion", "")
         ax.annotate(f"{label}\n${r['val']:.0f}B", (r["dt"], r["val"]), fontsize=7, xytext=(-28, 8), textcoords="offset points")
         last = r
-    ax.set_title("Databricks post-money valuation by round (US$B)")
+    ax.set_title("Databricks valuation by round (US$B)")
     ax.set_ylabel("US$ billions")
-    source_note(ax, "Source: data/private_funding.csv (company-stated or press-reported post-money valuations; see valuation_basis). Retrieved 2026-11-01.")
+    source_note(ax, "Source: data/private_funding.csv (company-stated or press-reported valuations, post-money except Dec 2026, where the release does not say). Retrieved 2026-12-30.")
     outs.append(save(fig, "databricks_valuation_timeline"))
 
     # Snowflake pre-IPO valuations

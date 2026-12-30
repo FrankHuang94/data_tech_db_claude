@@ -41,7 +41,7 @@ def make():
     for _, r in sf_fy.iterrows():
         ax.annotate(f"FY ${r['v']:.2f}B", (r["dt"], r["v"]), xytext=(6, -12), textcoords="offset points",
                     fontsize=7.5, color=PALETTE["grey"])
-    ax.set_ylim(0, 8)
+    ax.set_ylim(0, 9)
     ax.set_ylabel("US$ billions (annualized or fiscal-year)")
     ax.set_title("Databricks run-rate vs Snowflake product revenue: different bases, same Jan-31 fiscal calendar")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
@@ -49,5 +49,5 @@ def make():
                     "data/company_financials.csv (Snowflake 10-K and earnings releases). NOT like-for-like: Databricks figures are "
                     "company-stated floors on an undisclosed run-rate definition and exclude cloud VM costs on classic compute; "
                     "Snowflake figures are GAAP product revenue (excludes professional services) that include cloud infrastructure "
-                    "cost. Both fiscal years end Jan 31. Retrieved 2026-12-03.")
+                    "cost. Both fiscal years end Jan 31. Retrieved 2026-12-30.")
     return [save(fig, "ch27_growth_compare")]

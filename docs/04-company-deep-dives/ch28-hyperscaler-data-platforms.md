@@ -81,7 +81,7 @@ flowchart LR
     end
     subgraph GCP["Google Cloud: engine-anchored"]
         direction TB
-        G1["Cloud Storage plus BigLake<br/>Iceberg"] --> G2["Knowledge Catalog<br/>ex-Dataplex"]
+        G1["Cloud Storage plus Lakehouse<br/>Iceberg, ex-BigLake"] --> G2["Knowledge Catalog<br/>ex-Dataplex"]
         G2 --> G3["BigQuery<br/>Dremel heritage"]
         G3 --> G4["Spanner, AlloyDB, Bigtable"]
         G4 --> G5["Gemini Enterprise<br/>Agent Platform"]
@@ -110,8 +110,8 @@ flowchart LR
 | Capability | AWS | Google Cloud | Microsoft | Oracle |
 |---|---|---|---|---|
 | Object storage | S3 (50 TB max object since re:Invent 2025) | Cloud Storage | Azure Blob / ADLS Gen2; OneLake as logical layer | OCI Object Storage |
-| Managed open table | S3 Tables (Iceberg; all v3 data types; PutRows streaming writes, Nov 2026) | BigLake Iceberg tables | OneLake Delta (Iceberg via table APIs and metadata virtualisation) | Autonomous AI Lakehouse (Iceberg read plus full SQL create/update/delete, Oct 2026) |
-| Catalog / governance | Glue Data Catalog, Lake Formation, SageMaker Catalog; AWS Context graph (Dec 2026) | Knowledge Catalog (formerly Dataplex Universal Catalog; semantic models GA Nov 2026); BigLake metastore (Iceberg REST) | OneLake catalog, Microsoft Purview | OCI Data Catalog; Data Safe |
+| Managed open table | S3 Tables (Iceberg; all v3 data types; PutRows streaming writes, Nov 2026) | Google Cloud Lakehouse Iceberg tables (BigLake until Apr 2026) | OneLake Delta (Iceberg via table APIs and metadata virtualisation) | Autonomous AI Lakehouse (Iceberg read plus full SQL create/update/delete, Oct 2026) |
+| Catalog / governance | Glue Data Catalog, Lake Formation, SageMaker Catalog; AWS Context graph (Dec 2026) | Knowledge Catalog (formerly Dataplex Universal Catalog; semantic models GA Nov 2026); Lakehouse runtime catalog (Iceberg REST; formerly BigLake metastore) | OneLake catalog, Microsoft Purview | OCI Data Catalog; Data Safe |
 | Warehouse / SQL analytics | Redshift (RA3, Serverless), Athena (DuckDB engine in preview, Dec 2026) | BigQuery | Fabric Data Warehouse; Synapse legacy | Autonomous Data Warehouse |
 | Spark / lake processing | EMR, Glue | Dataproc, BigQuery Spark | Fabric Spark; Azure Databricks (first-party) | OCI Data Flow |
 | Relational OLTP | Aurora (Postgres/MySQL), RDS | AlloyDB, Cloud SQL | Azure SQL, SQL Server 2025, Azure Database for PostgreSQL, Fabric HorizonDB (preview) | Oracle AI Database 26ai, Exadata, MySQL HeatWave |
@@ -152,7 +152,7 @@ flowchart LR
 
 ### Google Cloud
 
-**BigQuery is the product.** BigQuery splits storage (the Colossus file system, in a proprietary columnar format), compute (Dremel "slots") and a distributed in-memory shuffle tier, all joined by Google's datacenter network. Customers pay either per TB scanned (on-demand) or for reserved slot capacity.[^dremel20] Because it was serverless before the term was popular, there is no cluster to size and no idle warehouse to forget, and that is still its main advantage over provisioned rivals. **BigLake** extends BigQuery governance to Iceberg tables in Cloud Storage. Its metastore exposes an Iceberg REST endpoint so Spark and other engines share the same tables.[^biglake-irc] BigQuery ML and Gemini in BigQuery let analysts train models and generate SQL or Python inside the warehouse.
+**BigQuery is the product.** BigQuery splits storage (the Colossus file system, in a proprietary columnar format), compute (Dremel "slots") and a distributed in-memory shuffle tier, all joined by Google's datacenter network. Customers pay either per TB scanned (on-demand) or for reserved slot capacity.[^dremel20] Because it was serverless before the term was popular, there is no cluster to size and no idle warehouse to forget, and that is still its main advantage over provisioned rivals. **Lakehouse**, called BigLake until April 2026, extends BigQuery governance to Iceberg tables in Cloud Storage. Its metastore exposes an Iceberg REST endpoint so Spark and other engines share the same tables.[^biglake-irc] BigQuery ML and Gemini in BigQuery let analysts train models and generate SQL or Python inside the warehouse.
 
 **Next '26 changes.** Real-time replication from Spanner, AlloyDB and Cloud SQL into BigQuery is now GA, with replication to Iceberg tables in preview. A **cross-cloud lakehouse** lets BigQuery query data held in AWS or Azure without moving it. A remote [MCP](../glossary.md#model-context-protocol) server for BigQuery is GA.[^next26] **Knowledge Catalog** (the former Dataplex Universal Catalog; the API names are unchanged) is the governance and semantic-metadata layer. Google pitches it as context for agents, not only as a data inventory.[^gcp-kc]
 
@@ -291,7 +291,7 @@ The larger "investments" are stakes in the independents. Microsoft, AWS and Goog
 | Dimension | AWS | Google Cloud | Microsoft | Oracle | Databricks | Snowflake |
 |---|---|---|---|---|---|---|
 | Anchor asset | S3 | BigQuery | Fabric workspace and Power BI estate | Oracle Database and Exadata | Unity Catalog and lakehouse | Managed warehouse and Horizon |
-| Open-format stance | Iceberg in S3 Tables | Iceberg via BigLake | Delta-native, Iceberg-readable | Iceberg via Autonomous AI Lakehouse | Delta plus UniForm (Iceberg) | Iceberg tables GA; Polaris |
+| Open-format stance | Iceberg in S3 Tables | Iceberg via Lakehouse (ex-BigLake) | Delta-native, Iceberg-readable | Iceberg via Autonomous AI Lakehouse | Delta plus UniForm (Iceberg) | Iceberg tables GA; Polaris |
 | Multi-cloud reach | Weak | Medium (cross-cloud lakehouse) | Medium (shortcuts) | Strong (Database@ three clouds) | Strong (three clouds) | Strong (three clouds) |
 | Operational DB depth | Very high | High | High | Very high (mission-critical) | Emerging (Lakebase) | Emerging (Snowflake Postgres) |
 | BI distribution | Weak (QuickSight) | Medium (Looker) | Very high (Power BI) | Low | Medium (AI/BI) | Low |
@@ -352,7 +352,7 @@ See [Ch 24](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md) for data
 
 **Three questions for engineers or partner architects**
 
-1. "When an S3 Tables or BigLake Iceberg table is written by your engine, can Databricks or Snowflake write to it safely too?" *Good:* specifics on catalog-mediated commits and which engines are certified for writes, not just reads.
+1. "When an S3 Tables or Google Lakehouse (ex-BigLake) Iceberg table is written by your engine, can Databricks or Snowflake write to it safely too?" *Good:* specifics on catalog-mediated commits and which engines are certified for writes, not just reads.
 2. "How does zero-ETL or mirroring handle schema changes and deletes, and what is the end-to-end lag?" *Good:* a clear description of the CDC path, its limits, and what happens on a source schema change.
 3. "With Database@Azure or @AWS, where does the Exadata hardware sit, who operates it, and how does networking to the host cloud work?" *Good:* Oracle-operated hardware in the host's datacenter, a low-latency private interconnect, and billing through the host cloud.
 

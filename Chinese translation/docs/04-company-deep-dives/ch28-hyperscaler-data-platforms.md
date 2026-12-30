@@ -90,7 +90,7 @@ flowchart LR
     end
     subgraph GCP["Google Cloud：以引擎为锚"]
         direction TB
-        G1["Cloud Storage 加 BigLake<br/>Iceberg"] --> G2["Knowledge Catalog<br/>原 Dataplex"]
+        G1["Cloud Storage 加 Lakehouse<br/>Iceberg，原 BigLake"] --> G2["Knowledge Catalog<br/>原 Dataplex"]
         G2 --> G3["BigQuery<br/>源自 Dremel"]
         G3 --> G4["Spanner、AlloyDB、Bigtable"]
         G4 --> G5["Gemini Enterprise<br/>Agent Platform"]
@@ -119,8 +119,8 @@ flowchart LR
 | 能力 | AWS | Google Cloud | Microsoft | Oracle |
 |---|---|---|---|---|
 | 对象存储 | S3（自 re:Invent 2025 起单对象最大 50 TB） | Cloud Storage | Azure Blob / ADLS Gen2；OneLake 作为逻辑层 | OCI Object Storage |
-| 托管开放表 | S3 Tables（Iceberg；支持全部 v3 数据类型；PutRows 流式写入，2026 年 11 月） | BigLake Iceberg 表 | OneLake Delta（通过表 API 和元数据虚拟化支持 Iceberg） | Autonomous AI Lakehouse（Iceberg 读取，外加完整 SQL 创建/更新/删除，2026 年 10 月） |
-| 目录 / 数据治理 | Glue Data Catalog、Lake Formation、SageMaker Catalog；AWS Context 图谱（2026 年 12 月） | Knowledge Catalog（原 Dataplex Universal Catalog；语义模型 2026 年 11 月正式可用）；BigLake metastore（Iceberg REST） | OneLake 目录、Microsoft Purview | OCI Data Catalog；Data Safe |
+| 托管开放表 | S3 Tables（Iceberg；支持全部 v3 数据类型；PutRows 流式写入，2026 年 11 月） | Google Cloud Lakehouse Iceberg 表（2026 年 4 月前名为 BigLake） | OneLake Delta（通过表 API 和元数据虚拟化支持 Iceberg） | Autonomous AI Lakehouse（Iceberg 读取，外加完整 SQL 创建/更新/删除，2026 年 10 月） |
+| 目录 / 数据治理 | Glue Data Catalog、Lake Formation、SageMaker Catalog；AWS Context 图谱（2026 年 12 月） | Knowledge Catalog（原 Dataplex Universal Catalog；语义模型 2026 年 11 月正式可用）；Lakehouse runtime catalog（Iceberg REST；原 BigLake metastore） | OneLake 目录、Microsoft Purview | OCI Data Catalog；Data Safe |
 | 数据仓库 / SQL 分析 | Redshift（RA3、Serverless）、Athena（DuckDB 引擎预览，2026 年 12 月） | BigQuery | Fabric Data Warehouse；Synapse（遗留） | Autonomous Data Warehouse |
 | Spark / 数据湖处理 | EMR、Glue | Dataproc、BigQuery Spark | Fabric Spark；Azure Databricks（第一方） | OCI Data Flow |
 | 关系型 OLTP | Aurora（Postgres/MySQL）、RDS | AlloyDB、Cloud SQL | Azure SQL、SQL Server 2025、Azure Database for PostgreSQL、Fabric HorizonDB（预览） | Oracle AI Database 26ai、Exadata、MySQL HeatWave |
@@ -161,7 +161,7 @@ flowchart LR
 
 ### Google Cloud
 
-**BigQuery 就是产品本身。** BigQuery 把存储（Colossus 文件系统，采用专有列式格式）、计算（Dremel “slot”）和分布式内存 shuffle 层拆分开，并通过 Google 的数据中心网络连接起来。客户可以按扫描的 TB 数付费（按需），也可以购买预留的 slot 容量。[^dremel20] 由于它在“无服务器”一词流行之前就已是无服务器形态，客户无需规划集群规模，也不会忘记关闭闲置的仓库，这仍是它相对预置型竞品的主要优势。**BigLake** 把 BigQuery 的治理能力扩展到 Cloud Storage 中的 Iceberg 表。其元数据存储暴露 Iceberg REST 端点，使 Spark 和其他引擎可以共享同一批表。[^biglake-irc] BigQuery ML 和 Gemini in BigQuery 让分析师在数据仓库内训练模型并生成 SQL 或 Python。
+**BigQuery 就是产品本身。** BigQuery 把存储（Colossus 文件系统，采用专有列式格式）、计算（Dremel “slot”）和分布式内存 shuffle 层拆分开，并通过 Google 的数据中心网络连接起来。客户可以按扫描的 TB 数付费（按需），也可以购买预留的 slot 容量。[^dremel20] 由于它在“无服务器”一词流行之前就已是无服务器形态，客户无需规划集群规模，也不会忘记关闭闲置的仓库，这仍是它相对预置型竞品的主要优势。**Lakehouse**（2026 年 4 月前名为 BigLake）把 BigQuery 的治理能力扩展到 Cloud Storage 中的 Iceberg 表。其元数据存储暴露 Iceberg REST 端点，使 Spark 和其他引擎可以共享同一批表。[^biglake-irc] BigQuery ML 和 Gemini in BigQuery 让分析师在数据仓库内训练模型并生成 SQL 或 Python。
 
 **Next '26 的变化。** 从 Spanner、AlloyDB 和 Cloud SQL 到 BigQuery 的实时复制现已正式可用，复制到 Iceberg 表的功能处于预览阶段。**跨云湖仓**让 BigQuery 无需搬迁即可查询存放在 AWS 或 Azure 中的数据。BigQuery 的远程 [MCP](../glossary.md#model-context-protocol) 服务器已正式可用。[^next26] **Knowledge Catalog**（原 Dataplex Universal Catalog；API 名称不变）是数据治理与语义元数据层。Google 把它定位为智能体的上下文，而不仅仅是数据清单。[^gcp-kc]
 
@@ -310,7 +310,7 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 | 维度 | AWS | Google Cloud | Microsoft | Oracle | Databricks | Snowflake |
 |---|---|---|---|---|---|---|
 | 锚定资产 | S3 | BigQuery | Fabric 工作空间与 Power BI 存量用户 | Oracle Database 与 Exadata | Unity Catalog 与湖仓 | 托管数据仓库与 Horizon |
-| 开放格式立场 | S3 Tables 中的 Iceberg | 通过 BigLake 支持 Iceberg | 原生 Delta，可读 Iceberg | 通过 Autonomous AI Lakehouse 支持 Iceberg | Delta 加 UniForm（Iceberg） | Iceberg 表正式可用；Polaris |
+| 开放格式立场 | S3 Tables 中的 Iceberg | 通过 Lakehouse（原 BigLake）支持 Iceberg | 原生 Delta，可读 Iceberg | 通过 Autonomous AI Lakehouse 支持 Iceberg | Delta 加 UniForm（Iceberg） | Iceberg 表正式可用；Polaris |
 | 多云覆盖 | 弱 | 中（跨云湖仓） | 中（快捷方式） | 强（三大云上的 Database@） | 强（三大云） | 强（三大云） |
 | 操作型数据库深度 | 很高 | 高 | 高 | 很高（关键任务） | 新兴（Lakebase） | 新兴（Snowflake Postgres） |
 | BI 分发能力 | 弱（QuickSight） | 中（Looker） | 很高（Power BI） | 低 | 中（AI/BI） | 低 |
@@ -375,7 +375,7 @@ Microsoft 在 FabCon 2025 上表示，Fabric 已有超过 **19,000 家付费客�
 
 **向工程师或合作伙伴架构师提出的三个问题**
 
-1. “当 S3 Tables 或 BigLake 的 Iceberg 表由你们的引擎写入时，Databricks 或 Snowflake 也能安全地写入吗？” *好的回答：*具体说明由目录协调的提交，以及哪些引擎已获认证可以写入，而不仅仅是读取。
+1. “当 S3 Tables 或 Google Lakehouse（原 BigLake）的 Iceberg 表由你们的引擎写入时，Databricks 或 Snowflake 也能安全地写入吗？” *好的回答：*具体说明由目录协调的提交，以及哪些引擎已获认证可以写入，而不仅仅是读取。
 2. “零 ETL 或镜像如何处理模式变更和删除？端到端延迟是多少？” *好的回答：*清楚描述 CDC 路径及其限制，以及源端模式变更时会发生什么。
 3. “使用 Database@Azure 或 @AWS 时，Exadata 硬件放在哪里、由谁运维、与宿主云之间的网络如何连接？” *好的回答：*硬件由 Oracle 运维、位于宿主云的数据中心内，通过低延迟私有互连连接，并通过宿主云计费。
 

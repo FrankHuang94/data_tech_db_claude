@@ -9,6 +9,7 @@
 - **安全平台成为最大的买家。** CrowdStrike 同意以约 $43.9B 的企业价值（enterprise value，已披露；待完成）收购 Zscaler，这是目前数据集中规模最大的交易。Palo Alto Networks 同意以 $4.5B 收购 Applied Compute。[^crwd-zs][^panw-ac]
 - **运营型数据库与分析型数据库持续融合。** MongoDB 收购了分析引擎 Firebolt，ClickHouse 收购了 Postgres 公司 Xata。Chroma 同意加入 Replit，而 Replit 将关闭 Chroma Cloud：这是 2022–23 年向量数据库（vector database）一代公司中的首个退出案例。[^mdb-fb][^ch-xata][^chroma]
 - **Databricks 最近一次完成交割的估值仍为 $190B。** WSJ（2026-11-20）和 Bloomberg（2026-12-02）分别报道了约 $225B 和 $232B 估值的融资谈判。两者均为媒体报道，且尚无任何一轮融资完成交割。[^db-wsj][^db-bbg]
+- **后续说明，2026-12-16（本版截稿之后）。** Databricks 宣布以 **$236B 估值**融资 $4B，由 TPG 领投，并披露财年 Q3（2026 年 8–10 月）收入年化运行率超过 **$8B**，增速超过 70%。以上均为公司披露，新闻稿未说明 $236B 是投前还是投后估值。其他章节已采用这些数字；本章保留截至 2026-12-03 的已知情况。[^db-dec26]
 
 <a id="why-this-matters"></a>
 ## 为何重要
@@ -75,7 +76,7 @@ timeline
 
 私募估值的变动大于公开市场。**Mercor** 于 2026-11-10 以 $20B 估值融资 $750M，是其 2025 年 10 月估值的两倍。该估值为公司披露，Mercor 未说明这是投前还是投后估值。[^mercor] 参见[第 20 章](../03-ai-data-stack/ch20-training-data-supply-chain.md)和[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)。**LangChain** 以 $3B 估值融资 $300M，由 CapitalG 领投（公司披露，2026-11-13）。[^langchain] **Modal Labs** 于 10 月以 $15.75B 估值融资 $750M，并称其年化运行率（run-rate）超过 $1B（估值为媒体报道；年化运行率为公司披露）。[^modal] 两者均在[第 21 章](../03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md)中介绍。
 
-**Databricks** 尚未完成新一轮融资。WSJ 于 2026-11-20 报道了约 $225B 估值的早期谈判。Bloomberg 随后报道，Databricks 正洽谈以约 $232B 估值融资 $2–3B，TPG 正在商谈领投（2026-12-02）。两者均为媒体报道。[^db-wsj][^db-bbg] 以 8 月份超过 $7B 的年化运行率（公司披露的年化运行率）计算，$232B 约为 33x，而已完成交割的 $190B 一轮约为 27x（估算）。截至 2026-12-03，尚未披露 Q3 年化运行率（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。
+**Databricks** 尚未完成新一轮融资。WSJ 于 2026-11-20 报道了约 $225B 估值的早期谈判。Bloomberg 随后报道，Databricks 正洽谈以约 $232B 估值融资 $2–3B，TPG 正在商谈领投（2026-12-02）。两者均为媒体报道。[^db-wsj][^db-bbg] 以 8 月份超过 $7B 的年化运行率（公司披露的年化运行率）计算，$232B 约为 33x，而已完成交割的 $190B 一轮约为 27x（估算）。截至 2026-12-03，尚未披露 Q3 年化运行率（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。*后续说明：* 该轮融资与 Q3 数字均于 2026-12-16 公布，估值为 $236B，年化运行率超过 $8B（约 29.5x，本书计算）。[^db-dec26]
 
 **Cyera** 于 9 月完成一笔 $400M 的扩展融资，"估值超过 $12B"，11 月版遗漏了这一轮。该数字为公司披露。[^cyera-gs] **Eon** 是一家云备份公司，目前将备份数据作为 AI 数据源进行销售，以 $7B 估值融资 $250M，由 Georgian 领投，一年前的估值为 $4B。两项数字均见于 Eon 自己的公告（公司披露）。[^eon] 参见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
 
@@ -134,7 +135,7 @@ flowchart LR
 - Snowflake–Natoma 于 2026-06-03 完成交割，初步收购对价为 $128.3M（已披露，10-Q）。[^natoma]
 - Dynatrace–Arize 于 2026-10-01 完成交割，金额 $915M（已披露）。[^dt-arize]
 - Progress 于 2026-09-22 完成以 $400M 收购 Domo 平台业务，Domo 现更名为 Huckleberry.ai（Nasdaq: HUCK）。[^prog-domo]
-- Varonis 股东将于 2026-12-22 就 Proofpoint 交易进行投票。[^varonis-proxy]
+- Varonis 股东将于 2026-12-22 就 Proofpoint 交易进行投票。*后续说明（2026-12-30）：股东已于 2026-12-22 批准该交易，Proofpoint 于 2026-12-28 完成收购。*[^varonis-proxy]
 - Nscale 的 S-1/A 披露 Anyscale 的价格为 $1.65B 的 Nscale 股权，交割与 Nscale 的 IPO 挂钩。[^nscale]
 
 SAP 的半年报对 Dremio（现金约 €0.5B，按我们的换算约合 $590M，估算）、Reltio（€1,076M）和 Prior Labs（约 €0.4B）给出了价值。[^sap-h1] 参见[第 39 章](../05-business-and-economics/ch39-ma-history.md)和[第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)。
@@ -181,7 +182,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 <a id="what-did-not-change"></a>
 ## 未发生变化的内容
 
-若干锚点保持不变。Databricks 最近一次完成交割的估值仍为 $190B，最近一次公布的年化运行率仍超过 $7B（公司披露，2026 年 8 月）。在新一轮融资完成交割或公布新数据之前，这两个数字都不应被覆盖。[^db-aug] MongoDB 仍由临时 CEO 掌舵。[^mdb-q3] Proofpoint–Varonis 和 Nscale–Anyscale 仍待完成。[^varonis-proxy][^nscale] Gartner 的 DBMS 市场规模数据没有变化，欧盟《数据法》（EU Data Act）的各项日期也没有变化。关于欧盟《数字综合法案》（Digital Omnibus），欧盟理事会已通过其立场，但欧洲议会尚未通过，因此 GDPR 仍按现行文本适用（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。[^omnibus]
+若干锚点保持不变。Databricks 最近一次完成交割的估值仍为 $190B，最近一次公布的年化运行率仍超过 $7B（公司披露，2026 年 8 月）。在新一轮融资完成交割或公布新数据之前，这两个数字都不应被覆盖。[^db-aug]（两者均已于 2026-12-16 被更新，见本章开头的后续说明。） MongoDB 仍由临时 CEO 掌舵。[^mdb-q3] Proofpoint–Varonis 和 Nscale–Anyscale 仍待完成（后续说明：Varonis 交易已于 2026-12-28 完成）。[^varonis-proxy][^nscale] Gartner 的 DBMS 市场规模数据没有变化，欧盟《数据法》（EU Data Act）的各项日期也没有变化。关于欧盟《数字综合法案》（Digital Omnibus），欧盟理事会已通过其立场，但欧洲议会尚未通过，因此 GDPR 仍按现行文本适用（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）。[^omnibus]
 
 核心论点同样没有改变，而本月的证据支持这一论点。价值正在向目录、语义上下文和智能体访问迁移。单点工具不断被吸收：Chroma Cloud 即将关闭，Ascend.io 正在逐步关停，Firebolt 的售价仅为其最近一次估值的一小部分。存储厂商不断收购紧邻数据字节的元数据层，正如 NetApp 收购 PEAK:AIO 那样。[市场地图](ch00-2-market-map.md)已根据上述所有权变化重新标注。
 
@@ -204,7 +205,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 <a id="sources"></a>
 ## 资料来源
 
-[^ma-csv]: AI Data Atlas 数据集 `data/ma_deals.csv`（174 笔交易，为最终行数：171 笔日期在 2010 年至 2026-11-23 之间，另加三笔 2007 年的 BI 交易；在 2026-12-03 合并时发现的一条重复 Rocket Software–Vertica 记录已删除；每行都载有各自的来源 URL、金额口径和状态），于 2026-12-03 由本次更新的暂存文件合并而成；检索 2026-12-03。ServiceNow–data.world 一行引用 ServiceNow 新闻中心，https://www.servicenow.com/de/company/media/press-room/workflow-data-fabric-ai-agents.html（于 Q3 2025 完成；未注明具体日期）。
+[^ma-csv]: AI Data Atlas 数据集 `data/ma_deals.csv`（174 笔交易，为最终行数：171 笔日期在 2010 年至 2026-11-23 之间，另加三笔 2007 年的 BI 交易；在 2026-12-03 合并时发现的一条重复 Rocket Software–Vertica 记录已删除；每行都载有各自的来源 URL、金额口径和状态），于 2026-12-03 由本次更新的暂存文件合并而成；检索 2026-12-03。ServiceNow–data.world 一行引用 ServiceNow 新闻中心，https://www.servicenow.com/de/company/media/press-room/workflow-data-fabric-ai-agents.html（于 Q3 2025 完成；未注明具体日期）。后续说明（2026-12-30）：又补充了四笔已完成交易（ClickHouse–LibreChat、CoreWeave–Bufstream、ClickHouse–RunReveal 和 EDB–Altinity），文件现收录 178 笔交易。
 [^funding-csv]: AI Data Atlas 数据集 `data/private_funding.csv`（117 轮融资；估值口径见各行），合并于 2026-12-03；检索 2026-12-03。
 [^comps-dec]: AI Data Atlas 数据集 `data/public_comps.csv`，截至 2026-12-02 的数据行（stockanalysis.com 统计页面，例如 https://stockanalysis.com/stocks/snow/statistics/ 和 https://stockanalysis.com/stocks/p/statistics/），11 月版数值取自同一文件中截至 2026-10-01 至 2026-10-30 的数据（检索 2026-11-01）；检索 2026-12-03。EV/未来 12 个月收入倍数及回归（剔除 Palantir、Confluent 和 Domo）为估算；未来 12 个月收入大多以财年指引作为替代。Snowflake、Salesforce 和 C3.ai 的股价早于其 2026-12-02 盘后发布的业绩。
 [^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布 2026-12-02（转载：https://finance.yahoo.com/markets/stocks/articles/snowflake-reports-financial-results-third-210500698.html）；检索 2026-12-03。收入为 GAAP；NRR 和客户数为公司披露；指引为公司披露。FY2027 = 2026 年 2 月–2027 年 1 月。
@@ -220,6 +221,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 [^ep-dm]: Everpure 新闻稿，"Everpure Announces New Data Management Capabilities for Production AI at Scale," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html，发布 2026-09-30；检索 2026-12-03。厂商宣称。
 [^db-wsj]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo，发布 2026-11-21（转述 2026-11-20 的 WSJ 报道）；检索 2026-12-03。媒体报道的谈判。
 [^db-bbg]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding，发布 2026-12-02（付费内容；详情参见 Sulat，https://news.sulat.com/2026/12/03/databricks-funding-round/，发布 2026-12-03）；检索 2026-12-03。媒体报道的谈判；未确认为投前还是投后估值。
+[^db-dec26]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。
 [^db-aug]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13；检索 2026-12-03。公司披露的年化运行率与估值。
 [^mercor]: Reuters via Investing.com, "AI training startup Mercor valued at $20 billion in latest funding round," https://www.investing.com/news/stock-market-news/ai-training-startup-mercor-valued-at-20-billion-in-latest-funding-round-5016179，发布 2026-11-10；检索 2026-12-03。估值为公司披露。
 [^langchain]: LangChain blog, "Series C," https://www.langchain.com/blog/series-c，发布 2026-11-13；检索 2026-12-03。公司披露。
@@ -243,7 +245,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 [^natoma]: Snowflake Inc., Form 10-Q for the quarter ended 2026-07-31, https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm，提交于 2026-09；Snowflake 投资者关系公告，https://investors.snowflake.com/news/news-details/2026/Snowflake-Announces-Intent-to-Acquire-Natoma-Providing-Secure-Connectivity-For-The-Agentic-Enterprise/default.aspx，发布 2026-05-27；检索 2026-12-03。已披露的初步收购对价。
 [^dt-arize]: Dynatrace 新闻稿，"Dynatrace completes acquisition of Arize," https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize，发布 2026-10-01；检索 2026-12-03。已披露，以后续调整为准。
 [^prog-domo]: GlobeNewswire via FinancialContent, "Progress Software Completes Acquisition of Domo's AI and Data Platform Business," https://www.financialcontent.com/article/gnwcq-2026-9-22-progress-software-completes-acquisition-of-domos-ai-and-data-platform-business，发布 2026-09-22；Nasdaq Trader 通知，https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-672，发布 2026-09-23；检索 2026-12-03。
-[^varonis-proxy]: Varonis Systems, Inc.，最终委托书（DEFM14A），https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，发布 2026-11-16；检索 2026-12-03。
+[^varonis-proxy]: Varonis Systems, Inc.，最终委托书（DEFM14A），https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，发布 2026-11-16；检索 2026-12-03。2026-12-28 完成：Proofpoint 新闻稿，https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis，发布 2026-12-28；股东于 2026-12-22 批准：Varonis Form 8-K，https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm；检索 2026-12-30。
 [^nscale]: Nscale, Form S-1/A, https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm，提交于 2026-11-12；检索 2026-12-03。已披露的对价，以 Nscale 股权支付。
 [^sap-h1]: SAP SE, Half-Year Report 2026 (Form 6-K Exhibit 99.2), https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_ex99-2.htm，发布 2026-07-23；检索 2026-12-03。IFRS；Dremio 的美元金额采用 ECB 汇率 1.1770（2026-05-07）换算，为估算。
 [^aws-reinvent]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates，发布 2026-11-30（实时更新）；GeekWire，"Amazon's DuckDB bet takes shape as AWS rebuilds Athena…," https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/，发布 2026-12-01；检索 2026-12-03。状态为公司披露（公开预览）。

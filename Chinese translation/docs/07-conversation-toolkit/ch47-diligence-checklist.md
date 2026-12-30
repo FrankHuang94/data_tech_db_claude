@@ -6,7 +6,7 @@
 
 - **数据基础设施的尽职调查（due diligence）总是在可预见的地方失败。** 大多数失败可以追溯到四类缺口之一：一个没有人与 GAAP 核对过的收入指标；一份买方无法控制的许可证或一个买方无法掌控的社区；一个 Databricks、Snowflake 或某家超大规模云厂商即将免费推出的功能；或者一种与收购方自身定价模式相冲突的定价模式。本章针对这四类缺口给出一份清单，并按八个工作流加以组织。
 - **每个工作流都遵循相同的模式：问什么、要什么材料、好的样子是什么、以及危险信号。** 危险信号表（图 47.5）列出了 18 项测试。加权评分矩阵（图 47.6）把调查发现转化为一个投资委员会（IC）可以在不同标的之间比较的数字，并包含可以否决总分的一票否决标准。
-- **单位经济的权重最高，因为其定义最不标准。** [收入年化运行率](../glossary.md#revenue-run-rate)、[ARR](../glossary.md#annual-recurring-revenue) 和 GAAP 收入是三个不同的数字。Databricks 披露的公司年化运行率超过 $7B，而 Fivetran 与 dbt Labs 披露的合计 ARR "接近 $600M"。两者都不是经审计的收入。[^db-7b][^fivetran-dbt]
+- **单位经济的权重最高，因为其定义最不标准。** [收入年化运行率](../glossary.md#revenue-run-rate)、[ARR](../glossary.md#annual-recurring-revenue) 和 GAAP 收入是三个不同的数字。Databricks 披露的公司年化运行率超过 $8B，而 Fivetran 与 dbt Labs 披露的合计 ARR "接近 $600M"。两者都不是经审计的收入。[^db-7b][^fivetran-dbt]
 - **平台吸收风险是决定性的产品问题。** 向量检索（vector search）、文档解析、Postgres、湖仓一体（lakehouse）引擎以及 MCP 网关，在 2024 至 2026 年间都变成了平台功能或被平台收购。[^s3-vectors][^datavolo][^dremio][^ducklabs][^natoma] 在投入尽职调查费用之前，应先按差异化程度与吸收风险对标的进行筛选（图 47.2）。
 - **对于存储类收购方，整合契合度本身就是一个独立的工作流。** 需要回答的问题包括：与数据平台合作伙伴的渠道冲突、交易后能否留住开源社区，以及如何调和按 TB 计价与按用量计费（consumption pricing）。1touch 交易（$125.0M 现金，2026 年 5 月 7 日完成交割）是近期一个小型、元数据层收购的例子，其结构设计规避了上述大部分陷阱；现在判断结果还为时过早。[^1touch]
 
@@ -117,7 +117,7 @@ quadrantChart
 | KPI | 公式 | 参考点（口径、日期） | 尽职调查陷阱 |
 |---|---|---|---|
 | ARR | 某一时点经常性合同的年化价值 | Fivetran + dbt Labs "接近 $600M"（公司披露，2026 年 6 月）[^fivetran-dbt] | 用量型 ARR 是对用量的年化，而不是合同 |
-| 收入年化运行率 | 最近一季度收入 × 4（或单月 × 12） | Databricks >$7B（公司披露，未经审计，2026 年 8 月）[^db-7b] | 用峰值月份年化；混杂一次性与经常性收入 |
+| 收入年化运行率 | 最近一季度收入 × 4（或单月 × 12） | Databricks >$8B（公司披露，未经审计，2026 年 12 月）[^db-7b] | 用峰值月份年化；混杂一次性与经常性收入 |
 | 净收入留存率 | 客户群组第 2 年支出 ÷ 同一群组第 1 年支出 | Snowflake 129%（公司披露，Q3 FY2027）[^sf-q3] | 群组和窗口口径不一；滞后于季度拐点 |
 | 毛收入留存率 | （上期支出 − 缩减 − 流失）÷ 上期支出，上限为 100% | 上市可比公司很少披露[^fin-csv] | 强劲的 NRR 可能掩盖正在流失的客户基础 |
 | 毛利率 | （收入 − COGS）÷ 收入；按部署模式拆分 | Snowflake 产品 69.2% GAAP / 72.6% 非 GAAP（Q3 FY2027）；GitLab 约 86.5% 非 GAAP（Q2 FY2027）[^sf-q3][^comps] | 无服务器占比会压低百分比，但可能提高金额 |
@@ -305,7 +305,7 @@ quadrantChart
 <a id="sources"></a>
 ## 资料来源
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布 2026-08-13; 检索 2026-11-01. 公司披露的年化运行率，未经审计。
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。此前的新闻稿：https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13（>$7B，增速 >80%；投后估值 $190B）。
 [^fivetran-dbt]: Fivetran, "Fivetran & dbt Labs complete merger to create the data infrastructure for trusted AI agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents, 发布 2026-06; 检索 2026-11-01. 公司披露的 ARR。
 [^s3-vectors]: Amazon Web Services, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025, 发布 2025-12; Blocks & Files, "AWS piles on S3 upgrades from vector search to 50 TB objects," https://www.blocksandfiles.com/ai-ml/2025/12/03/aws-piles-on-s3-upgrades-from-vector-search-to-50-tb-objects/1704690, 发布 2025-12-03; 检索 2026-11-01. 公司披露。
 [^datavolo]: Snowflake 新闻稿， "Snowflake Agrees to Acquire Open Data Integration Platform Datavolo," https://www.snowflake.com/news/snowflake-agrees-to-acquire-open-data-integration-platform-datavolo/, 发布 2024-11-20; TechCrunch, 2024-11-20; 检索 2026-11-01.

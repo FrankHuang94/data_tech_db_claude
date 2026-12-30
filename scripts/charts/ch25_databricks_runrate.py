@@ -37,11 +37,11 @@ def make():
         for _, r in fy.iterrows():
             ax.annotate(f"FY ${r['v']:.1f}B", (r["dt"], r["v"]), xytext=(6, -12), textcoords="offset points",
                         fontsize=7.5, color=PALETTE["grey"])
-    ax.set_ylim(0, 8)
+    ax.set_ylim(0, 9)
     ax.set_ylabel("US$ billions (annualized)")
     ax.set_title("Databricks company-stated revenue run-rate, 2021–2026 (private; unaudited)")
     ax.legend(fontsize=8, frameon=False, loc="upper left")
     source_note(ax, "Source: data/ch25_databricks_runrate.csv (Databricks press releases; CNBC, Bloomberg, TechCrunch for "
                     "pre-2025 points). Most values are floors ('surpassed $X'); 2024-07 and 2025-01 are company projections. "
-                    "Run-rate definition not disclosed. Retrieved 2026-11-01.")
+                    "Run-rate definition not disclosed. Retrieved 2026-12-30.")
     return [save(fig, "ch25_databricks_runrate")]

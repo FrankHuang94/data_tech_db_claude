@@ -261,7 +261,7 @@ flowchart LR
 ## 主要参与者
 
 - **关系型：**Oracle、Microsoft SQL Server、MySQL、PostgreSQL 及其众多托管变体，以及 [第 4 章](ch04-distributed-databases.md) 介绍的分布式 SQL 引擎。
-- **文档：**MongoDB 是该品类的领导者，现已成为多模型数据库。其 Atlas Vector Search 于 2023 年 12 月正式发布（GA），自管理 Community Edition 的向量检索于 2026 年 6 月 30 日正式发布。[^mdb-vs] 2026 年 11 月，MongoDB 还收购了分析引擎 Firebolt，以便在其运营数据旁边运行实时分析，而无需单独的数据管道（条款未披露）。[^mdb-firebolt]
+- **文档：**MongoDB 是该品类的领导者，现已成为多模型数据库。其 Atlas Vector Search 于 2023 年 12 月正式发布（GA），自管理 Community Edition 的向量检索于 2026 年 6 月 30 日正式发布。[^mdb-vs] 2026 年 11 月，MongoDB 还收购了分析引擎 Firebolt，以便在其运营数据旁边运行实时分析，而无需单独的数据管道（约 $164M 现金，已扣除所获现金）。[^mdb-firebolt]
 - **键值：**Redis Inc. 与由 Linux Foundation 支持的 Valkey 分叉、Amazon DynamoDB，以及 Memcached。[^redis]
 - **宽列：**Apache Cassandra（以及 DataStax，IBM 对其的收购于 2025 年 5 月 28 日完成交割）、[^datastax] ScyllaDB、Google Bigtable、Apache HBase。
 - **图：**Neo4j、Amazon Neptune、TigerGraph；以及 Stardog、Ontotext GraphDB 等 RDF 存储。
@@ -399,4 +399,4 @@ timeline
 [^ep-1touch]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，发布于 2026-06；Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch，发布于 2026-05-11；检索于 2026-11-01。
 [^ep-dm-sep]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," press release, https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（另见 PR Newswire, https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布于 2026-09-30；检索于 2026-12-03。"2026 年 10 月"可用为公司披露。
 [^tigerdata]: Tiger Data, "Timescale becomes Tiger Data…," newsroom, https://www.tigerdata.com/newsroom/timescale-becomes-tiger-data-defining-a-new-standard-as-the-fastest-postgresql-platform-for-modern-applications，发布于 2025-06-17；以及博客, https://tigerdata.com/blog/timescale-becomes-tigerdata；检索于 2026-12-03。
-[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。对价未披露；于 2026-11-16 完成交割。
+[^mdb-firebolt]: MongoDB, "MongoDB acquires Firebolt," company blog, https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布于 2026-11-17；MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm；检索于 2026-12-03（依据 `meta/verified-facts.md` 第 24 项）。对价约 $164M 现金，已扣除约 $85M 所获现金（已披露，10-Q 附注 12；2026-12-30 打开核对）；于 2026-11-16 完成交割。

@@ -196,10 +196,10 @@ def build_html(toc_entries, body_entries, pages: dict[str, int] | None, fonts: P
         else:
             body.append(f'<section class="chapter" id="chap-{key}"><span class="pm">@@PM:{key}@@</span>{content}</section>')
     cover = """<div class="cover"><div class="t1">AI 数据图谱</div><div class="t2">AI Data Atlas · 数据库、数据管道、数据平台与 AI 数据技术栈</div>
-<div class="bar"></div><div class="t3">技术如何运作 · 企业如何赚钱 · 数据栈与存储的交汇<br/>简体中文参考译本（英文原版为准）<br/>数据截至 2026-11-01</div></div>"""
+<div class="bar"></div><div class="t3">技术如何运作 · 企业如何赚钱 · 数据栈与存储的交汇<br/>简体中文参考译本（英文原版为准）<br/>数据截至 2026-12-03；待核实事项于 2026-12-30 逐条核对</div></div>"""
     notes = """<div class="notes"><h1>译本说明</h1>
 <p>本书为《AI Data Atlas》（AI 数据图谱）的简体中文参考译本，供阅读与打印参考之用；如与英文原版有出入，以仓库根目录下的英文原版为准。</p>
-<p>书中所有数字均保留英文原版中的标注（GAAP / 非 GAAP / 公司披露的年化运行率 / 媒体报道 / 估算）、财年口径与资料来源；公司、产品与人名保留英文。标记为 <code>[VERIFY: …]</code> 的内容表示原版中尚待核实的事项。</p>
+<p>书中所有数字均保留英文原版中的标注（GAAP / 非 GAAP / 公司披露的年化运行率 / 媒体报道 / 估算）、财年口径与资料来源；公司、产品与人名保留英文。标记为 <code>[VERIFY: …]</code> 的内容表示仍待核实的事项；2026-12-30 核对后全书只剩 4 处。</p>
 <p>图表（PNG 图表与 SVG 图）沿用英文原版，图中文字为英文；Mermaid 示意图已译为中文。脚注中的资料标题与网址保持原文。</p>
 <p>本 PDF 由 <code>scripts/zh_build_pdf.py</code> 自动生成。</p></div>"""
     return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 数据图谱（简体中文参考译本）</title>

@@ -228,7 +228,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **32. RBAC vs ABAC（基于角色与基于属性的访问控制）.** 基于角色的访问控制（RBAC）把权限授予角色；基于属性的访问控制（ABAC）则根据敏感度标签、区域和用途等属性对每个请求作出决定。规模一大，RBAC 就会膨胀出成千上万个角色，而 ABAC 通过标签实现扩展，就像办公室钥匙与检查安全级别的门禁读卡器之间的区别。（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）
 
-**33. DSPM（数据安全态势管理）.** 数据安全态势管理（DSPM）持续发现敏感数据存放在哪里、谁能够接触它以及其暴露程度，覆盖各个云、SaaS 和本地存储。它相当于审计前的存货盘点；Proofpoint 待完成的 Varonis 交易于 2026 年 10 月宣布，交易价值约 $6.3B（股权价值约 $5.71B；股东将于 2026-12-22 投票，预计 2027 年上半年完成交割），为该类别定了价。[^varonis]（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)、[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
+**33. DSPM（数据安全态势管理）.** 数据安全态势管理（DSPM）持续发现敏感数据存放在哪里、谁能够接触它以及其暴露程度，覆盖各个云、SaaS 和本地存储。它相当于审计前的存货盘点；Proofpoint 收购 Varonis 的交易于 2026 年 10 月宣布、2026-12-28 完成，交易价值约 $6.3B（股权价值约 $5.71B），为该类别定了价。[^varonis]（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)、[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
 
 **34. Data classification（数据分类）.** 按类型和敏感度（电子邮件地址、卡号、健康记录）给数据贴标签，使策略附着在标签上，而不是附着在每一张表上。分类器结合模式匹配、校验和以及机器学习模型，而规则随标签而行，就像集装箱上的危险品标识。（[第 15 章](../02-pipelines-and-governance/ch15-governance-security-privacy.md)）
 
@@ -286,7 +286,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **58. EV/NTM revenue（EV/未来 12 个月收入）.** 企业价值除以预期未来十二个月收入，相当于尚无可观 EBITDA 的公司的 EV/EBITDA。按 2026 年 12 月 2 日收盘价，Snowflake 的交易倍数接近 16.6x，Palantir 接近 51x（以 FY2026 指引为基础），两者都基于由指引推导出的未来 12 个月估算值。[^comps]（[第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md)）
 
-**59. Run-rate vs ARR（年化运行率与 ARR）.** 收入年化运行率把最近一个季度或月份的全部收入（包括用量收入）年化；年度经常性收入（ARR）则把已签约的订阅价值年化。Databricks 的">$7B 收入年化运行率"（公司披露，2026 年 8 月）既不是 ARR，也不是经审计的 GAAP 收入，正如晶圆厂某一个月的强劲产出并不等于一份已签署的长期协议。[^db-7b]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
+**59. Run-rate vs ARR（年化运行率与 ARR）.** 收入年化运行率把最近一个季度或月份的全部收入（包括用量收入）年化；年度经常性收入（ARR）则把已签约的订阅价值年化。Databricks 的">$8B 收入年化运行率"（公司披露，2026 年 12 月）既不是 ARR，也不是经审计的 GAAP 收入，正如晶圆厂某一个月的强劲产出并不等于一份已签署的长期协议。[^db-7b]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)、[第 36 章](../05-business-and-economics/ch36-unit-economics-kpis.md)）
 
 **60. Open core（开放核心）.** 免费开放开源核心，围绕它销售专有功能、托管服务或支持，Databricks（Spark）、Confluent（Kafka）和 MongoDB 都是这么做的。它能以低成本推动采用，就像用免费的参考设计来卖芯片，但超大规模云厂商同样可以托管这个免费核心。（[第 38 章](../05-business-and-economics/ch38-open-source-strategy.md)）
 
@@ -295,7 +295,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 <a id="companies"></a>
 ## 公司
 
-**62. Databricks.** 湖仓一体公司，由 Apache Spark 的创建者创立，基于开放格式销售数据工程、数据仓库、数据治理（Unity Catalog）、Postgres（Lakebase）和 AI 工具。2026 年 8 月，公司披露其收入年化运行率超过 $7B，增速超过 80%，并以 $190B 估值融资 $5B（公司披露）。[^db-7b] 2026 年末有媒体报道称公司正以约 $225–232B 的估值洽谈融资，尚未完成。[^db-talks]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）
+**62. Databricks.** 湖仓一体公司，由 Apache Spark 的创建者创立，基于开放格式销售数据工程、数据仓库、数据治理（Unity Catalog）、Postgres（Lakebase）和 AI 工具。2026 年 12 月，公司披露其收入年化运行率超过 $8B，增速超过 70%，并宣布以 $236B 估值融资 $4B，高于 8 月的 $190B（公司披露）。[^db-7b] 此前数周，媒体曾报道其以约 $225–232B 的估值洽谈融资。[^db-talks]（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）
 
 **63. Snowflake.** 将存算分离商业化的云数据仓库，目前正扩展到 Iceberg、Postgres 和 AI 智能体（Snowflake CoWork）。Q3 FY2027（2026 年 8–10 月）产品收入为 $1.68B，增长 45%（GAAP），FY2027 产品收入指引第三次上调，至 $6,232M（公司指引）。[^sf-q3]（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)、[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）
 
@@ -305,7 +305,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **66. ClickHouse.** 一个源自 Yandex 的开源列式数据库，为极速实时分析而构建：相当于市场中的高主频芯片。其公司于 2026 年 1 月获得媒体报道的 $15B 估值，并于 2026 年 5 月披露 ARR 超过 $250M。[^ch-seriesd][^ch-arr]（[第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)、[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
-**67. DuckDB.** 一个进程内分析型数据库（"分析领域的 SQLite"），无需服务器即可在笔记本电脑、notebook 或应用程序内部运行，是数据世界里的边缘芯片。AWS 收购了其背后的公司 DuckLabs（2026 年 8 月宣布，约 9 月完成，条款未披露），并于 12 月推出基于 DuckDB 的 Amazon Athena 预览；DuckDB 仍在 DuckDB Foundation 之下保持 MIT 许可。[^aws-duck]（[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
+**67. DuckDB.** 一个进程内分析型数据库（"分析领域的 SQLite"），无需服务器即可在笔记本电脑、notebook 或应用程序内部运行，是数据世界里的边缘芯片。AWS 收购了其背后的公司 DuckLabs（2026 年 8 月宣布，9 月完成，条款未披露），并于 12 月推出基于 DuckDB 的 Amazon Athena 预览；DuckDB 仍在 DuckDB Foundation 之下保持 MIT 许可。[^aws-duck]（[第 31 章](../04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md)）
 
 **68. Confluent.** 由 Kafka 创建者创立的公司，销售托管的 Kafka 和 Flink。FY2025（日历年）收入为 $1,166.7M，增长 21%（GAAP），其中 Confluent Cloud 贡献 $624M；IBM 于 2026 年 3 月 17 日完成了约 $11B 的收购。[^cflt][^ibm-close]（[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)）
 
@@ -359,8 +359,8 @@ flowchart LR
 
 | 指标 | 数值 | 口径与期间 | 条目 |
 |---|---|---|---|
-| Databricks 收入年化运行率 | >$7B，增速 >80% | 公司披露的年化运行率，2026 年 8 月 | 59、62 |
-| Databricks 估值 | $190B（$5B 融资轮）；洽谈中约 $225–232B | 公司披露，私募融资轮于 2026-08-13 完成；洽谈为媒体报道，2026 年 11–12 月 | 62 |
+| Databricks 收入年化运行率 | >$8B，增速 >70% | 公司披露的年化运行率，2026 年 12 月 | 59、62 |
+| Databricks 估值 | $236B（$4B 融资轮）；8 月为 $190B | 公司披露，私募融资轮于 2026-12-16 宣布；未说明投前或投后 | 62 |
 | Snowflake 产品收入 | $1.68B，+45% | GAAP，Q3 FY2027（2026 年 8–10 月） | 63 |
 | Snowflake NRR | 129% | 公司 KPI，Q3 FY2027 | 54 |
 | Snowflake RPO | $9.57B，+21%（FY2026 年末为 $9.77B） | GAAP，Q3 FY2027 | 55 |
@@ -379,7 +379,7 @@ flowchart LR
 
 | 人们常说 | 实际情况 | 为何重要 | 条目 |
 |---|---|---|---|
-| 说 Databricks "ARR 为 $7B" | 这是公司披露的**收入年化运行率**（近期收入的年化值，包含用量收入），既不是 ARR，也不是 GAAP 收入 | 把 ARR 倍数套用到用量型年化运行率上，会高估收入的持久性 | 59 |
+| 说 Databricks "ARR 为 $8B" | 这是公司披露的**收入年化运行率**（近期收入的年化值，包含用量收入），既不是 ARR，也不是 GAAP 收入 | 把 ARR 倍数套用到用量型年化运行率上，会高估收入的持久性 | 59 |
 | 把"数据湖"和"湖仓一体"当作同义词 | 湖仓一体是数据湖**加上**提供事务和数据治理的表格式与目录 | 价值以及厂商锁定都存在于元数据层 | 10 |
 | 把任何向量检索都叫作"向量数据库" | 向量**索引**是一种数据结构。向量**数据库**是围绕索引构建的完整系统 | 如今大多数在位厂商都提供向量索引，这挤压了独立向量数据库的空间 | 39 |
 | "零 ETL 意味着没有副本" | 它的意思是**无需你自建管道**。数据仍然被复制并存储两份 | 存储和出口流量费并不会消失 | 27 |
@@ -437,7 +437,7 @@ flowchart LR
 
 [^cflt]: Confluent, Inc., Form 10-K for fiscal year 2025 （日历年；截至 2025-12-31）, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm, 发布 2026-02; Business Wire, "Confluent Announces Fourth Quarter and Fiscal Year 2025 Financial Results," https://www.businesswire.com/news/home/20260210008002/en/Confluent-Announces-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results, 发布 2026-02-10; 检索 2026-11-01. GAAP 总收入 $1,166.7M（+21%）；Confluent Cloud $624M（+27%）（`meta/verified-facts.md` #1）。
 
-[^varonis]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 （与 Proofpoint 的合并协议）, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, 发布 2026-10-15; 检索 2026-11-01. 每股 $49.75 现金；约 $6.3B 为标题交易价值，约 $5.71B 为股权价值；预计 2027 年上半年完成交割（`data/ma_deals.csv`；`meta/verified-facts.md` #14）。
+[^varonis]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 （与 Proofpoint 的合并协议）, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, 发布 2026-10-15; 检索 2026-11-01. 每股 $49.75 现金；约 $6.3B 为标题交易价值，约 $5.71B 为股权价值；2026-12-28 完成（https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis，检索 2026-12-30）（`data/ma_deals.csv`；`meta/verified-facts.md` #14）。
 
 [^aiact]: Regulation (EU) 2024/1689 (Artificial Intelligence Act), EUR-Lex, https://eur-lex.europa.eu/eli/reg/2024/1689/oj, 发布 2024-07-12 （2024-08-01 生效；第 10 条关于数据与数据治理）; 检索 2026-11-01 （经由第 15 章）.
 
@@ -457,7 +457,7 @@ flowchart LR
 
 [^comps]: AI Data Atlas 数据集 `data/public_comps.csv`, Snowflake 行（EV $106.66B；未来 12 个月收入 $6.43B，为根据 FY2027 产品收入指引上推得出的估算；16.6x）和 Palantir 行（EV $432.63B；未来 12 个月收入 $8.532B，取自 FY2026 指引中值；50.7x）， stockanalysis.com, https://stockanalysis.com/stocks/snow/statistics/ 和 https://stockanalysis.com/stocks/pltr/statistics/，2026-12-02 收盘价（Snowflake 的股价早于其盘后发布的 Q3 财报）； 检索 2026-12-03. 估算。
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布 2026-08-13; 检索 2026-11-01. 公司披露的年化运行率，未经审计；以 $190B 估值融资 $5B 为公司披露（`data/private_funding.csv`；`meta/verified-facts.md` #8）。
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。此前的新闻稿：https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13（>$7B，增速 >80%；投后估值 $190B）。
 
 [^goog-q3]: Alphabet Inc., Form 8-K Exhibit 99.1, "Alphabet Announces Third Quarter 2026 Results," https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm, 发布 2026-10-28; 检索 2026-11-01. GAAP 分部收入，包括 AI 算力和 TPU 销售（经由第 28 章；`meta/verified-facts.md` #4）。
 

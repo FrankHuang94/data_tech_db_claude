@@ -1,8 +1,8 @@
 """Ch 39: deal count and disclosed value by category group, from data/ma_deals.csv.
 
 Left panel: number of deals per category group, split by value basis
-(disclosed / press-reported / undisclosed; the one "company-stated" row, an
-acquirer's own approximate figure, is counted with disclosed so the bars sum
+(disclosed / press-reported / undisclosed; "company-stated" rows, an
+acquirer's own approximate figure, are counted with disclosed so the bars sum
 to the file's row count). Right panel: sum of deal values
 that are disclosed or press-reported, per group (US$B). Corrections staged in
 data/staging/ch39-ma_deals.csv (rows whose outcome starts with CORRECTION) are
@@ -81,6 +81,6 @@ def make():
     a2.set_title("Value where a number exists")
     source_note(a1, f"Source: data/ma_deals.csv ({len(d)} curated deals, {d['date'].min()[:4]}–{d['date'].max()[:7]}). "
                     "Not an exhaustive census; values mix equity and enterprise value and exclude undisclosed deals. "
-                    "Retrieved 2026-12-03.")
+                    "Retrieved 2026-12-30.")
     fig.tight_layout()
     return [save(fig, "ch39_deals_by_category")]

@@ -241,7 +241,7 @@ The incumbents that lasted did so by changing business model or by becoming the 
 | PostgreSQL | 2 (Postgres 1986) | Open source, the default for new applications | License permissive enough for every cloud to host it; extensions absorb new data types[^postgres][^pgvector] |
 | MongoDB | 4 | Public; ~$2.46B FY2026 revenue | Moved to Atlas managed service and SSPL license[^mdb-q4][^mdb-sspl] |
 | Cloudera / Hortonworks / MapR | 5 | Merged, taken private, or sold for assets | On-premises subscriptions on shared free code[^ma-hortonworks][^ma-mapr][^ma-cloudera] |
-| Databricks | 6 | Private; >$7B run-rate, $190B valuation (press-reported talks at ~$232B, Dec 2026) | Cloud-only delivery from day one[^constellation][^db-talks] |
+| Databricks | 6 | Private; >$8B run-rate, $236B valuation (company-stated, Dec 2026; talks at ~$232B had been press-reported) | Cloud-only delivery from day one[^db-dec26][^db-talks] |
 | Snowflake | 7 | Public; $4.47B FY2026 product revenue | Separation of storage and compute plus consumption pricing[^sf-fy26] |
 | Pinecone and peers | 9 | Private; Pinecone reportedly explored a sale in 2025; Chroma joined Replit and closed its cloud service in 2026 | Category absorbed by incumbents within about three years[^pinecone-b][^pinecone-sale][^replit-chroma] |
 
@@ -272,7 +272,7 @@ Three long-run trends connect the nine eras, and each points to the next few yea
 | Snowflake IPO | $120/share, ~$3.4B raised | Prospectus | Priced 2020-09-15, traded 2020-09-16[^sf-ipo] |
 | Snowflake product revenue FY2026 (Feb 2025–Jan 2026) | $4,472.3M | GAAP | 2026-02-25[^sf-fy26] |
 | Snowflake market cap | $105.30B (close before its Q3 FY2027 results) | Market data | 2026-12-02[^comps-snow] |
-| Databricks revenue run-rate / valuation | >$7B / $190B | Company-stated | 2026-08-13[^constellation] |
+| Databricks revenue run-rate / valuation | >$8B / $236B | Company-stated | 2026-12-16[^db-dec26] |
 | MongoDB revenue FY2026 (Feb 2025–Jan 2026) | ~$2.46B, +23% | GAAP | 2026-03-02[^mdb-q4] |
 | Pinecone Series B valuation | ~$750M | Press-reported | 2023-04-27[^pinecone-b] |
 | Databricks–Neon | ~$1B | Press-reported | 2025-05-15[^neon-deal] |
@@ -382,6 +382,7 @@ For a strategy team, the pattern suggests one option to evaluate, based on publi
 [^nsdi]: M. Zaharia et al., "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing," USENIX NSDI 2012, https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia, published 2012-04; retrieved 2026-11-01.
 [^spark-tlp]: Apache Spark, "Spark becomes top-level Apache project," https://spark.apache.org/news/spark-becomes-tlp.html, published 2014-02-27; retrieved 2026-12-30.
 [^wiki]: Wikipedia, "Databricks," https://en.wikipedia.org/wiki/Databricks, accessed 2026-11-01 (founders and founding year; cloud-only delivery strategy as described in Ch 25); retrieved 2026-11-01.
+[^db-dec26]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year, published 2026-12-16; retrieved 2026-12-30. Company-stated and unaudited; $4B at a $236B valuation, led by TPG. The release does not say whether $236B is pre- or post-money. Multiples on it are our arithmetic.
 [^constellation]: Databricks press release, "Databricks grows 80% YoY, surpasses $7B revenue run-rate," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; Constellation Research, https://www.constellationr.com/insights/news/databricks-hits-7-billion-revenue-run-rate-q2-190-billion-valuation, published 2026-08; retrieved 2026-11-01. Company-stated run-rate and valuation.
 [^dremel]: S. Melnik et al., "Dremel: Interactive Analysis of Web-Scale Datasets," PVLDB 3(1), https://research.google/pubs/pub36632/, published 2010; retrieved 2026-11-01.
 [^dremel20]: S. Melnik et al., "Dremel: A Decade of Interactive SQL Analysis at Web Scale," PVLDB 13(12), https://www.vldb.org/pvldb/vol13/p3461-melnik.pdf, published 2020; retrieved 2026-11-01.
@@ -424,6 +425,6 @@ For a strategy team, the pattern suggests one option to evaluate, based on publi
 [^newsql]: A. Pavlo and M. Aslett, "What's Really New with NewSQL?," *ACM SIGMOD Record* 45(2), https://doi.org/10.1145/3003665.3003674, published 2016-06; retrieved 2026-11-01 (canonical citation, not live-fetched). Credits Aslett's 2011 451 Group report with coining the term.
 [^hadoop-capital]: Intel–Cloudera investment (announced 2014-03-31; ~$740M for ~18%, press-reported) and the Hortonworks (2014-12-12, Nasdaq) and Cloudera (2017-04-28, NYSE) IPOs; settled public record from company releases and press coverage at the time, not re-opened this session (reviewer-resolved 2026-11-01).
 [^replit-chroma]: Runtime Wire, "Chroma joins Replit to build a context layer for company agents," https://runtimewire.com/article/chroma-joins-replit-agent-context, published 2026-10-23; Dealroom, https://dealroom.co/news/167742-replit-buys-chroma-to-give-its-agents-memory-shuts-cloud-in-60-days/, published 2026-10-28; retrieved 2026-12-03. Terms undisclosed.
-[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, published 2026-11-17; retrieved 2026-12-03 (per `meta/verified-facts.md` item 24). Terms undisclosed.
+[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt, published 2026-11-17; retrieved 2026-12-03 (per `meta/verified-facts.md` item 24). Price: ~$164M cash, net of ~$85M cash acquired (disclosed), MongoDB Form 10-Q, Note 12, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm, retrieved 2026-12-30.
 [^ch-xata]: ClickHouse blog, "Managed Postgres GA and the Xata acquisition," https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition, published 2026-11-09; retrieved 2026-12-03. Terms undisclosed.
-[^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, published 2026-12-02 (paywalled; via `meta/refresh-2026-12/r2-private-findings.md`); retrieved 2026-12-03. Press-reported talks, not a closed round; $190B (August 2026) remains the last closed mark.
+[^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, published 2026-12-02 (paywalled; via `meta/refresh-2026-12/r2-private-findings.md`); retrieved 2026-12-03. Press-reported talks, overtaken by the $236B round announced on 2026-12-16.

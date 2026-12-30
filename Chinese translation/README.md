@@ -4,7 +4,7 @@
 
 > **打印版 PDF：** [`AI-Data-Atlas-zh.pdf`](AI-Data-Atlas-zh.pdf)（A4，1006 页，2026-12-03 更新，含封面、带页码的目录、书签、全部章节与术语表；由 `scripts/zh_build_pdf.py` 生成）。
 
-> **时间有限？先读高管速览：** [`AI-Data-Atlas-zh-executive-overview.pdf`](AI-Data-Atlas-zh-executive-overview.pdf)（A4，68 页，数据截至 2026-12-03）。每页一个主题、一句结论，另有 13 页“图解”（全册共 15 幅机制图），涵盖技术、公司、估值与并购、趋势、对 Everpure 的启示和会议工具，并附自测题与七天学习计划。文字源文件在 [`executive-overview/`](executive-overview/)，由 `scripts/zh_build_exec_overview.py` 生成。
+> **时间有限？先读高管速览：** [`AI-Data-Atlas-zh-executive-overview.pdf`](AI-Data-Atlas-zh-executive-overview.pdf)（A4，68 页，数据截至 2026-12-03，2026-12-30 核对来源）。每页一个主题、一句结论，另有 13 页“图解”（全册共 15 幅机制图），涵盖技术、公司、估值与并购、趋势、对 Everpure 的启示和会议工具，并附自测题与七天学习计划。文字源文件在 [`executive-overview/`](executive-overview/)，由 `scripts/zh_build_exec_overview.py` 生成。
 
 
 **数据库、数据管道、数据平台与 AI 数据栈：技术如何运作、企业如何赚钱，以及这一切如何与存储交汇。**
@@ -32,63 +32,63 @@
 ## 目录与进度
 
 <!-- AUTO:CONTENTS START -->
-**53 章 · 233,130 个正文词 · 502 个图表 · 344 个未解决的 [VERIFY] 标记**（统计来自 `scripts/qa_report.py`；正文词数不含表格、代码/Mermaid、图注和脚注）。
+**53 章 · 235,585 个正文词 · 502 个图表 · 4 个未解决的 [VERIFY] 标记**（统计来自 `scripts/qa_report.py`；正文词数不含表格、代码/Mermaid、图注和脚注）。
 
 | 部分 | 章节 | 正文词数 | 图表数 | [VERIFY] | 已审阅 |
 |---|---|---|---|---|---|
-| 第 0 部分 | [0.1 如何使用本图谱](docs/00-start-here/ch00-1-how-to-use.md) | 1,899 | 5 | 0 | ✓ |
-| 第 0 部分 | [0.2 一页纸市场地图](docs/00-start-here/ch00-2-market-map.md) | 2,309 | 4 | 0 | ✓ |
-| 第 0 部分 | [0.3 最新变化：2026 年 12 月更新](docs/00-start-here/ch00-3-whats-new.md) | 2,111 | 7 | 2 |  |
-| 第 1 部分 | [1. 数据栈全景图](docs/01-data-systems-foundations/ch01-data-stack-map.md) | 3,479 | 10 | 4 | ✓ |
-| 第 1 部分 | [2. 数据模型](docs/01-data-systems-foundations/ch02-data-models.md) | 3,297 | 7 | 3 | ✓ |
-| 第 1 部分 | [3. 数据库内部如何工作](docs/01-data-systems-foundations/ch03-database-internals.md) | 4,485 | 10 | 1 | ✓ |
-| 第 1 部分 | [4. 分布式数据库](docs/01-data-systems-foundations/ch04-distributed-databases.md) | 4,464 | 10 | 5 | ✓ |
-| 第 1 部分 | [5. 分析引擎](docs/01-data-systems-foundations/ch05-analytical-engines.md) | 3,534 | 8 | 1 | ✓ |
-| 第 1 部分 | [6. 文件格式：从 CSV 到 Parquet、Arrow 与 Lance](docs/01-data-systems-foundations/ch06-file-formats.md) | 2,993 | 7 | 2 | ✓ |
-| 第 1 部分 | [7. 开放表格式：Iceberg、Delta Lake 与 Hudi](docs/01-data-systems-foundations/ch07-open-table-formats.md) | 3,663 | 9 | 1 | ✓ |
-| 第 1 部分 | [8. 目录与元数据存储：新的控制点](docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md) | 2,894 | 6 | 9 | ✓ |
-| 第 2 部分 | [9. 数据管道模式](docs/02-pipelines-and-governance/ch09-pipeline-patterns.md) | 3,650 | 10 | 3 | ✓ |
-| 第 2 部分 | [10. 数据摄取与集成](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md) | 2,859 | 8 | 8 | ✓ |
-| 第 2 部分 | [11. 流处理与事件平台](docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md) | 3,787 | 10 | 4 | ✓ |
-| 第 2 部分 | [12. 数据转换与编排](docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md) | 3,396 | 7 | 2 | ✓ |
-| 第 2 部分 | [13. 数据质量、可观测性与数据血缘](docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md) | 3,544 | 8 | 5 | ✓ |
-| 第 2 部分 | [14. 语义层与 BI](docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md) | 3,180 | 7 | 5 | ✓ |
-| 第 2 部分 | [15. 数据治理、安全与隐私](docs/02-pipelines-and-governance/ch15-governance-security-privacy.md) | 4,824 | 8 | 10 | ✓ |
-| 第 3 部分 | [16. AI 数据生命周期](docs/03-ai-data-stack/ch16-ai-data-lifecycle.md) | 3,820 | 6 | 1 | ✓ |
-| 第 3 部分 | [17. 非结构化数据处理](docs/03-ai-data-stack/ch17-unstructured-data-processing.md) | 3,243 | 10 | 11 | ✓ |
-| 第 3 部分 | [18. 嵌入（向量）与向量检索](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md) | 4,600 | 11 | 6 | ✓ |
-| 第 3 部分 | [19. 检索架构：RAG、混合检索、GraphRAG 与上下文工程](docs/03-ai-data-stack/ch19-retrieval-architectures.md) | 3,874 | 11 | 5 | ✓ |
-| 第 3 部分 | [20. 训练数据供应链](docs/03-ai-data-stack/ch20-training-data-supply-chain.md) | 3,718 | 8 | 19 | ✓ |
-| 第 3 部分 | [21. ML 平台、特征存储与 LLMOps](docs/03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md) | 3,592 | 9 | 0 | ✓ |
-| 第 3 部分 | [22. 智能体与数据](docs/03-ai-data-stack/ch22-agents-and-data.md) | 4,660 | 10 | 2 | ✓ |
-| 第 3 部分 | [23. 实时分析与 HTAP](docs/03-ai-data-stack/ch23-real-time-analytics-htap.md) | 3,670 | 9 | 9 | ✓ |
-| 第 3 部分 | [24. 数据栈与计算和存储的交汇](docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md) | 3,869 | 11 | 3 | ✓ |
-| 第 4 部分 | [25. Databricks](docs/04-company-deep-dives/ch25-databricks.md) | 6,247 | 13 | 6 | ✓ |
-| 第 4 部分 | [26. Snowflake](docs/04-company-deep-dives/ch26-snowflake.md) | 7,570 | 16 | 22 | ✓ |
-| 第 4 部分 | [27. Databricks 与 Snowflake 正面对比](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md) | 4,556 | 11 | 9 | ✓ |
-| 第 4 部分 | [28. 超大规模云厂商的数据平台：AWS、Google、Microsoft 与 Oracle](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md) | 6,760 | 11 | 24 | ✓ |
-| 第 4 部分 | [29. 运营型数据库厂商](docs/04-company-deep-dives/ch29-operational-database-vendors.md) | 5,353 | 11 | 28 | ✓ |
-| 第 4 部分 | [30. 数据移动与流处理公司](docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md) | 5,046 | 10 | 18 | ✓ |
-| 第 4 部分 | [31. 分析引擎挑战者与传统平台](docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md) | 5,785 | 9 | 16 | ✓ |
-| 第 4 部分 | [32. AI 原生数据公司](docs/04-company-deep-dives/ch32-ai-native-data-companies.md) | 6,417 | 12 | 15 | ✓ |
-| 第 4 部分 | [33. 数据治理、目录与数据安全公司](docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md) | 4,932 | 10 | 9 | ✓ |
-| 第 4 部分 | [34. 应用巨头的数据平台](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md) | 5,553 | 12 | 26 | ✓ |
-| 第 5 部分 | [35. 商业模式：按用量计费、订阅、开放核心与云托管](docs/05-business-and-economics/ch35-business-models.md) | 4,360 | 9 | 0 | ✓ |
-| 第 5 部分 | [36. 单位经济效益与 KPI](docs/05-business-and-economics/ch36-unit-economics-kpis.md) | 4,793 | 12 | 1 | ✓ |
-| 第 5 部分 | [37. 上市可比公司与估值](docs/05-business-and-economics/ch37-public-comps-valuation.md) | 4,968 | 17 | 2 | ✓ |
-| 第 5 部分 | [38. 以开源为战略](docs/05-business-and-economics/ch38-open-source-strategy.md) | 3,490 | 8 | 6 | ✓ |
-| 第 5 部分 | [39. 数据行业并购史，2010–2026](docs/05-business-and-economics/ch39-ma-history.md) | 5,844 | 11 | 0 | ✓ |
-| 第 5 部分 | [40. 市场进入与合作伙伴关系](docs/05-business-and-economics/ch40-gtm-partnerships.md) | 3,387 | 10 | 7 | ✓ |
-| 第 5 部分 | [41. 市场规模与增长驱动因素](docs/05-business-and-economics/ch41-market-sizing.md) | 1,845 | 7 | 5 | ✓ |
-| 第 6 部分 | [42. 数据库史，1960 年代–2026](docs/06-history-and-future/ch42-history-of-databases.md) | 4,802 | 7 | 10 | ✓ |
-| 第 6 部分 | [43. 现代数据栈：兴起、拆分与再整合](docs/06-history-and-future/ch43-modern-data-stack.md) | 2,493 | 6 | 4 | ✓ |
-| 第 6 部分 | [44. 未来趋势，2026–2032](docs/06-history-and-future/ch44-future-trends.md) | 5,060 | 9 | 7 | ✓ |
-| 第 6 部分 | [45. 对向上层栈延伸的存储公司的启示](docs/06-history-and-future/ch45-storage-moving-up-the-stack.md) | 3,476 | 9 | 8 | ✓ |
-| 第 7 部分 | [46. 与数据平台产品经理、工程师、合作伙伴及创始人对话](docs/07-conversation-toolkit/ch46-talking-with-data-people.md) | 4,044 | 7 | 0 | ✓ |
+| 第 0 部分 | [0.1 如何使用本图谱](docs/00-start-here/ch00-1-how-to-use.md) | 1,922 | 5 | 0 | ✓ |
+| 第 0 部分 | [0.2 一页纸市场地图](docs/00-start-here/ch00-2-market-map.md) | 2,291 | 4 | 0 | ✓ |
+| 第 0 部分 | [0.3 最新变化：2026 年 12 月更新](docs/00-start-here/ch00-3-whats-new.md) | 2,232 | 7 | 0 |  |
+| 第 1 部分 | [1. 数据栈全景图](docs/01-data-systems-foundations/ch01-data-stack-map.md) | 3,486 | 10 | 0 | ✓ |
+| 第 1 部分 | [2. 数据模型](docs/01-data-systems-foundations/ch02-data-models.md) | 3,310 | 7 | 0 | ✓ |
+| 第 1 部分 | [3. 数据库内部如何工作](docs/01-data-systems-foundations/ch03-database-internals.md) | 4,482 | 10 | 0 | ✓ |
+| 第 1 部分 | [4. 分布式数据库](docs/01-data-systems-foundations/ch04-distributed-databases.md) | 4,455 | 10 | 0 | ✓ |
+| 第 1 部分 | [5. 分析引擎](docs/01-data-systems-foundations/ch05-analytical-engines.md) | 3,536 | 8 | 0 | ✓ |
+| 第 1 部分 | [6. 文件格式：从 CSV 到 Parquet、Arrow 与 Lance](docs/01-data-systems-foundations/ch06-file-formats.md) | 3,029 | 7 | 1 | ✓ |
+| 第 1 部分 | [7. 开放表格式：Iceberg、Delta Lake 与 Hudi](docs/01-data-systems-foundations/ch07-open-table-formats.md) | 3,663 | 9 | 0 | ✓ |
+| 第 1 部分 | [8. 目录与元数据存储：新的控制点](docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md) | 2,903 | 6 | 0 | ✓ |
+| 第 2 部分 | [9. 数据管道模式](docs/02-pipelines-and-governance/ch09-pipeline-patterns.md) | 3,647 | 10 | 0 | ✓ |
+| 第 2 部分 | [10. 数据摄取与集成](docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md) | 2,849 | 8 | 0 | ✓ |
+| 第 2 部分 | [11. 流处理与事件平台](docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md) | 3,806 | 10 | 0 | ✓ |
+| 第 2 部分 | [12. 数据转换与编排](docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md) | 3,492 | 7 | 0 | ✓ |
+| 第 2 部分 | [13. 数据质量、可观测性与数据血缘](docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md) | 3,563 | 8 | 0 | ✓ |
+| 第 2 部分 | [14. 语义层与 BI](docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md) | 3,219 | 7 | 0 | ✓ |
+| 第 2 部分 | [15. 数据治理、安全与隐私](docs/02-pipelines-and-governance/ch15-governance-security-privacy.md) | 4,802 | 8 | 0 | ✓ |
+| 第 3 部分 | [16. AI 数据生命周期](docs/03-ai-data-stack/ch16-ai-data-lifecycle.md) | 3,837 | 6 | 0 | ✓ |
+| 第 3 部分 | [17. 非结构化数据处理](docs/03-ai-data-stack/ch17-unstructured-data-processing.md) | 3,243 | 10 | 0 | ✓ |
+| 第 3 部分 | [18. 嵌入（向量）与向量检索](docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md) | 4,612 | 11 | 0 | ✓ |
+| 第 3 部分 | [19. 检索架构：RAG、混合检索、GraphRAG 与上下文工程](docs/03-ai-data-stack/ch19-retrieval-architectures.md) | 3,910 | 11 | 1 | ✓ |
+| 第 3 部分 | [20. 训练数据供应链](docs/03-ai-data-stack/ch20-training-data-supply-chain.md) | 3,892 | 8 | 0 | ✓ |
+| 第 3 部分 | [21. ML 平台、特征存储与 LLMOps](docs/03-ai-data-stack/ch21-ml-platforms-feature-stores-llmops.md) | 3,606 | 9 | 0 | ✓ |
+| 第 3 部分 | [22. 智能体与数据](docs/03-ai-data-stack/ch22-agents-and-data.md) | 4,666 | 10 | 0 | ✓ |
+| 第 3 部分 | [23. 实时分析与 HTAP](docs/03-ai-data-stack/ch23-real-time-analytics-htap.md) | 3,685 | 9 | 0 | ✓ |
+| 第 3 部分 | [24. 数据栈与计算和存储的交汇](docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md) | 3,869 | 11 | 0 | ✓ |
+| 第 4 部分 | [25. Databricks](docs/04-company-deep-dives/ch25-databricks.md) | 6,264 | 13 | 0 | ✓ |
+| 第 4 部分 | [26. Snowflake](docs/04-company-deep-dives/ch26-snowflake.md) | 7,747 | 16 | 0 | ✓ |
+| 第 4 部分 | [27. Databricks 与 Snowflake 正面对比](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md) | 4,642 | 11 | 0 | ✓ |
+| 第 4 部分 | [28. 超大规模云厂商的数据平台：AWS、Google、Microsoft 与 Oracle](docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md) | 7,004 | 11 | 0 | ✓ |
+| 第 4 部分 | [29. 运营型数据库厂商](docs/04-company-deep-dives/ch29-operational-database-vendors.md) | 5,531 | 11 | 0 | ✓ |
+| 第 4 部分 | [30. 数据移动与流处理公司](docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md) | 5,246 | 10 | 0 | ✓ |
+| 第 4 部分 | [31. 分析引擎挑战者与传统平台](docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md) | 5,921 | 9 | 0 | ✓ |
+| 第 4 部分 | [32. AI 原生数据公司](docs/04-company-deep-dives/ch32-ai-native-data-companies.md) | 6,546 | 12 | 0 | ✓ |
+| 第 4 部分 | [33. 数据治理、目录与数据安全公司](docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md) | 5,007 | 10 | 0 | ✓ |
+| 第 4 部分 | [34. 应用巨头的数据平台](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md) | 5,891 | 12 | 0 | ✓ |
+| 第 5 部分 | [35. 商业模式：按用量计费、订阅、开放核心与云托管](docs/05-business-and-economics/ch35-business-models.md) | 4,367 | 9 | 0 | ✓ |
+| 第 5 部分 | [36. 单位经济效益与 KPI](docs/05-business-and-economics/ch36-unit-economics-kpis.md) | 4,793 | 12 | 0 | ✓ |
+| 第 5 部分 | [37. 上市可比公司与估值](docs/05-business-and-economics/ch37-public-comps-valuation.md) | 5,034 | 17 | 0 | ✓ |
+| 第 5 部分 | [38. 以开源为战略](docs/05-business-and-economics/ch38-open-source-strategy.md) | 3,526 | 8 | 0 | ✓ |
+| 第 5 部分 | [39. 数据行业并购史，2010–2026](docs/05-business-and-economics/ch39-ma-history.md) | 5,848 | 11 | 0 | ✓ |
+| 第 5 部分 | [40. 市场进入与合作伙伴关系](docs/05-business-and-economics/ch40-gtm-partnerships.md) | 3,457 | 10 | 0 | ✓ |
+| 第 5 部分 | [41. 市场规模与增长驱动因素](docs/05-business-and-economics/ch41-market-sizing.md) | 1,843 | 7 | 2 | ✓ |
+| 第 6 部分 | [42. 数据库史，1960 年代–2026](docs/06-history-and-future/ch42-history-of-databases.md) | 4,806 | 7 | 0 | ✓ |
+| 第 6 部分 | [43. 现代数据栈：兴起、拆分与再整合](docs/06-history-and-future/ch43-modern-data-stack.md) | 2,493 | 6 | 0 | ✓ |
+| 第 6 部分 | [44. 未来趋势，2026–2032](docs/06-history-and-future/ch44-future-trends.md) | 5,085 | 9 | 0 | ✓ |
+| 第 6 部分 | [45. 对向上层栈延伸的存储公司的启示](docs/06-history-and-future/ch45-storage-moving-up-the-stack.md) | 3,513 | 9 | 0 | ✓ |
+| 第 7 部分 | [46. 与数据平台产品经理、工程师、合作伙伴及创始人对话](docs/07-conversation-toolkit/ch46-talking-with-data-people.md) | 4,036 | 7 | 0 | ✓ |
 | 第 7 部分 | [47. 数据基础设施标的的技术与商业尽职调查清单](docs/07-conversation-toolkit/ch47-diligence-checklist.md) | 3,839 | 6 | 0 | ✓ |
-| 第 7 部分 | [48. 问题库：154 个问题](docs/07-conversation-toolkit/ch48-question-bank.md) | 8,386 | 15 | 0 | ✓ |
-| 第 7 部分 | [49. 30 秒讲清楚](docs/07-conversation-toolkit/ch49-explain-in-30-seconds.md) | 4,749 | 7 | 0 | ✓ |
-| 第 7 部分 | [50. 自测与速查表](docs/07-conversation-toolkit/ch50-self-test-cheat-sheets.md) | 13,961 | 21 | 0 | ✓ |
+| 第 7 部分 | [48. 问题库：154 个问题](docs/07-conversation-toolkit/ch48-question-bank.md) | 8,400 | 15 | 0 | ✓ |
+| 第 7 部分 | [49. 30 秒讲清楚](docs/07-conversation-toolkit/ch49-explain-in-30-seconds.md) | 4,750 | 7 | 0 | ✓ |
+| 第 7 部分 | [50. 自测与速查表](docs/07-conversation-toolkit/ch50-self-test-cheat-sheets.md) | 13,989 | 21 | 0 | ✓ |
 <!-- AUTO:CONTENTS END -->
 
 <a id="how-the-numbers-work"></a>
@@ -97,6 +97,7 @@
 - **每个数字都有标签**：GAAP、非 GAAP、公司披露的年化运行率、媒体报道或估算。财年均明确标注（Snowflake 的 FY2027 = Feb 2026–Jan 2027，即 2026 年 2 月至 2027 年 1 月）。
 - **单一事实来源：** [`data/`](../data) 存放权威 CSV 文件（`public_comps.csv`、`private_funding.csv`、`ma_deals.csv`、`company_financials.csv`、`market_sizes.csv`，以及各章专用数据集）。每一行都带有 `source` 和 `as_of` 字段。
 - **图表由数据重新生成：** `python3 scripts/make_charts.py` 会重建 `docs/assets/charts/` 中的所有 PNG。
+- **2026-12-30 已把 344 处待核实事项逐条对照原始来源，现剩 4 处**（证据见 [`meta/verify-2026-12/results.csv`](../meta/verify-2026-12/results.csv)）。
 - **除脚注另有说明外，数字均截至 2026-12-03**（2026 年 12 月更新，详见 [0.3 新增内容](docs/00-start-here/ch00-3-whats-new.md)）；首版构建时的数据截至 2026-11-01。 集成人员在构建后期重新核对过的事实汇总于 [`meta/verified-facts.md`](../meta/verified-facts.md)。
 - **局限性：** 研究仅使用了网络搜索（构建环境屏蔽了直接抓取网页），因此脚注引用的是搜索结果中出现的原始 URL。凡无法确认的内容均带有行内 `[VERIFY: …]` 标记，并列于 [`meta/open-questions.md`](../meta/open-questions.md)。战略类章节仅使用公开信息，并以"战略团队可能评估的选项"的方式表述。
 

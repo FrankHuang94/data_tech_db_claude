@@ -12,13 +12,13 @@
   - Snowflake 保持在 **16.6 倍**，所用收盘价早于其 Q3 业绩发布，而该季度产品收入增速加速至 45%。
   - Everpure 即便第三次上调了 FY2027 指引，仍从 8.5 倍跌至 **约 7.0 倍**。[^comps][^sf][^ddog][^ep-q3]
 - **Palantir 仍处于完全不同的估值区间。** 按表中口径，其估值为 **EV/未来 12 个月收入 50.7 倍**（EV ÷ FY2026 收入指引中值，2026-12-02），最新季度增速为 **96%**。按过去 12 个月收入计为 **59.4 倍**，按年化的第四季度指引计约为 **41 倍**。回归线对 96% 增速的预测值约为 16 倍。62% 的调整后营业利润率使其公司自定义的 [40 法则](../glossary.md#rule-of-40)得分达到 158。[^pltr]
-- **私募估值仍高于公开市场倍数，且口径并不可比。** Databricks 最新一次*已完成*的估值为 $190B，对应超过 $7B 的年化运行率（公司披露），约为**年化运行率的 27 倍**。2026 年 11 月和 12 月的媒体报道称，相关谈判的估值约为 $225B 和 $232B。截至 2026-12-03 尚无交易完成；若按同一年化运行率计算，这些数字约为 32–34 倍。其他方面：
+- **私募估值仍高于公开市场倍数，且口径并不可比。** Databricks 的最新估值为 $236B，对应超过 $8B 的年化运行率（公司披露，2026-12-16 宣布），约为**年化运行率的 29.5 倍**，而 8 月 $190B 一轮约为 27 倍。[^db-dec26][^db] 其他方面：
   - Mercor 估值翻倍至 $20B。
   - Modal Labs 估值为 $15.75B，约为其超过 $1B 年化运行率的 16 倍。
   - ClickHouse、Supabase 和 VAST Data 的估值约为收入或 ARR 的 60 倍。
 
   优先股条款、以年化运行率为分母的做法以及战略投资资金，都会使这些数字相对于公开市场的 EV/未来 12 个月收入被高估。[^db][^db-talks][^mercor][^modal][^ch][^supa][^vast]
-- **控制权交易的成交价约为收入的 5–9 倍，但出现了一个新的例外。** Informatica 的成交价约为未来 12 个月收入的 5 倍（股权价值口径），Splunk 约为其当年收入指引的 7 倍。按 $6.3B 交易价值计算，Varonis 约为其 2026 日历年收入指引的 8.5 倍；该交易仍待完成，股东投票定于 2026-12-22。Confluent 按约 $11B EV 计约为 FY2025 收入的 9.4 倍。**CrowdStrike–Zscaler**（EV 约 $43.9B，全股票交易，2026-11-23 公告）约为 Zscaler 前瞻收入指引的 11 倍，是本表中首个超过 10 倍的规模化先例，其对价以 CrowdStrike 自身的高倍数股票支付。[^infa][^splk][^vrns][^cflt][^crwd-zs]
+- **控制权交易的成交价约为收入的 5–9 倍，但出现了一个新的例外。** Informatica 的成交价约为未来 12 个月收入的 5 倍（股权价值口径），Splunk 约为其当年收入指引的 7 倍。按 $6.3B 交易价值计算，Varonis 约为其 2026 日历年收入指引的 8.5 倍；该交易已于 2026-12-28 完成。Confluent 按约 $11B EV 计约为 FY2025 收入的 9.4 倍。**CrowdStrike–Zscaler**（EV 约 $43.9B，全股票交易，2026-11-23 公告）约为 Zscaler 前瞻收入指引的 11 倍，是本表中首个超过 10 倍的规模化先例，其对价以 CrowdStrike 自身的高倍数股票支付。[^infa][^splk][^vrns][^cflt][^crwd-zs]
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（业务视角 + Everpure 视角）
@@ -29,7 +29,7 @@
 - 热门私营公司的投后估值；
 - 战略买家为取得控制权而实际支付的倍数。
 
-一位无法调和这三者的高管，要么会因为"Snowflake 交易在 17 倍"而为私营资产支付过高价格，要么会因为"Databricks 在 27 倍"而错过一笔便宜的交易。过去一个月又增加了第四个陷阱：把倍数当作稳定不变的。Datadog 仅因一个季度的指引，就在一个月内失去了三分之一的倍数。
+一位无法调和这三者的高管，要么会因为"Snowflake 交易在 17 倍"而为私营资产支付过高价格，要么会因为"Databricks 在 29.5 倍"而错过一笔便宜的交易。过去一个月又增加了第四个陷阱：把倍数当作稳定不变的。Datadog 仅因一个季度的指引，就在一个月内失去了三分之一的倍数。
 
 对 Everpure 而言，这个问题也需要向内审视。公司当前估值为 **EV/未来 12 个月收入约 7.0 倍**（EV $36.31B，市场数据截至 2026-12-02）。这里的未来 12 个月收入取 FY2027 收入指引中值，该指引已于 2026-11-18 上调至 $5.20–5.21B。[^ep-stock][^ep-q3]
 
@@ -97,7 +97,7 @@
 *各行说明：*
 - *40 法则 = 最新季度增速 + TTM FCF 利润率，本书测算。Everpure 的 TTM FCF 利润率被第二季度 −$238M 的 FCF 拉低。*
 - *† Teradata 的 TTM FCF 存在扭曲，因此使用其 Q3 单季利润率。*
-- *Varonis 的交易价格反映的是 Proofpoint 交易的价差（约 1.1%）。*
+- *Varonis 在该收盘日的价格反映的是 Proofpoint 交易的价差（约 1.1%）。该交易已于 2026-12-28 完成，股票不再交易。*
 - *截至 2026-12-03，Rubrik 和 GitLab 尚未发布 Q3 FY2027 业绩。*
 - *Domo（现为 Huckleberry.ai）和 Confluent（IBM）被剔除。*
 
@@ -174,7 +174,7 @@
 | Palantir | 50.7x（G；EV/TTM 59.4x；按年化 Q4 指引约 41x） | 96 (Q) | 0.53（按 Q4 年化运行率约 0.43） | 由于 Datadog 和 Snowflake 被下调估值，Palantir 每个百分点的价格如今高于两者 |
 | Datadog | 14.1x | 35 (Q) | 0.40 | 平台广度；由于 Q4 指引隐含约 25% 的增速，从 0.60 下降[^ddog] |
 | Snowflake | 16.6x | 43 (Q) | 0.39 | 按用量计费的再加速，NRR 升至 129%；由于增速上升快于倍数，从 0.48 下降 |
-| Databricks（私营） | 按已完成的 $190B 估值约为年化运行率的 27x；若媒体报道的谈判达成，约为 32–34x（投后股权价值 ÷ 公司披露的年化运行率；非 EV/未来 12 个月收入） | >80（公司披露，Q2 FY2027）；"70% 到 80%"（CEO，媒体报道） | 约 0.34（按谈判估值约 0.4–0.45） | 在结构调整之前，按已完成估值计算，每个百分点的价格低于 Snowflake |
+| Databricks（私营） | 按 12 月的 $236B 估值约为年化运行率的 29.5x；8 月按 $190B 约为 27x（私募轮次股权价值 ÷ 公司披露的年化运行率；非 EV/未来 12 个月收入） | >70（公司披露，Q3 FY2027）；Q2 为 >80 | 约 0.42（8 月约 0.34） | 在结构调整之前，每个百分点的价格略高于 Snowflake |
 | Rubrik | 12.1x | 38（Q，Q2 FY27） | 0.32 | 云 ARR 约占订阅 ARR 的 89% |
 | ServiceNow | 6.2x（EV/TTM） | 20.5 (Q) | 0.30 | 业务护城河持久，但席位敞口如今被折价 |
 | MongoDB | 6.4x | 24 (Q) | 0.27 | Atlas +29%，占收入 77%；净 ARR 扩张率 121%（与 Snowflake 的 NRR 不可比）[^mdb] |
@@ -225,7 +225,7 @@ flowchart LR
 
 | 公司 | 最新估值 | 日期 | 口径 | 收入参照（口径） | 隐含倍数 |
 |---|---|---|---|---|---|
-| Databricks | 投后 $190B（最新已完成）。媒体报道的谈判估值约为 $225B（WSJ，2026-11-20）和投前约 $232B，TPG 正在洽谈领投（Bloomberg，2026-12-02）；尚未完成 | 2026-08-13 | 公司披露（谈判为媒体报道） | 年化运行率 >$7B，增速 >80%（公司披露，Q2 FY2027；截至 2026-12-03 未公布 Q3 数据） | 按 $190B 约为年化运行率的 27x；按谈判估值约 32–34x；按 $190B 约为未来 12 个月收入的 22x（估算，见[第 25 章](../04-company-deep-dives/ch25-databricks.md)） |
+| Databricks | $236B（$4B 融资，TPG 领投），高于 2026-08-13 的投后 $190B。此前媒体报道的谈判估值约为 $225B（WSJ，2026-11-20）和投前约 $232B（Bloomberg，2026-12-02）[^db-talks] | 2026-12-16 | 公司披露；未说明投前或投后 | 年化运行率 >$8B，增速 >70%（公司披露，Q3 FY2027）[^db-dec26] | 约为年化运行率的 29.5x；约为未来 12 个月收入的 24x（估算，见[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。8 月分别约为 27x 和 22x |
 | VAST Data | $30B | 2026-04-22 | 公司披露 | FY2026 末承诺 ARR >$500M（公司披露） | 承诺 ARR 的 ≤约 60x |
 | Mercor | $20B（$750M D 轮） | 2026-11-10 | 公司披露，经由 Reuters | 本轮未披露收入 | n/d；较 2025 年 10 月 $10B 的 C 轮翻倍 |
 | Modal Labs | 投后 $15.75B（$750M D 轮） | 2026-10-14 | 估值为媒体报道；年化运行率为公司披露 | 年化运行率 >$1B，2026 年 5 月约为 $300M | 年化运行率的 ≤约 16x |
@@ -244,9 +244,9 @@ flowchart LR
 
 *图 37.8 — 私募排行榜把 2026 年末的估值与 2021–2022 年从未重新定价的陈旧估值（Fivetran、Collibra、Cockroach Labs、dbt Labs）混在一起。陈旧估值是对未来一轮融资的期权，而不是价格。排名前四的估值中有三家如今是 AI 劳动力或 AI 算力公司（Scale AI、Mercor、Modal），而不是数据存储公司。Eon 的估值（$7B，2026-12-01）为公司披露。资料来源：`data/private_funding.csv`。*
 
-![Databricks 各轮投后估值折线图，2021 年至 2023 年持平于约 $38–43B，随后在 2024 年末升至 $62B，2025 年 12 月升至 $134B，2026 年 8 月升至 $190B](../../../docs/assets/charts/databricks_valuation_timeline.png)
+![Databricks 各轮估值折线图，2021 年至 2023 年持平于约 $38–43B，随后在 2024 年末升至 $62B，2025 年 12 月升至 $134B，2026 年 8 月升至 $190B，2026 年 12 月升至 $236B](../../../docs/assets/charts/databricks_valuation_timeline.png)
 
-*图 37.9 — Databricks 的估值在 20 个月内增长两倍，从 2024 年 12 月的 $62B 升至 2026 年 8 月的 $190B。同期其年化运行率从约 $3B（公司在 $62B 轮次时给出的截至 2025 年 1 月季度的预测）升至超过 $7B（公司披露）。年化运行率倍数从约 21 倍升至约 27 倍，因此重估中约四分之三来自收入增长，四分之一来自倍数提升（本书对数分解）。媒体报道的约 $225–232B 谈判估值未在图中标出，因为截至 2026-12-03 尚无轮次完成。资料来源：`data/private_funding.csv`；见[第 25 章](../04-company-deep-dives/ch25-databricks.md)。*
+*图 37.9 — Databricks 的估值在 24 个月内增至 3.8 倍，从 2024 年 12 月的 $62B 升至 2026 年 12 月的 $236B。同期其年化运行率从约 $3B（公司在 $62B 轮次时给出的截至 2025 年 1 月季度的预测）升至超过 $8B（公司披露）。年化运行率倍数从约 21 倍升至约 29.5 倍，因此重估中约四分之三来自收入增长，四分之一来自倍数提升（本书对数分解）。12 月的新闻稿未说明 $236B 是投前还是投后估值。资料来源：`data/private_funding.csv`；见[第 25 章](../04-company-deep-dives/ch25-databricks.md)。*
 
 为什么在增速相近的情况下，私募估值会比公开市场倍数高出二到四倍？大致按重要性排序，有五个原因。
 
@@ -258,9 +258,9 @@ flowchart LR
 
 **反向检验：当陈旧估值遇到买家。** MongoDB 收购 Firebolt 是近期最清晰的数据点。Firebolt 是一款实时分析引擎，其最近一次定价是 2022 年 C 轮的 $1.4B（媒体报道）。MongoDB 的 10-Q 披露，该交易于 2026-11-16 完成，总对价约为 **$164M 现金，已扣除约 $85M 的所获现金**。[^firebolt] 即便把所获现金加回，买家支付的价格也远低于最近一次私募估值的五分之一。2022 年优先股持有人的清算优先权决定了各方分别拿到多少，这正是下文类比中所描述的看跌期权。一个四年未重新定价的估值，是对未来一次谈判的索取权，而不是价格。
 
-> **类比：公允价值层级。** 一股 Snowflake 股票属于 ASC 820 下的**第一层级**输入值：活跃市场中的报价。共同基金持有的一股 Databricks 优先股属于**第三层级**：根据不可观察输入值估值，通常通过期权定价模型反推最近一轮融资价格。"$190B" 这一标题数字是调整最少的第三层级输入值。媒体报道中的"$232B"甚至还算不上第三层级输入值：它只是一个被报道的谈判立场。将两者中的任何一个与第一层级的 EV/未来 12 个月收入比较，就像把按模型计价的账簿与按市价计价的账簿作比较。可以这样做，但你必须说明所用的模型。
+> **类比：公允价值层级。** 一股 Snowflake 股票属于 ASC 820 下的**第一层级**输入值：活跃市场中的报价。共同基金持有的一股 Databricks 优先股属于**第三层级**：根据不可观察输入值估值，通常通过期权定价模型反推最近一轮融资价格。"$236B" 这一标题数字是调整最少的第三层级输入值。两周前媒体报道的"$232B"甚至算不上第三层级输入值：它只是一个被报道的谈判立场。将两者中的任何一个与第一层级的 EV/未来 12 个月收入比较，就像把按模型计价的账簿与按市价计价的账簿作比较。可以这样做，但你必须说明所用的模型。
 
-> **类比：作为期权的清算优先权。** 1 倍非参与型优先股的回报是其本金与按转换后普通股价值两者中的较高者。这相当于普通股加上一个行权价为发行价的看跌期权。在 $190B 的轮次中，如果公司以 $300B 退出，这个看跌期权处于深度价外；如果以 $100B 退出，则处于深度价内。[OPM 反推法](../glossary.md#opm-backsolve)对这个看跌期权进行显式定价，这就是 409A 普通股估值远低于标题轮次价格的原因。Firebolt 展示了这一看跌期权被行使的情形：当退出价格远低于最近一轮时，优先股持有人先收回投资，普通股股东承担差额。
+> **类比：作为期权的清算优先权。** 1 倍非参与型优先股的回报是其本金与按转换后普通股价值两者中的较高者。这相当于普通股加上一个行权价为发行价的看跌期权。在 $236B 的轮次中，如果公司以 $300B 退出，这个看跌期权处于深度价外；如果以 $100B 退出，则处于深度价内。[OPM 反推法](../glossary.md#opm-backsolve)对这个看跌期权进行显式定价，这就是 409A 普通股估值远低于标题轮次价格的原因。Firebolt 展示了这一看跌期权被行使的情形：当退出价格远低于最近一轮时，优先股持有人先收回投资，普通股股东承担差额。
 
 <a id="precedent-transactions"></a>
 ### 先例交易
@@ -277,7 +277,7 @@ flowchart LR
 | 2026-05-04 | SAP → Dremio | 现金约 €0.5B（于 SAP 半年报中披露；约合 $590M，估算） | n/d | 能力型交易；2026-07-06 完成；收入未披露 | n/d |
 | 2026-07-22 | Progress → Domo 平台资产 | $400M（已披露；2026-09-22 完成） | ~1.3x | FY2026（2025 年 2 月–2026 年 1 月）收入约 $318M；资产交易；卖方现为 Huckleberry.ai（HUCK），一家以现金和 NOL 为主的壳公司 | ~1% |
 | 2026-08-13 | Dynatrace → Arize AI | $915M（已披露；现金约 $815M；2026-10-01 完成） | n/d | 收入未披露；为 Dynatrace FY2027 ARR 增速贡献约 200 个基点（公司披露） | n/d |
-| 2026-10-15 | Proofpoint（Thoma Bravo）→ Varonis | 交易价值约 $6.3B（股权价值约 $5.71B）；待完成，投票日 2026-12-22 | ~8.5x（按股权价值约 7.7x；约为 SaaS ARR 的 8.1x） | FY2026（2026 日历年）收入指引中值 $737M；2026 年第三季度 SaaS ARR $774.6M；本书测算 | 17–18%（2026 年第二至第三季度） |
+| 2026-10-15 | Proofpoint（Thoma Bravo）→ Varonis | 交易价值约 $6.3B（股权价值约 $5.71B）；2026-12-28 完成 | ~8.5x（按股权价值约 7.7x；约为 SaaS ARR 的 8.1x） | FY2026（2026 日历年）收入指引中值 $737M；2026 年第三季度 SaaS ARR $774.6M；本书测算 | 17–18%（2026 年第二至第三季度） |
 | 2026-11-17 | MongoDB → Firebolt | 现金约 $164M，已扣除约 $85M 所获现金（于 10-Q 中披露；2026-11-16 完成） | n/d | 能力型交易；最近私募估值 $1.4B（2022，媒体报道） | n/d |
 | 2026-11-18 | Palo Alto Networks → Applied Compute | $4.5B 全股票（已披露；待完成） | ~45x | 年化运行率 $100M（公司披露，2026-11-02）；本书估算 | n/d |
 | 2026-11-23 | CrowdStrike → Zscaler | EV 约 $43.9B（已披露；全股票；待完成） | ~11.2x / ~13.1x | Zscaler FY2027（2026 年 8 月–2027 年 7 月）收入指引中值 $3.92B / FY2026 收入 $3.35B（GAAP）；本书测算 | 25%（FY2026）；FY2027 指引为 17–18% |
@@ -360,7 +360,7 @@ timeline
     2023 : 私有化与战略交易以收入的 6 到 7 倍成交，如 New Relic 和 Splunk
     2025 : 3 月中位数约 5.6 倍，Informatica 约 5 倍，Confluent 约 9.4 倍
     2026 : 1 月中位数 4.1 倍，随后 2 月出现 AI 颠覆抛售
-         : Databricks 估值达到 190B 美元，具 AI 敞口的基础设施公司获得重估
+         : Databricks 估值达到 236B 美元，具 AI 敞口的基础设施公司获得重估
          : 11 月的估值下调使 Datadog 从 21.5 倍降至 14.1 倍
          : CrowdStrike 以约 11 倍前瞻收入的全股票交易收购 Zscaler 达成协议
 ```
@@ -451,12 +451,12 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 | Palantir EV/收入 | 按 FY2026 指引（未来 12 个月收入代理）50.7x；TTM 59.4x；按年化 Q4 指引约 41x | 市场数据；本书测算 | 2026-12-02[^pltr] |
 | Everpure EV/未来 12 个月收入 | 约 7.0x（EV $36.31B；未来 12 个月收入 $5.205B），增速 51% | FY2027 指引中值 | 2026-12-02[^ep-stock] |
 | Everpure 与回归线的差距 | 约 3.3x ≈ $17B EV（按 42% 全年增速约 2.2x ≈ $12B） | 本书测算 | — |
-| Databricks 私募估值 | 已完成的 $190B，对应 >$7B 年化运行率 ≈ 27x；谈判估值约 $225–232B（媒体报道）≈ 32–34x | 公司披露；谈判为媒体报道 | 2026-08-13；2026-11-20 / 12-02[^db][^db-talks] |
+| Databricks 私募估值 | $236B，对应 >$8B 年化运行率 ≈ 29.5x；8 月一轮 $190B，对应 >$7B ≈ 27x | 公司披露；倍数为本书计算 | 2026-12-16；2026-08-13[^db-dec26][^db] |
 | Mercor / Modal 估值 | $20B / $15.75B（≤约为 >$1B 年化运行率的 16x） | 公司披露经由 Reuters / 媒体报道 | 2026-11-10 / 2026-10-14[^mercor][^modal] |
 | ClickHouse / Supabase / VAST 估值 | $15B / $10.5B / $30B ≈ 收入或 ARR 的 60x | 媒体报道或公司披露；本书测算 | 2026[^ch][^supa][^vast] |
 | CrowdStrike → Zscaler | EV 约 $43.9B ≈ FY2027 指引中值的 11.2x；≈ FY2026 收入的 13.1x | 已披露价值；本书计算倍数 | 2026-11-23 公告；待完成[^crwd-zs] |
 | Confluent → IBM | EV 约 $11B ≈ FY2025 GAAP 收入（$1,166.7M）的 9.4x | 已披露价值；本书计算倍数 | 2025-12-08 公告；2026-03-17 完成[^cflt] |
-| Varonis → Proofpoint | 交易价值约 $6.3B ≈ 2026 日历年指引中值的 8.5x；股权价值约 $5.71B ≈ 7.7x | 已披露价值；本书计算倍数 | 2026-10-15 公告；2026-12-22 投票[^vrns] |
+| Varonis → Proofpoint | 交易价值约 $6.3B ≈ 2026 日历年指引中值的 8.5x；股权价值约 $5.71B ≈ 7.7x | 已披露价值；本书计算倍数 | 2026-10-15 公告；2026-12-28 完成[^vrns] |
 | MongoDB → Firebolt | 现金约 $164M（扣除约 $85M 所获现金），对比 2022 年 $1.4B 的私募估值 | 已披露（10-Q）；估值为媒体报道 | 2026-11-16 完成[^firebolt] |
 | Informatica → Salesforce | 约 $8B ≈ 未来 12 个月收入的 5x | 已披露价值；LSEG 倍数 | 2025-05-27[^infa] |
 | 云软件 EV/未来 12 个月收入中位数 | 16.5x（2021 年 7 月）→ 5.0x（2022 年 10 月）→ 4.1x（2026 年 1 月） | Clouded Judgement（Altimeter 数据） | [^cj21][^cj22][^cj26] |
@@ -491,8 +491,8 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 
 **不要这样说**
 
-- "Databricks 是 27 倍，所以 Snowflake 的 17 倍很便宜。" 口径不同：一个是基于年化运行率的投后优先股价格，一个是基于未来 12 个月收入指引的公开市场 EV。
-- "Databricks 现在值 $232B。" 这是媒体报道的谈判立场。最新已完成的估值是 $190B（2026 年 8 月）。
+- "Databricks 是 29.5 倍，所以 Snowflake 的 17 倍很便宜。" 口径不同：一个是基于年化运行率的私募优先股价格，一个是基于未来 12 个月收入指引的公开市场 EV。
+- "Databricks 值 $190B。" 这是 2026 年 8 月一轮的价格。最新估值为 $236B，2026-12-16 宣布（公司披露）；它是优先股价格，而非市场价值。
 - "软件倍数因 AI 而重估。" 中位数在 2026 年 1 月跌至 4.1 倍，我们的 24 家可比公司在 11 月又下跌了 16%。获得重估的只是一小批具有 AI 敞口的公司，其中一些还回吐了部分涨幅。
 - "一旦我们拥有一家软件公司，就能获得软件倍数。" 倍数跟随的是投资者能够建模的收入结构，而不是组织架构图。
 - "Palantir 证明市场愿意为 90% 以上的增长支付 60 倍。" 59.4 倍是 EV/TTM。按指引约为 51 倍，按年化的第四季度指引约为 41 倍，大约相当于每个百分点 0.4–0.5 倍。离群之处在于增长水平以及价格所假定的持续时间。请基于回归线建模，而不是基于离群值。
@@ -540,6 +540,7 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 [^ep-q2]: Everpure, Inc., "Everpure Announces Second Quarter Fiscal 2027 Financial Results," https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx，发布 2026-08-26；Pulse 2.0, "Everpure: Revenue Jumps 38% As Product Sales Rise 54%…," https://pulse2.com/everpure-revenue-jumps-38-as-product-sales-rise-54-but-free-cash-flow-swings-to-negative-238-million/，发布 2026-08；Nasdaq, "Everpure Q2 Earnings Call Highlights," https://www.nasdaq.com/articles/everpure-q2-earnings-call-highlights，发布 2026-08（提价）；检索 2026-11-01。
 [^ep-10k]: Everpure, Inc., Form 10-K for fiscal year ended 2026-02-01, https://www.sec.gov/Archives/edgar/data/1474432/000147443226000027/pstg-20260201.htm，提交于 2026-03-25（总收入 $3,662.8M，GAAP），以及 Form 8-K Ex. 99.1, Q4 FY2026 results, https://www.sec.gov/Archives/edgar/data/1474432/000147443226000015/pstg-ex991q4fy2026.htm（FCF $616M，非 GAAP），发布 2026-02-25；检索 2026-11-01。16.8% 的 FCF 利润率为本书测算。
 [^ep-stock]: Stock Analysis, Everpure (NYSE: P, formerly PSTG) statistics, https://stockanalysis.com/stocks/p/statistics/，2026-12-02 收盘（每股 $111.62；市值 $37.19B；EV $36.31B）；检索 2026-12-03。未来 12 个月收入 = FY2027 收入指引 $5.20–5.21B 的中值（公司指引，2026-11-18）。其他口径（估算）：Q4 FY2027 指引 $1.50–1.52B × 4 ≈ $6.04B → 约 6.0x；FY2028 展望中值 $7.15B → 约 5.1x。
+[^db-dec26]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。Bloomberg 此前报道的投前估值约为 $232B，加上 $4B 即为 $236B，提示其为投后口径（本书推断）。约 24x 未来 12 个月收入假设年化运行率由 $8B 增长 50% 至 $12B，取中点 $10B。
 [^db]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13；检索 2026-11-01。公司披露，未经审计。
 [^db-talks]: Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding，发布 2026-12-02（付费墙；细节经由 Sulat, https://news.sulat.com/2026/12/03/databricks-funding-round/，发布 2026-12-03：融资 $2–3B，TPG 正在洽谈领投，投前约 $232B）；The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo，发布 2026-11-21（据 CEO，增速"70% 到 80%"）；检索 2026-12-03。媒体报道；截至 2026-12-03 尚无轮次完成。隐含倍数为本书基于 >$7B 年化运行率的测算。
 [^mercor]: Reuters via Investing.com, "AI training startup Mercor valued at $20 billion in latest funding round," https://www.investing.com/news/stock-market-news/ai-training-startup-mercor-valued-at-20-billion-in-latest-funding-round-5016179，发布 2026-11-10；检索 2026-12-03。估值依据公司声明；未披露是投前还是投后估值，也未披露要约收购规模。
@@ -562,7 +563,7 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 [^sap]: SAP SE, Form 6-K Ex. 99.2, Half-Year Report 2026, https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_ex99-2.htm，发布 2026-07-23（Dremio 现金对价约 €0.5B；2026-07-06 完成）；检索 2026-12-03。美元换算为估算（`data/ma_deals.csv`）。
 [^domo]: Domo, Inc., "Domo Completes Sale to Progress Software; Huckleberry Begins the Next Chapter," Business Wire, https://secure.businesswire.com/news/home/20260922057952/en/Domo-Completes-Sale-to-Progress-Software-Huckleberry-Begins-the-Next-Chapter，发布 2026-09-22；Nasdaq Trader 公告（DOMO → HUCK，2026-09-24 生效）, https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-672，发布 2026-09-23；Progress Software via GlobeNewswire, https://www.financialcontent.com/article/gnwcq-2026-9-22-progress-software-completes-acquisition-of-domos-ai-and-data-platform-business，发布 2026-09-22；检索 2026-12-03。
 [^arize]: Dynatrace, "Dynatrace intends to acquire Arize," https://www.dynatrace.com/news/press-release/dynatrace-intends-to-acquire-arize/，发布 2026-08-13；"Dynatrace completes acquisition of Arize," https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize，发布 2026-10-01；Dynatrace Q2 FY2027 新闻稿 via Finviz, https://finviz.com/news/414002/dynatrace-reports-second-quarter-fiscal-year-2027-financial-results，发布 2026-11-03（ARR 贡献约 200 个基点）；检索 2026-12-03。
-[^vrns]: Varonis Systems / Proofpoint, Form 8-K Ex. 99.1 (merger announcement), https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm，发布 2026-10-15；Varonis, 最终委托书（DEFM14A）, https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，提交于 2026-11-16（2026-12-22 召开线上特别股东大会；HSR 申报于 2026-10-19 提交；截至 2026-12-03 未发现等待期届满的公开通知）；Varonis Q3 2026 新闻稿 via Finviz, https://finviz.com/news/414720/varonis-announces-third-quarter-2026-financial-results，发布 2026-11-03（SaaS ARR $774.6M）；检索 2026-12-03。$6.3B 的标题数字为交易价值；股权价值约为 $5.71B。倍数为本书测算。
+[^vrns]: Varonis Systems / Proofpoint, Form 8-K Ex. 99.1 (merger announcement), https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm，发布 2026-10-15；Varonis, 最终委托书（DEFM14A）, https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，提交于 2026-11-16（2026-12-22 召开线上特别股东大会；HSR 申报于 2026-10-19 提交）；Varonis Q3 2026 新闻稿 via Finviz, https://finviz.com/news/414720/varonis-announces-third-quarter-2026-financial-results，发布 2026-11-03（SaaS ARR $774.6M）；检索 2026-12-03。$6.3B 的标题数字为交易价值；股权价值约为 $5.71B。倍数为本书测算。2026-12-28 完成：Proofpoint 新闻稿，https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis，发布 2026-12-28；股东于 2026-12-22 批准：Varonis Form 8-K，https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm；检索 2026-12-30。
 [^panw]: Palo Alto Networks, Form 8-K Ex. 99.2, https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm，发布 2026-11-18（$4.5B 全股票）；CSO Online, "Palo Alto Networks bets $4.5B on enterprise AI with Applied Compute acquisition," https://csoonline.com/article/4250669/palo-alto-networks-bets-4-5b-on-enterprise-ai-with-applied-compute-acquisition.html，发布 2026-11-18（年化运行率 $100M，公司披露经由媒体）；检索 2026-12-03。PANW 财年截至 7 月 31 日。
 [^crwd-zs]: Zscaler, Inc., Form 8-K Ex. 99.1 (joint announcement with CrowdStrike), https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm，发布 2026-11-23（每股 Zscaler 股票换 1.135 股 CrowdStrike 股票；≈$43.9B；备考持股约 84.1% / 约 15.9%）；CrowdStrike, Form 8-K Ex. 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm，发布 2026-11-23；Zscaler, "Zscaler Announces Strong Fourth Quarter and Fiscal 2026 Financial Results," via Finviz, https://finviz.com/news/388859/zscaler-announces-strong-fourth-quarter-and-fiscal-2026-financial-results，发布 2026-09-03（FY2026 收入 $3,352.5M，+25%；FCF $779.1M，23%；FY2027 收入指引 $3.908–3.938B）；检索 2026-12-03。Zscaler 财年截至 7 月 31 日；CrowdStrike 财年截至 1 月 31 日。倍数以及约 $48.9B 的六周合计金额为本书测算。
 [^dealroom]: Dealroom, "SaaSpocalypse" chart and analysis（1,303 家上市企业软件公司；EV/未来 12 个月收入中位数；数据与 multiples.vc 合作）, https://dealroom.co/charts/saaspocalypse，发布 2026-09-11，更新 2026-10-29；检索 2026-12-03。

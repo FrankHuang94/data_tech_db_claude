@@ -7,7 +7,7 @@
 - **云数据仓库催生了现代数据栈。** Redshift（2012 年 11 月发布）、BigQuery 和 Snowflake（2015 年 6 月正式上线）让算力变得足够弹性、足够便宜，以至于可以先加载原始数据、再做转换。[^redshift-2012][^dremel20][^snowflake16] 从 ETL 到 [ELT](../glossary.md#elt) 的这一个变化，为围绕数据仓库的十几种专业"单点工具"打开了空间。
 - **这一名称是在顶峰时出现的。** Andreessen Horowitz 的《Emerging Architectures for Modern Data Infrastructure》（2020 年 10 月）为这一模式提供了参考架构图。[^a16z] Fivetran 以 $5.6B 估值融资（2021 年 9 月），dbt Labs 以 $4.2B 估值融资（2022 年 2 月），均为公司披露。[^funding-csv] 在我们整理的数据集中，六大核心[现代数据栈（modern data stack）](../glossary.md#modern-data-stack)品类的已披露融资从 2021 年的约 $1.2B 降至 2023 年的 $50M。
 - **批评针对的是买家的账单，而非技术。** 以 Benn Stancil 为代表的从业者认为，"栈"已经变成一个营销品类。客户在支付一种[集成税（integration tax）](../glossary.md#integration-tax)：合同众多、故障点众多，且没有人对端到端的结果负责。[^stancil]
-- **2025–26 年是再捆绑期。** Fivetran 收购了 Census 和 Tobiko，并与 dbt Labs 完成全股票合并（合并 ARR "接近 $600M"，公司披露）。[^merger-close] Datadog 收购了 Metaplane，Snowflake 收购了 Observe（据其 10-K，初步对价 $596.2M），Prefect 收购了 Dagster，FICO 和 Boomi 也收购了数据质量工具。[^dd-metaplane][^sf-observe][^prefect-dagster][^gx-2026][^elementary] 尾声出现在 2026 年末：Apple 与数据管道自动化初创公司 Ascend.io 达成许可加招聘交易，Ascend.io 正在关停；MongoDB 以未披露的价格收购了 Firebolt，这家云数据仓库挑战者在 2022 年的最近估值为 $1.4B。[^apple-ascend][^mdb-firebolt]
+- **2025–26 年是再捆绑期。** Fivetran 收购了 Census 和 Tobiko，并与 dbt Labs 完成全股票合并（合并 ARR "接近 $600M"，公司披露）。[^merger-close] Datadog 收购了 Metaplane，Snowflake 收购了 Observe（据其 10-K，初步对价 $596.2M），Prefect 收购了 Dagster，FICO 和 Boomi 也收购了数据质量工具。[^dd-metaplane][^sf-observe][^prefect-dagster][^gx-2026][^elementary] 尾声出现在 2026 年末：Apple 与数据管道自动化初创公司 Ascend.io 达成许可加招聘交易，Ascend.io 正在关停；MongoDB 以约 $164M 现金（已披露）收购了 Firebolt，这家云数据仓库挑战者在 2022 年的最近估值为 $1.4B。[^apple-ascend][^mdb-firebolt]
 - **价值汇聚到平台和元数据控制点。** 幸存者要么成为平台（Snowflake、Databricks），要么成为整合者（Fivetran），要么掌握某个控制点（control point），例如[数据目录（data catalog）](../glossary.md#data-catalog)或[语义层（semantic layer）](../glossary.md#semantic-layer)。后现代数据栈是：建立在[开放表格式（open table format）](../glossary.md#open-table-format)之上的[湖仓一体（lakehouse）](../glossary.md#lakehouse)、一个负责治理的目录、少数几个平台，以及位于顶层的智能体。
 
 <a id="why-this-matters-business--everpure-lens"></a>
@@ -86,7 +86,7 @@ flowchart LR
 1. **独立厂商合并成套件。** Fivetran 收购了用于反向 ETL 的 Census（2025 年 5 月）和拥有 SQLMesh 的 Tobiko Data（2025 年 9 月），随后与 dbt Labs 合并（2025 年 10 月宣布，2026 年 6 月 1 日完成）。[^census][^tobiko][^merger-close] Prefect 于 2026 年 7 月同意收购 Dagster，到 12 月 Dagster 官网已表明其成为 Prefect 的一部分。[^prefect-dagster] 在 FICO 收购 GX Cloud 时，Fivetran 还接手了 Great Expectations 开源项目的管理。[^gx-2026]
 2. **平台吸收相邻层。** Snowflake 收购了 Datavolo（集成，现为 Openflow）、Crunchy Data（Postgres）、Select Star（目录）和 Observe（可观测性）。[^datavolo][^crunchy][^selectstar][^sf-observe] Databricks 收购了 Tabular（Iceberg）、Neon（Postgres）以及 Tecton 的资产（特征）。[^tabular][^neon][^tecton] Snowflake 还原生运行 dbt 项目，自 2025 年 11 月起正式上线。[^dbt-sf]
 3. **相邻领域的巨头向下收购。** Salesforce 完成了对 Informatica 的收购（约 $8B，2025 年 11 月）。IBM 完成了对 Confluent 的收购（约 $11B 企业价值，2026 年 3 月）。Datadog 收购了 Metaplane，Boomi 先后收购了 Rivery 和 Elementary。[^infa-close][^ibm-close][^dd-metaplane][^rivery][^elementary]
-4. **长尾被吸收或关停（2026 年末）。** Apple 从 Ascend.io 获得了招聘权和一项非独家许可，Ascend.io 是一家智能体式数据工程与数据管道自动化公司。交易价格未公布，Ascend.io 表示将关停业务，客户需自行迁移。[^apple-ascend] Firebolt 曾于 2022 年以 $1.4B 估值融资，定位为更快的云数据仓库，后被 MongoDB 收购，用于在其运营型数据库旁运行分析；以色列媒体报道的价格远低于该估值。[^mdb-firebolt] 元数据和遥测领域的专业厂商继续被出售给更大的平台：Collibra 收购了 trail ML（AI 治理自动化），Cribl 收购了 Tero（遥测数据浪费分析），价格均未披露。[^collibra-trail][^cribl-tero] 这一模式与 2023 年相同：退出价格低于最近一轮私募估值，或者根本没有公布价格。
+4. **长尾被吸收或关停（2026 年末）。** Apple 从 Ascend.io 获得了招聘权和一项非独家许可，Ascend.io 是一家智能体式数据工程与数据管道自动化公司。交易价格未公布，Ascend.io 表示将关停业务，客户需自行迁移。[^apple-ascend] Firebolt 曾于 2022 年以 $1.4B 估值融资，定位为更快的云数据仓库，后被 MongoDB 收购，用于在其运营型数据库旁运行分析，价格约 $164M 现金，已扣除所获现金（10-Q）。[^mdb-firebolt] 元数据和遥测领域的专业厂商继续被出售给更大的平台：Collibra 收购了 trail ML（AI 治理自动化），Cribl 收购了 Tero（遥测数据浪费分析），价格均未披露。[^collibra-trail][^cribl-tero] 这一模式与 2023 年相同：退出价格低于最近一轮私募估值，或者根本没有公布价格。
 
 ```mermaid
 timeline
@@ -209,8 +209,8 @@ timeline
 | IBM–Confluent | 约 $11B 企业价值 | 已披露 | 2026-03-17 完成[^ibm-close] |
 | Snowflake–Observe | 初步对价 $596.2M（媒体报道约 $1B） | GAAP 收购会计处理（10-K） | FY2026 10-K[^sf-observe] |
 | Snowflake 总收入 | $4,683.9M | GAAP，FY2026（2025 年 2 月–2026 年 1 月） | Snowflake 10-K[^sf-10k26] |
-| Databricks 收入年化运行率 | >$7B | 公司披露的年化运行率 | 2026-08-13[^dbx-rr] |
-| Databricks 投后估值 | $190B | 公司披露 | 2026-08-13[^funding-csv] |
+| Databricks 收入年化运行率 | >$8B | 公司披露的年化运行率 | 2026-12-16[^dbx-rr] |
+| Databricks 估值 | $236B（未说明投前或投后） | 公司披露 | 2026-12-16[^dbx-rr] |
 
 *图 43.6 — 平台如今比最大的合并后单点工具厂商大约高出一个数量级：Snowflake 的 FY2026 GAAP 收入约为合并后 Fivetran–dbt "接近 $600M" ARR 的 8x，Databricks 公司披露的年化运行率约为其 12x（作者跨不同口径计算）。这一规模差距就是再捆绑的一句话概括。*
 
@@ -313,10 +313,10 @@ timeline
 [^dbt-100m]: dbt Labs blog, "dbt Labs surpasses $100M ARR," https://getdbt.com/blog/dbt-labs-100m-arr-milestone，发布 2025-02-05；检索 2026-11-01。公司披露。
 [^ft-300m]: Fivetran, "Fivetran Surpasses $300M ARR, Driven by Growing AI and Data Movement Demand," 新闻稿, https://www.fivetran.com/press/fivetran-surpasses-300m-arr-driven-by-growing-ai-and-data-movement-demand，发布 2024-09-27；检索 2026-11-01。公司披露。
 [^sf-10k26]: Snowflake Inc., Form 10-K for the fiscal year ended January 31, 2026, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm，发布 2026-03；检索 2026-11-01（总收入经由 `data/company_financials.csv`）。
-[^dbx-rr]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate…," 新闻稿, https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13；检索 2026-11-01。公司披露的年化运行率。
+[^dbx-rr]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。此前的新闻稿：https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13（>$7B，增速 >80%；投后估值 $190B）。
 [^everpure-1touch]: World Wide Technology（转载 Pure Storage 新闻稿）, "Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch，发布 2026-02-23；检索 2026-11-01。现金对价 $125.0M，据 Everpure 10-Q（经由 `data/ma_deals.csv`）。
 [^apple-ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/，发布 2026-10-30（援引欧盟委员会通告）；检索 2026-12-03（经由 `meta/refresh-2026-12/r3-ma-findings.md`）。未披露价格；Apple 未置评；据报道 Ascend.io 自行声明将关停。
-[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布 2026-11-17；Calcalist, https://www.calcalistech.com/ctechnews/article/anq8b3yg3，发布 2026-11-17；检索 2026-12-03（据 `meta/verified-facts.md` 第 24 项）。条款未披露；价格"远低于" 2022 年 $1.4B 估值为媒体报道。
+[^mdb-firebolt]: MongoDB blog, "MongoDB acquires Firebolt," https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布 2026-11-17；Calcalist, https://www.calcalistech.com/ctechnews/article/anq8b3yg3，发布 2026-11-17；检索 2026-12-03（据 `meta/verified-facts.md` 第 24 项）。价格：约 $164M 现金，已扣除约 $85M 所获现金（已披露），见 MongoDB 截至 2026-10-31 季度的 Form 10-Q 附注 12，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm，检索 2026-12-30；2022 年 $1.4B 估值为媒体报道。
 [^collibra-trail]: Collibra 新闻稿, "Collibra acquires trail ML to automate AI governance from policy to production," https://www.collibra.com/company/newsroom/press-releases/collibra-acquires-trail-ml-to-automate-ai-governance-from-policy-to-production，发布 2026-10-05；检索 2026-12-03。条款未披露。
 [^cribl-tero]: Channel Insider, "Cribl acquires Tero," https://www.channelinsider.com/channel-business/mergers-and-acquisitions/cribl-tero-acquisition-observability/，发布 2026-11-10；检索 2026-12-03（行业媒体；未检索 Cribl 官方新闻稿）。条款未披露。
 [^ossie]: Apache Ossie, "Updates," https://ossie.apache.org/updates/，条目日期 2026-07-10（被 Apache 孵化器接纳）；检索 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）。

@@ -15,7 +15,7 @@
 
 企业发展工作主要就是对话。一份合作条款书、一笔少数股权投资或一宗收购，都始于一连串会议，你在会上试图弄清三件事：这个团队真正相信什么？他们因做什么而拿报酬？当你们的利益与他们的利益出现分歧时，他们会怎么做？本章之前的 45 章为你提供了内容。本章讲的是：在对方比你更懂技术的会议室里，如何运用这些内容。
 
-利害关系很大，因为数据行业依赖的是没人审计的数字，以及每隔几个月就会变化的术语。Databricks 报告称其公司披露的收入年化运行率超过 $7B，同比增长超过 80%（2026 年 8 月）。[^db-7b] 其最近一次披露的全年收入约为 $2.6B，对应截至 2025 年 1 月的财年，该数字为媒体报道。[^cnbc-25] Snowflake 129% 的净收入留存率（net revenue retention，NRR；Q3 FY2027，即 2026 年 8–10 月）是一个过去 12 个月的客户群比率，而不是增长率。[^sf-q3] 私募市场的估值变动比 KPI 还快：在本图谱第一版发布后的五周内，媒体报道称 Databricks 正以约 $225–232B 的估值洽谈融资，而其 8 月完成的那一轮估值为 $190B；截至 12 月初，这些洽谈均未完成。[^db-talks] 产品名称可能在两次会议之间就变了：Snowflake Intelligence 于 2026 年 6 月更名为 Snowflake CoWork（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）。如果你引用了错误的口径或旧名称，对话就会悄然从同行对同行变成厂商对潜在客户，你也就再听不到有用的信息了。
+利害关系很大，因为数据行业依赖的是没人审计的数字，以及每隔几个月就会变化的术语。Databricks 报告称其公司披露的收入年化运行率超过 $8B，同比增长超过 70%（2026 年 12 月）。[^db-7b] 其最近一次披露的全年收入约为 $2.6B，对应截至 2025 年 1 月的财年，该数字为媒体报道。[^cnbc-25] Snowflake 129% 的净收入留存率（net revenue retention，NRR；Q3 FY2027，即 2026 年 8–10 月）是一个过去 12 个月的客户群比率，而不是增长率。[^sf-q3] 私募市场的估值变动比 KPI 还快：Databricks 于 2026 年 8 月以 $190B 完成一轮融资，12 月初媒体报道其正以约 $225–232B 洽谈，12 月 16 日便宣布以 $236B 估值融资 $4B。[^db-talks][^db-7b] 产品名称可能在两次会议之间就变了：Snowflake Intelligence 于 2026 年 6 月更名为 Snowflake CoWork（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）。如果你引用了错误的口径或旧名称，对话就会悄然从同行对同行变成厂商对潜在客户，你也就再听不到有用的信息了。
 
 对 Everpure 而言，这一视角十分具体。Pure Storage 于 2026 年 2 月 23 日更名为 Everpure，并于同日宣布收购 1touch。[^ep-wwt] 公司现以 NYSE: P 交易。[^ep-ticker] 1touch 于 2026 年 5 月 7 日以 $125.0M 现金完成交割（GAAP，依据 10-Q）。[^ep-10q] 2026 年 6 月 10 日，Everpure 被列为 Databricks Storage Ecosystem 的首发合作伙伴，其 OpenSharing 连接器处于私有预览阶段（厂商披露）。[^storage-eco][^everpure-os] 一家正向上层软件栈延伸的公司（[第 45 章](../06-history-and-future/ch45-storage-moving-up-the-stack.md)）中的战略从业者，将不断与数据平台产品经理、联盟团队和创始人打交道。他们每个人都会掂量：一家存储公司究竟是合作伙伴、渠道，还是未来的竞争对手。你的用词和你的问题，就是他们做判断的依据。既然 Everpure 自己的业绩公告（2026 年 11 月）已将公司描述为一个存储与数据管理平台，这个问题会被问得越来越频繁。[^ep-q3]
 
@@ -207,12 +207,12 @@ flowchart LR
 | 不要说 | 应当说 | 章节 |
 |---|---|---|
 | "Iceberg 是一个数据库"（或一种文件格式） | Iceberg 是一种开放表格式（open table format）：位于 Parquet 文件之上、提供 ACID 提交的元数据。引擎查询它，目录提交它。 | [第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md) |
-| "Databricks 的收入是 $7B" | Databricks 披露的收入年化运行率超过 $7B（公司披露）；其最近一次披露的财年收入约为 $2.6B（截至 2025 年 1 月的财年，媒体报道）。 | [第 25 章](../04-company-deep-dives/ch25-databricks.md) |
+| "Databricks 的收入是 $8B" | Databricks 披露的收入年化运行率超过 $8B（公司披露）；其最近一次披露的财年收入约为 $2.6B（截至 2025 年 1 月的财年，媒体报道）。 | [第 25 章](../04-company-deep-dives/ch25-databricks.md) |
 | "向量数据库 = RAG" | RAG 是一种模式：检索、重排序（reranking），然后生成。它常常在现有数据库内部使用混合检索（hybrid search）。 | [第 19 章](../03-ai-data-stack/ch19-retrieval-architectures.md) |
 | "零 ETL 就是没有数据管道" | 零 ETL 意味着厂商替你运行数据管道，通常是 CDC。中间的跳转及其成本依然存在。 | [第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md) |
 | "湖仓不过是个数据湖" | 湖仓在对象存储中的开放文件之上增加了表格式、目录和事务保证。 | [第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md) |
 | "开放格式意味着没有锁定" | 锁定已经转移到目录、其策略及其凭证上。 | [第 8 章](../01-data-systems-foundations/ch08-catalogs-and-metastores.md) |
-| "$190B 是 Databricks 的市值" | $190B 是由优先股确定的私募投后估值。 | [第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md) |
+| "$236B 是 Databricks 的市值" | $236B 是由优先股确定的私募轮次估值（2026 年 12 月）。 | [第 37 章](../05-business-and-economics/ch37-public-comps-valuation.md) |
 | "Snowflake 是盈利的" | Q2 FY2027 的非 GAAP 营业利润率为 15.3%；GAAP 营业利润率为 −17.0%。 | [第 26 章](../04-company-deep-dives/ch26-snowflake.md) |
 | "云市场抽成 20%" | AWS Marketplace 私有报价如今的上架费为 1.5–3%，按合同规模而定。 | [第 40 章](../05-business-and-economics/ch40-gtm-partnerships.md) |
 | "Databricks 和 Snowflake 可以本地部署运行" | 它们是云服务，可以通过兼容 S3 的表、OpenSharing 或联邦查询读取本地数据。 | [第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md) |
@@ -271,7 +271,7 @@ flowchart LR
 **不要这样说**
 
 - "Iceberg 是一个数据库。"它是一种表格式；参见图 46.7。
-- "他们的收入是 $7B。"应说年化运行率、公司披露，并给出口径。
+- "他们的收入是 $8B。"应说年化运行率、公司披露，并给出口径。
 - "我们需要一个向量数据库来做 RAG。"检索是一条数据管道，而索引只是其中最小的部分。
 - "零 ETL，所以没有数据管道。"是厂商替你运行了数据管道。
 - "Everpure 正在变成一个数据平台。"它的公开举措止步于引擎层之下，并与各平台合作。
@@ -304,7 +304,7 @@ flowchart LR
 <a id="sources"></a>
 ## 资料来源
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, 发布于 2026-08-13; 检索于 2026-11-01. 公司披露的年化运行率，未经审计（来自第 25 章).
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。此前的新闻稿：https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13（>$7B，增速 >80%；投后估值 $190B）。
 [^cnbc-25]: CNBC（由 NBC San Diego 转载）, "Databricks says annualized revenue will reach $3.7 billion by next month," https://www.nbcsandiego.com/news/business/money-report/databricks-says-annualized-revenue-will-reach-3-7-billion-by-next-month/3845982/, 发布于 2025-06; 检索于 2026-11-01. 媒体报道的财年收入（约 $2.6B，截至 2025 年 1 月的财年）（来自第 25 章).
 [^sf-q3]: Snowflake Inc., Form 8-K Exhibit 99.1, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm, 发布于 2026-12-02; 检索于 2026-12-03. NRR 为公司披露的 KPI（过去 12 个月）。FY2027 = 2026 年 2 月–2027 年 1 月（来自第 26 章及第 0.3 章).
 [^db-talks]: The Next Web, "Databricks in early talks to raise at a $225bn valuation, WSJ reports," https://thenextweb.com/news/databricks-valuation-225bn-funding-talks-ghodsi-ipo, 发布于 2026-11-21; Bloomberg, "Databricks in Talks for $232 Billion Value With New Funding," https://www.bloomberg.com/news/articles/2026-12-02/databricks-in-talks-for-232-billion-value-with-new-funding, 发布于 2026-12-02（付费墙）; 检索于 2026-12-03. 媒体报道的融资洽谈，并非已完成的融资轮（来自第 25 章).

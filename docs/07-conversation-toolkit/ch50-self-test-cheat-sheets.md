@@ -5,13 +5,13 @@
 
 - **253 flashcards in eight topic decks.** Each card is one question with a short answer and a link to the chapter that explains it. The decks cover definitions, mechanisms, labelled numbers ("company-stated run-rate", "GAAP", "press-reported") and "which is bigger, and why" comparisons. Every number is the same figure, with the same label, that appears in the cited chapter or in `data/*.csv`.
 - **Four one-page posters.** An acronym sheet (79 entries), a layered market map of about 40 representative companies, a table of the 25 deals that best explain the industry (read from `data/ma_deals.csv`), and a Databricks vs. Snowflake one-pager that matches [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md).
-- **The three numbers people most often get wrong.** Databricks' **>$7B** is a company-stated run-rate, not GAAP revenue. Snowflake's **~$1.68B** quarterly product revenue (+45%, Q3 FY2027) is GAAP. A **$190B** private post-money mark is a different object from Snowflake's **$106.66B** enterprise value, and reported talks at ~$225–232B are not a mark at all.[^db-7b][^sf-q3][^comps-sf][^db-talks]
+- **The three numbers people most often get wrong.** Databricks' **>$8B** is a company-stated run-rate, not GAAP revenue. Snowflake's **~$1.68B** quarterly product revenue (+45%, Q3 FY2027) is GAAP. A **$236B** private-round mark (December 2026) is a different object from Snowflake's **$106.66B** enterprise value, and the talks at ~$225–232B reported before it were not a mark at all.[^db-dec26][^sf-q3][^comps-sf][^db-talks]
 - **The one idea that ties the decks together:** value has moved from bytes and engines towards metadata. The catalog, the semantic layer and governance decide what data means and who may use it, which is why most of the 2024–2026 deals bought those layers.
 - **Everpure lens.** The last deck uses public information only. It covers the 1touch purchase ($125.0M), Data Intelligence and Data Stream, the Databricks Storage Ecosystem launch-partner slot, and the ~7.0x EV/NTM multiple (2026-12-02, down from ~8.5x in October) that the up-the-stack story is trying to move.[^ep-10q][^storage-eco][^ep-comps]
 
 ## Why this matters (business + Everpure lens)
 
-A corporate-development professional is judged on recall in the room. When a founder says "we're the Iceberg-native catalog for agents", or a banker quotes "~27x run-rate", the useful response is the next question: run-rate on what basis, catalog of record for which engines, and what happened to the last three companies that tried this. That reflex comes from having the vocabulary and the anchor numbers ready, not from re-reading a 4,000-word chapter on the train.
+A corporate-development professional is judged on recall in the room. When a founder says "we're the Iceberg-native catalog for agents", or a banker quotes "~29.5x run-rate", the useful response is the next question: run-rate on what basis, catalog of record for which engines, and what happened to the last three companies that tried this. That reflex comes from having the vocabulary and the anchor numbers ready, not from re-reading a 4,000-word chapter on the train.
 
 The atlas has about 50 chapters. This one compresses them into material that can be tested. The flashcards are written as *answers you could say out loud* in under 30 seconds. They give the mechanism first and the number second, and they always say what kind of number it is. That last habit matters most. In this industry the commonest credibility mistake is to treat a run-rate as revenue, a private mark as market value, or a vendor benchmark as a measurement. Every numeric card therefore carries its label.
 
@@ -84,7 +84,7 @@ mindmap
 | AI data stack | Q107, Q118, Q126, Q131 | Chroma to Replit; Mercor at $20B; Arize and Fiddler bought; Xata to ClickHouse |
 | Companies | Q142, Q148–Q152, Q155, Q156, Q162, Q163, Q165, Q168–Q171, Q175, Q177, Q178, Q180, Q183 | Snowflake and MongoDB Q3 FY2027; Databricks talks; DuckLabs and Firebolt deals; Cyera and Varonis updates |
 | Business & valuation | Q187, Q189–Q192, Q194, Q195, Q199, Q200, Q204 | Multiples compressed; regression now 0.12x per point, R² 0.30 |
-| M&A & history | Q214, Q218, Q219, Q224, Q233 | 174 deals since 2007; CrowdStrike–Zscaler now largest; Natoma at $128.3M |
+| M&A & history | Q214, Q218, Q219, Q224, Q233 | 178 deals since 2007; CrowdStrike–Zscaler now largest; Natoma at $128.3M |
 | Everpure lens | Q236, Q241, Q242, Q245, Q249, Q253 | Q3 FY2027 +51%; FY2027 guide $5.20–5.21B; ~7.0x; FY2028 outlook |
 
 *Figure 50.2a — Refresh map. The Companies and Business & valuation decks changed most, as Figure 50.1 predicted; the definition cards did not change.*
@@ -1132,7 +1132,7 @@ These cards cover the companies in Part 4. Their headline figures sit on differe
 
 | Company | Latest scale marker | Basis | Period |
 |---|---|---|---|
-| Databricks | >$7B revenue run-rate, >80% growth | Company-stated, unaudited[^db-7b] | Q2, May–Jul 2026 |
+| Databricks | >$8B revenue run-rate, >70% growth | Company-stated, unaudited[^db-dec26] | Q3, Aug–Oct 2026 |
 | Snowflake | $1.68B product revenue, +45% | GAAP[^sf-q3] | Q3 FY2027, Aug–Oct 2026 |
 | MongoDB | $781.7M revenue, +24% | GAAP[^mdb-q3] | Q3 FY2027, Aug–Oct 2026 |
 | Confluent | $1,166.7M revenue, +21% | GAAP[^cflt-fin] | FY2025 (calendar) |
@@ -1145,18 +1145,18 @@ These cards cover the companies in Part 4. Their headline figures sit on differe
 
 ```mermaid
 xychart-beta
-    title "Databricks post-money valuation, US$ billions (company-stated)"
-    x-axis ["Dec 2024", "Aug 2025", "Dec 2025", "Aug 2026"]
-    y-axis "US$ billions" 0 --> 200
-    bar [62, 100, 134, 190]
+    title "Databricks valuation by round, US$ billions (company-stated)"
+    x-axis ["Dec 2024", "Aug 2025", "Dec 2025", "Aug 2026", "Dec 2026"]
+    y-axis "US$ billions" 0 --> 250
+    bar [62, 100, 134, 190, 236]
 ```
 
-*Figure 50.8 — Databricks' marks roughly tripled in 20 months, from $62B (Series J) to $190B. These are private preferred-round prices, not market values. The ~$225–232B talks reported in November–December 2026 are not plotted because no round had closed. Source: `data/private_funding.csv`; Databricks press release.[^funding][^db-7b]*
+*Figure 50.8 — Databricks' marks rose 3.8x in 24 months, from $62B (Series J) to $236B. These are private preferred-round prices, not market values, and the December 2026 release does not say whether $236B is pre- or post-money. Source: `data/private_funding.csv`; Databricks press releases.[^funding][^db-7b][^db-dec26]*
 
 <details markdown="1">
-<summary>Q140: What run-rate and growth does Databricks state for its fiscal Q2 2026?</summary>
+<summary>Q140: What run-rate and growth does Databricks state for its latest quarter (Aug–Oct 2026)?</summary>
 
-A: More than $7B revenue run-rate, growing more than 80% year over year (fiscal Q2 = May–Jul 2026). Company-stated and unaudited; Databricks publishes no GAAP statements.[^db-7b] (→ [Ch 25](../04-company-deep-dives/ch25-databricks.md))
+A: More than $8B revenue run-rate, growing more than 70% year over year (fiscal Q3), after more than $7B and 80% in Q2 (May–Jul 2026). Company-stated and unaudited; Databricks publishes no GAAP statements.[^db-dec26][^db-7b] (→ [Ch 25](../04-company-deep-dives/ch25-databricks.md))
 
 </details>
 
@@ -1168,9 +1168,9 @@ A: Data warehousing above $1.5B (July 2026), AI products above $1.4B (January 20
 </details>
 
 <details markdown="1">
-<summary>Q142: Trace Databricks' valuation from Series J to August 2026.</summary>
+<summary>Q142: Trace Databricks' valuation from Series J to December 2026.</summary>
 
-A: $62B (Series J, December 2024) → $100B (Series K, August 2025) → $134B (Series L, December 2025) → $190B post-money ($5B round closed 2026-08-13). All company-stated; roughly tripled in 20 months. Talks at about $225B (WSJ, 2026-11-20) and $232B (Bloomberg, 2026-12-02) were press-reported but not closed by 2026-12-03.[^funding][^db-7b][^db-talks] (→ [Ch 25](../04-company-deep-dives/ch25-databricks.md))
+A: $62B (Series J, December 2024) → $100B (Series K, August 2025) → $134B (Series L, December 2025) → $190B post-money ($5B round closed 2026-08-13) → $236B ($4B round led by TPG, announced 2026-12-16; pre- or post-money not stated). All company-stated; 3.8x in 24 months, and 24% above August. Talks at about $225–232B had been press-reported first.[^funding][^db-7b][^db-dec26][^db-talks] (→ [Ch 25](../04-company-deep-dives/ch25-databricks.md))
 
 </details>
 
@@ -1422,7 +1422,7 @@ A: From $3B (November 2024) to $12B post-money (June 2026), reaffirmed as "over 
 <details markdown="1">
 <summary>Q178: What are the terms of Proofpoint–Varonis?</summary>
 
-A: $49.75 per share in cash: about $6.3B transaction value and about $5.71B equity value, announced 2026-10-15; Varonis holders vote on 2026-12-22, and close is expected in 1H 2027. About 8.5x calendar-2026 revenue guidance on the transaction value, or ~7.7x on equity value (estimates).[^varonis-8k] (→ [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md))
+A: $49.75 per share in cash: about $6.3B transaction value and about $5.71B equity value, announced 2026-10-15. Holders approved it on 2026-12-22 and it closed on 2026-12-28. About 8.5x calendar-2026 revenue guidance on the transaction value, or ~7.7x on equity value (estimates).[^varonis-8k] (→ [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md))
 
 </details>
 
@@ -1481,9 +1481,9 @@ flowchart LR
 | Figure type | Example from the decks | The trap |
 |---|---|---|
 | GAAP revenue | Snowflake $1.68B product revenue, Q3 FY2027 | Forgetting the fiscal year ends Jan 31 |
-| Company-stated run-rate | Databricks >$7B | Treating it as revenue; method undisclosed |
+| Company-stated run-rate | Databricks >$8B | Treating it as revenue; method undisclosed |
 | Non-GAAP margin | Snowflake +16.6% operating margin, Q3 FY2027 | Ignoring ~30 points of SBC-driven gap |
-| Private post-money | Databricks $190B | Comparing it with a public EV |
+| Private-round valuation | Databricks $236B | Comparing it with a public EV |
 | Press-reported deal value | Tabular ~$2B; Neon ~$1B | Treating it as disclosed |
 | Analyst estimate | Gartner DBMS $119.7B (2024) | Adding it to other market sizes |
 
@@ -1586,7 +1586,7 @@ A: Above: Snowflake (16.6x at 43%), Datadog (14.1x at 35%) and Rubrik (12.1x at 
 <details markdown="1">
 <summary>Q196: Why are private marks not comparable with public EV/NTM?</summary>
 
-A: Preferred-stock terms, primary vs. secondary mix, strategic money and run-rate denominators all inflate private figures. Private marks for Databricks (~27x run-rate) and for ClickHouse, Supabase and VAST (roughly 60x revenue or ARR) run 2–4x hotter than public multiples.[^db-7b][^funding] (→ [Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md))
+A: Preferred-stock terms, primary vs. secondary mix, strategic money and run-rate denominators all inflate private figures. Private marks for Databricks (~29.5x run-rate) and for ClickHouse, Supabase and VAST (roughly 60x revenue or ARR) run 2–4x hotter than public multiples.[^db-dec26][^funding] (→ [Ch 37](../05-business-and-economics/ch37-public-comps-valuation.md))
 
 </details>
 
@@ -1607,14 +1607,14 @@ A: EV is market cap plus debt minus cash, priced daily by the marginal buyer of 
 <details markdown="1">
 <summary>Q199: Databricks or Snowflake: which is cheaper on a growth-adjusted basis?</summary>
 
-A: Databricks, on its own figures: ~27x run-rate ÷ >80% growth ≈ 0.34x per point, against Snowflake's 16.6x EV/NTM ÷ 43% ≈ 0.39x (2026-12-02). The gap narrowed as Snowflake's growth accelerated; at the reported $232B, Databricks would be about 0.41x. The caveat: Databricks' numerator is a private equity mark and its denominator an unaudited run-rate.[^db-7b][^comps-sf][^db-talks] (→ [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md))
+A: They are close, with Snowflake now slightly cheaper: 16.6x EV/NTM ÷ 43% ≈ 0.39x per point (2026-12-02), against Databricks' ~29.5x run-rate ÷ >70% growth ≈ 0.42x at the $236B December mark. In August it was the other way round: Databricks was at ~0.34x (~27x ÷ 80%). The caveat: Databricks' numerator is a private equity mark and its denominator an unaudited run-rate.[^db-dec26][^db-7b][^comps-sf] (→ [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md))
 
 </details>
 
 <details markdown="1">
 <summary>Q200: What does Snowflake's public multiple imply Databricks is worth?</summary>
 
-A: Anywhere from about $115B (at Snowflake's ~16.6x multiple applied to a $7B run-rate) to about $220B (at Snowflake's growth-adjusted 0.39x applied to >80% growth), depending on the anchor. Illustrative arithmetic in the Ch 27 style, updated to 2026-12-02 market data; the press-reported $225–232B talks sit just above the top of that range.[^comps-sf][^db-7b][^db-talks] (→ [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md))
+A: Anywhere from about $133B (at Snowflake's ~16.6x multiple applied to an $8B run-rate) to about $216B (at Snowflake's growth-adjusted 0.39x applied to >70% growth), depending on the anchor. Illustrative arithmetic in the Ch 27 style on 2026-12-02 market data; the $236B announced on 2026-12-16 sits about 9% above the top of that range.[^comps-sf][^db-dec26] (→ [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md))
 
 </details>
 
@@ -1711,7 +1711,7 @@ timeline
     title Consolidation wave 2024 to 2026
     2024 : Databricks buys Tabular : Snowflake announces Polaris : Confluent buys WarpStream
     2025 : Databricks buys Neon : Snowflake buys Crunchy Data : Meta takes 49 percent of Scale AI : Salesforce closes Informatica : Veeam closes Securiti
-    2026 : IBM closes Confluent : Everpure closes 1touch : SAP buys Dremio : Fivetran and dbt Labs merge : AWS buys DuckLabs : Proofpoint agrees Varonis : MongoDB buys Firebolt : CrowdStrike agrees Zscaler
+    2026 : IBM closes Confluent : Everpure closes 1touch : SAP buys Dremio : Fivetran and dbt Labs merge : AWS buys DuckLabs : Proofpoint buys Varonis : MongoDB buys Firebolt : CrowdStrike agrees Zscaler
 ```
 
 *Figure 50.12 — The 2024–2026 wave in one view. Buyers paid for formats and catalogs first, then for Postgres, then for context and governance; at the end of 2026 security platforms became the largest buyers. Source: `data/ma_deals.csv`.[^ma]*
@@ -1738,7 +1738,7 @@ A: Incumbents buying analytic appliances (2010–2014); PE take-privates and app
 <details markdown="1">
 <summary>Q214: What does the atlas M&A dataset look like statistically?</summary>
 
-A: 174 curated deals from 2007 to November 2026; 53% carry any value and 41% a company-disclosed one; the median valued deal is $883M (biased up, since small tuck-ins rarely disclose); 2025–26 has 82 deals, only 46% with a value (our counts of the December 2026 file).[^ma] (→ [Ch 39](../05-business-and-economics/ch39-ma-history.md))
+A: 178 curated deals from 2007 to November 2026; 53% carry any value and 42% a company-disclosed one; the median valued deal is $825M (biased up, since small tuck-ins rarely disclose); 2025–26 has 86 deals, only 44% with a value (our counts of the file on 2026-12-30).[^ma] (→ [Ch 39](../05-business-and-economics/ch39-ma-history.md))
 
 </details>
 
@@ -1801,7 +1801,7 @@ A: $800M (March 2022). It became Streamlit in Snowflake, the app layer, and rema
 <details markdown="1">
 <summary>Q223: What did Databricks pay for MosaicML?</summary>
 
-A: $1.3B (announced June 2023, closed July 2023), including retention packages and mostly in stock. It became Mosaic AI.[^ma] (→ [Ch 25](../04-company-deep-dives/ch25-databricks.md))
+A: $1.3B (announced June 2023, closed July 2023), including retention packages and mostly in stock. It became Mosaic AI, a brand Databricks has since retired.[^ma] (→ [Ch 25](../04-company-deep-dives/ch25-databricks.md))
 
 </details>
 
@@ -2211,7 +2211,7 @@ flowchart TB
 
 *Figure 50.17 — Market-map poster: eight layers, 40 names. Control is moving to layer 2 (catalogs) and layer 7 (semantics), because agents in layer 8 need both. Storage (layer 1) carries every byte but is the most interchangeable layer unless it contributes metadata. Sources: Parts 1–4 of this atlas; ownership changes per `data/ma_deals.csv`.[^ma]*
 
-**How to read the poster.** The arrows show the order of dependency, not the flow of money. Several 2026 ownership changes are reflected in the labels: Confluent now belongs to IBM (closed 2026-03-17), Securiti to Veeam (December 2025) and Varonis is pending to Proofpoint (expected 1H 2027).[^ibm-close][^securiti][^varonis-8k] dbt Labs and Fivetran now operate as one company, and DuckDB's company, DuckLabs, now belongs to AWS.[^ft-dbt-close][^aws-duck] MongoDB in layer 3 now owns the Firebolt analytics engine as well.[^ma] Two layers are thin by design. Layer 6 is thin because vector search is being absorbed into the engines in layer 3 and into S3 itself; Chroma, once a layer-6 name, is being folded into Replit.[^chroma] Layer 5 is thin because the platform catalogs in layer 2 now bundle much of what independent governance vendors sell.[^s3v]
+**How to read the poster.** The arrows show the order of dependency, not the flow of money. Several 2026 ownership changes are reflected in the labels: Confluent now belongs to IBM (closed 2026-03-17), Securiti to Veeam (December 2025) and Varonis to Proofpoint (closed 2026-12-28).[^ibm-close][^securiti][^varonis-8k] dbt Labs and Fivetran now operate as one company, and DuckDB's company, DuckLabs, now belongs to AWS.[^ft-dbt-close][^aws-duck] MongoDB in layer 3 now owns the Firebolt analytics engine as well.[^ma] Two layers are thin by design. Layer 6 is thin because vector search is being absorbed into the engines in layer 3 and into S3 itself; Chroma, once a layer-6 name, is being folded into Replit.[^chroma] Layer 5 is thin because the platform catalogs in layer 2 now bundle much of what independent governance vendors sell.[^s3v]
 
 ## Deal-table poster
 
@@ -2227,7 +2227,7 @@ These 25 deals, read from `data/ma_deals.csv`, are the precedents that come up m
 | 2019-06-06 | Google | Looker | $2.6B (disclosed) | A hyperscaler bought the semantic-modelling BI layer (LookML) to pull analytics onto its cloud. |
 | 2019-06-10 | Salesforce | Tableau | $15.7B (disclosed) | Largest data-tools deal of the 2010s; Salesforce bought the analyst front end. |
 | 2020-09-16 | Pure Storage (now Everpure) | Portworx | $370M (disclosed) | Pure Storage's first move up the stack, into Kubernetes data services. |
-| 2023-06-26 | Databricks | MosaicML | $1.3B (disclosed) | AI training platform plus talent; now Mosaic AI inside Databricks' >$1.4B AI run-rate. |
+| 2023-06-26 | Databricks | MosaicML | $1.3B (disclosed) | AI training platform plus talent; became Mosaic AI (brand since retired) inside Databricks' >$1.4B AI run-rate. |
 | 2023-09-21 | Cisco | Splunk | $28B (disclosed) | Machine-data platform bought at ~7x trailing revenue; sets the observability-data precedent. |
 | 2024-06-04 | Databricks | Tabular | $2B (press-reported) | Bought the Iceberg creators and defused the table-format war; control moved to the catalog. |
 | 2025-05-14 | Databricks | Neon | $1B (press-reported) | Serverless Postgres for agents; became Lakebase and opened the Postgres land grab. |
@@ -2242,7 +2242,7 @@ These 25 deals, read from `data/ma_deals.csv`, are the precedents that come up m
 | 2026-05-04 | SAP | Dremio | ~€0.5B cash (disclosed; ~$590M estimate) | An app vendor bought an Iceberg lakehouse engine, and a FlashBlade reference partner changed owner. |
 | 2026-07-16 | NetApp | DataPelago | Undisclosed | A storage peer bought accelerated data-processing compute to sit next to its arrays. |
 | 2026-08-26 | AWS | DuckLabs | Undisclosed; completed ~Sep 2026 | A hyperscaler bought the in-process OLAP engine company while DuckDB stays MIT-licensed; Athena on DuckDB followed in December. |
-| 2026-10-15 | Proofpoint (Thoma Bravo) | Varonis | $6.3B (disclosed, transaction value); ~$5.71B equity value; pending, holder vote 2026-12-22 | DSPM consolidating into security platforms at ~8.5x CY2026 revenue guidance on transaction value (~7.7x on equity value). |
+| 2026-10-15 | Proofpoint (Thoma Bravo) | Varonis | $6.3B (disclosed, transaction value); ~$5.71B equity value; closed 2026-12-28 | DSPM consolidating into security platforms at ~8.5x CY2026 revenue guidance on transaction value (~7.7x on equity value). |
 | 2026-11-23 | CrowdStrike | Zscaler | ~$43.9B EV (disclosed, all-stock); pending | The largest deal in the file; a security platform buying zero-trust networking and data protection to build one AI-security platform. Sits at the edge of the data category, like Cisco–Splunk. |
 
 *Figure 50.18 — Deal-table poster (as of 2026-12-03). The pattern runs from buying engines (2010) to buying metadata, context and control points (2024–2026), with security platforms arriving as the largest buyers at the end. Storage and data-protection buyers (EMC, Pure Storage, Veeam, Everpure, NetApp) appear at both ends, and the later deals are smaller and closer to the data's meaning. Dates are announcement dates. Source: `data/ma_deals.csv`.[^ma]*
@@ -2258,22 +2258,22 @@ The two platforms have converged on product features. They still differ on where
 | Status | Private | Public since Sep 2020 (NYSE: SNOW) | Public record |
 | Founded / origin | 2013; Spark, UC Berkeley AMPLab | 2012; ex-Oracle founders, SIGMOD 2016 design | Public record[^cidr][^sigmod16] |
 | CEO | Ali Ghodsi (since 2016) | Sridhar Ramaswamy (since Feb 2024) | Public record[^ceo-sf] |
-| Latest scale | **>$7B** revenue run-rate (Q2, May–Jul 2026) | **$1,681.7M** product, **$1,735.4M** total revenue (Q3 FY2027) | Company-stated run-rate / GAAP[^db-7b][^sf-q3] |
-| Growth | **>80%** YoY | **+45%** product, **+43%** total | Company-stated / GAAP[^db-7b][^sf-q3] |
+| Latest scale | **>$8B** revenue run-rate (Q3, Aug–Oct 2026) | **$1,681.7M** product, **$1,735.4M** total revenue (Q3 FY2027) | Company-stated run-rate / GAAP[^db-dec26][^sf-q3] |
+| Growth | **>70%** YoY (>80% in Q2) | **+45%** product, **+43%** total | Company-stated / GAAP[^db-dec26][^sf-q3] |
 | Last full year | ~$2.6B revenue (FY ended Jan 2025) | $4,472.3M product, $4,683.9M total (FY2026) | Press-reported / GAAP[^cnbc-25][^sf-10k] |
 | Forward guide | None published | FY2027 product revenue **$6,232M** (+39%), raised three times | Company guidance[^sf-q3] |
 | Net retention | >140% (definition undisclosed) | 129% (trailing 12 months, Q3 FY2027) | Company-stated KPIs[^db-54][^sf-q3] |
 | $1M+ customers | >1,000 at >$1M run-rate (Aug 2026) | 906 at >$1M TTM product revenue (Oct 2026) | Company-stated KPIs[^db-7b][^sf-q3] |
 | Gross margin | >80% non-GAAP subscription GM (Oct 2024 quarter) | 72.6% non-GAAP product GM; 69.2% GAAP (Q3 FY2027); FY2027 guide 73.5% | Non-GAAP / GAAP[^sf-q3] |
 | Profitability | Adjusted FCF positive TTM (no $ disclosed) | GAAP op. margin −12.9%; non-GAAP +16.6% (Q3 FY2027); FY2026 adj. FCF margin 25.5% | Company-stated / GAAP / non-GAAP[^db-7b][^sf-q3][^sf-fin] |
-| Value | **$190B** post-money (2026-08-13); talks at ~$225–232B reported, not closed | Market cap $105.30B; **EV $106.66B** (2026-12-02) | Company-stated; press-reported / market data[^db-7b][^db-talks][^comps-sf] |
-| Multiple | ~27x run-rate (~33x at the reported $232B) | 16.6x EV/NTM revenue | Estimates; different objects[^comps-sf] |
-| Growth-adjusted multiple | ~0.34x per point of growth | ~0.39x per point of growth | Our arithmetic (Ch 27 method, 2026-12-02 data) |
+| Value | **$236B** (announced 2026-12-16); $190B post-money in August | Market cap $105.30B; **EV $106.66B** (2026-12-02) | Company-stated / market data[^db-dec26][^db-7b][^comps-sf] |
+| Multiple | ~29.5x run-rate (~27x in August) | 16.6x EV/NTM revenue | Estimates; different objects[^comps-sf] |
+| Growth-adjusted multiple | ~0.42x per point of growth (~0.34x in August) | ~0.39x per point of growth | Our arithmetic (Ch 27 method, 2026-12-02 data) |
 | Default storage | Delta tables (with UniForm) in **customer** object storage | **Snowflake-managed** micro-partitions; Iceberg tables optional | Product docs (Ch 27) |
 | Catalog | Unity Catalog (open-sourced 2024; Linux Foundation) | Horizon (proprietary) plus donated Apache Polaris | Public record[^uc-oss][^polaris] |
 | Pricing unit | DBU, priced per workload SKU; classic compute excludes the cloud VM bill | Credit, priced per edition; infrastructure always included | Pricing pages (Ch 27) |
 | Postgres / OLTP | Lakebase (Neon), >$100M run-rate | Snowflake Postgres (Crunchy Data), GA Feb 2026 | Company-stated[^db-7b][^summit26] |
-| Agent layer | Agent Bricks; Genie One; Unity AI Gateway; always-on Genie and Genie Ontology GA (Nov 2026) | Cortex Agents; Snowflake CoWork; CoCo; Natoma (closed Jun 2026); Business Ontology (private preview, Nov 2026) | Product launches 2026[^summit26][^uc-dais26][^db-genie][^sf-expedition] |
+| Agent layer | Agent Bricks; Genie One; Unity AI Gateway; always-on Genie and Genie Ontology GA (Nov 2026; now Unity Ontology) | Cortex Agents; Snowflake CoWork; CoCo; Natoma (closed Jun 2026); Business Ontology (private preview, Nov 2026) | Product launches 2026[^summit26][^uc-dais26][^db-genie][^sf-expedition] |
 | M&A spend (deals with values) | ~$4.4B (MosaicML, Tabular, Neon, Arcion) | ~$1.87B filed; ~$2.36B with press figures | Our sum of `data/ma_deals.csv`[^ma] |
 | Hyperscaler channel | Azure Databricks is a first-party Microsoft service | Marketplace co-sell on AWS, Azure, Google Cloud; >$2B AWS Marketplace sales in CY2025; first-party OCI service planned (announced Oct 2026) | Company-stated[^sf-aws-2b][^sf-oci] |
 | Everpure tie (public info) | Storage Ecosystem launch partner (2026-06-10); OpenSharing connector in private preview | S3-compatible external stages and Iceberg volumes; "PureStorage" on Snowflake's current S3-compatible vendor list, i.e. the vendor told Snowflake it tested some products (Snowflake does not test them itself; checked 2026-12-03); May 2022 joint on-prem solution; no named storage program | Company-stated[^storage-eco][^everpure-os][^sf-s3compat][^pure-sf] |
@@ -2360,7 +2360,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^s3v]: AWS News Blog, "Amazon S3 Vectors now generally available with increased scale and performance," https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance, published 2025-12-02; AWS What's New, "Amazon S3 Vectors is now generally available with 40 times the scale of preview," https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/, published 2025-12-02; latency and cost claims per AWS, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025, published 2025-12; retrieved 2026-11-01. Company-stated.
 
-[^ma]: AI Data Atlas dataset `data/ma_deals.csv` (174 curated deals, the final December 2026 count: 171 dated 2010 to 2026-11-23 plus three 2007 BI deals added for Ch 42; the duplicate Rocket Software–Vertica row found on 2026-12-03 has been removed; each row carries its own source URL, publication date and value basis: disclosed, company-stated, press-reported or undisclosed), as_of 2026-12-03; retrieved 2026-12-03. Deal-table values and dataset statistics in this chapter are read directly from the file, on the same all-rows basis as Ch 39 (recomputed with pandas on 2026-12-03: 92 of 174 valued, 53%; 71 company-disclosed, 41%, counting the one company-stated row, Workday–Sana; median valued deal $882.5M; 82 deals announced in 2025–26, 38 valued, 46%). Rows cited for 2026 changes include MongoDB–Firebolt (MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm: ~$164M cash net of ~$85M cash acquired, closed 2026-11-16, disclosed; MongoDB blog, 2026-11-17), ClickHouse–Xata (ITPro, ~2026-11-09), Dynatrace–Arize (https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize, 2026-10-01), CrowdStrike–Fiddler (CrowdStrike release, 2026-11-03), Cyera–Oasis Security (Cyera release, 2026-09-03; $1B company-stated), ServiceNow–data.world (closed Q3 2025 per ServiceNow's press room), ServiceNow–Pyramid Analytics (https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html, closed 2026-03-10), Snowflake–Natoma (10-Q for the quarter ended 2026-07-31: $128.3M preliminary consideration) and NetApp–PEAK:AIO (HPCwire, 2026-11-02).
+[^ma]: AI Data Atlas dataset `data/ma_deals.csv` (178 curated deals as of 2026-12-30: 175 dated 2010 to 2026-11-23 plus three 2007 BI deals added for Ch 42; the duplicate Rocket Software–Vertica row found on 2026-12-03 has been removed; each row carries its own source URL, publication date and value basis: disclosed, company-stated, press-reported or undisclosed), as_of up to 2026-12-30; retrieved 2026-12-30. Deal-table values and dataset statistics in this chapter are read directly from the file, on the same all-rows basis as Ch 39 (recomputed on 2026-12-30: 94 of 178 valued, 53%; 75 company-disclosed, 42%, counting the two company-stated rows, Workday–Sana and Cyera–Oasis; median valued deal $825M; 86 deals announced in 2025–26, 38 valued, 44%). Rows cited for 2026 changes include MongoDB–Firebolt (MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm: ~$164M cash net of ~$85M cash acquired, closed 2026-11-16, disclosed; MongoDB blog, 2026-11-17), ClickHouse–Xata (ITPro, ~2026-11-09), Dynatrace–Arize (https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize, 2026-10-01), CrowdStrike–Fiddler (CrowdStrike release, 2026-11-03), Cyera–Oasis Security (Cyera release, 2026-09-03; $1B company-stated), ServiceNow–data.world (closed Q3 2025 per ServiceNow's press room), ServiceNow–Pyramid Analytics (https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html, closed 2026-03-10), Snowflake–Natoma (10-Q for the quarter ended 2026-07-31: $128.3M preliminary consideration) and NetApp–PEAK:AIO (HPCwire, 2026-11-02).
 
 [^redshift-2012]: Computerworld, "Amazon introduces data warehouse service" (Redshift launch; reserved pricing under $1,000/TB/year; AWS estimate of $19,000–25,000/TB/year in-house), https://www.computerworld.com/article/1401411/amazon-introduces-data-warehouse-service.html, published 2012-11-28; retrieved 2026-11-01. In-house figure is an AWS estimate cited from Jeff Barr's launch post.
 
@@ -2464,6 +2464,8 @@ The two platforms have converged on product features. They still differ on where
 
 [^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales, published 2026-08-13; retrieved 2026-11-01. Company-stated run-rate, unaudited; $5B round at $190B post-money.
 
+[^db-dec26]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year, published 2026-12-16; retrieved 2026-12-30. Company-stated and unaudited; $4B at a $236B valuation, led by TPG. The release does not say whether $236B is pre- or post-money. Multiples on it are our arithmetic.
+
 [^db-54]: Databricks via Cision/AAP, "Databricks Grows >65% YoY, Surpasses $5.4 Billion Revenue Run-Rate, Doubles Down on Lakebase and Genie," https://www.aap.com.au/aapreleases/cision20260209ae83222, published 2026-02-09; retrieved 2026-11-01. Company-stated (NRR >140%, >800 customers >$1M, AI products >$1.4B, FCF positive TTM).
 
 [^constellation]: Constellation Research, "Databricks hits $7 billion revenue run rate in Q2, $190 billion valuation," https://www.constellationr.com/insights/news/databricks-hits-7-billion-revenue-run-rate-q2-190-billion-valuation, published 2026-08; retrieved 2026-11-01. Data warehousing >$1.5B run-rate.
@@ -2524,7 +2526,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^cyera-g]: SecurityWeek, "Cyera raises $600 million at $12 billion valuation," https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/amp/, published 2026-06; Goldman Sachs Asset Management press release on its $400M Cyera investment ("valued at over $12 billion"), https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise, published 2026-09-22; retrieved 2026-12-03 (as recorded in `data/private_funding.csv`). The ~80x ARR multiple was press-reported and disputed by a Cyera spokesperson. Prior round: StorageNewsletter, https://www.storagenewsletter.com/2026/01/06/cyera-raised-400-million-at-9-billion-valuation/, 2026-01-06.
 
-[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 (merger agreement with Proofpoint), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, published 2026-10-15; retrieved 2026-11-01. SiliconANGLE, "Proofpoint agrees to buy data security company Varonis for $6.3B in cash," https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/, 2026-10-15. Revenue multiple uses the FY2026 (calendar) guidance midpoint of $735–739M in `data/public_comps.csv` (estimate). Per `meta/verified-facts.md` item 14, $6.3B is the transaction value and ~$5.71B the equity value; close expected 1H 2027. Status: definitive proxy (DEFM14A) filed 2026-11-16, https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm; special meeting 2026-12-22 (retrieved 2026-12-03).
+[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1 (merger agreement with Proofpoint), SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm, published 2026-10-15; retrieved 2026-11-01. SiliconANGLE, "Proofpoint agrees to buy data security company Varonis for $6.3B in cash," https://siliconangle.com/2026/10/15/proofpoint-agrees-to-buy-data-security-company-varonis-for-6-3b-in-cash/, 2026-10-15. Revenue multiple uses the FY2026 (calendar) guidance midpoint of $735–739M in `data/public_comps.csv` (estimate). Per `meta/verified-facts.md` item 14, $6.3B is the transaction value and ~$5.71B the equity value; at signing, close was expected in 1H 2027. Status: definitive proxy (DEFM14A) filed 2026-11-16, https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm; special meeting 2026-12-22 (retrieved 2026-12-03). Closed 2026-12-28: Proofpoint press release, https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis, published 2026-12-28; stockholder approval on 2026-12-22: Varonis Form 8-K, https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm; retrieved 2026-12-30.
 
 [^securiti]: Veeam via Business Wire, "Veeam Completes Acquisition of Securiti AI…," https://www.businesswire.com/news/home/20251211040418/en/Veeam-Completes-Acquisition-of-Securiti-AI-to-Create-the-Industrys-First-Trusted-Data-Platform-for-Accelerating-Safe-AI-at-Scale, published 2025-12-11; retrieved 2026-11-01. $1.725B as stated in deal coverage; announcement date `(announcement date 2025-10-21 per the corrected `data/ma_deals.csv` row)`.
 

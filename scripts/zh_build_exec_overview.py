@@ -259,7 +259,7 @@ def render(pages: list[dict], fonts: Path | None) -> str:
             see = "　<b>看原件</b>：" + "；".join(f'<a href="{u}">{html.escape(n)}</a>' for n, u in refs_out) + "。"
         is_pic = p["id"].startswith("pic-")
         tag = (f'{p["part"]} · {PARTS[p["part"]]}' if p["part"] != "0" else PARTS["0"]) + (" · 图解" if is_pic else "")
-        out.append(f'<section class="pg{" pic" if is_pic else ""}" id="p-{p["id"]}"><div class="hd"><b>{tag}</b><span>AI 数据图谱 · 高管速览　|　数据截至 2026-12-03</span></div>'
+        out.append(f'<section class="pg{" pic" if is_pic else ""}" id="p-{p["id"]}"><div class="hd"><b>{tag}</b><span>AI 数据图谱 · 高管速览　|　数据截至 2026-12-03，12-30 核对</span></div>'
                    f'<div class="bd"><h1>{'<span class="pt">图解</span>' if is_pic else ""}{p["title"]}</h1>{lead}{h}</div>'
                    f'<div class="ft"><span class="s">{refs}{"　" if refs and src else ""}{src}{see}</span><span class="n">{i}</span></div></section>')
     return (f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 数据图谱 · 高管速览</title>{"".join(links)}'

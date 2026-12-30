@@ -41,7 +41,7 @@ def make():
     ax.set_title("Data-infrastructure M&A in the atlas dataset: deals per year by category")
     ax.set_ylabel("Number of deals in dataset")
     ax.legend(fontsize=8, frameon=False, ncol=2)
-    source_note(ax, f"Source: data/ma_deals.csv ({len(d)} curated deals, {d.year.min()}–{d.date.max()[:7]}, announcement year; not an exhaustive census). Retrieved 2026-12-03.")
+    source_note(ax, f"Source: data/ma_deals.csv ({len(d)} curated deals, {d.year.min()}–{d.date.max()[:7]}, announcement year; not an exhaustive census). Retrieved 2026-12-30.")
     outs.append(save(fig, "ma_deals_per_year"))
 
     # 2. Disclosed/press-reported value by year
@@ -55,7 +55,7 @@ def make():
     for x, y in v.items():
         if y > 0:
             ax.text(x, y, f"{y:.0f}", ha="center", va="bottom", fontsize=7)
-    source_note(ax, "Source: data/ma_deals.csv; only deals with disclosed or press-reported values; mixes equity and enterprise values (see value_basis). Retrieved 2026-12-03.")
+    source_note(ax, "Source: data/ma_deals.csv; only deals with disclosed or press-reported values; mixes equity and enterprise values (see value_basis). Retrieved 2026-12-30.")
     outs.append(save(fig, "ma_value_per_year"))
 
     # 3. Timeline of largest deals

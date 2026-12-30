@@ -32,7 +32,7 @@ Everpure（原 Pure Storage；NYSE: P，原代码 PSTG）把新名称定位为�
 
 *图 45.1 — Everpure 的公开宣布集中在存储层、元数据智能层以及向量/KV 层的一部分。表格式、引擎和智能体平台通过合作伙伴和连接器触达，而这条边界正是战略选择所在之处。来源：本章脚注。*
 
-各层的价值并不相等。越往上，毛利率（gross margin）和估值倍数越高，但资金雄厚的在位者也越多。第 4–5 层是 Databricks（收入年化运行率 >$7B，公司披露，August 2026）和 Snowflake 交锋的地方[^db-7b]（[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）。第 3 层是 DSPM 和目录供应商以高价整合的地方（[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）。第 6 层仍在定义之中。
+各层的价值并不相等。越往上，毛利率（gross margin）和估值倍数越高，但资金雄厚的在位者也越多。第 4–5 层是 Databricks（收入年化运行率 >$8B，公司披露，2026 年 12 月）和 Snowflake 交锋的地方[^db-7b]（[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）。第 3 层是 DSPM 和目录供应商以高价整合的地方（[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）。第 6 层仍在定义之中。
 
 <a id="opportunity-1-the-lakehouse-substrate"></a>
 ### 机会 1：湖仓底座
@@ -195,7 +195,7 @@ flowchart LR
 | 2026-05 | SAP → Dremio | 约 €0.5B 现金（SAP 半年报披露；≈$590M，估算） | 存储合作伙伴的引擎合作伙伴可能被应用厂商买走 |
 | 2026-07 | NetApp → DataPelago | 未披露 | 存储内 GPU 数据处理 |
 | 2026-09 | NetApp → PEAK:AIO | 未披露（2026 年 11 月完成） | 将元数据与数据分离，使其能够为 GPU 集群扩展 |
-| 2026-10 | Proofpoint → Varonis | 交易价值约 $6.3B；股权价值约 $5.71B（已披露，待完成；2026-12-22 投票） | DSPM 整合按规模定价 |
+| 2026-10 | Proofpoint → Varonis | 交易价值约 $6.3B；股权价值约 $5.71B（已披露；2026-12-28 完成） | DSPM 整合按规模定价 |
 | 2026-11 | CrowdStrike → Zscaler | 约 $43.9B EV，全股票（已披露，待完成） | 安全平台正在整合，并且是数据安全资产最财力雄厚的竞购方 |
 
 *图 45.6 — 来自 `data/ma_deals.csv` 的先例交易。近期与存储相邻的交易规模更小，紧贴阵列；而引擎和目录的控制权以数十亿美元的价格流向了平台，数据安全则流向了安全平台。[^ma-csv][^securiti][^varonis-8k][^varonis-proxy][^ep-10q][^datapelago][^netapp-peak][^sap-h1][^crwd-zs]*
@@ -250,7 +250,7 @@ timeline
 | 1touch 对价 | $125.0M 现金；约占市值 0.3% | GAAP（10-Q）；比率为估算 | 10-Q，2026-06[^ep-10q] |
 | 现代数据软件 TAM | $9B（2026）→ $22B（2030E），CAGR 26%+；总 TAM $108B → $207B | 公司估算；日历年，全球不含中国，产品收入口径 | 分析师日演示材料，2026-09-23[^ep-deck] |
 | Veeam–Securiti | $1.725B（约为 1touch 价格的 14 倍） | 已披露；比率为估算 | Business Wire，2025-12-11[^securiti] |
-| Proofpoint–Varonis | 交易价值约 $6.3B（股权价值约 $5.71B） | 已披露，待完成（股东投票 2026-12-22；预计 1H 2027 完成） | 8-K，2026-10-15；委托书，2026-11-16[^varonis-8k][^varonis-proxy] |
+| Proofpoint–Varonis | 交易价值约 $6.3B（股权价值约 $5.71B） | 已披露，2026-12-28 完成 | 8-K，2026-10-15；委托书，2026-11-16[^varonis-8k][^varonis-proxy] |
 | VAST Data 估值 | 投后估值 $30B | 公司披露，约一半为老股转让 | Apr 2026[^vast-f] |
 | 70B 级模型上 1M token 的 KV 缓存 | 约 330 GB | 估算 | 作者测算[^kv-math] |
 
@@ -326,7 +326,7 @@ timeline
 <a id="sources"></a>
 ## 资料来源
 
-[^db-7b]: Databricks, "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway," https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布于 2026-08-13；检索于 2026-11-01（同第 25 章所引）。公司披露的年化运行率，未经审计。
+[^db-7b]: Databricks, "Databricks Surpasses $8 Billion Revenue Run-Rate, Growing >70% Year-Over-Year," https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year，发布 2026-12-16；检索 2026-12-30。公司披露，未经审计；以 $236B 估值融资 $4B，由 TPG 领投。新闻稿未说明 $236B 是投前还是投后估值。据此得出的倍数为本书计算。此前的新闻稿：https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13（>$7B，增速 >80%；投后估值 $190B）。
 [^comps-peers]: AI Data Atlas 数据集 `data/public_comps.csv`，NetApp（EV/未来 12 个月收入 3.5x，基于 FY2027 指引中值）和 Rubrik（12.1x，基于 FY2027 指引中值）两行，均截至 2026-12-02，引用 https://stockanalysis.com/stocks/ntap/statistics/ 和 https://stockanalysis.com/stocks/rbrk/statistics/；检索于 2026-12-03。未来 12 个月收入采用指引作为替代（估算）。2026 年 11 月版使用的是 NetApp 5.1x（2026-10-01）和 Rubrik 16.0x（2026-10-26）。
 [^ep-wwt]: World Wide Technology（转载 Pure Storage 新闻稿）, "Pure Storage rebrands to Everpure and announces intent to acquire 1touch," https://www.wwt.com/news/pure-storage-rebrands-to-everpure-and-announces-intent-to-acquire-1touch，发布于 2026-02-23；检索于 2026-11-01。
 [^ep-ticker]: Everpure press release, "Everpure to change ticker symbol," https://www.purestorage.com/company/newsroom/press-releases/everpure-to-change-ticker-symbol.html，发布于 2026-04-07（2026-04-17 生效）；Nasdaq，2026-04-07；检索于 2026-11-01（来自 `meta/research-briefing.md`）。
@@ -370,7 +370,7 @@ timeline
 [^tk-backup-ai]: Rubrik, "Rubrik Unlocks AI on Unstructured Data"（Annapurna），https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-unlocks-unstructured-data，发布于 2026-06-09；SiliconANGLE（Annapurna 首次发布，基于 Amazon Bedrock），https://siliconangle.com/2024/12/03/rubrik-expands-cybersecurity-ai-solutions-new-aws-amazon-bedrock-capabilities/，发布于 2024-12-03；Cohesity, "Cohesity Gaia is available now," https://www.cohesity.com/blogs/cohesity-gaia-is-available-now/，发布于 2024-03-15；Cohesity Maestro 新闻稿（Gaia 支持 MCP），https://www.cohesity.com/newsroom/press/cohesity-maestro-data-protection-recovery-and-security-intelligence/，发布于 2026-06-16；Cohesity–Cyera DSPM 新闻稿，https://www.cohesity.com/newsroom/press/cohesity-expands-data-security-portfolio-with-cyera-dspm/，发布于 2026-03-10；检索于 2026-12-30。供应商说法。
 [^ep-edc]: Blocks & Files, "Pure Storage Enterprise Data Cloud," https://blocksandfiles.com/2025/06/18/pure-storage-enterprise-data-cloud/，发布于 2025-06-18；IT Brief UK, "Pure Storage unveils Enterprise Data Cloud…," https://itbrief.co.uk/story/pure-storage-unveils-enterprise-data-cloud-flash-upgrades，2025-06；检索于 2026-11-01。
 [^ma-csv]: AI Data Atlas 数据集 `data/ma_deals.csv`，包括 EMC–Greenplum（2010-07-06）、Hitachi Data Systems–Pentaho（2015-02-10）、HPE–MapR（2019-08-05）、Pure Storage–Portworx（2020-09-16 宣布；据 Pure Storage 公告约 $370M 现金；为 2025 年前确定的公开记录，审阅者已核定，2026-11-01）、Rubrik–Laminar、Databricks–Tabular（约 $2B，媒体报道，TechCrunch 2024-08）和 SAP–Dremio 各行；各行来源列于 CSV 中（例如 EMC 新闻稿 https://corporate.delltechnologies.com/en-us/newsroom/announcements/2010/07/20100706-01.htm）；检索于 2026-11-01。
-[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm，发布于 2026-10-15；检索于 2026-11-01。每股 $49.75 现金；预计 1H 2027 完成。
+[^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm，发布于 2026-10-15；检索于 2026-11-01。每股 $49.75 现金；签约时预计 1H 2027 完成。
 [^ep-q2]: Everpure, "Everpure Announces Second Quarter Fiscal 2027 Financial Results," https://investor.everpuredata.com/news-and-events/press-releases/press-release-details/2026/Everpure-Announces-Second-Quarter-Fiscal-2027-Financial-Results/default.aspx，发布于 2026-08-26；检索于 2026-11-01（数值依据 `data/company_financials.csv`）。Q2 FY2027 = May–Aug 2 2026。产品毛利率 66.2%，处于公司 65–70% 长期区间的低端（据 `meta/verified-facts.md` 第 20 项）。订阅服务占比（约 42%）为我们的估算：$499M ÷ 约 $1.19B。
 [^ep-q4]: Everpure, Q4 FY2026 earnings press release (8-K Ex. 99.1), https://www.sec.gov/Archives/edgar/data/1474432/000147443226000015/pstg-ex991q4fy2026.htm，发布于 2026-02-25；检索于 2026-11-01。FY2026 收入 >$3.6B（+16%），订阅 ARR $1.924B，RPO $3.7B，FCF $616M（非 GAAP）；Q4 订阅服务 $440M，占约 $1.1B 收入的约 40%（我们的估算）。
 [^ep-comps]: AI Data Atlas 数据集 `data/public_comps.csv`，Everpure 一行：市值 $37.19B，EV $36.31B，未来 12 个月收入 $5.205B（FY2027 指引中值），EV/未来 12 个月收入约 7.0x，截至 2026-12-02，来自 https://stockanalysis.com/stocks/p/statistics/；检索于 2026-12-03。上一版：$43.79B、$43.01B、约 8.5x，截至 2026-10-01。1touch 比率：$125.0M ÷ $37.19B ≈ 0.3%（估算）。
@@ -380,6 +380,6 @@ timeline
 [^athena-duckdb]: Amazon, "2026 AWS re:Invent News Briefing," https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates，发布于 2026-11-30（持续更新）；GeekWire, https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/，发布于 2026-12-01；检索于 2026-12-03。公开预览。
 [^netapp-peak]: NetApp 新闻稿, https://www.netapp.com/newsroom/press-releases/news-rel-20260925-520072/，发布于 2026-09-25；HPCwire/BigDATAwire, "NetApp Completes Acquisition of PEAK:AIO," https://www.hpcwire.com/bigdatawire/this-just-in/netapp-completes-acquisition-of-peakaio/，发布于 2026-11-02；检索于 2026-12-03。条款未披露。
 [^netapp-q2]: NetApp, Form 8-K Ex. 99.1（Q2 FY2027 业绩，截至 2026-10-30 的季度）, https://www.sec.gov/Archives/edgar/data/0001002047/000119312526483686/ntap-ex99_1.htm，发布于 2026-12-01；检索于 2026-12-03。收入 $2.30B（+35%，GAAP）；面向 GPU 密集型 AI 基础设施服务商推出 NetApp Novus（公司披露）。
-[^varonis-proxy]: Varonis Systems, 最终委托书（DEFM14A）, https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，发布于 2026-11-16；检索于 2026-12-03。特别股东大会定于 2026-12-22。
+[^varonis-proxy]: Varonis Systems, 最终委托书（DEFM14A）, https://www.sec.gov/Archives/edgar/data/1361113/000121390026120640/ea0310652-03.htm，发布于 2026-11-16；检索于 2026-12-03。特别股东大会定于 2026-12-22。2026-12-28 完成：Proofpoint 新闻稿，https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis，发布 2026-12-28；股东于 2026-12-22 批准：Varonis Form 8-K，https://www.sec.gov/Archives/edgar/data/1361113/000121390026131948/ea0316198-8k_varonis.htm；检索 2026-12-30。
 [^sap-h1]: SAP SE, Half-Year Report 2026, Form 6-K Ex. 99.2, https://www.sec.gov/Archives/edgar/data/1000184/000110465926087251/tm2621275d1_ex99-2.htm，发布于 2026-07-23；检索于 2026-12-03。Dremio 现金对价 ≈ €0.5B（IFRS，初步）；按 ECB 汇率 1.1770（2026-05-07）折合约 ≈ $590M，为估算。
 [^crwd-zs]: CrowdStrike 与 Zscaler 联合新闻稿, Form 8-K Ex. 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm，发布于 2026-11-23；检索于 2026-12-03（据 `meta/verified-facts.md` 第 23 项）。全股票交易；按 CrowdStrike 2026-11-20 收盘价计企业价值约 $43.9B；待完成。

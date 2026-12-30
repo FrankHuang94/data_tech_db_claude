@@ -47,7 +47,7 @@
 | 8 | SQL / BI | Databricks SQL、Photon；年化运行率 >$1.5B | 核心业务；Gen2 和 Adaptive 仓库 | Snowflake |
 | 9 | 数据工程 / 数据摄取 | Spark、Lakeflow（Connect、Spark Declarative Pipelines、Jobs） | Snowpark、Dynamic Tables、Openflow（2025 年 5 月正式发布；第二代运行时 2026 年 9 月正式发布） | Databricks |
 | 10 | 机器学习 / 模型训练 | Databricks Model Training 与 Model Serving（原 Mosaic AI）、GPU、笔记本 | Snowpark ML、Cortex Training（2026） | Databricks |
-| 11 | 面向业务用户的 AI | Genie One（智能体式协作助手）；Genie Ontology 正式发布（2026 年 11 月） | Snowflake CoWork（原 Snowflake Intelligence；>8,500 个账户）；Business Ontology（私有预览，2026 年 11 月） | 胶着 |
+| 11 | 面向业务用户的 AI | Genie One（智能体式协作助手）；Genie Ontology 正式发布（2026 年 11 月；12 月更名为 Unity Ontology） | Snowflake CoWork（原 Snowflake Intelligence；>8,500 个账户）；Business Ontology（私有预览，2026 年 11 月） | 胶着 |
 | 12 | 开发者 AI / 智能体 | Agent Bricks、Unity AI Gateway、Omnigent | Cortex Agents、CoCo（原 Cortex Code）、Natoma（MCP 网关） | 胶着；面向构建者 Databricks 更深入 |
 | 13 | 运营型数据库 | Lakebase（Neon），2026-01-22 正式发布，年化运行率 >$100M | Snowflake Postgres（Crunchy Data），2026-02-24 正式发布 | Databricks（早一个月，可量化）[^pg-ga] |
 | 14 | 数据共享 / 云市场 | Delta Sharing → OpenSharing（Linux Foundation）；Marketplace；Clean Rooms | Secure Data Sharing、Marketplace、Data Clean Rooms（Samooha） | Snowflake（网络成熟度） |
@@ -125,7 +125,7 @@ flowchart LR
 
 **目录：真正的主战场。** Unity Catalog 治理表、文件、机器学习模型、函数，并自 2026 年起通过 Unity AI Gateway 治理模型和智能体流量。其开源版本支持 Iceberg REST 协议。[^uc-dais26] Snowflake 分两层应对。**Horizon Catalog** 是 Snowflake 内部的数据治理层。**Apache Polaris** 是 Snowflake 于 2024 年捐赠的开放 Iceberg REST 目录；它于 2026 年初成为 Apache 顶级项目（ASF 于 2026-03-05 宣布）。[^polaris] 战术上的区别在于：Databricks 把其*主*目录开源了，而 Snowflake 开源的是*第二个*目录，并保留 Horizon 为专有。不过 Horizon 已不再封闭：它内置 Polaris，并提供 Iceberg REST 端点，外部引擎可借此读写 Snowflake 托管的 Iceberg 表，自 2026 年 10 月 29 日起还可访问外部管理的表。仍有两处缺口：尚不支持大型云之外的 S3 兼容存储上的表；Snowflake 将对 Unity Catalog 的支持标为"未公布"（not announced）。[^horizon-irc]两个目录如今也都被联邦*接入*超大规模云厂商的目录。2026 年 11 月，Databricks 与 Google 推出了 Unity Catalog 与 Google 湖仓目录之间的双向联邦。Snowflake 的 Snowpark Connect 开始读写在 Horizon、AWS Glue 或 Unity Catalog 中编目的 Iceberg 表。[^uc-gcp][^sf-de26] 目录之战正在演变为一套目录"条约体系"：无论记录表存放在哪里，数据治理都在那里执行。
 
-**AI 战略。** 两家公司讲的是同一个故事：智能体需要受治理的数据、语义和权限，而已经掌握这些的平台应当承载智能体。Databricks 以构建者为先。它提供 Model Serving 与 Model Training（Mosaic AI 品牌已停用）[^renames]、用于构建和评估智能体的 **Agent Bricks**、面向业务用户的 **Genie One**，以及作为智能体写入目标的事务型存储 **Lakebase**。截至 2026 年 1 月，其 AI 产品的年化运行率已超过 $1.4B（公司披露）。[^db-54][^dais26] Snowflake 以业务用户和 SQL 为先。它提供 SQL 内的 **Cortex** AI 函数、**Cortex Agents**、**Snowflake CoWork**（2026 年 6 月由 Snowflake Intelligence 更名）、面向开发者的 **CoCo**（原 Cortex Code）、用于微调开放权重模型的 **Cortex Training**，以及 **Snowflake Postgres**（2026 年 2 月正式发布）。[^summit26][^pg-ga] Snowflake 在 9 月将 FY2027 非 GAAP 产品毛利率指引下调至 74%，12 月又下调至 73.5%，理由是 AI 工作负载占比的变化。AI 需求在两家公司的损益表上都带来了 GPU 成本。[^sf-fin][^sf-q3] 2026 年 11 月，两家公司补上了同一个缺失的层：一个受治理的业务本体（ontology），告诉智能体某个术语的官方含义是什么。Databricks 于 2026-11-11 宣布 Genie Ontology 正式发布。Snowflake 于 2026-11-03 在 Expedition 上将 Business Ontology 推出私有预览。[^db-genie][^ontology-sf] Databricks 率先实现了正式发布。两者如今与 Palantir 的本体主张之间的竞争，不亚于彼此之间的竞争。
+**AI 战略。** 两家公司讲的是同一个故事：智能体需要受治理的数据、语义和权限，而已经掌握这些的平台应当承载智能体。Databricks 以构建者为先。它提供 Model Serving 与 Model Training（Mosaic AI 品牌已停用）[^renames]、用于构建和评估智能体的 **Agent Bricks**、面向业务用户的 **Genie One**，以及作为智能体写入目标的事务型存储 **Lakebase**。截至 2026 年 1 月，其 AI 产品的年化运行率已超过 $1.4B（公司披露）。[^db-54][^dais26] Snowflake 以业务用户和 SQL 为先。它提供 SQL 内的 **Cortex** AI 函数、**Cortex Agents**、**Snowflake CoWork**（2026 年 6 月由 Snowflake Intelligence 更名）、面向开发者的 **CoCo**（原 Cortex Code）、用于微调开放权重模型的 **Cortex Training**，以及 **Snowflake Postgres**（2026 年 2 月正式发布）。[^summit26][^pg-ga] Snowflake 在 9 月将 FY2027 非 GAAP 产品毛利率指引下调至 74%，12 月又下调至 73.5%，理由是 AI 工作负载占比的变化。AI 需求在两家公司的损益表上都带来了 GPU 成本。[^sf-fin][^sf-q3] 2026 年 11 月，两家公司补上了同一个缺失的层：一个受治理的业务本体（ontology），告诉智能体某个术语的官方含义是什么。Databricks 于 2026-11-11 宣布 Genie Ontology 正式发布，并于 12 月将其更名为 Unity Ontology。Snowflake 于 2026-11-03 在 Expedition 上将 Business Ontology 推出私有预览。[^db-genie][^ontology-sf] Databricks 率先实现了正式发布。两者如今与 Palantir 的本体主张之间的竞争，不亚于彼此之间的竞争。
 
 <a id="how-it-makes-money"></a>
 ## 盈利模式
@@ -173,9 +173,9 @@ flowchart LR
 <a id="financials"></a>
 ## 财务数据
 
-![折线图：Databricks 公司披露的年化收入运行率从 2021 年约 $0.6B 升至 2026 年 7 月超过 $7B；Snowflake 财年 GAAP 产品收入从 $0.55B 升至 $4.47B，截至 2026 年 10 月的五个季度的季度产品收入乘以四分别为 $4.63B、$4.92B、$5.34B、$5.96B 和 $6.73B；已标注口径不同](../../../docs/assets/charts/ch27_growth_compare.png)
+![折线图：Databricks 公司披露的年化收入运行率从 2021 年约 $0.6B 升至 2026 年 10 月超过 $8B；Snowflake 财年 GAAP 产品收入从 $0.55B 升至 $4.47B，截至 2026 年 10 月的五个季度的季度产品收入乘以四分别为 $4.63B、$4.92B、$5.34B、$5.96B 和 $6.73B；已标注口径不同](../../../docs/assets/charts/ch27_growth_compare.png)
 
-*图 27.7 — Databricks 披露的年化运行率在 2025 年前后超过了 Snowflake 的年化产品收入。Snowflake 在 Q3 FY2027 跃升至年化约 $6.73B，缩小了可见的差距，但 Databricks 图中最后一个数据点是 7 月（2026 年 8–10 月披露的 >$8B 未绘入），且两条线的口径不同，不应解读为市场份额。来源：`data/ch25_databricks_runrate.csv`；`data/company_financials.csv`。[^db-7b][^sf-fin][^sf-q3]*
+*图 27.7 — Databricks 披露的年化运行率在 2025 年前后超过了 Snowflake 的年化产品收入。2026 年 8–10 月，Databricks 披露 >$8B，Snowflake 年化约 $6.73B。两条线的口径不同，不应解读为市场份额。来源：`data/ch25_databricks_runrate.csv`；`data/company_financials.csv`。[^db-8b][^db-7b][^sf-fin][^sf-q3]*
 
 <a id="why-80-and-37-are-not-comparable"></a>
 ### 为什么">80%"与"+37%"不可比较
@@ -234,7 +234,7 @@ flowchart LR
 
 *图 27.9 — 并购对比。Databricks 花费更多，收购的是平台支柱（MosaicML、Tabular、Neon）。Snowflake 收购的是更便宜的能力，并在 Databricks 动用支票簿的地方选择开源（Polaris）。金额：Snowflake 为 SEC 文件披露；Tabular 和 Neon 为媒体报道。来源：`data/ma_deals.csv`。[^ma][^tabular][^neon]*
 
-战略上的差别在于**支付货币**。Databricks 主要以私营股票支付，而其估值在 20 个月内涨了两倍，因此每笔交易造成的稀释在比例上都低于表面所见。Snowflake 以上市股票和现金支付，其倍数自 2021 年以来已经压缩，且稀释情况受到每季度的审视。这有助于解释为何 Snowflake 自 Streamlit 以来最大的几笔交易金额是数亿美元，而非数十亿美元。
+战略上的差别在于**支付货币**。Databricks 主要以私营股票支付，而其估值在 24 个月内增至 3.8 倍（2026 年 12 月达 $236B），因此每笔交易造成的稀释在比例上都低于表面所见。Snowflake 以上市股票和现金支付，其倍数自 2021 年以来已经压缩，且稀释情况受到每季度的审视。这有助于解释为何 Snowflake 自 Streamlit 以来最大的几笔交易金额是数亿美元，而非数十亿美元。
 
 <a id="competitive-position"></a>
 ## 竞争地位

@@ -15,11 +15,11 @@
 
 | 公司 | 所有权 / 状态 | CEO（据查） | 规模指标 | 口径 / 日期 | 估值 / 市值 |
 |---|---|---|---|---|---|
-| Oracle | 上市（NYSE: ORCL）；财年截至 5 月 31 日 | 联席 CEO Clay Magouyrk 与 Mike Sicilia（自 2025-09-22 起）[^orcl-ceo] | Q1 FY2027（2026 年 6–8 月）收入约 $19.35B；OCI +121%；RPO $664B | GAAP；经 StorageNewsletter 媒体报道[^comps-orcl] | 市值 $334.19B，EV $466.25B，EV/未来 12 个月收入 5.2x（2026-12-02）[^comps-orcl] |
+| Oracle | 上市（NYSE: ORCL）；财年截至 5 月 31 日 | 联席 CEO Clay Magouyrk 与 Mike Sicilia（自 2025-09-22 起）[^orcl-ceo] | Q2 FY2027（2026 年 9–11 月）收入 $22.1B，+38%；OCI $10.0B，+146%；RPO $638B | GAAP；8-K 2026-12-14[^orcl-q2] | 市值 $334.19B，EV $466.25B，EV/未来 12 个月收入 5.2x（2026-12-02）[^comps-orcl] |
 | MongoDB | 上市（Nasdaq: MDB）；财年截至 1 月 31 日 | Dev Ittycheria，**临时**总裁兼 CEO（自 2026-09-28 起；此前自 2025-11-10 起任 CEO 的 CJ Desai 离职加入 Meta）；在 2026-12-01 发布业绩时仍为临时 CEO[^mdb-ceo][^mdb-q3] | Q3 FY2027 收入 $781.7M，+24%；FY2027 指引 $3,055–3,060M | GAAP；公司指引[^mdb-q3] | 市值 $21.81B，EV $19.47B，EV/未来 12 个月收入 6.4x（2026-12-02）[^comps-mdb] |
 | Supabase | 非上市，风险投资支持 | Paul Copplestone（联合创始人） | 未披露收入；开发者 >13M（公司披露） | n/d | 投后估值 $10.5B（2026 年 6 月，最新定价估值）；2026 年 10 月由 GIC 领投追加 $150M，未披露估值[^supabase-f][^supabase-turso] |
 | Neon → Databricks Lakebase | 被 Databricks 收购（2025 年 5 月宣布） | n/a（已并入 Databricks） | Lakebase 年化运行率 >$100M（2026 年 7 月） | 公司披露的年化运行率[^db-7b] | 交易约 $1B（媒体报道）[^neon-deal] |
-| Crunchy Data → Snowflake Postgres | 被 Snowflake 收购（2025 年 6 月） | n/a（已并入 Snowflake） | Snowflake Postgres 正式发布（GA，2026 年 6 月） | 公司披露[^sf-pg] | 收购对价 $164.5M（10-Q）；媒体报道约 $250M（WSJ）[^crunchy] |
+| Crunchy Data → Snowflake Postgres | 被 Snowflake 收购（2025 年 6 月） | n/a（已并入 Snowflake） | Snowflake Postgres 正式发布（GA，2026 年 2 月） | 公司披露[^sf-pg] | 收购对价 $164.5M（10-Q）；媒体报道约 $250M（WSJ）[^crunchy] |
 | Redis Inc. | 非上市，风险投资支持 | Rowan Trollope | 未披露收入 | n/d | >$2B（G 轮，$110M，由 Tiger Global 领投，2021 年 4 月；公司披露）[^redis-g] |
 | Couchbase | 非上市（Haveli 私有化于 2025 年 9 月完成） | n/d | 最后一个公开财年收入 $209.5M，+16%（FY2025，截至 2025-01-31） | GAAP，退市前[^couchbase-fy25] | 按每股 $24.50 计股权价值约 $1.5B（约为过去 12 个月收入的 7 倍，我们的计算）[^couchbase] |
 | Cockroach Labs | 非上市，风险投资支持 | Spencer Kimball（联合创始人） | 未披露收入 | n/d | $5B（F 轮，2021 年 12 月；媒体报道）[^crdb-f] |
@@ -192,7 +192,7 @@ Atlas 的毛利率（gross margin）低于 EA，因为 MongoDB 需要为底层�
 <a id="oracle-context-only"></a>
 ### Oracle（仅作背景）
 
-Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2027（2026 年 6–8 月）总收入约为 $19.35B（GAAP），OCI 收入增长 121%，剩余履约义务（RPO）达到 $664B。Oracle 给出的 FY2027 收入指引为至少 $90B。由于资本开支超过经营现金流，过去 12 个月的自由现金流（FCF）约为 −$28.7B。[^comps-orcl] 按 5.2x 的 EV/未来 12 个月收入（2026-12-02 收盘，未来 12 个月收入取指引下限；2026-10-23 时为 5.7x）计算，市场估值的是一项底层带有数据库年金、高杠杆的 AI 算力建设，而不是一家数据库公司。[^comps-orcl]
+Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2027（2026 年 6–8 月）总收入约为 $19.35B（GAAP），OCI 收入增长 121%，剩余履约义务（RPO）达到 $664B。一个季度后（2026 年 9–11 月），收入为 $22.1B，OCI 增长 146% 至 $10.0B，RPO 回落至 $638B。[^orcl-q2] Oracle 给出的 FY2027 收入指引为至少 $90B。由于资本开支超过经营现金流，过去 12 个月的自由现金流（FCF）约为 −$28.7B。[^comps-orcl] 按 5.2x 的 EV/未来 12 个月收入（2026-12-02 收盘，未来 12 个月收入取指引下限；2026-10-23 时为 5.7x）计算，市场估值的是一项底层带有数据库年金、高杠杆的 AI 算力建设，而不是一家数据库公司。[^comps-orcl]
 
 ### MongoDB
 
@@ -255,12 +255,12 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | 2025 年 2 月 | MongoDB | Voyage AI | $220M（已披露；现金加股票） | 嵌入与重排序模型 | 整合进 Atlas Vector Search[^voyage] |
 | 2025 年 2–5 月 | IBM | DataStax | 未披露 | 为 watsonx 引入 Astra DB 向量/NoSQL 和 Langflow | 2025-05-28 完成[^datastax] |
 | 2025 年 5 月 | Databricks | Neon | 约 $1B（媒体报道） | 面向智能体的无服务器 Postgres | Lakebase；至 2026 年 7 月年化运行率 >$100M[^neon-deal][^db-7b] |
-| 2025 年 6 月 | Snowflake | Crunchy Data | $164.5M（10-Q；媒体报道约 $250M） | 企业级 Postgres | Snowflake Postgres 于 2026 年 6 月正式发布；镜像至 Snowflake[^crunchy][^sf-pg] |
+| 2025 年 6 月 | Snowflake | Crunchy Data | $164.5M（10-Q；媒体报道约 $250M） | 企业级 Postgres | Snowflake Postgres 于 2026 年 2 月正式发布；镜像至 Snowflake[^crunchy][^sf-pg] |
 | 2025 年 6–9 月 | Haveli Investments | Couchbase | 约 $1.5B（每股 $24.50 现金） | 私募股权对一家增长较慢的 NoSQL 厂商进行私有化 | 2025-09-24 完成；退市[^couchbase] |
 | 2025 年 9–10 月 | Vector Capital | SingleStore | 股权价值约 $500M（Bloomberg 援引知情人士） | 控股收购 | 2025-10-16 完成（公司披露）；Vector 持多数股权，GV、Dell Technologies Capital 和 IBM 继续持股[^singlestore] |
 | 2025 年 10 月 | Databricks | Mooncake Labs | 未披露 | Postgres 到列式存储的镜像 | 并入 Lakebase[^mooncake] |
 | 2026 年 8 月 | Databricks | Electric（PGlite） | 未披露 | 面向智能体沙箱的嵌入式/本地 Postgres | 已宣布；截至 2026-12-03 交割未见报道[^electric] |
-| 2026 年 10 月 | Supabase | Turso | 未披露 | 基于 SQLite 的智能体数据库 | 与 $150M 融资一同宣布；2026 年 11 月下旬仍列为计划中[^supabase-turso] |
+| 2026 年 10 月 | Supabase | Turso | 未披露 | 基于 SQLite 的智能体数据库 | 与 $150M 融资一同宣布；Turso 网站称其现已是 Supabase 的一部分（2026-12-30 查看），交割日期和价格未公布[^supabase-turso] |
 | 2026 年 11 月 | EDB | Altinity | 未披露 | 为 EDB Postgres AI 引入基于 ClickHouse 的实时分析 | 2026-11-05 宣布；Altinity 工程师并入 EDB[^edb-altinity] |
 | 2026 年 11 月 | ClickHouse | Xata | 未披露 | 智能体原生 Postgres：即时分支、缩容至零 | 已完成；并入 ClickHouse Managed Postgres（同日正式可用）[^ch-xata] |
 | 2026 年 11 月 | MongoDB | Firebolt | 现金约 $164M，已扣除所获得的约 $85M 现金（10-Q） | 紧邻运营型数据库的实时分析引擎 | 2026-11-16 完成；“实时分析”处于候补名单阶段[^mdb-firebolt][^mdb-10q-q3] |
@@ -282,7 +282,7 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | Oracle Database | 融合型关系（JSON、图、向量） | 专有 | 本地、Exadata、OCI、Database@Azure/Google/AWS | 上市（ORCL） | 市值 $334.19B（2026-12-02） | Q1 FY2027 总收入约 $19.35B，OCI +121%（GAAP，Oracle 整体） | AI Database 26ai：库内向量与智能体；面向智能体的 Deep Trust 管控（2026 年 10 月） |
 | MongoDB | 文档 | SSPL（Community）；商业许可（EA、Atlas） | Atlas 运行于 3 家云；自管理 | 上市（MDB） | 市值 $21.81B（2026-12-02） | Q3 FY2027 $781.7M，+24%（GAAP） | Atlas Vector Search；Voyage 嵌入；Community 版向量检索；Firebolt 实时分析（候补名单） |
 | PostgreSQL（社区） | 关系 + 扩展 | PostgreSQL License（宽松） | 任意环境 | 社区项目 | n/a | n/a | pgvector |
-| Supabase | Postgres 后端平台 | Apache 2.0 / MIT 组件 | 云；自部署 | 非上市 | 投后估值 $10.5B（2026 年 6 月） | n/d | AI 应用构建工具的默认后端；Turso（已宣布） |
+| Supabase | Postgres 后端平台 | Apache 2.0 / MIT 组件 | 云；自部署 | 非上市 | 投后估值 $10.5B（2026 年 6 月） | n/d | AI 应用构建工具的默认后端；拥有 Turso |
 | Neon / Lakebase | 无服务器 Postgres | Apache 2.0（Neon） | Databricks 云 | Databricks | 交易约 $1B（2025 年 5 月） | Lakebase 年化运行率 >$100M（公司披露，2026 年 7 月） | 智能体创建的数据库；分支 |
 | Crunchy / Snowflake Postgres | Postgres | Postgres License | Snowflake 云 | Snowflake | 交易 $164.5M（2025 年 6 月） | n/d | 镜像至 Snowflake AI 技术栈 |
 | PlanetScale | MySQL（Vitess）与 Postgres | Vitess 为 Apache 2.0；服务为专有 | 云；Metal NVMe | 非上市 | 最近披露轮次：由 Kleiner Perkins 领投的 $50M C 轮（2021 年 11 月）；未披露估值[^planetscale-c] | n/d | n/d |
@@ -397,7 +397,7 @@ quadrantChart
 - "MongoDB 不支持事务。" *自 4.0 版（2018 年）起就已支持多文档 ACID 事务。*
 - "Redis 现在是闭源的。" *Redis 8 在 RSALv2 和 SSPLv1 之外增加了经 OSI 批准的 AGPLv3 许可证；Valkey 仍采用 BSD。*
 - "Postgres 归 [某厂商] 所有。" *没有任何公司拥有 PostgreSQL；厂商拥有的是服务、扩展和分叉。*
-- "Oracle 是一家传统数据库公司。" *其估值如今由 OCI 和 AI 基础设施驱动（RPO $664B）；数据库是底层的年金。*
+- "Oracle 是一家传统数据库公司。" *其估值如今由 OCI 和 AI 基础设施驱动（2026-11-30 的 RPO 为 $638B）；数据库是底层的年金。*
 - "CJ Desai 是 MongoDB 的 CEO。" *Desai 已于 2026-09-28 离职加入 Meta；在物色正式继任者期间，Dev Ittycheria 担任临时总裁兼 CEO（截至 2026-12-03 仍为临时）。*
 - "MongoDB 是一家纯 OLTP 公司。" *它在 2026 年 11 月收购了实时分析引擎 Firebolt。*
 - "Supabase 在 10 月的估值为 $10.65B。" *2026 年 10 月的追加融资未披露估值；$10.5B（2026 年 6 月）是最新的定价估值。*
@@ -452,6 +452,7 @@ quadrantChart
 [^mlab]: VentureBeat，"MongoDB to acquire cloud database provider mLab for $68 million"，https://venturebeat.com/ai/mongodb-to-acquire-cloud-database-provider-mlab-for-68-million，发布 2018-10-09；检索 2026-11-01。
 [^comps-mdb]: AI Data Atlas 数据集 `data/public_comps.csv`，MongoDB 行（市值 $21.81B，EV $19.47B，未来 12 个月收入 $3.058B 取自 FY2027 指引中值，6.4x），stockanalysis.com 统计页面 2026-12-02 收盘数据及 MongoDB Q3 FY2027 新闻稿；检索 2026-12-03。较早快照：$29.5B，EV $27.14B，9.0x（2026-10-20）。市场数据；未来 12 个月收入为基于指引的替代值。
 [^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.66B，未来 12 个月收入 $6.43B，16.6x；2026-12-02 收盘，Q3 FY2027 新闻稿发布之前），检索 2026-12-03；较早快照 16.9x（2026-10-30）。Snowflake Q3 FY2027（2026 年 8–10 月）业绩：产品收入 $1,681.7M（+45%），总收入 $1,735.4M（+43%），非 GAAP 产品毛利率 72.6%，Snowflake Form 8-K exhibit，https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布 2026-12-02（`meta/verified-facts.md` 第 26 项）；检索 2026-12-03。
+[^orcl-q2]: Oracle Corp., Form 8-K Exhibit 99.1，Q2 FY2027 业绩（截至 2026-11-30 的季度），https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm，发布 2026-12-14；检索 2026-12-30。
 [^comps-orcl]: AI Data Atlas 数据集 `data/public_comps.csv`，Oracle 行（市值 $334.19B，EV $466.25B，基于"至少 $90B"的 FY2027 指引计算的 EV/未来 12 个月收入 5.2x，2026-12-02 收盘，检索 2026-12-03；较早快照为 2026-10-23 的 $382.45B、EV $514.52B、5.7x；Q1 FY2027 收入约 $19.35B，OCI +121%，RPO $664B；过去 12 个月 FCF −$28.72B），stockanalysis.com 2026-10-23 及 StorageNewsletter，"Oracle fiscal 1Q27 financial results"，https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results，发布 2026-09-23；检索 2026-11-01。Oracle 财年截至 5 月 31 日。
 [^orcl-fy25]: Oracle Corporation，"Oracle Announces Fiscal 2025 Fourth Quarter and Fiscal Full Year Financial Results"，https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-2025-Fourth-Quarter-and-Fiscal-Full-Year-Financial-Results/default.aspx，发布 2025-06-11；Oracle Form 10-K FY2025（云服务与许可证支持 $44,029M，上年为 $39,383M），https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm；检索 2026-12-03。GAAP；FY2025 = 2024 年 6 月–2025 年 5 月；总收入 $57.4B（+8%），云服务与许可证支持 $44.0B（+12%）。
 [^orcl-sig]: Oracle，"Oracle Technology Global Price List"，https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf，日期 2026-09-15（Database Enterprise Edition：每处理器许可证 $47,500，年度支持 $10,450，即 22%；目录价）；Oracle，"Technical Support Policies"，https://www.oracle.com/support/policies.html，n.d.；检索 2026-12-30。

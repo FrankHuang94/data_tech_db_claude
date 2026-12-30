@@ -194,9 +194,9 @@ flowchart LR
 
 Databricks 是私营公司，因此**没有 GAAP 财务报表**。以下每个数字都属于以下几类之一：**公司披露的年化运行率**（通常表述为"超过 $X"）、经媒体转述的公司披露财年收入，或公司向投资者给出的预测。年化运行率的计算方法（是季度收入 × 4 还是期末月 × 12，以及如何处理已承诺但尚未消耗的额度）尚未披露。财年截至 1 月 31 日。[^db-j]
 
-![Databricks 公司披露的收入年化运行率折线图：从 2021 年的约 $0.6B 升至 2026 年 7 月的超过 $7B；数据仓库年化运行率升至 $1.5B，AI 产品升至 $1.4B，Lakebase 为 $0.1B；财年收入标记点分别为 $1.0B、$1.6B 和 $2.6B](../../../docs/assets/charts/ch25_databricks_runrate.png)
+![Databricks 公司披露的收入年化运行率折线图：从 2021 年的约 $0.6B 升至 2026 年 10 月的超过 $8B；数据仓库年化运行率升至 $1.5B，AI 产品升至 $1.4B，Lakebase 为 $0.1B；财年收入标记点分别为 $1.0B、$1.6B 和 $2.6B](../../../docs/assets/charts/ch25_databricks_runrate.png)
 
-*图 25.5 — 年化运行率在五年内增长约 12x，增速从约 50%（2025 年年中）重新加速至 >80%（2026 年年中）。年化运行率是基于未披露定义的下限，其中两个点为前瞻性预测。来源：`data/ch25_databricks_runrate.csv`。*
+*图 25.5 — 年化运行率在五年内增长约 13x。增速从约 50%（2025 年年中）重新加速至 >80%（2026 年年中），随后回落至 >70%（2026 年 8–10 月）。年化运行率是基于未披露定义的下限，其中两个点为前瞻性预测。来源：`data/ch25_databricks_runrate.csv`。*
 
 | 期末 | 披露项 | 数值 | 披露增速 | 依据 | 来源 |
 |---|---|---|---|---|---|
@@ -220,9 +220,9 @@ Databricks 是私营公司，因此**没有 GAAP 财务报表**。以下每个�
 
 **融资与估值。** 据本书对 `data/private_funding.csv` 的加总，从 2013 年到 2026 年 8 月，Databricks 共募集约 $25B 股权资金，另有债务融资。2024 年以来的各轮融资明确部分用于为员工提供流动性并支付 RSU 预扣税，作为 IPO 的替代。[^db-j][^db-48] Ghodsi 在 2026 年 11 月表示，保持私营意味着每年都要进行员工要约收购（tender offer）（媒体报道）。[^ghodsi-nov] 最新一轮融资在数周内随之而来。媒体先后报道了约 $225B（WSJ，2026-11-20）和约 $232B（Bloomberg，2026-12-02）的洽谈，随后 Databricks 于 2026-12-16 宣布以 $236B 估值融资 $4B，由 TPG 领投，Clearlake、J.P. Morgan Asset Management 和 T. Rowe Price 共同领投。[^db-talks][^db-8b]
 
-![Databricks 各轮融资投后估值折线图：从 2019 年 E 轮的 $2.75B 到 2026 年 8 月的 $190B，2021 至 2023 年间长期持平，2024 年末起急剧上升](../../../docs/assets/charts/databricks_valuation_timeline.png)
+![Databricks 各轮融资估值折线图：从 2019 年 E 轮的 $2.75B 到 2026 年 8 月的 $190B 和 2026 年 12 月的 $236B，2021 至 2023 年间长期持平，2024 年末起急剧上升](../../../docs/assets/charts/databricks_valuation_timeline.png)
 
-*图 25.7 — 估值在 2021 年峰值后横盘两年（H 轮 $38B → I 轮 $43B），随后随着增长重新加速和 AI 需求到来，在 20 个月内从 $62B 增至 $190B，翻了约三倍。来源：`data/private_funding.csv`。*
+*图 25.7 — 估值在 2021 年高点之后横盘两年（H 轮 $38B → I 轮 $43B），随后随着增长重新加速和 AI 需求到来，在 24 个月内从 $62B 升至 $236B。2026 年 12 月的新闻稿未说明 $236B 是投前还是投后估值。来源：`data/private_funding.csv`。*
 
 | 日期 | 轮次 | 金额 | 投后估值 | 领投方 | 来源 |
 |---|---|---|---|---|---|
@@ -238,9 +238,9 @@ Databricks 是私营公司，因此**没有 GAAP 财务报表**。以下每个�
 | 2026 年 8 月 | 战略轮 | $5B | $190B | Coatue | [^db-7b] |
 | 2026 年 12 月 | 战略轮（2026-12-16 宣布） | $4B | $236B | TPG；共同领投 Clearlake、J.P. Morgan AM、T. Rowe Price | [^db-8b] |
 
-*图 25.8 — 融资历史（部分轮次；因篇幅省略 B–D 轮）。J 轮以来每一轮的规模相对于公司需求都很大，因为为员工提供流动性是明示的目的之一。2026 年 12 月的轮次未纳入估值图表，该图截至 2026 年 8 月。*
+*图 25.8 — 融资历史（部分轮次；因篇幅省略 B–D 轮）。J 轮以来每一轮的规模相对于公司需求都很大，因为为员工提供流动性是明示的目的之一。*
 
-> **类比：估值。** 以 8 月的 $190B 估值对应 >$7B 年化运行率，Databricks 的定价约为**年化运行率的 27x**。Snowflake 的交易倍数为 **16.6x EV/未来 12 个月收入**（EV $106.66B ÷ 未来 12 个月收入 $6.43B，为 2026-12-02 其 Q3 财报发布前的收盘数据，未来 12 个月收入基于 FY2027 业绩指引），或约为其 Q3 FY2027 总收入年化值（$1.735B × 4 = $6.94B）的 15.4x。[^comps-sf][^sf-q3] 要做同口径比较，需将 Databricks 向前滚动。若年化运行率在未来一年增长 50%，从 $7B 增至 $10.5B，则未来 12 个月收入大致为中点，约 $8.75B，倍数约为 **22x 未来 12 个月收入**（本书估算）。按每个百分点增速计算，Databricks 约为 0.34x（27 ÷ 80），Snowflake 约为 0.39x（16.6 ÷ 43）。在这一粗略的增长调整口径下，这一私募估值相对 Snowflake *并不*昂贵。不过，Snowflake 的增长重新加速已使差距收窄（10 月时 Snowflake 约为 0.48x）。按 2026-12-16 宣布的 $236B 计算，Databricks 约为其 >$8B 年化运行率的 29.5x，即每个百分点增速约 0.42x（29.5 ÷ 70），在同一粗略口径下略贵于 Snowflake（本书计算）。[^db-8b] 但有三项调整方向相反。(1) $190B 是**投后股权价值**而非 EV，且由通常附带清算优先权的优先股定价，因此高估了普通股的价值。(2) 相对于过去期间的数字，年化运行率会美化快速增长的公司。(3) 债务（一笔 $2.75B 定期贷款加循环信贷额度及后续额度）未被扣除。Palantir 的估值为 50.7x EV/未来 12 个月收入（以 2026 日历年收入指引作为未来 12 个月的代理值；EV/过去 12 个月收入为 59.4x），2026 年第三季度增速为 96%（GAAP；市场数据截至 2026-12-02），表明在 AI 叙事强劲时，公开市场愿为可比增速支付高得多的价格。[^comps-pltr]
+> **类比：估值。** 以 8 月的 $190B 估值对应 >$7B 年化运行率，Databricks 的定价约为**年化运行率的 27x**。Snowflake 的交易倍数为 **16.6x EV/未来 12 个月收入**（EV $106.66B ÷ 未来 12 个月收入 $6.43B，为 2026-12-02 其 Q3 财报发布前的收盘数据，未来 12 个月收入基于 FY2027 业绩指引），或约为其 Q3 FY2027 总收入年化值（$1.735B × 4 = $6.94B）的 15.4x。[^comps-sf][^sf-q3] 要做同口径比较，需将 Databricks 向前滚动。若年化运行率在未来一年增长 50%，从 $7B 增至 $10.5B，则未来 12 个月收入大致为中点，约 $8.75B，倍数约为 **22x 未来 12 个月收入**（本书估算）。按每个百分点增速计算，Databricks 约为 0.34x（27 ÷ 80），Snowflake 约为 0.39x（16.6 ÷ 43）。在这一粗略的增长调整口径下，这一私募估值相对 Snowflake *并不*昂贵。不过，Snowflake 的增长重新加速已使差距收窄（10 月时 Snowflake 约为 0.48x）。按 2026-12-16 宣布的 $236B 计算，Databricks 约为其 >$8B 年化运行率的 29.5x，即每个百分点增速约 0.42x（29.5 ÷ 70），在同一粗略口径下略贵于 Snowflake。同样按 50% 的增速向前滚动（$8B 至 $12B），约为未来 12 个月收入的 24x（本书计算）。[^db-8b] 但有三项调整方向相反。(1) $190B 是**投后股权价值**而非 EV，且由通常附带清算优先权的优先股定价，因此高估了普通股的价值。(2) 相对于过去期间的数字，年化运行率会美化快速增长的公司。(3) 债务（一笔 $2.75B 定期贷款加循环信贷额度及后续额度）未被扣除。Palantir 的估值为 50.7x EV/未来 12 个月收入（以 2026 日历年收入指引作为未来 12 个月的代理值；EV/过去 12 个月收入为 59.4x），2026 年第三季度增速为 96%（GAAP；市场数据截至 2026-12-02），表明在 AI 叙事强劲时，公开市场愿为可比增速支付高得多的价格。[^comps-pltr]
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
@@ -463,7 +463,7 @@ quadrantChart
 [^ms]: Morningstar (republishing PitchBook analysis by Harrison Rolfes), "Ahead of an IPO, the Math Behind Databricks' $190 Billion Valuation Doesn't Add Up," https://www.morningstar.com/stocks/ahead-an-ipo-math-behind-databricks-190-billion-valuation-doesnt-add-up, 发布 2026（2026-08-13 之后；未记录确切日期）；检索 2026-11-01。数据取自该文章的搜索摘要。
 [^ipo]: Bloomberg (via Bloomberg Law), "Databricks CEO Plans to Avoid IPO During Year of Huge Offerings," https://news.bloomberglaw.com/capital-markets/databricks-ceo-plans-to-avoid-ipo-during-year-of-huge-offerings, 发布 2026-06-04（报道 Ghodsi 当日接受 Bloomberg Television 采访的内容）；检索 2026-12-30。媒体报道。
 [^investors]: Databricks, "Databricks Raises $1 Billion Series G Investment at $28 Billion Valuation," https://databricks.com/company/newsroom/press-releases/databricks-raises-1-billion-series-g-investment-at-28-billion-valuation, 发布 2021-02-01（AWS、CapitalG 和 Salesforce Ventures 为新战略投资者；Microsoft 为原有投资者）；Databricks, "Databricks Raises Series I Investment at $43B Valuation," https://www.databricks.com/company/newsroom/press-releases/databricks-raises-series-i-investment-43b-valuation, 发布 2023-09-14（NVIDIA）；TechCrunch, https://techcrunch.com/2025/01/22/databricks-closes-15-3b-financing-at-62b-valuation-meta-joins-as-strategic-investor, 发布 2025-01-22（Meta）；检索 2026-12-30。
-[^funding]: AI Data Atlas 数据集 `data/private_funding.csv`（16 行 Databricks 数据；各行来源包括 Databricks 新闻稿、VentureBeat 2019-10-22、Global Venturing 2021-08、Kirkland & Ellis 2025-12、FinSMEs 2026-08、TechCrunch 2026-07-17），as_of 2026-11-01。
+[^funding]: AI Data Atlas 数据集 `data/private_funding.csv`（17 行 Databricks 数据；各行来源包括 Databricks 新闻稿、VentureBeat 2019-10-22、Global Venturing 2021-08、Kirkland & Ellis 2025-12、FinSMEs 2026-08、TechCrunch 2026-07-17），as_of 2026-11-01。
 [^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.66B，市值 $105.30B，未来 12 个月收入 $6.43B（基于 FY2027 业绩指引），16.6x，增速 43%；stockanalysis.com 2026-12-02 收盘数据，早于盘后发布的 Q3 FY2027 财报；Snowflake Q3 FY2027 财报新闻稿），截至 2026-12-02；检索 2026-12-03。上一次快照（2026-10-30）：16.9x。
 [^comps-pltr]: AI Data Atlas 数据集 `data/public_comps.csv`，Palantir 行（EV $432.63B；未来 12 个月代理值 $8.53B = 2026 日历年收入指引，50.7x；EV/过去 12 个月收入 59.4x，基于过去 12 个月收入 $7.29B；2026 年第三季度 GAAP 收入 $2,313.4M，+96%；stockanalysis.com 及 Palantir 2026 年第三季度财报新闻稿），截至 2026-12-02；检索 2026-12-03。
 [^sf-q2]: Snowflake via Business Wire, "Snowflake Reports Financial Results for the Second Quarter of Fiscal 2027," https://secure.businesswire.com/news/home/20260902386235/en/Snowflake-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2027, 发布 2026-09-02；检索 2026-11-01。GAAP 收入；非 GAAP 产品毛利率；NRR 为公司 KPI。FY2027 = 2026 年 2 月–2027 年 1 月。
