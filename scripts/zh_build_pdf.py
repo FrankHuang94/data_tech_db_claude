@@ -12,18 +12,20 @@ Pipeline
 
 Usage:
   python3 scripts/zh_build_pdf.py --fonts /path/to/node_modules/@fontsource --out out.pdf
-Requirements: mmdc, node + playwright (Chromium), python packages markdown, pypdf.
+Requirements: mmdc, pdftotext (poppler), node + playwright (Chromium), python packages markdown, pypdf.
 """
 from __future__ import annotations
 
 import argparse
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import markdown
@@ -57,6 +59,8 @@ def render_mermaid(src: Path, build: Path, cfg: Path, mcfg: Path) -> Path:
     if "```mermaid" not in src.read_text(encoding="utf-8"):
         shutil.copy(src, out)
         return out
+    if out.exists() and out.stat().st_mtime > src.stat().st_mtime and "```mermaid" not in out.read_text(encoding="utf-8"):
+        return out  # --keep directory from an earlier run: the chapter has not changed since
     for attempt in range(3):  # Chromium screenshots occasionally time out under load: retry
         r = subprocess.run(["mmdc", "-q", "-p", str(cfg), "-c", str(mcfg), "-i", str(src), "-o", str(out),
                             "-e", "png", "-s", "1.8", "-b", "white"],
@@ -207,9 +211,11 @@ def build_html(toc_entries, body_entries, pages: dict[str, int] | None, fonts: P
 
 
 def find_pages(pdf: Path) -> dict[str, int]:
+    """Chapter key -> first page. pdftotext (poppler) takes seconds where pypdf takes minutes on 1,000 pages."""
+    text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     pages = {}
-    for i, page in enumerate(PdfReader(str(pdf)).pages, 1):
-        for key in re.findall(r"@@PM:([\w-]+)@@", (page.extract_text() or "").replace(" ", "")):
+    for i, page in enumerate(text.split("\f"), 1):
+        for key in re.findall(r"@@PM:([\w-]+)@@", page.replace(" ", "")):
             pages.setdefault(key, i)
     return pages
 
@@ -234,6 +240,10 @@ def main() -> int:
     files.append(ZH / "docs" / "glossary.md")
     if a.only:
         files = [f for f in files if chapter_key(f) in a.only]
+    present = [f for f in files if f.exists()]
+    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:  # one mmdc process per chapter
+        rendered = dict(zip(present, pool.map(lambda f: render_mermaid(f, build, cfg, mcfg), present)))
+    print(f"diagrams ready for {len(rendered)} files", flush=True)
     entries = []
     current_part = None
     for f in files:
@@ -248,8 +258,7 @@ def main() -> int:
             current_part = "glossary"
             entries.append(("part", "glossary-part", None, "附录 · 术语表"))
         key = chapter_key(f)
-        print(f"render {f.relative_to(ZH)}")
-        built = render_mermaid(f, build, cfg, mcfg)
+        built = rendered[f]
         text = preprocess(built.read_text(encoding="utf-8"), key, built, f)
         body, title = to_html(text, key)
         if key == "preface":

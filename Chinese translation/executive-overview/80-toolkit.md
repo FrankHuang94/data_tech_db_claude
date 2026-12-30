@@ -395,5 +395,5 @@ src: 事件日期来自公司公告；标注“约”的为往年惯例推断，
 - 用于投资委员会或对外材料前，请以公司申报文件原文复核关键数字。每章末尾有逐条来源与网址。
 
 :::note
-**文件位置。** 完整中文版：`Chinese translation/AI-Data-Atlas-zh.pdf`（1,006 页）；分章文本：`Chinese translation/docs/`；数据：`data/*.csv`。本册由 `scripts/zh_build_exec_overview.py` 生成，数据更新后可重新生成图表。
+**文件位置。** 完整中文版：`Chinese translation/AI-Data-Atlas-zh.pdf`（1,021 页）；分章文本：`Chinese translation/docs/`；数据：`data/*.csv`。本册由 `scripts/zh_build_exec_overview.py` 生成，数据更新后可重新生成图表。
 :::

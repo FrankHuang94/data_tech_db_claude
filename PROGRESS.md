@@ -19,12 +19,13 @@
 - **Evidence:** `meta/verify-2026-12/results.csv` (finding, source URL, short quote, publisher, date per claim). Every quote was matched by script against the page. Rules: `meta/verify-2026-12/brief.md`.
 - **Limits:** sites that refuse automated readers (Gartner, snowflake.com, Business Wire and others) were respected; the fact was taken from an open source or left open.
 - **Newer facts carried through both languages:** Databricks $236B / >$8B run-rate (2026-12-16), Proofpoint–Varonis closed (2026-12-28), Oracle Q2 FY2027 (2026-12-14). Market prices still date from 2026-12-02.
+- **Chinese PDFs:** both rebuilt. `scripts/zh_build_pdf.py` now draws diagrams four at a time, reuses unchanged ones with `--keep`, and finds chapter pages with `pdftotext`: about 2 minutes instead of more than 40.
 - **Deal file:** four closed deals added (178 rows); medians recomputed.
 - **Not covered:** 89 rows in `data/*.csv` still carry a marker (list in `meta/open-questions.md`).
 
 ## 📘 Chinese executive overview (2026-12-29)
 
-`Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf`: 68 A4 pages (55 text pages plus 13 illustrated 图解 pages added 2026-12-30), one topic per page, written for fast learning (not an excerpt of the 1,006-page book). Text facts are the atlas's own, as of 2026-12-03; the 图解 pages were drawn from primary sources opened on 2026-12-30.
+`Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf`: 68 A4 pages (55 text pages plus 13 illustrated 图解 pages added 2026-12-30), one topic per page, written for fast learning (not an excerpt of the 1,021-page book). Text facts are the atlas's own, as of 2026-12-03; the 图解 pages were drawn from primary sources opened on 2026-12-30.
 
 - **Source:** `Chinese translation/executive-overview/*.md` (one `=== id` block per printed page).
 - **Charts and diagrams:** `scripts/zh_exec_overview_charts.py` (drawn from `data/*.csv`) and `scripts/zh_exec_overview_diagrams.py`, both with Chinese labels.
