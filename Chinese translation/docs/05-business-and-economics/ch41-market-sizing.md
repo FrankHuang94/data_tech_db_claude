@@ -6,7 +6,7 @@
 
 - 数据基础设施领域锚定最可靠的数字是 Gartner 的数据库管理系统（DBMS）市场：**2024 年 $119.7B，增长 13.4%**，其中 64% 的支出发生在云端。Gartner 预测 **2026 年为 $161B**。[^g-dbms24][^g-dbms-fc] 该领域的大多数其他"市场规模"都要弱得多，本书数据集中有若干行是推算得出或仅有单一来源的。本章对每一项都做了标注。
 - 各家市场规模之所以相互矛盾，是因为它们衡量的是不同的东西：供应商收入、最终用户支出、公司自己声称的可服务市场，或方法未披露的第三方汇编估算。切勿将它们相加。同一笔 AI 支出可能同时出现在其中四个口径里。
-- 公司披露的[总可服务市场（total addressable market）](../glossary.md#total-addressable-market)（TAM）远高于分析师统计的市场。Snowflake 约 $225B 的"当前" TAM（来源较弱）比 Gartner 整个 2026 年 DBMS 预测还大。Confluent $100B+ 的流处理 TAM 约为 Gartner $5.9B 数据集成软件市场的 17 倍。[^sf-id26][^cflt-q1][^bf-di]
+- 公司披露的[总可服务市场（total addressable market）](../glossary.md#total-addressable-market)（TAM）远高于分析师统计的市场。Snowflake 自己估算的 FY2026 TAM 为 $225B，比 Gartner 整个 2026 年 DBMS 预测还大。Confluent $100B+ 的流处理 TAM 约为 Gartner $5.9B 数据集成软件市场的 17 倍。[^sf-id26][^cflt-q1][^bf-di]
 - 增长驱动因素真实存在且可衡量：2025 年 $318B 的 AI 基础设施支出、云迁移、主权云（2026 年 $80B 的 IaaS）以及监管。[^idc-apr26][^g-sov] 阻力同样存在：成本优化、开放格式使存储层商品化、超大规模云厂商的捆绑销售，以及 AI 智能体（agent）取代 BI 席位。
 - 对 Everpure 而言，"向上层移动"的数据管理市场是真实的，但与存储相比规模较小。Everpure 自己的 Modern Data Software TAM 将从 2026 年的 $9B 增至 2030 日历年的 $22B（公司估算，来自其分析师日演示材料），而其核心企业存储板块为 $79B。[^ep-fam]
 
@@ -57,7 +57,7 @@
 
 *图 41.2 — TAM 表。只有 Gartner 的 DBMS、分析和集成相关行基于一手分析师陈述。数据治理、DSPM、向量和训练数据中的每一个第三方汇编行，在引用时都需要附加说明。*
 
-原始数据集中有三行需要明确警示。2023 年的 DBMS 数字（$105.6B）和云 DBMS 拆分是倒推得出的，并非公开发布。2026 年 6 月的 Snowflake TAM 来自一份 AI 生成的会议纪要摘要。向量数据库一行是方法不透明的第三方汇编估算。[^sf-id26] 它们在图表中以阴影线显示。
+有三行需要明确警示。2023 年的 DBMS 数字（$105.6B）和云 DBMS 拆分是倒推得出的，并非公开发布。2026 年 6 月的 Snowflake TAM 是公司自己的估算，取自其投资者日演示材料。向量数据库一行是方法不透明的第三方汇编估算。[^sf-id26] 它们在图表中以阴影线显示。
 
 <a id="why-the-totals-dont-add"></a>
 ### 为什么总数不能相加
@@ -89,7 +89,7 @@ flowchart LR
 
 | 公司 | 披露的 TAM（口径、日期） | 最接近的分析师市场 | 公司收入 | 收入 ÷ 披露 TAM |
 |---|---|---|---|---|
-| Snowflake | $170B（2024）→ $355B（2029），公司估算，Investor Day 2025[^sf-id25]；当前约 $225B → 五年后 >$460B，2026 年 6 月（**较弱**来源）[^sf-id26] | Gartner 数据与分析软件 $175.17B（2024），*包含*所有 DBMS 供应商[^g-da] | 产品收入 $3.46B，FY2025（2024 年 2 月–2025 年 1 月），GAAP[^sf-fy25] | 约为 2024 年 TAM 的 2.0% |
+| Snowflake | $170B（2024）→ $355B（2029），公司估算，Investor Day 2025[^sf-id25]；$225B（FY2026）→ $460B（FY2031），公司估算，Investor Day 2026[^sf-id26] | Gartner 数据与分析软件 $175.17B（2024），*包含*所有 DBMS 供应商[^g-da] | 产品收入 $3.46B，FY2025（2024 年 2 月–2025 年 1 月），GAAP[^sf-fy25] | 约为 2024 年 TAM 的 2.0% |
 | Confluent（2026 年 3 月起归属 IBM） | $100B+（公司披露，2025 年 4 月）；$60B（2023）；IPO 时约 $50B（2021）[^cflt-q1][^cflt-ipo] | Gartner 数据集成 $5.9B；广义集成软件 $34.8B（2024）[^bf-di][^g-int] | 总收入 $1.167B，FY2025（自然年），GAAP[^cflt-fy25] | 约 1.2% |
 | Everpure | $108B（2026）→ $207B（2030E），日历年，分析师日演示材料上的公司估算（2026-12-03 已核实）[^ep-fam] | Core 与 Core AI（企业存储）2030E 为 $79B，Everpure 的划分口径 | 收入 $3.66B，FY2026（2025 年 2 月–2026 年 2 月 1 日），GAAP[^ep-fy26] | 约 3.4%（FY2026 收入相对 2026 日历年 $108B TAM；口径略有差异） |
 | MongoDB | 其投资者日的公开摘要中未出现美元计的 TAM[^mdb] | Gartner DBMS $119.7B（2024） | — | — |
@@ -97,7 +97,7 @@ flowchart LR
 
 *图 41.4 — 公司 TAM 高于分析师市场。Snowflake 2026 年的数字超过了 Gartner 整个 DBMS 预测，而 Confluent 的数字约为 Gartner 广义集成软件市场的三倍。较低的收入/TAM 比率，正是投资者日幻灯片要展示的东西。*
 
-TAM 膨胀遵循一种模式。每一次投资者日都会增加相邻品类：应用、AI、数据工程和安全。时间跨度也在向前滚动。2022 年前后，Snowflake 预计 2026 年 TAM 为 $248B（较弱的二手来源）。到了 2026 年，报道的"当前"数字约为 $225B，低于旧的预测。然而标题数字仍在上升，从 2029 年的 $355B 升至五年后的 $460B 以上。[^sf-fool][^sf-id26][^sf-id25] Confluent 的 TAM 从约 $50B（2021）翻倍至 $100B+（2025），而同期 Gartner 的数据集成市场每年增长约 10%。[^cflt-ipo][^cflt-q1][^bf-di] 每次演示都在增长的 TAM，证明的是定义更宽泛，而非市场更大。
+TAM 膨胀遵循一种模式。每一次投资者日都会增加相邻品类：应用、AI、数据工程和安全。时间跨度也在向前滚动。2022 年前后，Snowflake 预计 2026 年 TAM 为 $248B（较弱的二手来源）。到了 2026 年，公司给出的数字是 $225B，低于旧的预测。然而标题数字仍在上升，从 2029 年的 $355B 升至 FY2031 的 $460B。[^sf-fool][^sf-id26][^sf-id25] Confluent 的 TAM 从约 $50B（2021）翻倍至 $100B+（2025），而同期 Gartner 的数据集成市场每年增长约 10%。[^cflt-ipo][^cflt-q1][^bf-di] 每次演示都在增长的 TAM，证明的是定义更宽泛，而非市场更大。
 
 > **类比：半导体。** 公司披露的 TAM 是数据行业版的初创公司幻灯片，上面声称"SAM：每一片 3nm 晶圆投片"。它加总的是整个制程节点，而不是产品能够赢得的插槽。严谨的做法是逐个插槽构建[可服务市场（serviceable addressable market）](../glossary.md#serviceable-addressable-market)：具名的工作负载、每个工作负载当前的支出，以及产品能够现实拿下的份额。
 
@@ -159,7 +159,7 @@ flowchart LR
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
 
-- **2021：** 云已占 DBMS 支出的近一半，在约 $80B 的市场中云 DBMS 为 $39.2B（媒体报道的 Gartner 数字）。[^techrep] Confluent IPO 时的 TAM 约为 $50B。[^cflt-ipo]
+- **2021：** 云已占 DBMS 支出的近一半，在约 $80B 的市场中云 DBMS 为 $39.2B（Gartner 数字，分析师估算）。[^techrep] Confluent IPO 时的 TAM 约为 $50B。[^cflt-ipo]
 - **2024：** DBMS 达到 $119.7B，其中 64% 为云。数据与分析软件达到 $175.17B。[^g-dbms24][^g-da]
 - **2025：** Snowflake 的 TAM 为 $170B，预计到 2029 年达 $355B。[^sf-id25] Gartner 预测生成式 AI 支出为 $644B，其中约 80% 为硬件。[^g-genai] 公有云支出预测为 $723.4B。[^g-cloud]
 - **2026：** Gartner 的 2026 年 AI 支出预测在三个版本中逐次上调，从 $2.52T 升至 $2.67T。IDC 预计 2029 年 AI 基础设施将超过 $1T。Everpure 发布了其首个分部 TAM，其中 Modern Data Software 在 2030 年为 $22B。[^g-ai26][^idc-apr26][^ep-fam] 发展轨迹：分析师统计的总数持续上升，也推动公司 TAM 随之上升。参见[第 44 章](../06-history-and-future/ch44-future-trends.md)。
@@ -209,7 +209,7 @@ flowchart LR
 - "数据市场有 $500B。" 要问它采用哪种口径，以及重复计算了哪些层级。
 - "Gartner 说 DSPM 是一个 $2B 的市场。" 尚未发现 Gartner 公开的美元规模数字。被引用的数字来自第三方汇编或供应商来源。
 - "向量数据库是一个 $X billion 的品类。" Gartner 预计独立向量数据库将保持在 DBMS 收入的 1% 以下。[^yb]
-- "Snowflake 的 TAM 是 $460B。" 该数字来自一份较弱的会议纪要摘要，尚未与演示材料核对。
+- "Snowflake 的 TAM 是 $460B。" 这是公司自己对 FY2031 的估算；它对 FY2026 的估算是 $225B。
 
 <a id="going-deeper"></a>
 ## 深入阅读
@@ -243,11 +243,11 @@ flowchart LR
 [^g-dbms24]: Gartner, DBMS market-share abstract（2024 年 DBMS 收入 $119.7B，+13.4%；云 64% 对本地部署 36%；非关系型 +22.7%，关系型 +10.8%），https://www.gartner.com/en/documents/6494271，发布 2025-05；检索 2026-11-01。分析师估算；完整报告需付费。
 [^g-dbms-fc]: Gartner, "Forecast: Database Management Systems, Worldwide, 2023–2029, 2025 Update," abstract, https://www.gartner.com/en/documents/7229830，发布 2025-12；检索 2026-11-01。分析师预测。
 [^reg]: The Register, report on Gartner's DBMS Market Share Ranks 2011–2025, https://www.theregister.com/2026/04/21/gartner_bamboozling_dbms_chart_shows/，发布 2026-04-21；检索 2026-11-01。
-[^g-da]: Gartner, "Market Share: Data and Analytics Software, Worldwide, 2024," abstract（$175.17B，+13.9%），https://www.gartner.com/en/documents/6504971，发布 2025-05-22；2029 年预测（$358B，15.4% CAGR）来自日期为 2025-07-15 的 Gartner 市场机会摘要；检索 2026-11-01。[VERIFY: 文档 ID 取自搜索结果]
+[^g-da]: Gartner, "Market Share: Data and Analytics Software, Worldwide, 2024," abstract（$175.17B，+13.9%），https://www.gartner.com/en/documents/6504971，发布 2025-05-22；2029 年预测（$358B，15.4% CAGR）来自日期为 2025-07-15 的 Gartner 市场机会摘要；检索 2026-11-01。[VERIFY: gartner.com 拒绝自动读取，数字仅见于搜索引擎引用的 Gartner 摘要；引用前请人工打开摘要核对]
 [^g-ap]: Gartner, analytic platforms market-share abstract（2024 年 $41.92B，+17.3%；数据科学与 AI 平台 $11.71B，+38.6%），https://www.gartner.com/en/documents/6537402，发布 2025-05-29；检索 2026-11-01。
 [^artw]: Apps Run the World, "Top 10 Analytics and BI Software Vendors and Market Forecast," https://www.appsruntheworld.com/top-10-analytics-and-bi-software-vendors-and-market-forecast-2015-2020/，发布 2025；检索 2026-11-01。独立追踪机构估算；来源较弱。
 [^bf-di]: Blocks & Files, "Data integration market set for slower growth, says Gartner," https://www.blocksandfiles.com/ai-ml/2025/12/12/data-integration-market-set-for-slower-growth-says-gartner/1720515，发布 2025-12-12；检索 2026-11-01。媒体报道的 Gartner 数字。
-[^g-int]: Gartner, integration software technologies abstract（2024 年 $34.8B，+10.9%），https://www.gartner.com/en/documents/6739234，发布 2025；检索 2026-11-01。[VERIFY: 文档 ID]
+[^g-int]: Gartner, integration software technologies abstract（2024 年 $34.8B，+10.9%），https://www.gartner.com/en/documents/6739234，发布 2025；检索 2026-11-01。[VERIFY: gartner.com 拒绝自动读取，数字仅见于搜索引擎引用的 Gartner 摘要；引用前请人工打开摘要核对]
 [^g-dm]: Gartner, data management software (excluding DBMS) market-share abstract, 2023（约 $11.1B，+8.1%；元数据管理 +14.5%），https://www.gartner.com/en/documents/5603191，发布 2024；检索 2026-11-01。
 [^gvr-meta]: Grand View Research, "Metadata Management Tools Market Report," https://www.grandviewresearch.com/industry-analysis/metadata-management-tools-market-report，发布 2025；检索 2026-11-01。第三方汇编估算；来源较弱。
 [^dspm]: Securiti, "DSPM Market Size 2026"（汇编了 Future Market Insights 的 $1.1B、Research and Markets 的 $2–4B 等），https://securiti.ai/dspm-market-size/，发布 2026；Palo Alto Networks Cyberpedia, "DSPM market"（区间 $415M–$2B），https://www.paloaltonetworks.com/cyberpedia/dspm-market，n.d.；检索 2026-11-01。由供应商汇编；较弱。
@@ -257,9 +257,9 @@ flowchart LR
 [^gmi]: Global Market Insights, "AI Training Dataset Market," https://www.gminsights.com/industry-analysis/ai-training-dataset-market，发布 2025；检索 2026-11-01。第三方汇编估算；较弱。
 [^cflt-q1]: MarketBeat, Confluent Q1 2025 earnings call transcript（CEO 提及 $100B+ 的可服务市场），https://www.marketbeat.com/earnings/reports/2025-4-30-confluent-inc-stock，发布 2025-04-30；检索 2026-11-01。公司披露。
 [^cflt-ipo]: TechTarget, "Confluent goes IPO as Kafka event streaming goes mainstream," https://www.techtarget.com/searchdatamanagement/news/252502989/Confluent-goes-IPO-as-Kafka-event-streaming-goes-mainstream，发布 2021-06；检索 2026-11-01。$60B 数字（2023–2024）为媒体报道，经 diginomica，https://diginomica.com/confluent-continues-deliver-ceo-jay-kreps-pitches-era-data-streaming-platforms，n.d.
-[^cflt-fy25]: Confluent, Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm，发布 2026-02；检索 2026-11-01（经 `data/ch30_confluent_financials.csv`）。[VERIFY: 与 10-K 核对该数字]
+[^cflt-fy25]: Confluent, Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm，发布 2026-02；检索 2026-12-30。总收入 $1,166.7M，GAAP。
 [^sf-id25]: Snowflake, "Investor Day 2025" presentation（TAM 从 2024 年 $170B 至 2029 年 $355B，Snowflake 估算），https://s26.q4cdn.com/463892824/files/doc_presentations/2025/Snowflake-Investor-Day-2025_vF.pdf，发布 2025-06；检索 2026-11-01。
-[^sf-id26]: Platform Aeronaut transcript summary, "Summit and welcome to Investor Day 2026," https://transcripts.platformaeronaut.com/summaries/summit-and-welcome-to-investor-day-2026-06-02-SNOW，发布 2026-06-02；检索 2026-11-01。AI 生成的摘要；来源较弱。[VERIFY: Snowflake 2026 年演示材料上的约 $225B 和 >$460B]
+[^sf-id26]: Snowflake, "Investor Day 2026" 演示材料，市场机会页（FY26 为 $225B，FY31 为 $460B，公司估算），https://s26.q4cdn.com/463892824/files/doc_presentations/2026/Jun/02/Snowflake-Investor_Day_2026_vF.pdf，发布 2026-06-02；检索 2026-12-30。公司估算。
 [^sf-fool]: The Motley Fool, "Could Snowflake stock help you become a millionaire?"（引用 2026 年 TAM $248B），https://www.fool.com/investing/2023/02/10/could-snowflake-stock-help-you-become-millionaire，发布 2023-02-10；检索 2026-11-01。较弱，二手来源。
 [^sf-fy25]: Snowflake, Q4 and FY2025 earnings release（产品收入 $3,462.4M，GAAP），https://www.sec.gov/Archives/edgar/data/1640147/000164014725000016/fy2025q4earnings.htm，发布 2025-02-26；检索 2026-11-01。
 [^ep-fam]: Everpure, Financial Analyst Day slide deck, https://s21.q4cdn.com/687136699/files/content_files/Financial-Analyst-Meeting-Slide-Deck.pdf（会议于 2026-09-23 举行），TAM 与 SAM 页及长期模型页；2026-12-03 检索并阅读。TAM $108B（2026）→ $207B（2030E），CAGR 18%+；各分部 2026 → 2030E：Core & Core AI $51B → $79B（12%+），Hyperscale Solutions $44B → $97B（22%+），Modern Data Software $9B → $22B（26%+），Scale AI $5B → $9B；SAM $34B → $69B。演示材料注释：不含中国的全球市场，CY2026 与 CY2030，产品收入口径，Everpure 基于第三方研究和内部分析的估算；因四舍五入，各项之和可能不等于总数。长期模型：到 FY30 新收入约占总收入的 20%。Everpure 新闻稿，"Everpure's Expanding Business Model Fuels New Long-Term Outlook," https://www.everpuredata.com/company/newsroom/press-releases/expanding-business-model-fuels-new-long-term-outlook.html，发布 2026-09-23（新闻稿中无 TAM 数字）。此前的二手报道：NAND Research, https://nand-research.com/everpure-investor-day-pures-four-vector-push-beyond-enterprise-storage/，2026-09；Blocks & Files, https://www.blocksandfiles.com/flash/2026/09/25/everpures-head-turning-fiscal-2028-guidance/5299205，2026-09-25。公司估算。
@@ -273,4 +273,4 @@ flowchart LR
 [^g-cloud]: Gartner, "Gartner Forecasts Worldwide Public Cloud End-User Spending to Total $723 Billion in 2025," https://www.gartner.com/en/newsroom/press-releases/2024-11-19-gartner-forecasts-worldwide-public-cloud-end-user-spending-to-total-723-billion-dollars-in-2025，发布 2024-11-19；检索 2026-11-01。
 [^g-sov]: Gartner, "Gartner Says Worldwide Sovereign Cloud IaaS Spending Will Total $80 Billion in 2026," https://www.gartner.com/en/newsroom/press-releases/2026-02-09-gartner-says-worldwide-sovereign-cloud-iaas-spending-will-total-us-dollars-80-billion-in-2026，发布 2026-02-09；检索 2026-11-01。
 [^flexera]: Flexera, 2026 State of the Cloud findings（估计浪费 29%，高于此前的 27%），https://www.flexera.com/blog/finops/cloud-cost-management-trends/，发布 2026；经 TechInformed 佐证，https://techinformed.com/ai-workloads-drive-estimated-cloud-waste-to-29/，2026；检索 2026-11-01。自我报告的调查。
-[^techrep]: TechRepublic, "New Gartner report shows massive growth in the database market, fueled by cloud," https://www.techrepublic.com/article/new-gartner-report-shows-massive-growth-database-market-fueled-cloud/，发布 2022；检索 2026-11-01。媒体报道。[VERIFY: 约 $80B 总额的确切数值]
+[^techrep]: Merv Adrian（时任 Gartner 分析师）, "DBMS Market Transformation 2021: The Big Picture," https://itmarketstrategy.com/2022/12/09/dbms-market-transformation-2021-the-big-picture/，发布 2022-12-09；检索 2026-12-30。市场接近 $80B，增长 22.3%；云为 $39.2B，占 49% 以上。

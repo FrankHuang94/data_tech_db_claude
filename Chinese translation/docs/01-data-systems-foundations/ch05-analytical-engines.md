@@ -201,7 +201,7 @@ xychart-beta
 |---|---|---|---|---|---|
 | Snowflake | 向量化、列式、推送式（push-based）[^snowflake16] | 对象存储上的托管列式文件；Iceberg 表 | 按仓库调整规模、挂起、多集群 | 否（引擎）；Polaris 目录属于 Apache | 受治理的企业级 SQL 数据仓库，多团队并发 |
 | Google BigQuery | Dremel 树，解耦的内存洗牌[^dremel20] | Google 分布式存储，托管列式 | 无服务器 slot | 否 | 超大规模的无服务器即席分析 |
-| Amazon Redshift | 带代码生成查询段的 MPP [VERIFY: Redshift 当前的编译模型] | RA3 托管存储：SSD 缓存加 S3[^ra3] | 调整规模、并发扩展、无服务器 | 否 | AWS 原生数据仓库 |
+| Amazon Redshift | 执行编译后查询段的 MPP；新查询先用预置逻辑启动，专用代码在后台编译[^rs-compile] | RA3 托管存储：SSD 缓存加 S3[^ra3] | 调整规模、并发扩展、无服务器 | 否 | AWS 原生数据仓库 |
 | Databricks Photon | Spark API 之下的向量化 C++[^photon] | 客户对象存储中的 Delta/Iceberg/Parquet | 弹性集群、无服务器 SQL | 否（Spark、Delta 开源） | 湖仓 ETL 加开放文件上的 SQL |
 | ClickHouse | 向量化列式 | 本地磁盘或对象存储上的 MergeTree | 自管理或云服务 | 是 | 实时、高并发分析，可观测性 |
 | DuckDB | 向量化、进程内、2,048 值向量[^duckdb-vec] | 本地文件、对象存储上的 Parquet/Iceberg | 单机 | 是（MIT；DuckDB Foundation） | 笔记本电脑与嵌入式分析 |
@@ -342,6 +342,7 @@ timeline
 [^dremel20]: S. Melnik et al., "Dremel: A Decade of Interactive SQL Analysis at Web Scale," PVLDB 13(12): 3461–3472, https://www.vldb.org/pvldb/vol13/p3461-melnik.pdf ，发布 2020；检索 2026-11-01。
 [^ra3-launch]: AWS What's New, "Amazon Redshift introduces RA3 nodes with managed storage enabling independent compute and storage scaling," https://aws.amazon.com/about-aws/whats-new/2019/12/amazon-redshift-announces-ra3-nodes-managed-storage/ ，发布 2019-12；检索 2026-11-01。
 [^ra3]: AWS, "Amazon Redshift RA3 instances with managed storage," https://aws.amazon.com/redshift/features/ra3 ，无日期；以及 Amazon Redshift Management Guide, "Amazon Redshift provisioned clusters," https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html ，无日期；检索 2026-11-01。
+[^rs-compile]: AWS, Amazon Redshift Database Developer Guide, "Amazon Redshift Performance"（编译代码一节）, https://docs.aws.amazon.com/redshift/latest/dg/c_challenges_achieving_high_performance_queries.html ，无日期；检索 2026-12-30。
 [^velox]: P. Pedreira et al., "Velox: Meta's Unified Execution Engine," PVLDB 15(12): 3372–3384, https://www.vldb.org/pvldb/vol15/p3372-pedreira.pdf ，发布 2022；检索 2026-11-01。另见 Meta Engineering, "Velox: an open source execution engine," https://engineering.fb.com/2023/03/09/open-source/velox-open-source-execution-engine/ ，2023-03-09。
 [^datafusion]: A. Lamb et al., "Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine," SIGMOD 2024, https://doi.org/10.1145/3626246.3653368 ，发布 2024-06；检索 2026-11-01。
 [^manifesto]: P. Pedreira, O. Erling, K. Karanasos, S. Schneider, W. McKinney, S. R. Valluri, M. Zait, J. Nadeau, "The Composable Data Management System Manifesto," PVLDB 16(10): 2679–2685, https://www.vldb.org/pvldb/vol16/p2679-pedreira.pdf ，发布 2023；检索 2026-11-01。

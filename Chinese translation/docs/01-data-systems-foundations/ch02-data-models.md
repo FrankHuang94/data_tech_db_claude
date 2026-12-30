@@ -5,7 +5,7 @@
 ## 要点速览（TL;DR）
 
 - **数据模型（data model）**是数据库保存数据的形态：表、文档、键值对、宽行、图、带时间戳的数据点、倒排索引或向量。这种形态决定了哪些问题问起来便宜、哪些问起来昂贵。没有哪种模型对所有问题都便宜。
-- [关系模型](../glossary.md#relational-model)（Codd，1970）至今仍是默认选择。PostgreSQL 在 2024 年和 2025 年的 Stack Overflow 开发者调查中均位列使用率第一，DB-Engines 2026 年 7 月的流行度排名前四位也都是关系型引擎。[^codd][^so24][^so25][^dbe-jul]
+- [关系模型](../glossary.md#relational-model)（Codd，1970）至今仍是默认选择。PostgreSQL 在 2024 年和 2025 年的 Stack Overflow 开发者调查中均位列使用率第一，DB-Engines 2026 年 12 月的流行度排名前四位也都是关系型引擎。[^codd][^so24][^so25][^dbe-jul]
 - NoSQL 模型（文档、键值、宽列、图）各自放弃了关系模型的部分通用性，以换取规模、灵活性或遍历速度。搜索模型和向量模型做的是 SQL 从未为之设计的事情：它们按相关性或相似度对结果排序，而不是返回精确匹配。
 - 行业正在向**多模型（multi-model）**引擎收敛。Postgres 在一个引擎中运行 JSONB 文档、pgvector 嵌入和 PostGIS 几何数据；MongoDB 在 Atlas 中提供向量检索，并自 2026 年 6 月起在其自管理的 Community Edition 中也提供该功能。[^pgvector][^mdb-vs] 流行的概括是"SQL 赢了"，但更准确的说法是 SQL 吸收了其他模型。
 - **Everpure 视角：**数据模型决定 I/O 模式。键值和图工作负载发出小块随机读，分析发出大块顺序扫描，向量检索介于两者之间。AI 还提高了非结构化数据和向量的价值，这正是 Everpure 2026 年推出的 Data Intelligence 和 Data Stream 所瞄准的方向。[^ep-ds]
@@ -269,7 +269,7 @@ flowchart LR
 - **搜索：**Elastic（Elasticsearch）、隶属 Linux Foundation 的 OpenSearch、Apache Solr。三者都运行在 Lucene 之上。[^bm25]
 - **向量：**纯向量厂商 Pinecone、Milvus/Zilliz、Weaviate 和 Qdrant，以及上述几乎所有引擎内置的向量功能。参见 [第 18 章](../03-ai-data-stack/ch18-embeddings-and-vector-search.md) 和 [第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)。
 
-**市场背景。** DB-Engines（现由 Redgate 运营）每月根据网络提及、招聘信息、搜索热度和问答活跃度对各系统进行排名。这些是流行度信号，而不是收入。一份关于 2026 年 7 月排名的二手报道列出的第一至第四名依次为 Oracle、MySQL、SQL Server 和 PostgreSQL，其后是 MongoDB、Snowflake 和 Databricks。[^dbe-jul] 2026 年上半年，PostgreSQL 的得分增幅最大（+21.97 分），其次是 Databricks（+16.04）和 MongoDB（+11.24）。[^dbe-h1] 开发者使用情况也呈现同样的趋势。在 Stack Overflow 调查中，PostgreSQL 在全体受访者中的使用率从 2024 年的 48.7% 升至 2025 年媒体报道的 55.6%，领先于 MySQL。[^so24][^so25]
+**市场背景。** DB-Engines（现由 Redgate 运营）每月根据网络提及、招聘信息、搜索热度和问答活跃度对各系统进行排名。这些是流行度信号，而不是收入。2026 年 12 月排名的第一至第四名依次为 Oracle、MySQL、SQL Server 和 PostgreSQL，其后是 MongoDB、Snowflake 和 Databricks。PostgreSQL（689.23 分）与 SQL Server（689.65 分）的差距已不到半分。[^dbe-jul] 2026 年上半年，PostgreSQL 的得分增幅最大（+21.97 分），其次是 Databricks（+16.04）和 MongoDB（+11.24）。[^dbe-h1] 开发者使用情况也呈现同样的趋势。在 Stack Overflow 调查中，PostgreSQL 在全体受访者中的使用率从 2024 年的 48.7% 升至 2025 年的 55.6%，领先于 MySQL。[^so24][^so25]
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -294,7 +294,7 @@ timeline
 
 "SQL 赢了"的说法在*接口*层面大体正确，在*引擎*层面只对了一半。SQL 和关系表赢得了记录系统。但胜出的产品把其他模型吸收为数据类型和索引类型：一个 JSONB 列、一个向量列、一个图查询标准。下一轮竞争的焦点是这些模型在哪里运行。越来越多的答案是：运行在对象存储之上的开放表格式上（[第 7 章](ch07-open-table-formats.md)），并基于同一份数据构建向量索引和图索引。
 
-> **Everpure 视角：模型决定 I/O。** 键值查找、图遍历和 OLTP 索引探测发出的是小块随机读，每次几 KB，受延迟和 IOPS 约束。对列式文件的分析扫描读取大段连续范围，受吞吐量约束。向量检索介于两者之间。内存中的 HNSW 索引在热路径上避开了存储，但 DiskANN 等驻留在闪存上的设计会把每次查询变成几十次 4 KB 随机读 [VERIFY: DiskANN 每次查询的典型读取次数]。AI 工作负载还扩大了值得保留的数据量：原始文档、它们的嵌入，以及说明每份数据是什么的元数据。这正是 Data Intelligence（分类与上下文）和 Data Stream（向量化）所定位要填补的空白。[^ep-ds][^ep-1touch]
+> **Everpure 视角：模型决定 I/O。** 键值查找、图遍历和 OLTP 索引探测发出的是小块随机读，每次几 KB，受延迟和 IOPS 约束。对列式文件的分析扫描读取大段连续范围，受吞吐量约束。向量检索介于两者之间。内存中的 HNSW 索引在热路径上避开了存储，但 DiskANN 等驻留在闪存上的设计力求把每次查询控制在几十次约 4 KB 的 SSD 随机读以内。[^diskann]AI 工作负载还扩大了值得保留的数据量：原始文档、它们的嵌入，以及说明每份数据是什么的元数据。这正是 Data Intelligence（分类与上下文）和 Data Stream（向量化）所定位要填补的空白。[^ep-ds][^ep-1touch]
 
 <a id="numbers-that-matter"></a>
 ## 关键数字
@@ -303,9 +303,9 @@ timeline
 |---|---|---|---|
 | MongoDB 文档大小上限 | 16 MiB | 厂商文档中的限制 | MongoDB 手册[^mdb-limits] |
 | DynamoDB 数据项大小 / 分区键上限 | 400 KB / 2,048 字节 | 厂商文档中的限制 | AWS 文档[^ddb] |
-| PostgreSQL 使用率，Stack Overflow 调查 | 48.7%（2024）→ 55.6%（2025），全体受访者 | 调查；2025 年数据为媒体报道 | Stack Overflow 2024、2025[^so24][^so25] |
+| PostgreSQL 使用率，Stack Overflow 调查 | 48.7%（2024）→ 55.6%（2025），全体受访者 | 调查 | Stack Overflow 2024、2025[^so24][^so25] |
 | PostgreSQL 在 DB-Engines 的得分增幅，2026 年上半年 | +21.97 分（增幅最大） | 流行度指数，非收入 | Redgate，2026-06[^dbe-h1] |
-| PostgreSQL / MongoDB 的 DB-Engines 排名 | 第 4 / 第 5（2026 年 7 月） | 流行度指数；二手报道 | HelloGitHub，2026-07[^dbe-jul] |
+| PostgreSQL / MongoDB 的 DB-Engines 排名 | 第 4 / 第 5（2026 年 12 月） | 流行度指数 | DB-Engines，2026-12[^dbe-jul] |
 | GQL 标准 | ISO/IEC 39075:2024，2024 年 4 月 | 标准发布 | ISO[^gql] |
 | BM25 默认参数 | k1 = 1.2，b = 0.75 | Lucene 默认值 | Apache Lucene[^bm25] |
 | text-embedding-3-small 的嵌入大小 | 1,536 维 ≈ 6 KB（float32） | 厂商规格；字节大小为估算（1,536 × 4 字节） | OpenAI，2024-01-25[^openai-emb] |
@@ -376,8 +376,8 @@ timeline
 
 [^codd]: E. F. Codd, "A Relational Model of Data for Large Shared Data Banks," *Communications of the ACM* 13(6), 377–387, https://doi.org/10.1145/362384.362685，发布于 1970-06；检索于 2026-11-01（经典引用，未重新抓取）。
 [^so24]: Stack Overflow, "2024 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2024/technology#1-databases，发布于 2024-07；数据（全体受访者 48.7%）引自 DevClass 的报道, https://www.devclass.com/development/2024/08/02/little-sign-of-migration-from-c-or-c-to-rust-in-latest-dev-survey-but-postgresql-is-winning-against-mysql/1622783，发布于 2024-08-02；检索于 2026-11-01。
-[^so25]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases，发布于 2025-07；55.6%（全体受访者）和 58.2%（专业开发者）引自 Vonng 的报道, "StackOverflow 2025 survey: PostgreSQL," https://blog.vonng.com/en/pg/so2025-pg/，发布于 2025；媒体报道，并非直接读取自调查页面 [VERIFY: 对照 survey.stackoverflow.co 核实 2025 年的确切百分比]；检索于 2026-11-01。
-[^dbe-jul]: HelloGitHub, "2026 年 7 月数据库排行榜"（DB-Engines 2026 年 7 月排名的报道）, https://hellogithub.com/report/db-engines，发布于 2026-07；为 https://db-engines.com/en/ranking 的二手报道 [VERIFY: 核实 db-engines.com 上的当前排名]；检索于 2026-11-01。
+[^so25]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases，发布于 2025-07；检索于 2026-12-30。55.6% 取自"All Respondents"图，58.2% 取自"Professional Developers"图。
+[^dbe-jul]: DB-Engines, "DB-Engines Ranking,"（2026 年 12 月版）, https://db-engines.com/en/ranking，发布于 2026-12；HelloGitHub 转载同一表格，https://hellogithub.com/report/db-engines；检索于 2026-12-30。
 [^dbe-h1]: Redgate, "DB-Engines: PostgreSQL leads H1 2026 database growth as data platforms gain momentum," https://www.red-gate.com/our-company/newsroom/press-releases/db-engines-postgresql-leads-h1-2026-database-growth-as-data-platforms-gain-momentum/，发布于 2026-06；检索于 2026-11-01。
 [^gql]: ISO, "ISO/IEC 39075:2024 Information technology — Database languages — GQL," https://www.iso.org/standard/76120.html，发布于 2024-04；The New Stack, "GQL: A New ISO Standard for Querying Graph Databases," https://thenewstack.io/gql-a-new-iso-standard-for-querying-graph-databases/，发布于 2024；检索于 2026-11-01。
 [^neo4j]: Neo4j, "Cypher Manual — GQL conformance," https://neo4j.com/docs/cypher-manual/current/appendix/gql-conformance/，无日期（2026.06 版）；Neo4j, "Neo4j 2026.02 release notes," https://neo4j.com/release-notes/database/neo4j-2026-02/，发布于 2026-03-06；检索于 2026-11-01。
@@ -394,6 +394,7 @@ timeline
 [^pg-jsonb]: PostgreSQL Global Development Group, "PostgreSQL 9.4 release notes," https://www.postgresql.org/docs/release/9.4.0/，发布于 2014-12-18；检索于 2026-11-01（经典引用，未重新抓取）。
 [^openai-emb]: OpenAI, "New embedding models and API updates," https://openai.com/index/new-embedding-models-and-api-updates/，发布于 2024-01-25；检索于 2026-11-01（未重新抓取）。
 [^hnsw]: Y. Malkov and D. Yashunin, "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs," arXiv:1603.09320, https://arxiv.org/abs/1603.09320，发布于 2016-03；检索于 2026-11-01（经典引用）。
+[^diskann]: S. Jayaram Subramanya et al., "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node," NeurIPS 2019, https://proceedings.neurips.cc/paper_files/paper/2019/file/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Paper.pdf，发布于 2019-12；检索于 2026-12-30。论文将其作为设计目标，并要求与硬盘的往返次数少于十次。
 [^ep-ds]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布于 2026-06-17；Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，发布于 2026-06；检索于 2026-11-01。
 [^ep-1touch]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，发布于 2026-06；Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch，发布于 2026-05-11；检索于 2026-11-01。
 [^ep-dm-sep]: Everpure, "Everpure Announces New Data Management Capabilities for Production AI at Scale," press release, https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（另见 PR Newswire, https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布于 2026-09-30；检索于 2026-12-03。"2026 年 10 月"可用为公司披露。

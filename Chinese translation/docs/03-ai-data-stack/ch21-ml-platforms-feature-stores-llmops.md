@@ -167,7 +167,7 @@ Feast 的文档准确描述了这一行为：对每个实体行，它从该行�
 | 护栏与 AI 安全 | 拦截注入、泄漏、不安全输出 | NeMo Guardrails；Guardrails AI；Lakera；Protect AI | NeMo Guardrails 开源（NVIDIA）[^tool-docs]；Lakera 归 Check Point 所有（媒体报道约 $300M，2025 年）[^lakera]；Protect AI 归 Palo Alto Networks 所有（收购对价 $634.5M，2025 年 7 月完成交割）[^protectai]；Dreadnode（AI 红队测试）归 CrowdStrike 所有（$77.2M，2026 年 11 月完成交割）[^crwd-fiddler] |
 | AI 网关 | 路由、故障转移、密钥、支出上限 | LiteLLM；Portkey；Databricks Unity AI Gateway；云原生网关 | LiteLLM 开源[^tool-docs]；Portkey 归入 Palo Alto Networks（2026 年 4 月宣布）[^portkey]；Unity AI Gateway 于 DAIS 2026 发布[^unity-gw] |
 | 模型服务 | 在 GPU 上高效运行模型 | vLLM；SGLang；NVIDIA NIM 与 Triton；TGI；Databricks Model Serving；Bedrock；Modal（无服务器 GPU） | vLLM 由 PyTorch Foundation 托管，由 Inferact 商业化（$150M 种子轮，2026 年 1 月）[^ray-pt][^inferact]；Hugging Face TGI 进入维护模式[^tgi]；Modal 为私营公司（$750M D 轮，投后估值 $15.75B，2026 年 10 月；年化运行率超过 $1B，公司披露）[^modal-d] |
-| 微调 | 用领域数据适配开放权重模型 | Mosaic AI；Snowflake Cortex Training；Bedrock 自定义模型；超大规模云厂商调优服务 | 已捆绑进数据平台和云；Cortex Training 于 Summit 2026 发布[^sf-summit] |
+| 微调 | 用领域数据适配开放权重模型 | Databricks AI Runtime；Snowflake Cortex Training；Bedrock 自定义模型；超大规模云厂商调优服务 | 已捆绑进数据平台和云；Cortex Training 于 Summit 2026 发布[^sf-summit] |
 
 *图 21.5 — 每个 LLMOps 品类都有一个开源锚点；在七个品类中至少有四个（实验追踪、追踪、护栏、网关），领先的独立公司在 2024 年至 2026 年间被收购。*
 
@@ -176,7 +176,7 @@ Feast 的文档准确描述了这一行为：对每个实体行，它从该行�
 <a id="how-the-platforms-absorbed-mlops"></a>
 ### 平台如何吸收 MLOps
 
-**Databricks** 拥有最完整的自研技术栈。MLflow 是追踪和评估层。特征工程、模型和函数都在 [Unity Catalog](../glossary.md#unity-catalog) 中治理，因此一张特征表就是一张带主键的 Delta 表，并带有到使用它的模型的数据血缘，在线服务由 Databricks 托管。[^dbx-fs] Mosaic AI（来自 2023 年的 MosaicML 交易）和 Agent Bricks 覆盖模型服务、微调和智能体评估。继 2025 年 4 月规模较小的 Fennel 特征工程交易之后，Databricks 于 2025 年 8 月收购了 Tecton 的实时特征技术，用于为智能体提供新鲜上下文。[^tecton-dbx] 在 DAIS 2026 上，Databricks 新增了 Unity AI Gateway，用于治理智能体流量和 AI 支出。[^unity-gw]
+**Databricks** 拥有最完整的自研技术栈。MLflow 是追踪和评估层。特征工程、模型和函数都在 [Unity Catalog](../glossary.md#unity-catalog) 中治理，因此一张特征表就是一张带主键的 Delta 表，并带有到使用它的模型的数据血缘，在线服务由 Databricks 托管。[^dbx-fs] Model Serving、AI Runtime（无服务器 GPU 训练）和 Agent Bricks 覆盖模型服务、微调和智能体评估；源自 2023 年 MosaicML 交易的 Mosaic AI 系列名称已停用。[^dbx-names]继 2025 年 4 月规模较小的 Fennel 特征工程交易之后，Databricks 于 2025 年 8 月收购了 Tecton 的实时特征技术，用于为智能体提供新鲜上下文。[^tecton-dbx] 在 DAIS 2026 上，Databricks 新增了 Unity AI Gateway，用于治理智能体流量和 AI 支出。[^unity-gw]
 
 **Snowflake** 在其治理边界内构建了同样的组件。Snowflake ML 包括一个支持从批数据源和流数据源增量刷新的 Feature Store、一个可接收在其他地方训练的模型的 Model Registry，以及用于漂移和性能监控的 ML Observability。[^sf-ml] Cortex 提供托管模型、智能体，并自 Summit 2026 起提供托管微调（Cortex Training）。[^sf-summit] TruEra（2024 年）提供了评估和可观测性能力。[^truera]
 
@@ -205,7 +205,7 @@ Feast 的文档准确描述了这一行为：对每个实体行，它从该行�
 
 | 参与者 | 在这一层中的角色 | 定位（2026 年 12 月） |
 |---|---|---|
-| Databricks | MLflow、Unity Catalog 特征与模型、Mosaic AI、Agent Bricks、Tecton | 自研生命周期最完整；MLflow 作为开放标准（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）[^mlflow3][^tecton-dbx] |
+| Databricks | MLflow、Unity Catalog 特征与模型、Model Serving、AI Runtime、Agent Bricks、Tecton | 自研生命周期最完整；MLflow 作为开放标准（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）[^mlflow3][^tecton-dbx] |
 | Snowflake | Snowflake ML（Feature Store、Model Registry、ML Observability）、Cortex | 生命周期位于治理边界之内；以 TruEra 提供评估（[第 26 章](../04-company-deep-dives/ch26-snowflake.md)）[^sf-ml][^truera] |
 | AWS / Google / Microsoft | SageMaker 与 Bedrock / Gemini Enterprise Agent Platform / Azure ML 与 Foundry | 与计算和模型捆绑；2025–2026 年间更名，转向"智能体平台"[^geap][^foundry] |
 | CoreWeave、Nscale | 收购了 W&B 和（待 Nscale IPO 后完成）Anyscale 的 GPU 云 | 新兴云厂商向技术栈上层延伸，以增加软件利润率和客户黏性[^wandb][^nscale] |
@@ -342,6 +342,7 @@ timeline
 [^feast-pit]: Feast, "Point-in-time joins" (concepts documentation), https://docs.feast.dev/getting-started/concepts/point-in-time-joins，持续更新文档；检索 2026-11-01。Feast 博客（2026 年的文章，包括 2026-06-01 的原生 MLflow 集成），https://feast.dev/blog；检索 2026-11-01。
 [^rh-feast]: Red Hat, "Feast: the open source feature store for AI" (OpenShift AI 2.20 technology preview), https://www.redhat.com/de/blog/feast-open-source-feature-store-ai，发布 2025；检索 2026-11-01。Red Hat Developer, "Improve RAG retrieval training with Feast and Kubeflow Trainer," https://developers.redhat.com/articles/2025/12/16/improve-rag-retrieval-training-feast-kubeflow-trainer，发布 2025-12-16；检索 2026-11-01。
 [^tecton-dbx]: Databricks, "Tecton is joining Databricks to power real-time data for personalized AI agents," https://databricks.com/blog/tecton-joining-databricks-power-real-time-data-personalized-ai-agents，发布 2025-08-22；Fenwick, "Fenwick Represents Databricks in Acquisition of the Assets of Tecton," https://www.fenwick.com/insights/experience/fenwick-represents-databricks-in-acquisition-of-the-assets-of-tecton，发布 2025-08/09；均检索 2026-11-01。交易条款未披露；部分标题中的"$900M"是 Tecton 此前的估值，而非交易价格。Fennel（2025 年 4 月）依据 `data/ma_deals.csv` 及第 25 章。
+[^dbx-names]: Databricks 文档，"Renamed and deprecated Databricks product names," https://docs.databricks.com/aws/en/resources/product-name-changes，更新于 2026-12-15；以及 "AI Runtime," https://docs.databricks.com/aws/en/machine-learning/ai-runtime/，更新于 2026-12-23；检索 2026-12-30。
 [^dbx-fs]: Databricks, "Feature engineering and serving" (feature tables in Unity Catalog, online feature serving), https://docs.databricks.com/aws/en/machine-learning/feature-store/，持续更新文档；检索 2026-11-01。
 [^sf-ml]: Snowflake, "Snowflake ML: End-to-End Machine Learning" (Feature Store, Model Registry, ML Observability), https://docs.snowflake.com/en/developer-guide/snowpark-ml，持续更新文档；Snowflake blog, "Build and Manage ML Features for Production-Grade Pipelines with Snowflake Feature Store," https://snowflake.com/en/blog/build-manage-production-ml-snowflake-feature-store，发布 2024；均检索 2026-11-01。
 [^sf-summit]: Flexera, "Snowflake Summit 2026 recap," https://www.flexera.com/blog/perspectives/snowflake-summit-2026/，发布 2026-06；SELECT, https://select.dev/posts/snowflake-summit-2026-product-announcement-recap，发布 2026-06；均检索 2026-11-01（二手资料；经由 `meta/research-briefing.md`）。

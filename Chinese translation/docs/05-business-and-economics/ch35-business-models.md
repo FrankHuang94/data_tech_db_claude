@@ -52,7 +52,7 @@
 | 12 | 存储 每 TB-月美元 | Snowflake、Evergreen//One | 存储或预留的容量 | Evergreen//One 归档层每 GiB-月 $0.018 起（≈ 每 TiB-月 $18），最低 500 TiB，36 个月[^ep-e1] | 按用量计费 / 承诺 |
 | 13 | 出口流量 每 GB 美元 | AWS 及同类厂商 | 离开区域或云的数据 | 100 GB 免费后，每月前 10 TB 约 $0.09/GB（US East）[^aws-egress] | 按用量计费 |
 | 14 | 席位 | dbt 平台、BI 工具 | 具名开发者或查看者 | dbt Starter 每开发者席位每月 $100，含 15,000 次成功的模型构建[^dbt-pricing] | 订阅 + 用量 |
-| 15 | 对话 / 动作 | Salesforce Agentforce | 智能体对话，或通过 [Flex Credits](../glossary.md#flex-credits) 计量的动作 | 每次对话 $2（2024 年标价）；每个动作 $0.10（每 100,000 credit $500）；按用户附加包约 $125/月（第三方汇编）[^af-price] | 按用量计费 / 席位混合 |
+| 15 | 对话 / 动作 | Salesforce Agentforce | 智能体对话，或通过 [Flex Credits](../glossary.md#flex-credits) 计量的动作 | 每次对话 $2；或每个动作 $0.10（每 100,000 credit $500）；或每用户每月 $125 起的固定费用附加包（2026 年 12 月标价）[^af-price] | 按用量计费 / 席位混合 |
 | 16 | 数据源或资产 | Collibra、Alation、Atlan | 用户、已连接数据源、受治理资产 | 仅限询价；按版本[^ch33] | 订阅 |
 
 *图 35.1 — 十六种计量表，没有公分母。每家厂商选择的单位，要么映射到自身成本驱动因素（计算时间、字节、容量），要么映射到客户价值的代理指标（席位、资产、对话）。标价是上限，而非大客户实际支付的价格。*
@@ -218,7 +218,7 @@ timeline
 
 *图 35.8 — 定价从拥有软件，到租用软件，再到计量软件，如今正走向计量智能体动作。每一步都提高了收入弹性、降低了可见性。较早时期的日期为近似值。*
 
-这一模式是风险的迁移。在永久许可证下，客户承担全部利用率风险：闲置软件是客户自己的。订阅将风险一分为二。按用量计费则几乎把风险全部转移给厂商，这就是按用量计费厂商在客户成功和工作负载迁移上大举投入的原因。下一次转变正在智能体定价中发生。Salesforce 从 2024 年每次对话 $2，到 2025 年每个动作 $0.10，再到增加按用户附加包，全部在大约一年内完成。[^af-price] [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)推演了其中的算术。
+这一模式是风险的迁移。在永久许可证下，客户承担全部利用率风险：闲置软件是客户自己的。订阅将风险一分为二。按用量计费则几乎把风险全部转移给厂商，这就是按用量计费厂商在客户成功和工作负载迁移上大举投入的原因。下一次转变正在智能体定价中发生。Salesforce 于 2024 年以每次对话 $2 起步，2025 年又增加了每个动作 $0.10 和按用户固定收费的附加包。2026 年 12 月，这三种价格仍都列在其价格页上。[^af-price] [第 34 章](../04-company-deep-dives/ch34-application-giants-data-platforms.md)推演了其中的算术。
 
 披露方式正在追随定价方式。在 Q3 FY2027（2026 年 8–10 月），Salesforce 停止报告 Agentforce 与 Data 360 的合并 ARR，该数字最后一次披露为 Q2 的约 $3.9B。取而代之的是以用量为先：本季度 7.2B 个 Agentic Work Units（AWU，定义为由 AI 智能体和 AI 功能执行的离散任务），以及摄取进 Data 360 的 177 万亿条记录（公司披露）。其收入类别如今在订阅之外还包括"Data 360 and Platform Flex Credits"。ARR 数字是对合同的年化，而工作单位计数衡量的是计量表。这一转变意味着，一家以席位和订阅为主的厂商在要求投资者用看待按用量计费厂商的方式来解读其部分业务。[^crm-q3] 随着智能体成为数据平台最重度的使用者，预计数据厂商会跟进，对 token、智能体工具调用或受治理的上下文检索进行计量。
 
@@ -359,7 +359,7 @@ Everpure 自己的公开表述已经朝这个问题靠拢：
 [^redshift]: Amazon Web Services, "Amazon Redshift pricing," https://aws.amazon.com/redshift/pricing/，持续更新文档；检索 2026-11-01。US East (N. Virginia) 每 RPU-小时 $0.375，按秒计费；AWS, "Amazon Redshift Serverless now offers 4-RPU Minimum Capacity…," https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-redshift-serverless-4-rpu-minimum-capacity，发布 2025-11；检索 2026-11-01。
 [^aws-egress]: Amazon Web Services, "AWS price reduction for data transfers out to the internet"（每月 100 GB 免费）, https://aws.amazon.com/about-aws/whats-new/2021/11/aws-price-reduction-data-transfers-internet，发布 2021-11；CloudZero, "AWS egress costs," https://www.cloudzero.com/blog/aws-egress-costs，发布 2025；检索 2026-11-01。US East 前 10 TB $0.09/GB 的费率来自第三方汇编；官方来源 https://aws.amazon.com/ec2/pricing/on-demand/。
 [^cflt-pricing]: Confluent, "Confluent Cloud Pricing," https://www.confluent.io/confluent-cloud/pricing/, and "Confluent Cloud cost-benefit calculator," https://confluent.io/cost-benefit-calculator/，持续更新文档；Confluent documentation, "Billing Dimensions in Confluent Cloud," https://docs.confluent.io/cloud/current/billing/billing-dimensions.html；检索 2026-11-01。计算器给出的每 eCKU-小时费率与主定价页的月度下限相互矛盾；视为指示性标价。
-[^cflt-fin]: Confluent, Inc., Form 10-K for fiscal year 2025 (calendar), https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm，发布 2026-02；检索 2026-11-01。数值依据 `data/ch30_confluent_financials.csv`（总收入 $1,167M；Confluent Cloud $624M），该文件已标注需重新核实。
+[^cflt-fin]: Confluent, Inc., Form 10-K for fiscal year 2025 (calendar), https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm，发布 2026-02；检索 2026-11-01。数值依据 `data/ch30_confluent_financials.csv`（总收入 $1,166.7M；Confluent Cloud $624M），已于 2026-12-30 与 10-K 核对。
 [^mdb-10k24]: MongoDB, Inc., Form 10-K for the fiscal year ended January 31, 2024（Atlas 占收入 66%；自助服务 Atlas 按用量按月事后计费）, https://www.sec.gov/Archives/edgar/data/1441816/000144181624000049/mdb-20240131.htm，发布 2024-03；检索 2026-11-01。
 [^mdb-call24]: The Motley Fool, "MongoDB (MDB) Q4 2024 Earnings Call Transcript," https://www.fool.com/earnings/call-transcripts/2024/03/07/mongodb-mdb-q4-2024-earnings-call-transcript/，发布 2024-03-07；检索 2026-11-01。管理层关于 FY2024 消耗波动低于 FY2023 的评论。
 [^mdb-q2]: MongoDB, Inc., "MongoDB, Inc. Announces Second Quarter Fiscal 2027 Financial Results," https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial，发布 2026-09-01；检索 2026-11-01（数值依据 `data/company_financials.csv`）。
@@ -372,7 +372,7 @@ Everpure 自己的公开表述已经朝这个问题靠拢：
 [^ab-capacity]: Airbyte, "Introducing capacity-based pricing," https://airbyte.com/blog/introducing-capacity-based-pricing，发布 2025-02-11；Airbyte, "Pricing," https://www.airbyte.com/pricing，持续更新文档；检索 2026-11-01。
 [^infa-ipu]: Informatica, "Announcing Consumption Pricing for Informatica Intelligent Data Management Cloud," https://www.informatica.com/blogs/announcing-consumption-pricing-for-informatica-intelligent-data-management-cloud.html，发布日期未记录；检索 2026-11-01。
 [^dbt-pricing]: dbt Labs, "dbt pricing," https://www.getdbt.com/pricing，持续更新文档；检索 2026-11-01。Starter 每用户每月 $100，每月含 15,000 次成功的模型构建。
-[^af-price]: Salesforce newsroom, Agentforce pricing announcements, https://www.salesforce.com/news/，2024-09（每次对话 $2）与 2025-05（Flex Credits，每个动作 $0.10，每 100,000 credit $500）；按用户附加包价格（约每用户每月 $125）依据第三方汇编，例如 11x, "Agentforce Pricing: How Much Does Agentforce Really Cost in 2026?," https://www.11x.ai/guides/agentforce-pricing，发布 2026；检索 2026-11-01。为标价；第三方来源关于 2026 年版本重组的说法相互矛盾。
+[^af-price]: Salesforce, Agentforce 发布公告（每次对话 $2），https://www.salesforce.com/news/press-releases/2024/09/12/agentforce-announcement/，发布 2024-09-12；Salesforce, Flex Credits 公告（每个动作 $0.10，每 100,000 credit $500），https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/，发布 2025-05-15；Salesforce, "Agentforce Pricing"（列出全部模式，包括每用户每月 $125 的固定费用访问），https://www.salesforce.com/agentforce/pricing/，无日期；检索 2026-12-30。公司标价。
 [^crm-q3]: Salesforce, Inc., Form 8-K Ex. 99.1, Q3 FY2027 results, https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm，发布 2026-12-02；检索 2026-12-03（Q3 为 7.2B 个 Agentic Work Units，累计 15.2B 个，并附 AWU 定义；Data 360 摄取 177 万亿条记录；收入类别为"Apps"和"Data 360, Platform, and Other"，后者包括 Data 360 和 Platform Flex Credits；新闻稿中没有 ARR 数字）。约 $3.9B 的 Q2 数字来自 Q2 FY2027 新闻稿（2026-08-26）。Salesforce 财年截至 1 月 31 日。
 [^aws-mp]: Amazon Web Services, "AWS Marketplace introduces express private offers for fast personalized pricing," https://aws.amazon.com/about-aws/whats-new/2025/11/aws-marketplace-express-private-offers，发布 2025-11；检索 2026-11-01。
 [^ch33]: AI Data Atlas，[第 33 章 — 数据治理、数据目录与安全公司](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)，"盈利模式"（数据目录按版本、用户和已连接数据源定价），2026-11-01。

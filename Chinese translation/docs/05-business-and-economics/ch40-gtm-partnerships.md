@@ -9,7 +9,7 @@
 - **承诺如今是双向的。** Snowflake 已承诺在五年内向 AWS 投入 $6B（2026 年 5 月），并承诺在约五年内向 Azure 投入数十亿美元（2026 年 12 月）；Oracle 计划将 Snowflake 作为 OCI 第一方服务提供（2026 年 10 月宣布）。ClickHouse 于 2026 年 11 月与 AWS 签署了为期五年、金额超过 $1.5B 的投资框架协议。以上均为公司披露。[^sf-aws-6b][^sf-q3][^sf-oci][^ch-aws] 平台购买云厂商的容量，作为回报，云厂商的销售人员销售该平台。
 - **系统集成商创造需求。** Accenture 为 Snowflake（2025 年 12 月，超过 5,000 名 SnowPro 认证人员）和 Databricks（2026 年 3 月，超过 25,000 名接受过 Databricks 培训的人员）分别设立了专门的业务集团。迁移和 AI 项目正是通过这类业务团队落到平台上的。[^acn-sf][^acn-dbx]
 - **存储厂商通过一套认证阶梯与数据平台合作。** 各级台阶依次为：S3 兼容性测试、验证设计、联合参考架构、联合销售，最后是云市场或 OEM 上架。公开可见的大多数存储–平台关系停留在前两级。Databricks Storage Ecosystem（2026 年 6 月）和 NVIDIA AI Data Platform（2025 年 3 月）是首批将存储厂商列入官方平台名录的计划。[^storage-eco][^aidp]
-- **Everpure 视角。** Pure Storage 曾出现在 Snowflake 由厂商自报的 S3 兼容存储厂商名单上（Snowflake 不对其进行验证；FlashBlade 在较新的"tested and compliant"措辞下的状态尚未确认），并位列 NVIDIA AI Data Platform 名录。它拥有 Dremio 和 Starburst 参考架构，也是 Databricks Storage Ecosystem 的首发合作伙伴。[^sf-s3compat][^aidp][^storage-eco] 在 2026 年 10 月–11 月期间，未发现 Everpure 与 Databricks、Snowflake 或 NVIDIA 之间有新的公开合作，且截至 2026-12-03，OpenSharing 连接器仍处于私有预览阶段。[^everpure-os] 其下一步的合作选项是将这些上架资质转化为联合销售、可计入 MACC/EDP 的云市场报价以及联合销售管道。
+- **Everpure 视角。** Pure Storage 位列 Snowflake 由厂商自报的 S3 兼容存储厂商名单（Snowflake 不对其进行验证，名单也未注明 FlashBlade 等具体产品），并位列 NVIDIA AI Data Platform 名录。它拥有 Dremio 和 Starburst 参考架构，也是 Databricks Storage Ecosystem 的首发合作伙伴。[^sf-s3compat][^aidp][^storage-eco] 在 2026 年 10 月–11 月期间，未发现 Everpure 与 Databricks、Snowflake 或 NVIDIA 之间有新的公开合作，且截至 2026-12-03，OpenSharing 连接器仍处于私有预览阶段。[^everpure-os] 其下一步的合作选项是将这些上架资质转化为联合销售、使用客户云承诺额度的联合私有报价以及联合销售管道。
 
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
@@ -28,7 +28,7 @@
 
 大型企业与其云厂商签订多年期消费承诺以换取折扣。AWS 称之为[企业折扣计划（Enterprise Discount Program）](../glossary.md#enterprise-discount-program)（EDP），也称私有定价协议（Private Pricing Agreement）。Microsoft 的版本是 [Azure 消费承诺（Azure Consumption Commitment）](../glossary.md#azure-consumption-commitment)（MACC）。Google 使用承诺消费协议和[承诺使用折扣（committed use discounts）](../glossary.md#committed-use-discount)（CUD）。客户未能消耗的承诺部分仍需支付。因此，手握未消耗承诺的 CFO 会更愿意通过云市场购买新软件，因为这笔采购可以消耗承诺额度。
 
-Microsoft 对这一规则有明确的文档说明。带有"Azure benefit eligible"标识的报价，只要通过客户 Microsoft 协议下的 Azure 订阅购买，其税前购买金额的 100% 计入 MACC。部署在本地的许可不计入。[^macc] AWS 将云市场额度消耗作为合同条款处理。咨询机构的指引称，云市场采购可计入的部分有一个默认上限，通常为承诺额的 25%，客户可在签约时谈判（估算；非 AWS 公布）。[^edp-cap]
+Microsoft 对这一规则有明确的文档说明。带有"Azure benefit eligible"标识的报价，只要通过客户 Microsoft 协议下的 Azure 订阅购买，其税前购买金额的 100% 计入 MACC。部署在本地的许可不计入。[^macc] Google 同样按 100% 计入，但不含未运行在 Google Cloud 上的产品、专业服务以及其他少数类别。[^gcp-drawdown] AWS 将云市场额度消耗作为合同条款处理，没有公布比例。咨询机构的指引称，云市场采购可计入的部分有一个默认上限，通常为承诺额的 25%，客户可在签约时谈判（估算；非 AWS 公布）。[^edp-cap]
 
 交易本身是一份[私有报价（private offer）](../glossary.md#private-offer)：厂商向单一买方的云账户发布的定制价格和条款。
 
@@ -57,7 +57,7 @@ sequenceDiagram
 
 *图 40.1 — 云市场私有报价把一张新的采购订单换成了现有云账单上的一个条目。客户消耗了承诺额度，厂商由云厂商付款，云厂商的客户团队获得配额抵扣。交易中的每一方都有理由说"是"。*
 
-经济账对厂商有利。2024 年 1 月，AWS 将私有报价上架费设定为：合同总额低于 $1M 的为 **3%**，$1M 至不足 $10M 的为 **2%**，$10M 及以上以及续约的为 **1.5%**。渠道合作伙伴私有报价（[CPPO](../glossary.md#channel-partner-private-offer)，即由经销商代表厂商完成交易）再加 0.5 个百分点。[^aws-fees] Google 在 2021 年将其云市场分成从 20% 降至 3%。[^gcp-2021] 自 2025 年 4 月起，它采用可变费率表，对 $10M 及以上的交易、续约和迁移降至 1.5%。[^gcp-vrs] Microsoft 表示其费用已从行业标准的 20% 降至 3%。[^ms-fee] 十年前，应用商店式的云市场抽成约 20%。如今 2% 的费用低于大多数销售佣金。
+经济账对厂商有利。2024 年 1 月，AWS 将私有报价上架费设定为：合同总额低于 $1M 的为 **3%**，$1M 至不足 $10M 的为 **2%**，$10M 及以上以及续约的为 **1.5%**。渠道合作伙伴私有报价（[CPPO](../glossary.md#channel-partner-private-offer)，即由经销商代表厂商完成交易）再加 0.5 个百分点。[^aws-fees] Google 在 2021 年将其云市场分成从 20% 降至 3%。[^gcp-2021] 自 2025 年 4 月起，它采用可变费率表，对 $10M 及以上的交易、续约和迁移降至 1.5%。[^gcp-vrs] Microsoft 在 2021 年 7 月将其费用从 20% 降至 3%，并对以私有报价成交的续约减半收取。[^ms-fee] 十年前，应用商店式的云市场抽成约 20%。如今 2% 的费用低于大多数销售佣金。
 
 **联合销售才是真正的奖赏。** AWS ISV Accelerate 是一项面向在 AWS Marketplace 上架和销售软件的厂商的联合销售计划。其核心好处是，AWS 客户经理在帮助促成合作伙伴的云市场私有报价时可获得激励，包括配额抵扣。[^isva] Microsoft 有类似的阶梯。一份报价从"co-sell ready"升级为"Azure IP co-sell eligible"，Microsoft 销售人员销售符合条件的 IP 解决方案可获得配额抵扣。IP 联合销售资格也是让报价计入 MACC 的条件。[^ms-cosell] AWS 在 2025 年 8 月增加了私有报价推广资金，并在 2025 年 11 月推出"express"私有报价。[^aws-promo]
 
@@ -89,7 +89,7 @@ sequenceDiagram
 | 平台与云厂商 | 承诺或结构（最新公开信息） | 日期 | 双方各得到什么 | 依据 |
 |---|---|---|---|---|
 | Snowflake 与 AWS | 五年内 $6B 基础设施支出；AWS Marketplace 年交易额超过 $3B，累计合同总额超过 $8.6B | 2026 年 5 月；2026 年 12 月 | AWS 获得承诺的 Graviton 和 AI 工作负载；Snowflake 获得联合销售和承诺额度消耗 | 公司披露[^sf-aws-6b][^sf-q3] |
-| Snowflake 与 Microsoft Azure | 在扩大的合作框架内，约五年的"数十亿美元"Azure 消费承诺 | 2026 年 12 月 | 在 Azure 上的同类交换；未披露具体金额 | 公司披露[^sf-q3] |
+| Snowflake 与 Microsoft Azure | 在扩大的合作框架内，约五年的"数十亿美元"Azure 消费承诺 | 2026 年 12 月 | 在 Azure 上的同类交换。公告未给出金额；10-Q 显示 2026 年 11 月与一家未点名的云服务商签署协议，至 2032 年 2 月至少支出 $3.0B，与该交易吻合 | 公司披露；10-Q[^sf-q3][^sf-commit] |
 | Snowflake 与 Oracle OCI | Oracle 将以 OCI 第一方服务形式提供 Snowflake，由 Oracle 定价和计费，并适用 Universal Credits；处于计划阶段，尚无上线日期 | 2026 年 10 月 | Oracle 以一个数据平台充实 OCI；Snowflake 触达 Oracle 客户的承诺预算 | 公司披露[^sf-oci] |
 | ClickHouse 与 AWS | 五年框架协议，ClickHouse 将在 AWS 上的软件、服务和解决方案方面投入超过 $1.5B；AWS 市场进入资金最高可达 2024 年 12 月水平的 4 倍 | 2026 年 11 月 | AWS 获得承诺消费；ClickHouse 表示其 AWS Marketplace 年化运行率自 2024 年 12 月以来增长了 10 倍以上 | 公司披露的框架协议，并非已披露的承诺消费额[^ch-aws] |
 | Databricks 与 Microsoft Azure | 自 2017 年起为 Azure 第一方服务；Unity Catalog 托管表现可原生存储在 OneLake 中（2026 年 11 月 GA） | 2017 年；2026 年 11 月 | Microsoft 计费并销售 Databricks，同时通过 Fabric 与之竞争 | 公司披露[^azure-dbx][^onelake-dbx] |
@@ -163,7 +163,7 @@ flowchart LR
 
 *图 40.5 — 存储合作伙伴认证路径。每上一级台阶都需要更多的工程和营销投入，也能赢得平台更多的销售关注。大多数存储合作关系止步于第 2 级。*
 
-**第 1–2 级：兼容性。** Snowflake 可以通过外部 stage 和外部表读写 S3 兼容存储。其文档列出了已告知 Snowflake 对自家产品做过测试的厂商，包括 Cloudian、Dell、MinIO、NetApp StorageGRID、Pure Storage 和 Scality。文档明确表示 Snowflake 本身不对其进行测试、验证或认证，而且当前版本要求存储提供商提供"Snowflake S3-compatible tested and compliant"服务；它引导客户使用可在自己设备上运行的公开测试。FlashBlade 是否满足这一较新措辞尚未确认 [VERIFY]。[^sf-s3compat] 在 Databricks 中，对应的对象是[外部位置（external location）](../glossary.md#external-location)。官方支持历来只覆盖云对象存储，因此本地 S3 在 2026 年之前一直处于灰色地带（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。
+**第 1–2 级：兼容性。** Snowflake 可以通过外部 stage 和外部表读写 S3 兼容存储。其文档列出了已告知 Snowflake 对自家产品做过测试的厂商，包括 Cloudian、Dell、MinIO、NetApp StorageGRID、Pure Storage 和 Scality。文档明确表示 Snowflake 本身不对其进行测试、验证或认证，而且当前版本要求存储提供商提供"Snowflake S3-compatible tested and compliant"服务；它引导客户使用可在自己设备上运行的公开测试。Pure 以厂商名义列于名单中，未注明具体产品。公开资料中未找到在这一较新措辞下点名 FlashBlade 的声明（2026-12-30 查证）。[^sf-s3compat] 在 Databricks 中，对应的对象是[外部位置（external location）](../glossary.md#external-location)。官方支持历来只覆盖云对象存储，因此本地 S3 在 2026 年之前一直处于灰色地带（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。
 
 **第 3–4 级：参考设计与联合销售。** Cloudera 的 QATS 计划自 2021 年起认证了 Dell PowerScale 和 ECS。[^cloudera-qats] Dell 与 Starburst 更进一步。**Dell Data Lakehouse**（2024 年 3 月）将 Starburst 的 Trino 引擎与 Dell 计算和 ECS/ObjectScale 存储捆绑为单一的 Dell 销售产品，这是一种 OEM 式关系。[^dell-dl]
 
@@ -220,8 +220,8 @@ flowchart LR
 | Databricks Brickbuilder Partner Network（2026 年） | C&SI：Bronze、Silver、Gold、Platinum；技术级别 Registered → Elite | 专业化徽章、与用量挂钩的 Velocity 激励、联合销售 | 持证人员、收入影响力、客户成功；Platinum 需具备专业化资质[^dbx-bpn][^dbx-tech] |
 | Snowflake Partner Network | Registered（免费）；Select、Premier、Elite（年费） | 联合销售支持、营销投入；Powered by Snowflake；Snowflake Ready 验证 | 认证、已成交销售管道、交易登记、客户案例[^spn][^sf-ready] |
 | AWS Partner Network：ISV Accelerate | 计划成员资格（联合销售） | 销售人员配额抵扣、MDF、私有报价推广 | GA 状态的 Marketplace 上架、ACE 资格、已启动的联合销售商机[^isva][^aws-promo] |
-| Microsoft 联合销售 | Co-sell ready → Azure IP co-sell eligible | 销售人员配额抵扣；MACC 资格；云市场徽章 | 可交易的基于 Azure 的报价、技术验证、计费收入门槛[^ms-cosell] |
-| Google Cloud Partner Advantage 与 Marketplace | 合作伙伴级别 [VERIFY: Partner Advantage 当前级别名称] | 可变收入分成低至 1.5%；承诺额度消耗 | Marketplace 上架；交易规模、续约或迁移属性[^gcp-vrs] |
+| Microsoft 联合销售 | Co-sell ready → Azure IP co-sell eligible | 销售人员配额抵扣；MACC 资格；云市场徽章 | 可交易的基于 Azure 的报价、技术验证，以及 $100,000 的 Azure 消费（过去 12 个月）或云市场累计计费收入[^ms-cosell] |
+| Google Cloud Partner Network（2026 年新计划）与 Marketplace | Select、Premier、Diamond[^gcp-partner] | 可变收入分成低至 1.5%；承诺额度消耗 | Marketplace 上架；交易规模、续约或迁移属性[^gcp-vrs] |
 | NVIDIA AI Data Platform 与 Certified Storage | Certified Storage：Foundation、Enterprise、NCP | 纳入 NVIDIA 企业参考架构和 GTC 发布 | 通过 NVIDIA 测试套件；集成参考设计软件[^nv-cert][^aidp] |
 
 *图 40.8 — 合作伙伴计划对比。平台计划奖励合作伙伴所影响的用量。超大规模云厂商计划奖励云市场交易。NVIDIA 的计划奖励验证设计。存储厂商必须三者兼顾。*
@@ -234,7 +234,7 @@ timeline
     title 合作伙伴关系成为数据平台的主要渠道
     2017 : Azure Databricks 作为 Microsoft 自有服务宣布
     2020 : AWS ISV Accelerate 联合销售计划
-    2021 : Google 将云市场费用降至 3% : Cloudera 认证 Dell 存储
+    2021 : Microsoft 与 Google 将云市场费用降至 3% : Cloudera 认证 Dell 存储
     2022 : Snowflake 与 Pure、Dell 和 MinIO 推出本地 S3 表
     2024 : AWS 分档私有报价费用 : Dell Data Lakehouse 联合 Starburst
     2025 : NVIDIA AI Data Platform : Google 可变收入分成 : Accenture Snowflake Business Group
@@ -252,13 +252,13 @@ timeline
 |---|---|---|---|
 | AWS 私有报价上架费 | 3%（<$1M）、2%（$1M–<$10M）、1.5%（≥$10M、续约）；CPPO +0.5 个百分点 | AWS 公布的费率表 | AWS，2024-01-05 生效[^aws-fees] |
 | Google Cloud Marketplace 收入分成 | 按交易规模和类型 3% → 1.5% | Google 公布的费率表 | Google，2025-04-21 生效[^gcp-vrs] |
-| Microsoft 云市场交易费 | 3%（由 20% 下调） | 公司披露 | Microsoft ISV 页面，未注明日期[^ms-fee] |
+| Microsoft 云市场交易费 | 3%（2021-07-01 由 20% 下调）；以私有报价成交的续约减半 | 公司披露 | Microsoft，2021-07 及云市场页面[^ms-fee] |
 | 符合条件报价对 MACC 的贡献 | 税前金额的 100% | Microsoft 政策 | Microsoft Learn[^macc] |
 | AWS EDP 云市场上限 | 默认约为承诺额的 25%；可谈判 | 估算（咨询机构） | Redress Compliance，未注明日期[^edp-cap] |
 | Snowflake AWS Marketplace 销售额 | CY2025 >$2B；截至 2026 年 12 月年交易额 >$3B、累计 TCV >$8.6B（2026 年 5 月累计 >$7B） | 公司披露（销售额，非收入） | Snowflake，2025-12-03、2026-05-27 及 2026-12-02[^sf-aws-2b][^sf-aws-6b][^sf-q3] |
 | Snowflake 总收入，FY2026 | $4,683.9M（2025 年 2 月–2026 年 1 月） | GAAP | Snowflake 10-K[^sf-10k] |
 | Snowflake 对 AWS 的承诺 | 五年 $6B | 公司披露 | Snowflake，2026-05-27[^sf-aws-6b] |
-| Snowflake 对 Azure 的承诺 | 约五年内"数十亿美元"（未披露具体金额） | 公司披露 | Snowflake Q3 FY2027 公告，2026-12-02[^sf-q3] |
+| Snowflake 对 Azure 的承诺 | 约五年内"数十亿美元"；很可能对应 10-Q 中未点名服务商的 ≥$3.0B 协议（2026 年 12 月–2032 年 2 月） | 公司披露；对应关系为本书推断 | Snowflake Q3 FY2027 公告与 10-Q，2026-12-02 及 2026-12-04[^sf-q3][^sf-commit] |
 | ClickHouse–AWS 框架协议 | 五年内 >$1.5B；AWS GTM 资金最高达 2024 年 12 月水平的 4 倍 | 公司披露的框架协议 | ClickHouse，2026-11-23[^ch-aws] |
 | Accenture 持证/受训人员 | >5,000 名 SnowPro 认证；>25,000 名接受 Databricks 培训 | 公司披露 | 2025-12-03；2026-03-17[^acn-sf][^acn-dbx] |
 | Snowflake Marketplace | 3,000+ 上架项，750+ 提供商 | 公司披露 | Snowflake 页面，未注明日期[^sf-mkt] |
@@ -270,7 +270,7 @@ timeline
 <a id="storage-bridge"></a>
 ## 存储桥接
 
-> **存储桥接。** 认证阶梯的每一级都依赖于[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)和配套的 *Everpure Tech Atlas* 中讨论的存储语义：S3 条件写入、LIST 行为、凭证下发和小对象延迟。兼容性测试失败通常归结为其中某一项，而不是原始吞吐量。基于公开信息，战略团队可能评估的选项：(1) 将 Databricks OpenSharing 连接器从预览推进到 GA，并登记为联合销售；[^everpure-os] (2) 发布与 Starburst 以及 Dremio/SAP 的 Iceberg/Delta 和 Iceberg REST 目录兼容性结果，以便平台团队可以引用；[^starburst-ep][^dremio-pure] (3) 让 Everpure 现有的云上架产品（Cloud Block Store 多年来一直通过 AWS 和 Azure 云市场销售；Azure 自 2021 年 3 月起）可计入承诺额度，并与数据平台私有报价捆绑；[^pcbs] (4) 将 NVIDIA AI Data Platform 和 Data Stream 的工作转化为一份联合参考架构，其中除 GPU 栈外还点名一个数据平台；[^data-stream][^aidp] (5) 以公开发布、合作伙伴可核验的基准测试（如 MLPerf Storage 结果）作为平台一线团队可引用的证据。[^ep-q3]
+> **存储桥接。** 认证阶梯的每一级都依赖于[第 24 章](../03-ai-data-stack/ch24-data-meets-compute-and-storage.md)和配套的 *Everpure Tech Atlas* 中讨论的存储语义：S3 条件写入、LIST 行为、凭证下发和小对象延迟。兼容性测试失败通常归结为其中某一项，而不是原始吞吐量。基于公开信息，战略团队可能评估的选项：(1) 将 Databricks OpenSharing 连接器从预览推进到 GA，并登记为联合销售；[^everpure-os] (2) 发布与 Starburst 以及 Dremio/SAP 的 Iceberg/Delta 和 Iceberg REST 目录兼容性结果，以便平台团队可以引用；[^starburst-ep][^dremio-pure] (3) 将 Everpure 现有的云上架产品与数据平台私有报价捆绑。这些产品已可使用承诺预算：Everpure 称其 Azure 原生服务计入 MACC，其 AWS 上架产品（Everpure Cloud Dedicated，原名 Cloud Block Store）带有"Deployed on AWS"标识，不过能否消耗额度取决于各客户的 AWS 合同；[^pcbs] (4) 将 NVIDIA AI Data Platform 和 Data Stream 的工作转化为一份联合参考架构，其中除 GPU 栈外还点名一个数据平台；[^data-stream][^aidp] (5) 以公开发布、合作伙伴可核验的基准测试（如 MLPerf Storage 结果）作为平台一线团队可引用的证据。[^ep-q3]
 
 <a id="conversation-playbook"></a>
 ## 对话手册
@@ -337,14 +337,16 @@ timeline
 <a id="sources"></a>
 ## 资料来源
 
-[^aws-fees]: AWS, "AWS Marketplace announces simplified and reduced listing fees for sellers," https://aws.amazon.com/about-aws/whats-new/2024/01/aws-marketplace-simplified-reduced-listing-fees/，发布于 2024-01；AWS Marketplace Seller Guide, "Understanding listing fees for AWS Marketplace sellers," https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html，持续更新的文档（费用自 2024-01-05 生效；CPPO +0.5 个百分点）；检索于 2026-11-01。CRN Australia 2026 年的一篇报道称，专业服务上架费已从 2.5% 降至 0.5%，https://www.crn.com.au/news/2026/cloud/aws-marketplace-slashes-listing-fee-for-professional-service [VERIFY: 日期及生效条款]。
+[^aws-fees]: AWS, "AWS Marketplace announces simplified and reduced listing fees for sellers," https://aws.amazon.com/about-aws/whats-new/2024/01/aws-marketplace-simplified-reduced-listing-fees/，发布于 2024-01；AWS Marketplace Seller Guide, "Understanding listing fees for AWS Marketplace sellers," https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html，持续更新的文档（费用自 2024-01-05 生效；CPPO +0.5 个百分点）；检索于 2026-12-30。专业服务私有报价自 2026-06-16 起按 0.5% 收费（原为 2.5%；仅限新报价），https://aws.amazon.com/about-aws/whats-new/2026/06/reduce-listing-fee-professional-services-aws-marketplace/；在符合条件的多产品报价中，2026-09-01 起接受的专业服务为 0%，https://aws.amazon.com/about-aws/whats-new/2026/09/aws-marketplace-fee-professional-services/。
 [^cppo]: AWS, "Work with channel partner private offers using the AWS Marketplace APIs," https://docs.aws.amazon.com/marketplace/latest/APIReference/work-with-cppos.html，持续更新的文档；检索于 2026-11-01。
 [^edp-cap]: Redress Compliance, "The EDP Marketplace Offset Mechanism," https://redresscompliance.com/aws-edp-marketplace-isv-commitment-offset.html，未注明日期；检索于 2026-11-01。咨询机构估算；非 AWS 公布的数字。
 [^macc]: Microsoft Learn, "Azure consumption commitment benefit," https://learn.microsoft.com/en-us/marketplace/azure-consumption-commitment-benefit，以及 "MACC frequently asked questions," https://learn.microsoft.com/en-us/marketplace/macc-frequently-asked-questions，持续更新的文档；检索于 2026-11-01。
-[^ms-fee]: Microsoft, "Microsoft commercial marketplace for ISVs," https://microsoft.com/isv/marketplace，未注明日期；Microsoft Partner blog, "Reach more customers with new investments in the commercial marketplace," https://blogs.partner.microsoft.com/partner/reach-more-customers-with-new-investments-in-the-commercial-marketplace，未注明日期；检索于 2026-11-01。[VERIFY: Microsoft 由 20% 降至 3% 的日期，据信为 2021 年]
-[^ms-cosell]: Microsoft Learn, "Co-sell with Microsoft sales teams and partners overview," https://learn.microsoft.com/en-us/partner-center/co-sell-overview，以及 "Co-sell requirements," https://learn.microsoft.com/partner-center/co-sell-requirements，持续更新的文档；Microsoft Partner blog, "Capturing the marketplace opportunity, part four," https://partner.microsoft.com/en-US/blog/article/capturing-the-marketplace-opportunity-part-four，未注明日期；检索于 2026-11-01。[VERIFY: IP 联合销售资格当前的计费收入门槛]
+[^ms-fee]: Microsoft, "Sell on Microsoft Marketplace"（3% 代理费；私有报价续约减收 50%），https://microsoft.com/isv/marketplace，持续更新的文档；Microsoft Azure blog, "Drive growth with the most partner-focused business platform"（2021-07-01 起下调），https://azure.microsoft.com/en-us/blog/drive-growth-with-the-most-partnerfocused-business-platform/，2021-07；Official Microsoft Blog, "Microsoft Inspire 2021," https://blogs.microsoft.com/blog/2021/07/14/microsoft-inspire-2021-unveiling-more-opportunity-for-partners/，发布于 2021-07-14；检索于 2026-12-30。公司披露。
+[^ms-cosell]: Microsoft Learn, "Co-sell with Microsoft sales teams and partners overview," https://learn.microsoft.com/en-us/partner-center/co-sell-overview，以及 "Co-sell requirements," https://learn.microsoft.com/partner-center/co-sell-requirements，更新于 2026-11-11；Microsoft Marketplace blog（对合格解决方案的销售人员激励），https://techcommunity.microsoft.com/blog/marketplace-blog/accelerate-massive-growth-by-co-selling-through-microsoft-marketplace-with-app-a/4493231，发布于 2026-02-26；检索于 2026-12-30。
 [^gcp-2021]: CNBC, "Google lowers its cloud marketplace revenue share to 3% from 20%," https://www.cnbc.com/amp/2021/09/26/google-lowers-its-cloud-marketplace-revenue-share-to-3percent-from-20percent.html，发布于 2021-09-26；检索于 2026-11-01。媒体报道。
+[^gcp-drawdown]: Google Cloud documentation, "Google Cloud Marketplace commitment drawdown rates," https://cloud.google.com/marketplace/docs/commit-drawdown，更新于 2026-12-15；检索于 2026-12-30。
 [^gcp-vrs]: Google Cloud documentation, "Overview of the Vendor Net Revenue Schedule," https://docs.cloud.google.com/marketplace/docs/partners/migrations/variable-revenue-share，持续更新的文档（2025-04-21 生效）；Google Cloud blog, "Upgrades to Google Cloud Marketplace for partners," https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners，2025；检索于 2026-11-01。
+[^gcp-partner]: Google Cloud, "Google Cloud Partner Network," https://cloud.google.com/partners，持续更新的文档；Google Cloud blog, "Introducing Google Cloud Partner Network"（2026 年第一季度启动），https://cloud.google.com/blog/topics/partners/introducing-google-cloud-partner-network，2025；检索于 2026-12-30。
 [^isva]: AWS, "AWS ISV Accelerate Program," https://aws.amazon.com/partners/programs/isv-accelerate/，持续更新的文档；AWS, "AWS ISV Accelerate, a co-sell program for AWS Partners," https://aws.amazon.com/about-aws/whats-new/2020/12/isv-accelerate/，发布于 2020-12；检索于 2026-11-01。
 [^aws-promo]: AWS, "Announcing new incentives for ISVs selling in AWS Marketplace," https://aws.amazon.com/about-aws/whats-new/2025/08/aws-marketplace-private-offer-promotions/，发布于 2025-08；AWS, "AWS Marketplace introduces express private offers," https://aws.amazon.com/about-aws/whats-new/2025/11/aws-marketplace-express-private-offers，发布于 2025-11；检索于 2026-11-01。
 [^sf-aws-2b]: Snowflake via Business Wire, "Snowflake Doubles AWS Marketplace Growth YoY, Eclipses $2 Billion in Sales…," https://www.businesswire.com/news/home/20251203483596/en/，发布于 2025-12-03；Amazon press, https://press.aboutamazon.com/aws/2025/12/snowflake-doubles-aws-marketplace-growth-yoy-eclipses-2-billion-in-sales-as-new-integrations-accelerate-enterprise-data-and-ai-adoption，2025-12；检索于 2026-11-01。公司披露。
@@ -359,7 +361,7 @@ timeline
 [^sf-ready]: Snowflake, "Snowflake Ready Technology Validation Program," https://snowflake.com/partners/technology-partners/snowflake-ready-technology-validation-program，未注明日期；检索于 2026-11-01。
 [^sf-mkt]: Snowflake, "Essential apps and AI data products" landing page, https://www.snowflake.com/en/lp/essential-apps-ai-data-products/，未注明日期；检索于 2026-11-01。公司披露，未注明日期。
 [^ds-stats]: Databricks press release, "Databricks Doubles Down on Delta Sharing Open Ecosystem With Product Innovations and Strategic Partnerships," https://www.databricks.com/company/newsroom/press-releases/databricks-doubles-down-delta-sharing-open-ecosystem-strategic-partnerships，发布于 2024-06；检索于 2026-11-01。公司披露。
-[^sf-s3compat]: Snowflake documentation, "Work with Amazon S3-compatible storage," https://docs.snowflake.com/en/user-guide/data-load-s3-compatible-storage，持续更新的文档；检索于 2026-11-01。厂商名单为厂商自报；"tested and compliant"要求据 `meta/verified-facts.md` #21（由整合者于 2026-11-01 在线核实）。
+[^sf-s3compat]: Snowflake documentation, "Work with Amazon S3-compatible storage," https://docs.snowflake.com/en/user-guide/data-load-s3-compatible-storage，持续更新的文档；检索于 2026-12-30。厂商名单（Pure 以"PureStorage"列出）为厂商自报，同一页面载有"tested and compliant"要求。Everpure 博客关于 2022 年联合方案的文章点名 FlashBlade，https://blog.everpuredata.com/news-events/pure-and-snowflake-hybrid-cloud-solution/，发布于 2022-05-11。
 [^pure-sf]: Blocks & Files, "Pure gets FlashBlade up close and cloud-adjacent co-lo personal with Snowflake," https://blocksandfiles.com/2022/05/11/pure-gets-flashblade-up-close-and-cloud-adjacent-co-lo-personal-with-snowflake/，发布于 2022-05-11；Snowflake blog, "Now in Private Preview: Using On-Premises Data in Place with Snowflake," https://www.snowflake.com/en/blog/external-tables-on-prem/，2022-06；检索于 2026-11-01。
 [^dell-sf]: SiliconANGLE, "Dell partners with Snowflake to ease access to on-premises data," https://siliconangle.com/2022/05/02/dell-partners-snowflake-ease-access-premises-data/，发布于 2022-05-02；检索于 2026-11-01。
 [^minio-sf]: Blocks & Files, "MinIO plugs its object storage into Snowflake," https://www.blocksandfiles.com/object/2022/06/14/minio-plugs-its-object-storage-into-snowflake/1593509，发布于 2022-06-14；检索于 2026-11-01。
@@ -369,7 +371,7 @@ timeline
 [^dell-dl]: Starburst blog, "Dell Data Lakehouse powered by Starburst," https://starburst.io/blog/dell-data-lakehouse-powered-by-starburst，2024-03；Blocks & Files, "Dell enhances Data Lakehouse with faster query speeds and more," https://www.blocksandfiles.com/ai-ml/2024/07/24/dell-enhances-data-lakehouse-with-faster-query-speeds-and-more/1616308，发布于 2024-07-24；检索于 2026-11-01。
 [^cloudera-qats]: Cloudera press release, "Cloudera Announces New Storage Certification for Cloudera Data Platform Private Cloud," https://www.cloudera.com/about/news-and-blogs/press-releases/2021-05-06-cloudera-announces-new-storage-certification-for-cloudera-data-platform-private-cloud.html，发布于 2021-05-06；StorageNewsletter, https://storagenewsletter.com/2021/05/11/cloudera-data-platform-private-cloud-certified-on-dell-emc-powerscale，2021-05-11；检索于 2026-11-01。
 [^cloudera-dell]: SiliconANGLE, "Cloudera's AI box gives enterprises new way to build private AI," https://siliconangle.com/2025/09/25/clouderas-ai-box-gives-enterprises-new-way-build-private-ai/，发布于 2025-09-25；iTWire, "Cloudera integrates with Dell ObjectScale…," https://itwire.com/it-industry-news/strategy/cloudera-integrates-with-dell-objectscale-to-deliver-enterprises-a-next-generation-private-ai-platform，2025-09；检索于 2026-11-01。
-[^aidp]: HPCwire, "NVIDIA Unveils AI Data Platform for Accelerated AI Query Workloads in Enterprise Storage," https://www.hpcwire.com/off-the-wire/nvidia-unveils-ai-data-platform-for-accelerated-ai-query-workloads-in-enterprise-storage/，发布于 2025-03-18（NVIDIA 公告；合作伙伴名单为 DDN、Dell、HPE、Hitachi Vantara、IBM、NetApp、Nutanix、Pure Storage、VAST Data、WEKA）；StorageNewsletter, "NVIDIA GTC 2025: Pure Storage Integrates NVIDIA AI Data Platform into FlashBlade," https://www.storagenewsletter.com/2025/03/19/nvidia-gtc-2025-pure-storage-integrates-nvidia-ai-data-platform-into-flashblade/，2025-03-19；检索于 2026-11-01。[VERIFY: 合作伙伴名单需与 NVIDIA 新闻中心原文核对]
+[^aidp]: NVIDIA Newsroom, "NVIDIA and Storage Industry Leaders Unveil New Class of Enterprise Infrastructure for the Age of AI," https://nvidianews.nvidia.com/news/nvidia-and-storage-industry-leaders-unveil-new-class-of-enterprise-infrastructure-for-the-age-of-ai，发布于 2025-03-18（点名 DDN、Dell、HPE、Hitachi Vantara、IBM、NetApp、Nutanix、Pure Storage、VAST Data 和 WEKA）；StorageNewsletter, "NVIDIA GTC 2025: Pure Storage Integrates NVIDIA AI Data Platform into FlashBlade," https://www.storagenewsletter.com/2025/03/19/nvidia-gtc-2025-pure-storage-integrates-nvidia-ai-data-platform-into-flashblade/，2025-03-19；检索于 2026-12-30。
 [^weka-aidp]: WEKA press release, "WEKA Expands NVIDIA Integrations and Certifications, Unveils Augmented Memory Grid at GTC 2025," https://www.weka.io/news/weka-unveils-nvidia-integrations-and-certifications-at-gtc-2025，发布于 2025-03-18；检索于 2026-11-01。
 [^nv-cert]: NVIDIA documentation, "NVIDIA-Certified Storage," https://docs.nvidia.com/certification-programs/certified-storage/latest/nvidia-certified-storage.html，持续更新的文档；NVIDIA blog, "NVIDIA-Certified Program Expands to Enterprise Storage," https://blogs.nvidia.com/blog/nvidia-certified-enterprise-storage/，2025；检索于 2026-11-01。
 [^storage-eco]: Databricks blog, "Announcing the Databricks Storage Ecosystem: Governing the Enterprise Data Estate Wherever It Lives," https://www.databricks.com/blog/announcing-databricks-storage-ecosystem-governing-enterprise-data-estate-wherever-it-lives，发布于 2026-06-10；StorageNewsletter, https://www.storagenewsletter.com/2026/06/24/announcing-the-databricks-storage-ecosystem-governing-the-enterprise-data-estate-wherever-it-lives/，2026-06-24；检索于 2026-11-01（引用方式同第 25 章）。
@@ -380,7 +382,8 @@ timeline
 [^dremio-pure]: Dremio partner page, https://www.dremio.com/partners/pure-storage/，未注明日期；Pure Storage/Dremio solution brief, https://dremio.com/wp-content/uploads/2024/10/Dremio-Pure-Storage-Solutions-Brief-1.pdf，2024-10；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
 [^sap-dremio]: Dremio newsroom, "SAP to Acquire Dremio…," https://www.dremio.com/newsroom/sap-to-acquire-dremio-to-unify-sap-and-non-sap-data-to-power-agentic-ai/，发布于 2026-05-04；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
 [^starburst-ep]: Everpure partner page, "Starburst," https://www.everpuredata.com/la/partners/technology-alliance-partners/starburst.html，未注明日期；检索于 2026-11-01（经由 `meta/research-briefing.md`）。
-[^pcbs]: Blocks & Files, "Hello Azure, Pure Cloud Block Store is here," https://www.blocksandfiles.com/block/2021/03/16/hello-azure-pure-cloud-block-store-is-here/1607078，发布于 2021-03-16；Everpure AWS partner page, https://www.everpuredata.com/kr/partners/technology-alliance-partners/aws.html，未注明日期；检索于 2026-11-01。[VERIFY: Everpure 当前的上架产品是否可计入 MACC/EDP]
+[^pcbs]: Everpure blog, "Pure Storage Cloud for Azure VMware Solution: A Closer Look"（MACC），https://blog.everpuredata.com/?p=160928，发布于 2025-04-09，更新于 2025-10-01；AWS Marketplace 上架页面，"Everpure Cloud Dedicated (subscription)," https://aws.amazon.com/marketplace/pp/prodview-j2mtejfozqlto，持续更新的文档；Blocks & Files, "Hello Azure, Pure Cloud Block Store is here," https://www.blocksandfiles.com/block/2021/03/16/hello-azure-pure-cloud-block-store-is-here/1607078，发布于 2021-03-16；检索于 2026-12-30。公司披露。
+[^sf-commit]: Snowflake Inc., 附注 11 "Commitments and Contingencies"：FY2026（截至 2026-01-31 财年）Form 10-K, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm，提交于 2026-03-20；截至 2026-04-30 季度的 Form 10-Q, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000030/snow-20260430.htm，提交于 2026-05-29；截至 2026-10-31 季度的 Form 10-Q, https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm，提交于 2026-12-04；检索于 2026-12-30。附注未点名云服务商；与 AWS 和 Azure 的对应关系是本书根据金额、日期和期限作出的判断。
 [^sf-q3]: Snowflake Inc., Form 8-K exhibit, "Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027," https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布于 2026-12-02；全文转载见 https://www.stocktitan.net/news/SNOW/snowflake-reports-financial-results-for-the-third-quarter-of-fiscal-ddl6hqg15r56.html；检索于 2026-12-03。Q3 FY2027 = 2026 年 8 月–10 月。公司披露：扩大与 Microsoft 的合作，包括约五年内数十亿美元的 Azure 消费承诺；Oracle 将成为首家以 OCI 第一方服务形式提供 Snowflake 的超大规模云厂商；AWS Marketplace 年交易额超过 $3B，累计合同总额超过 $8.6B。
 [^sf-oci]: Oracle press release, "Oracle Expands Native AI and Data Services on OCI with Snowflake," https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/，发布于 2026-10-27（镜像见 https://www.snowflake.com/en/news/press-releases/oracle-expands-native-ai-and-data-services-on-oci-with-snowflake/）；检索于 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）。计划阶段；尚无上线日期或定价。
 [^ch-aws]: ClickHouse blog, "ClickHouse expands AWS strategic collaboration…," https://clickhouse.com/blog/clickhouse-expands-aws-strategic-collaboration-scale-unified-enterprise-ai-data-stack，发布于 2026-11-23；检索于 2026-12-03（经由 `meta/refresh-2026-12/r4-product-findings.md`）。公司披露的框架协议；并非已披露的承诺消费额。

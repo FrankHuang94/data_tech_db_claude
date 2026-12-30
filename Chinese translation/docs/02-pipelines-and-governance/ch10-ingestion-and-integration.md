@@ -97,9 +97,9 @@ flowchart LR
 | Airbyte Cloud | 积分（Standard）或以 “Data Workers” 计的容量（Pro、Enterprise Flex） | 同步数据量（积分分档）或预留的并行算力（容量） | 公司定价页面；容量档仅限询价[^ab-pricing] |
 | Airbyte OSS / 自管 | 免费使用；以 ELv2 许可源码开放（并非 OSI 认可的开源许可证；部分连接器为 MIT） | 你自己的 Kubernetes 算力加工程时间 | 许可证文档[^ab-license] |
 | Informatica IDMC | Informatica 处理单元（IPU），预付且可共享；提供 Flex IPU 选项 | 在任何符合条件的 IDMC 服务（集成、质量、目录）中消耗的 IPU | 公司博客；单位 IPU 价格未公开[^infa-ipu] |
-| Matillion | 按管道运行时长的 “task hour” 消耗积分 | 按管道类型和版本计的管道运行时长 | 公司条款；公开费率相互矛盾[^matillion] |
+| Matillion | 按管道运行时长的 “task hour” 消耗积分 | 按管道类型计的管道运行时长：编排每 task hour 1 个积分，转换 3 个积分 | 公司条款[^matillion] |
 | AWS Glue | DPU 小时，按秒计费 | Spark/Python 作业运行时长 × 工作节点数；标准 $0.44/DPU 小时，Flex $0.29 | 目录价，US East[^glue] |
-| Azure Data Factory | 每 1,000 次活动运行计费，外加数据移动的 DIU 小时 | 编排运行次数和复制吞吐量 | 目录价；见脚注[^adf] |
+| Azure Data Factory | 每 1,000 次活动运行计费，外加数据移动的 DIU 小时 | 编排运行次数和复制吞吐量 | 目录价，East US：每 1,000 次运行 $1.00，每 DIU 小时 $0.25[^adf] |
 | Fabric Data Factory | 从预购容量中扣减的 Fabric 容量单位（CU 小时） | 复制作业和管道活动消耗 CU 小时 | Microsoft 文档[^fabric] |
 | Google Datastream | 处理的 GiB 数 | CDC 数据量（前 2,500 GiB 为 $2.00/GiB，最低降至 $0.80）加回填（500 GiB 免费额度之后 $0.40/GiB） | 目录价[^datastream] |
 | Databricks Lakeflow Connect / Snowflake Openflow | 平台算力（DBU / 积分） | 按平台自身计量表计算的摄取算力 | 产品文档[^lakeflow][^openflow-ga] |
@@ -121,7 +121,7 @@ flowchart LR
 
 **长尾效应更大。** 30 个各有 50K MAR 的小型营销连接，分开计费时为 30 × $25 = **$750**/月，合并计费则为 **$585**（估算）。自 2026 年 1 月起，1 至 1M MAR 之间的连接还至少要支付 $5 基础费。[^ft-2026]
 
-**自托管 Airbyte。** 软件免费。假设使用由三台 AWS m6i.xlarge 实例组成的 Kubernetes 节点池（按需价约 $0.192/小时，假设）[^ec2]约 $420/月，再加约 $100 的日志、存储和出口流量费用（假设）：基础设施约 **$520/月**。再加上 0.25 个数据工程师，按全口径年成本 $200K 计（假设）约 $4,170/月，合计约 **$4,690/月**（估算）。数据仓库 `MERGE` 算力在两种情况下相同，未计入。
+**自托管 Airbyte。** 软件免费。假设使用由三台 AWS m6i.xlarge 实例组成的 Kubernetes 节点池（按需目录价 $0.192/小时）[^ec2]约 $420/月，再加约 $100 的日志、存储和出口流量费用（假设）：基础设施约 **$520/月**。再加上 0.25 个数据工程师，按全口径年成本 $200K 计（假设）约 $4,170/月，合计约 **$4,690/月**（估算）。数据仓库 `MERGE` 算力在两种情况下相同，未计入。
 
 ```mermaid
 xychart-beta
@@ -164,7 +164,7 @@ xychart-beta
 | Boomi（含 Rivery） | iPaaS 加数据集成 | 订阅分档 | SaaS、运行时代理 | 否 | 私有；2024 年 12 月收购 Rivery，2026 年 10 月收购 Elementary[^rivery][^elementary] | 中型市场的应用加数据集成 |
 | MuleSoft | API 主导的应用集成 | 订阅 / 容量 | SaaS、本地 | 否 | 自 2018 年起属于 Salesforce（$6.5B）[^mulesoft] | 应用间 API |
 | Estuary | 实时 CDC 加批处理 | 数据量 | SaaS、BYOC | 部分（Flow 运行时） | 私有；2025 年 10 月 $17M A 轮（公司披露）[^estuary] | 低延迟 CDC |
-| dlt（dltHub） | 管道即代码的 Python 库 | 免费库 | 任何地方 | 是（Apache 2.0） | 私有；种子轮，媒体报道 $8M[^dlthub] | 想要代码而非 UI 的工程师 |
+| dlt（dltHub） | 管道即代码的 Python 库 | 免费库 | 任何地方 | 是（Apache 2.0） | 私有；2025 年 11 月 $8M 种子轮（投资方披露）[^dlthub] | 想要代码而非 UI 的工程师 |
 | Databricks Lakeflow Connect | 捆绑的托管连接器 | DBU | 仅 Databricks | 否 | 产品（内含 Arcion CDC）[^arcion] | 已绑定 Databricks 的客户 |
 | Snowflake Openflow | 捆绑的、基于 NiFi 的数据摄取 | Snowflake 积分加 BYOC 算力 | Snowflake 或客户 VPC | 构建于 Apache NiFi 之上 | 产品（源自 Datavolo）；基于 XStream 的 Oracle 连接器自 2026 年 10 月起处于私有预览[^datavolo][^sf-oci] | Snowflake 客户、非结构化数据 |
 | AWS Glue / AppFlow / DMS | 无服务器 ETL、SaaS 数据流、数据库迁移与 CDC | DPU 小时 / 按数据流 / 按实例小时 | 仅 AWS | 否 | 产品 | AWS 原生环境 |
@@ -203,7 +203,7 @@ quadrantChart
 
 第一代厂商（Informatica、IBM DataStage、TIBCO、Talend）向 IT 部门销售本地 ETL 服务器，按 CPU 或按连接器授权。当增长放缓时，私募股权将其中几家私有化（take-private）：Vista 收购了 TIBCO（$4.3B，2014 年），Permira 和 CPPIB 收购了 Informatica（$5.3B，2015 年）。[^tibco][^infa-pe] 云数据仓库浪潮催生了基于 ELT 和 SaaS 的第二代。Fivetran（成立于 2012 年）和 Stitch 是领头者，Airbyte 则于 2020 年作为开源挑战者跟进。这一代厂商的估值在 2021 年达到顶峰：Fivetran 融资 $565M 并以 $700M 收购 HVR，Airbyte 以 $1.5B 估值融资 $150M。[^hvr][^ab-seriesb]
 
-此后的整合沿三个方向展开。平台收购 CDC 和连接器技术：Databricks 收购 Arcion（约 $100M，2023 年），ClickHouse 收购 PeerDB（2024 年），Snowflake 收购 Datavolo（2024 年），后者演变为 Openflow。[^arcion][^peerdb][^datavolo] 应用和基础设施厂商收购集成业务：IBM 收购 StreamSets 和 webMethods（€2.13B，2024 年 7 月完成），Salesforce 收购 Informatica。[^ibm][^infa-close] 独立厂商则自我捆绑：Fivetran 同意收购 Census（反向 ETL；截至 2026 年 12 月未找到交割公告），并于 2025 年收购 Tobiko（SQLMesh），随后与 dbt Labs 合并。[^census][^tobiko][^ft-dbt-close] 规模较小的单点工具越来越多地以“许可加招聘”而非出售的方式退出。2026 年 10 月，Apple 从智能体式管道自动化初创公司 Ascend.io 取得了招聘权和一项非独家 IP 许可，价格未披露；Ascend.io 正在清盘，因此其管道客户必须迁移。[^ascend] 对于管道工具的买方而言，厂商能否存续如今本身就是一项尽职调查内容。与此同时，各平台仍在不断扩大数据源覆盖范围。Snowflake 在 2026 年 10 月同意成为 Oracle Cloud Infrastructure 上的第一方服务时，还预览了一个面向 Oracle 数据库的 Openflow 连接器。[^sf-oci]
+此后的整合沿三个方向展开。平台收购 CDC 和连接器技术：Databricks 收购 Arcion（约 $100M，2023 年），ClickHouse 收购 PeerDB（2024 年），Snowflake 收购 Datavolo（2024 年），后者演变为 Openflow。[^arcion][^peerdb][^datavolo] 应用和基础设施厂商收购集成业务：IBM 收购 StreamSets 和 webMethods（€2.13B，2024 年 7 月完成），Salesforce 收购 Informatica。[^ibm][^infa-close] 独立厂商则自我捆绑：Fivetran 于 2025 年收购了 Census（反向 ETL）和 Tobiko（SQLMesh），随后与 dbt Labs 合并。[^census][^tobiko][^ft-dbt-close] 规模较小的单点工具越来越多地以“许可加招聘”而非出售的方式退出。2026 年 10 月，Apple 从智能体式管道自动化初创公司 Ascend.io 取得了招聘权和一项非独家 IP 许可，价格未披露；Ascend.io 正在清盘，因此其管道客户必须迁移。[^ascend] 对于管道工具的买方而言，厂商能否存续如今本身就是一项尽职调查内容。与此同时，各平台仍在不断扩大数据源覆盖范围。Snowflake 在 2026 年 10 月同意成为 Oracle Cloud Infrastructure 上的第一方服务时，还预览了一个面向 Oracle 数据库的 Openflow 连接器。[^sf-oci]
 
 ```mermaid
 timeline
@@ -215,7 +215,7 @@ timeline
   2021 : Fivetran 收购 HVR : Airbyte 以 1.5B 估值完成 B 轮融资
   2023 : Qlik 完成收购 Talend : Databricks 收购 Arcion
   2024 : IBM 完成收购 StreamSets 和 webMethods : ClickHouse 收购 PeerDB : Snowflake 收购 Datavolo : Boomi 收购 Rivery
-  2025 : Fivetran 同意收购 Census，并收购 Tobiko : Openflow 发布 : Salesforce 完成收购 Informatica
+  2025 : Fivetran 收购 Census 和 Tobiko : Openflow 发布 : Salesforce 完成收购 Informatica
   2026 : Fivetran 与 dbt Labs 完成合并 : Boomi 收购 Elementary : Apple 以许可加招聘方式取得 Ascend.io 团队
 ```
 
@@ -317,17 +317,17 @@ timeline
 [^ft-300m]: Fivetran, "Fivetran Surpasses $300M ARR, Driven by Growing AI and Data Movement Demand," press release, https://www.fivetran.com/press/fivetran-surpasses-300m-arr-driven-by-growing-ai-and-data-movement-demand，发布 2024-09-27；检索 2026-11-01。
 [^ft-sdk]: Fivetran blog, "Fivetran Connector SDK: Unlocking every data source," https://www.fivetran.com/blog/fivetran-connector-sdk-unlocking-every-data-source，发布 2025-06-02；检索 2026-11-01。
 [^infa-close]: Salesforce via Business Wire (FinancialContent), "Salesforce Completes Acquisition of Informatica," https://markets.financialcontent.com/clarkebroadcasting.mymotherlode/article/bizwire-2025-11-18-salesforce-completes-acquisition-of-informatica，发布 2025-11-18；检索 2026-11-01。交易价值：Bloomberg Law, https://news.bloomberglaw.com/tech-and-telecom-law/salesforce-agrees-to-buy-informatica-in-deal-worth-8-billion，发布 2025-05-27。
-[^infa-ipu]: Informatica blogs, "Announcing Consumption Pricing for Informatica Intelligent Data Management Cloud," https://www.informatica.com/blogs/announcing-consumption-pricing-for-informatica-intelligent-data-management-cloud.html，以及 "Announcing Volume Tier Pricing and Flex IPU Consumption-Based Pricing for IDMC," https://www.informatica.com/blogs/announcing-volume-tier-pricing-and-flex-ipu-consumption-based-pricing-for-informatica-intelligent-data-management-cloud.html，未记录发布日期 [VERIFY: 日期]；检索 2026-11-01。
-[^ab-pricing]: Airbyte, "Pricing"（Standard 基于积分；Pro 和 Enterprise Flex 基于 Data Workers 容量），https://www.airbyte.com/pricing，持续更新文档；检索 2026-11-01。基于容量定价的发布由 BigDATAwire 报道，https://bigdatawire.com/this-just-in/airbyte-introduces-capacity-based-pricing-for-predictable-data-movement-costs [VERIFY: 发布日期]。入门档积分价格在各二手来源中相互矛盾，此处未采用。
+[^infa-ipu]: Informatica blogs, "Announcing Consumption Pricing for Informatica Intelligent Data Management Cloud," https://www.informatica.com/blogs/announcing-consumption-pricing-for-informatica-intelligent-data-management-cloud.html，以及 "Announcing Volume Tier Pricing and Flex IPU Consumption-Based Pricing for IDMC," https://www.informatica.com/blogs/announcing-volume-tier-pricing-and-flex-ipu-consumption-based-pricing-for-informatica-intelligent-data-management-cloud.html，分别发布于 2021-12-03 和 2023-02-23（2023-08-01 更新）；检索 2026-12-30。
+[^ab-pricing]: Airbyte, "Pricing"（Standard 基于积分；Pro 和 Enterprise Flex 基于 Data Workers 容量），https://www.airbyte.com/pricing，持续更新文档；Airbyte 新闻稿，经 Silicon UK 发布，"Airbyte Disrupts Data Movement Technology Pricing, Breaks with Volume-Based Models"（2025-02-12 推出基于容量的定价），https://www.silicon.co.uk/press-release/airbyte-disrupts-data-movement-technology-pricing-breaks-with-volume-based-models，发布 2025-02-12；检索 2026-12-30。入门档积分价格在各二手来源中相互矛盾，此处未采用。
 [^ab-license]: Airbyte Docs, "Licenses"（连接器和公开代码库采用 Elastic License 2.0，协议本身除外），https://docs.airbyte.com/community/licenses/，持续更新文档；检索 2026-11-01。Airbyte 的许可证 FAQ 仍称部分连接器为 MIT；以各连接器的 `metadata.yaml` 为准。
 [^ab-seriesb]: Airbyte via Business Wire, "Airbyte Closes $150 Million Series B Funding Round Led by Altimeter Capital and Coatue Management," https://www.businesswire.com/news/home/20211217005648/en/，发布 2021-12-17；检索 2026-11-01。$1.5B 估值为公司披露。
 [^ab-ai]: Airbyte via Business Wire, Airbyte 1.0 launch with AI Assistant for Connector Builder, https://www.businesswire.com/news/home/20240924140740/en，发布 2024-09-24；Airbyte Docs, "AI Assist," https://docs.airbyte.com/platform/connector-development/connector-builder-ui/ai-assist，持续更新文档；检索 2026-11-01。
-[^matillion]: Matillion, "Pricing," https://matillion.com/pricing，以及 "Credit Consumption Terms," https://www.matillion.com/legal/credit-consumption-terms，持续更新文档；检索 2026-11-01。定价页面与法律条款给出的每 task hour 积分比例不同 [VERIFY: 各版本当前比例]。
+[^matillion]: Matillion, "Pricing," https://matillion.com/pricing，以及 "Credit Consumption Terms," https://www.matillion.com/legal/credit-consumption-terms，持续更新文档；检索 2026-12-30。费率取自法律条款：编排管道每 task hour 1 个积分，转换管道 3 个积分，CDC 流式管道 1 个（“essential”）或 2 个（“premium”）积分，对所有客户一致。额外的开发者用户每人每月 70 个积分。定价页面已不再列出比例。
 [^glue]: AWS, "AWS Glue pricing"（ETL 作业每 DPU 小时 $0.44，Glue 2.0+ 按秒计费、最低 1 分钟；Flex $0.29），https://aws.amazon.com/glue/pricing/，持续更新文档；检索 2026-11-01。US East 目录价。
-[^adf]: Microsoft Azure, "Data Factory pipeline pricing," https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/，持续更新文档；检索 2026-11-01。计量结构已确认；美元费率（Azure 集成运行时上每 1,000 次编排运行约 $1，云数据移动每 DIU 小时 $0.25）来自二手摘要，未列入表中 [VERIFY: Azure 计算器中的费率]。
+[^adf]: Microsoft Azure, "Data Factory pipeline pricing," https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/，持续更新文档（计量结构）；美元费率取自 Azure Retail Prices API，East US，https://prices.azure.com/api/retail/prices?%24filter=serviceName%20eq%20%27Azure%20Data%20Factory%20v2%27%20and%20armRegionName%20eq%20%27eastus%27：Azure 集成运行时每 1,000 次编排活动运行 $1.00，数据移动每 DIU 小时 $0.25；自托管运行时每 1,000 次运行 $1.50，每小时 $0.10；检索 2026-12-30。
 [^fabric]: Microsoft Learn, "Pricing for pipelines in Data Factory in Microsoft Fabric" 及 "Pricing for Copy job," https://learn.microsoft.com/fabric/data-factory/pricing-pipelines 及 https://learn.microsoft.com/fabric/data-factory/pricing-copy-job，持续更新文档；检索 2026-11-01。
 [^datastream]: Google Cloud, "Datastream pricing," https://cloud.google.com/datastream/pricing，持续更新文档；检索 2026-11-01。目录价；因区域而异。
-[^lakeflow]: Databricks Docs, "Managed connectors in Lakeflow Connect," https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/，持续更新文档；Databricks blog, "Announcing General Availability of Lakeflow Connect"（Salesforce 和 Workday），https://www.databricks.com/blog/announcing-general-availability-lakeflow-connect，2025 [VERIFY: 发布日期]；检索 2026-11-01。连接器状态因云而异。
+[^lakeflow]: Databricks Docs, "Managed connectors in Lakeflow Connect," https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/，持续更新文档；Databricks blog, "Announcing General Availability of Lakeflow Connect"（Salesforce 和 Workday），https://www.databricks.com/blog/announcing-general-availability-lakeflow-connect，发布 2025-04-02；检索 2026-12-30。连接器状态因云而异。
 [^openflow-ga]: Snowflake Docs, release notes "May 20, 2025: Snowflake Openflow (Preview)," https://docs.snowflake.com/en/release-notes/2025/other/2025-05-20-openflow；"May 30, 2025: Snowflake Openflow (General Availability)," https://docs.snowflake.com/release-notes/2025/other/2025-05-30-openflow；"Sep 08, 2026: Second generation Openflow deployments and runtimes (General availability)," https://docs.snowflake.com/en/release-notes/2026/other/2026-09-08-openflow-gen2-deployment-runtime-ga（AWS 和 Azure）；检索 2026-11-01。
 [^datavolo]: Snowflake, "Snowflake Agrees to Acquire Open Data Integration Platform, Datavolo," press release, https://www.snowflake.com/news/snowflake-agrees-to-acquire-open-data-integration-platform-datavolo/，发布 2024-11-20；检索 2026-11-01。
 [^arcion]: TechCrunch, "After $43B valuation, Databricks acquires data replication startup Arcion for $100M," https://techcrunch.com/2023/10/23/after-43b-valuation-databricks-acquires-data-replication-startup-arcion-for-100m，发布 2023-10-23；检索 2026-11-01。约 $100M，含激励。
@@ -336,14 +336,14 @@ timeline
 [^elementary]: BigDATAwire, "What Boomi's Acquisition of Elementary Means for Data Teams," https://www.hpcwire.com/bigdatawire/2026/10/26/what-boomis-acquisition-of-elementary-means-for-data-teams/，发布 2026-10-26；检索 2026-11-01。
 [^qlik-talend]: Qlik, "Qlik Acquires Talend," press release, https://www.qlik.com/us/news/company/press-room/press-releases/qlik-acquires-talend，发布 2023-05-16；BigDATAwire, https://www.hpcwire.com/bigdatawire/2023/05/16/qlik-completes-acquisition-talend/，2023-05-16；检索 2026-11-01。条款未披露。根据 Qlik 2023 年的停止支持通知，Talend Open Studio 于 2024-01-31 停用（审校者知识，2025 年之前已确定；未重新抓取该通知）。
 [^mulesoft]: Salesforce, "Salesforce Signs Definitive Agreement to Acquire MuleSoft," https://investor.salesforce.com/news/news-details/2018/Salesforce-Signs-Definitive-Agreement-to-Acquire-MuleSoft/default.aspx，发布 2018-03-20；检索 2026-11-01。
-[^estuary]: Estuary Series A release via Venture Capital Access Online, "Estuary Raises $17M Series A…," https://www.vcaonline.com/news/2025102107/estuary-raises-17m-series-a-to-power-ai-for-enterprises-with-right-time-data-movement/，发布 2025-10-21（M13 领投；200+ 个系统，公司披露）；检索 2026-11-01。SiliconANGLE 的标题称该轮为 $14M，https://siliconangle.com/2025/10/21/estuary-raises-14m-try-solve-one-hardest-problems-data-movement/ [VERIFY: $17M 还是 $14M]。
-[^dlthub]: why.berlin / Berlin Partner, "Python data tool dltHub lands $8M seed funding"（Bessemer 领投），https://why.berlin/n/python-data-tool-dlthub-lands-8m-seed-funding，2025 [VERIFY: 宣布日期]；检索 2026-11-01。媒体报道。
-[^ec2]: AWS, "Amazon EC2 On-Demand Pricing"（m6i.xlarge，US East），https://aws.amazon.com/ec2/pricing/on-demand/，持续更新文档；检索 2026-11-01。该费率用作建模假设 [VERIFY: $0.192/小时是否仍为现价]。
+[^estuary]: Estuary Series A release via Venture Capital Access Online, "Estuary Raises $17M Series A…," https://www.vcaonline.com/news/2025102107/estuary-raises-17m-series-a-to-power-ai-for-enterprises-with-right-time-data-movement/，发布 2025-10-21（M13 领投；200+ 个系统，公司披露）；SiliconANGLE, "Estuary raises $17M to try to solve one of the hardest problems in data movement," https://siliconangle.com/2025/10/21/estuary-raises-14m-try-solve-one-hardest-problems-data-movement/，发布 2025-10-21（仅网址中仍写 $14M）；检索 2026-12-30。
+[^dlthub]: Bessemer Venture Partners, "Meet the founders of dltHub…"（Bessemer 领投 $8M 种子轮），https://www.bvp.com/news/meet-the-founders-of-dlthub-matthaus-krzykowski-marcin-rudolf-adrian-brudaru-and-anna-hoffmann，发布 2025-11-03；why.berlin / Berlin Partner, "Python data tool dltHub lands $8M seed funding," https://why.berlin/n/python-data-tool-dlthub-lands-8m-seed-funding，发布 2025-11-07；检索 2026-12-30。投资方披露。
+[^ec2]: AWS, "Amazon EC2 On-Demand Pricing"（m6i.xlarge，US East），https://aws.amazon.com/ec2/pricing/on-demand/，持续更新文档；据该页面背后的 AWS 价格文件，US East（N. Virginia）Linux 为 $0.192/小时；检索 2026-12-30。
 [^tibco]: Financier Worldwide, "Vista Equity acquires TIBCO for $4.3bn," https://financierworldwide.com/vista-equity-acquires-tibco-for-43bn，发布 2014-09-29；检索 2026-11-01。
 [^infa-pe]: Permira, "Informatica announces agreement to be acquired by the Permira funds and Canada Pension Plan Investment Board," https://www.permira.com/news-and-insights/news/informatica-announces-agreement-to-be-acquired-by-the-permira-funds-and-canada-pension-plan-investment-board/，发布 2015-04-07；检索 2026-11-01。
 [^hvr]: Fivetran, "Fivetran to Acquire HVR; Announces $565 Million in Series D Funding," https://www.fivetran.com/press/fivetran-to-acquire-hvr-announces-565-million-in-series-d-funding，发布 2021-09-20；检索 2026-11-01。
 [^ibm]: IBM Newsroom, "IBM Completes Acquisition of StreamSets and webMethods," https://newsroom.ibm.com/2024-07-01-IBM-Completes-Acquisition-of-StreamSets-and-webMethods,-Bolstering-its-Automation,-Data-and-AI-Portfolios，发布 2024-07-01；检索 2026-11-01。
-[^census]: Business Wire, "Fivetran Signs Agreement to Acquire Census," https://www.businesswire.com/news/home/20250501266140/en，发布 2025-05-01；检索 2026-11-01。交割未单独确认。
+[^census]: Fivetran 新闻稿，"Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era，发布 2025-05-01；Fivetran 博客，"What is reverse ETL? Process and use cases," https://www.fivetran.com/blog/what-is-reverse-etl，发布 2026-03-03（称 2025 年 5 月完成收购）；检索 2026-12-30。确切交割日未公布。
 [^tobiko]: Fivetran, "Fivetran Acquires Tobiko Data…," press release, https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation，发布 2025-09-03；检索 2026-11-01。
 [^ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/，发布 2026-10-30（依据欧盟委员会的一份通知）；9to5Mac，发布 2026-10-30；检索 2026-12-03。价格未披露；Apple 未予置评。在 `data/ma_deals.csv` 中记为许可加招聘交易。
 [^sf-oci]: Oracle, "Oracle Expands Native AI and Data Services on OCI with Snowflake," press release, https://www.oracle.com/news/announcement/ai-world-oracle-expands-native-ai-and-data-services-on-oci-with-snowflake-2026-10-27/，发布 2026-10-27；镜像页面 https://www.snowflake.com/en/news/press-releases/oracle-expands-native-ai-and-data-services-on-oci-with-snowflake/；检索 2026-12-03。Snowflake on OCI 处于计划阶段，尚无上线日期或定价；Openflow Connector for Oracle 处于私有预览。

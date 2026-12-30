@@ -111,7 +111,7 @@ flowchart LR
 
 代价落在读取上。一个键可能位于 memtable，也可能位于若干层中的任意一层，因此一次点查询可能要探查多个文件。有两种手段让这一代价尚可承受：一是每个文件配备的[布隆过滤器（Bloom filter）](../glossary.md#bloom-filter)，这是一种紧凑的概率型位图，能回答"肯定不在这里"或"可能在这里"，从而让大多数文件无需 I/O 就被跳过；二是把过滤器和索引缓存在 DRAM 中。[^rocksdb-overview] 但范围扫描仍需合并来自每一层的数据流。
 
-工程师用三个放大系数来描述这些成本。[写放大（write amplification）](../glossary.md#write-amplification)是应用每写入 1 字节、实际写入存储的字节数。[读放大（read amplification）](../glossary.md#read-amplification)是每次查找所需的 I/O 次数。[空间放大（space amplification）](../glossary.md#space-amplification)是每字节有效数据所占用的存储字节数。RocksDB 分层压缩的写放大通常被报告为 20–30 倍 [VERIFY: 核实 RocksDB 博客 2022-10-31 中"20–30x"的措辞]；Facebook 早期的一个模型将其估算为大约层数的十倍。[^rocksdb-align][^fms14] 另一种"分级（tiered）"或"通用（universal）"压缩写入更少，但读取更多，且需要更多的预留空间。Athanassoulis 等人 2016 年提出的 [RUM 猜想](../glossary.md#rum-conjecture)把这种两难形式化：在读取、更新和内存开销中优化任意两项，都会让第三项受损。[^rum16] B 树位于读优化的一角；LSM 树更靠近更新优化的一角；压缩策略则是在两者之间调节的旋钮。
+工程师用三个放大系数来描述这些成本。[写放大（write amplification）](../glossary.md#write-amplification)是应用每写入 1 字节、实际写入存储的字节数。[读放大（read amplification）](../glossary.md#read-amplification)是每次查找所需的 I/O 次数。[空间放大（space amplification）](../glossary.md#space-amplification)是每字节有效数据所占用的存储字节数。据 RocksDB 项目称，其分层压缩的写放大通常为用户数据量的 20–30 倍；Facebook 早期的一个模型将其估算为大约层数的十倍。[^rocksdb-align][^fms14] 另一种"分级（tiered）"或"通用（universal）"压缩写入更少，但读取更多，且需要更多的预留空间。Athanassoulis 等人 2016 年提出的 [RUM 猜想](../glossary.md#rum-conjecture)把这种两难形式化：在读取、更新和内存开销中优化任意两项，都会让第三项受损。[^rum16] B 树位于读优化的一角；LSM 树更靠近更新优化的一角；压缩策略则是在两者之间调节的旋钮。
 
 回报可以相当可观。Facebook 在 2016 年报告称，把 MySQL 从 InnoDB 迁移到基于 RocksDB 的 MyRocks 引擎后，相同数据的存储占用比压缩后的 InnoDB 减少了 50%，主要原因是不可变的变长文件比固定大小的页压缩和打包效果更好。[^myrocks16] 其 2020 年的 VLDB 论文报告，主用户数据库的实例规模缩小了 62.3%（公司披露）。[^myrocks20]
 
@@ -423,7 +423,7 @@ timeline
 [^rum16]: M. Athanassoulis, M. Kester, L. Maas, R. Stoica, S. Idreos, A. Ailamaki, M. Callaghan, "Designing Access Methods: The RUM Conjecture," *EDBT 2016*, 461–466, https://stratos.seas.harvard.edu/publications/designing-access-methods-rum-conjecture, 2016-03 发布；2026-11-01 检索。
 [^berenson95]: H. Berenson, P. Bernstein, J. Gray, J. Melton, E. O'Neil, P. O'Neil, "A Critique of ANSI SQL Isolation Levels," *Proc. ACM SIGMOD 1995*, 1–10, https://arxiv.org/abs/cs/0701157, 1995-05 发布；2026-11-01 检索。
 [^rocksdb-overview]: RocksDB project (Meta), "RocksDB Overview," GitHub wiki, https://github.com/facebook/rocksdb/wiki/RocksDB-Overview, 持续更新的文档（无日期）；2026-11-01 检索。
-[^rocksdb-align]: RocksDB project, "Reduce Write Amplification by Aligning Compaction Output File Boundaries," RocksDB blog, https://rocksdb.org/blog/2022/10/31/align-compaction-output-file.html, 2022-10-31 发布；2026-11-01 检索。20–30 倍这一数字为近似值，且取决于工作负载。
+[^rocksdb-align]: RocksDB project, "Reduce Write Amplification by Aligning Compaction Output File Boundaries," RocksDB blog, https://rocksdb.org/blog/2022/10/31/align-compaction-output-file.html, 2022-10-31 发布；2026-12-30 检索。该博客将 20–30 倍列为典型区间，实际数值取决于工作负载。
 [^fms14]: S. Dong (Facebook), "RocksDB" talk, Flash Memory Summit, https://old.flashmemorysummit.com/English/Collaterals/Proceedings/2014/20140805_D12_Dong.pdf, 2014-08-05 发布；2026-11-01 检索。
 [^myrocks16]: Facebook Engineering, "MyRocks: A space- and write-optimized MySQL database," https://engineering.fb.com/2016/08/31/core-infra/myrocks-a-space-and-write-optimized-mysql-database/, 2016-08-31 发布；2026-11-01 检索。
 [^myrocks20]: Y. Matsunobu, S. Dong, H. Lee, "MyRocks: LSM-Tree Database Storage Engine Serving Facebook's Social Graph," *PVLDB* 13(12), 3217–3230, https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf, 2020-08 发布；2026-11-01 检索。

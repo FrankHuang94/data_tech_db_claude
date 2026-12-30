@@ -58,7 +58,7 @@ Everpure 在这里的公开定位是合作。FlashBlade 有与 Dremio（现归 S
 <a id="opportunity-4-the-cyber-resilience-adjacency"></a>
 ### 机会 4：与网络弹性相邻的领域
 
-备份供应商从另一侧抵达了同一层。备份保存着所有数据的一份已建索引、带版本的副本，因此对其分类成本很低。Rubrik 于 2023 年 8 月收购了 Laminar（DSPM），交易条款未披露 [VERIFY: 一手新闻稿]。Veeam 于 2025 年 10 月宣布收购 Securiti，并于 2025 年 12 月以 $1.725B 完成交易，Securiti 的创始人出任 Veeam 安全与 AI 总裁。[^dspm-tuckins][^securiti] Everpure 的智能控制平面包括网络异常检测和合规报告。[^ep-cp] 结果是竞合关系（coopetition）。备份供应商在 Everpure 阵列上是合作伙伴，在数据智能领域则是竞争对手。双方都希望自己的标签成为记录系统。
+备份供应商从另一侧抵达了同一层。备份保存着所有数据的一份已建索引、带版本的副本，因此对其分类成本很低。Rubrik 于 2023 年 8 月以 $104.9M 收购了 Laminar（DSPM），其中现金 $90.8M（GAAP 收购对价）。Veeam 于 2025 年 10 月宣布收购 Securiti，并于 2025 年 12 月以 $1.725B 完成交易，Securiti 的创始人出任 Veeam 安全与 AI 总裁。[^dspm-tuckins][^securiti] Everpure 的智能控制平面包括网络异常检测和合规报告。[^ep-cp] 结果是竞合关系（coopetition）。备份供应商在 Everpure 阵列上是合作伙伴，在数据智能领域则是竞争对手。双方都希望自己的标签成为记录系统。
 
 <a id="everpures-own-frame-four-growth-vectors"></a>
 ### Everpure 自己的框架：四个增长向量
@@ -76,7 +76,7 @@ Everpure 在这里的公开定位是合作。FlashBlade 有与 Dremio（现归 S
 
 与该框架相伴的数字很大。FY2028（FY2028 ≈ 2027 年 2 月–2028 年 1 月）的初步展望为收入 $7.0–7.3B（+39–45%）、非 GAAP 营业利润 $1.7–1.9B，演示材料显示该年度非 GAAP 营业利润率为 24–26%（公司披露）。同一页还设定了未来三年订阅 ARR 年增速超过 20%、RPO 年增速超过 25% 的目标。Everpure 称其为初步展望而非正式指引，并在 Q3 电话会议上重申了这一展望。[^ep-fam][^ep-q3] 对本章最重要的目标恰恰是最小的那个：到 FY2030 三个新向量约占收入的 20%。Everpure 尚未披露它们目前的占比，因此外部人士还无法追踪其进展。近期的大部分增长还来自核心业务和超大规模业务，而无论如何归类，它们都是存储业务。因此，仅依据公开信息的战略团队会把这 20% 的目标视为向上延伸的计分卡，并关注第一个使之可以衡量的披露。
 
-> **类比：存储器厂商和 Arm 的向上延伸。** SK hynix 和 Samsung 把商品化的 DRAM 变成了 HBM，这是一种协同设计、纳入 NVIDIA 路线图销售的产品，而这一举措之所以提升了利润率，是因为平台所有者需要它。它们的存内处理产品（Samsung HBM-PIM、SK hynix AiM）则更进一步向上，把计算放在 DRAM 存储体旁边。采用进展缓慢，因为编程模型归主机厂商所有，软件必须重写（[存内计算](../glossary.md#compute-in-memory)）。Arm 从授权 IP 转向销售预集成的 Neoverse 计算子系统，以及有报道称它正在设计自己的芯片，则展示了另一种风险：向上延伸可能让你成为自己被授权方的竞争对手。[^tk-bridge] 对存储的启示是直接的。Data Stream 和 KVA 类似于 HBM，因为它们接入 NVIDIA 的参考设计。一个存储原生的数据库则类似于 PIM 或 Arm 自己的芯片：可能有价值，但需要合作伙伴改变行为或接受一个新的竞争对手。
+> **类比：存储器厂商和 Arm 的向上延伸。** SK hynix 和 Samsung 把商品化的 DRAM 变成了 HBM，这是一种协同设计、纳入 NVIDIA 路线图销售的产品，而这一举措之所以提升了利润率，是因为平台所有者需要它。它们的存内处理产品（Samsung HBM-PIM、SK hynix AiM）则更进一步向上，把计算放在 DRAM 存储体旁边。采用进展缓慢，因为编程模型归主机厂商所有，软件必须重写（[存内计算](../glossary.md#compute-in-memory)）。Arm 则展示了另一种风险：它从授权 IP 转向销售预集成的 Neoverse 计算子系统（2023 年），并于 2026 年 3 月发布了自己的数据中心处理器 Arm AGI CPU，Meta 为主要合作伙伴。向上延伸可能让你成为自己被授权方的竞争对手。[^tk-bridge] 对存储的启示是直接的。Data Stream 和 KVA 类似于 HBM，因为它们接入 NVIDIA 的参考设计。一个存储原生的数据库则类似于 PIM 或 Arm 自己的芯片：可能有价值，但需要合作伙伴改变行为或接受一个新的竞争对手。
 
 <a id="design-choices-and-trade-offs"></a>
 ## 设计选择与权衡
@@ -159,24 +159,24 @@ flowchart LR
 <a id="whos-who"></a>
 ## 主要参与者
 
-下面的比较保持中立，仅限于公开宣布的内容。其中几行依据的是 2025 年之前的知识，已作标注。
+下面的比较保持中立，仅限于公开宣布的内容。
 
 | 供应商 | 起点 | 向上延伸的举措（公开） | 路径 | 与 Everpure 的重叠 | 来源 |
 |---|---|---|---|---|---|
 | VAST Data | 软件定义全闪存 | VAST DataBase（表）、DataEngine（函数）、InsightEngine（与 NVIDIA 合作的嵌入）、"AI 操作系统" | 自建；以 $30B 估值融资 $1B（Apr 2026，公司披露） | 高：存储、向量、KV 层 | [^tk-vast][^vast-ie][^vast-f] |
 | NetApp | 统一存储（ONTAP） | AFX 解耦式系统和 AI Data Engine（Oct 2025）；DataPelago GPU 数据处理（Jul 2026）；PEAK:AIO 元数据与并行文件软件（2026 年 11 月完成）；面向 GPU 密集型 AI 基础设施服务商的 NetApp Novus（Dec 2026） | 自建加收购 | 高：存储、AI 数据准备、AI 云买家 | [^netapp-aide][^datapelago][^netapp-peak][^netapp-q2] |
 | Dell | 服务器和存储 | AI Data Platform，含 Starburst 分析引擎和 Elastic 搜索引擎、MCP 服务器（Oct 2025 宣布） | 合作并内嵌 | 高：存储；在 Starburst 上存在合作伙伴重叠 | [^dell-aidp] |
-| DDN | HPC 并行文件系统 | 面向 AI 的 Infinia 对象存储 | 自建 | 中：AI 存储 | [^tk-weka-ddn] |
-| Hammerspace | 运行在他人存储之上的软件 | 全局命名空间和元数据驱动的数据放置 | 自建；估值 >$500M（Apr 2025，公司披露） | 中：跨厂商元数据 | [^hammerspace-b][^tk-hammerspace] |
+| DDN | HPC 并行文件系统 | Infinia：在同一键值引擎上提供 S3 对象数据、文件数据和 KV 缓存；POSIX 客户端自 v2.4（Jul 2026）起有限可用 | 自建 | 中：AI 存储、KV 层 | [^tk-weka-ddn] |
+| Hammerspace | 运行在他人存储之上的软件 | 全局命名空间和元数据驱动的数据放置；如今还提供其称为"Data Intelligence"的编目与查询功能 | 自建；估值 >$500M（Apr 2025，公司披露） | 中：跨厂商元数据 | [^hammerspace-b][^tk-hammerspace] |
 | WEKA | 并行文件系统 | NeuralMesh 平台；被列为 KV 卸载的 CMX 支持者 | 自建 | 中：KV 层 | [^tk-weka-ddn][^nvidia-cmx] |
-| Cohesity | 备份 | 与 Veritas 数据保护业务合并（Dec 2024 完成）；基于备份的 AI 搜索 | 通过收购扩大规模 | 中：基于副本的数据智能 | [^cohesity][^tk-backup-ai] |
-| Rubrik | 备份与网络恢复 | Laminar DSPM（2023）；基于备份副本的 AI 数据访问 | 收购加自建 | 中：数据分类 | [^dspm-tuckins][^tk-backup-ai] |
+| Cohesity | 备份 | 与 Veritas 数据保护业务合并（Dec 2024 完成）；基于备份的 Gaia AI 搜索（Mar 2024 正式发布，Jun 2026 支持 MCP）；由 Cyera 提供的 DSPM（Mar 2026） | 通过收购扩大规模，DSPM 靠合作 | 中：基于副本的数据智能 | [^cohesity][^tk-backup-ai] |
+| Rubrik | 备份与网络恢复 | Laminar DSPM（2023）；Annapurna 自 2026 年 6 月起可就地为 NAS、S3 和对象存储中的非结构化数据编目，并将目录发布到湖仓（目前仅限合格合作伙伴） | 收购加自建 | 中高：数据分类、文件编目 | [^dspm-tuckins][^tk-backup-ai] |
 | Veeam | 备份 | Securiti（$1.725B，Dec 2025 完成）：DSPM、隐私、AI 治理 | 收购 | 中高：数据分类、数据治理 | [^securiti] |
 | Everpure（参照） | 闪存阵列、订阅 | EDC、控制平面、Data Intelligence（1touch，2026 年 10 月起支持 MCP）、Data Stream、PureKVA | 自建加收购，在上层合作 | — | [^ep-edc][^ep-cp][^ep-10q][^ep-ds][^ep-kva][^ep-dm] |
 
-*图 45.5 — 可比公司。出现了三条路径：自建平台（VAST）、内嵌合作伙伴（Dell），或收购数据安全软件（Veeam、Rubrik）。NetApp 和 Everpure 则把自建与小型收购结合起来。来源中标注为训练知识的行需要重新核实 [VERIFY: VAST、WEKA、DDN、Hammerspace 及备份供应商的 AI 功能细节]。*
+*图 45.5 — 可比公司。出现了三条路径：自建平台（VAST）、内嵌合作伙伴（Dell），或收购数据安全软件（Veeam、Rubrik）。NetApp 和 Everpure 则把自建与小型收购结合起来。VAST、DDN、Hammerspace、WEKA、Cohesity 和 Rubrik 各行的产品事实已于 2026-12-30 对照供应商自己的页面核对。*
 
-各同行在中立性上也有差别。Hammerspace 和 Everpure 的 Data Intelligence 都声称能在客户已有的存储（包括竞争对手的阵列）上创造价值。VAST 的引擎主要运行在 VAST 上。Veeam 的 Securiti 既能处理备份，也能处理主存储和 SaaS 数据，因此它与存储侧的分类争夺同样的标签。[^securiti]
+各同行在中立性上也有差别。Hammerspace 和 Everpure 的 Data Intelligence 都声称能在客户已有的存储（包括竞争对手的阵列）上创造价值。Rubrik 于 2026 年 6 月加入这一行列：Annapurna 如今可就地为文件编目，而不仅限于备份，这使它成为备份厂商中与 Data Intelligence 重叠最直接的产品（我们的解读）。[^tk-backup-ai]VAST 的引擎主要运行在 VAST 上。Veeam 的 Securiti 既能处理备份，也能处理主存储和 SaaS 数据，因此它与存储侧的分类争夺同样的标签。[^securiti]
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -188,7 +188,7 @@ flowchart LR
 | 2010-07 | EMC → Greenplum | 未披露 | 整体引擎收购在存储销售模式下举步维艰；后被分拆 |
 | 2015-02 | Hitachi Data Systems → Pentaho | 未披露 | 把 OEM 工具收归旗下；保留品牌，并入 Vantara |
 | 2020-09 | Pure Storage → Portworx | 约 $370M 现金（公司宣布） | 面向 Kubernetes 的数据服务；至今仍是 Everpure 的一项业务 |
-| 2023-08 | Rubrik → Laminar | 未披露 | 首个从备份走向 DSPM 的举措 |
+| 2023-08 | Rubrik → Laminar | $104.9M（GAAP） | 首个从备份走向 DSPM 的举措 |
 | 2024-06 | Databricks → Tabular | 约 $2B（媒体报道） | 表格式的控制权对平台而言价值数十亿 |
 | 2025-12 | Veeam → Securiti | $1.725B（已披露） | 数据保护厂商买下一个完整的数据智能平台 |
 | 2026-05 | Everpure → 1touch | $125.0M 现金（GAAP） | 小型、相邻、迅速产品化（六周即重新发布） |
@@ -352,22 +352,22 @@ timeline
 [^ep-cw]: Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，发布于 2026-06；检索于 2026-11-01。
 [^ep-tz]: Techzine, "Stop vectorizing garbage: inside Everpure's smart AI data pipeline," https://www.techzine.eu/blogs/infrastructure/144105/stop-vectorizing-garbage-inside-everpures-smart-ai-data-pipeline/，发布于 2026-06；检索于 2026-11-01。连接器名单是集成清单，并非已宣布的合作关系。
 [^ep-oct]: HPCwire/AIwire, "Everpure enhances Data Intelligence to bolster customer AI projects," https://www.hpcwire.com/aiwire/2026/10/07/verpure-enhances-data-intelligence-to-bolster-customer-ai-projects/，发布于 2026-10-07；检索于 2026-11-01（行业媒体）。
-[^dspm-tuckins]: Rubrik–Laminar（2023-08 宣布，交易条款未披露），依据交易追踪网站摘要 https://www.privsource.com/acquisitions/deal/3ASll0（来源较弱）和 `data/ma_deals.csv`；检索于 2026-11-01 [VERIFY: Rubrik–Laminar 一手新闻稿]。
+[^dspm-tuckins]: Rubrik，2025 财年 Form 10-K（截至 2025-01-31），https://www.sec.gov/Archives/edgar/data/1943896/000194389625000012/rbrk-20250131.htm，提交于 2025-03-20（Laminar：2023 年 8 月收购，收购对价 $104.9M，其中现金 $90.8M，其余为股票；另有 $23.8M 被预留，作为服务成本计入费用；GAAP）；TechCrunch, https://techcrunch.com/2023/08/08/rubrik-laminar-cloud-security/，发布于 2023-08-08（宣布）；检索于 2026-12-30。
 [^securiti]: Veeam via Business Wire, "Veeam Completes Acquisition of Securiti AI to Create the Industry's First Trusted Data Platform for Accelerating Safe AI at Scale," https://www.businesswire.com/news/home/20251211040418/en/Veeam-Completes-Acquisition-of-Securiti-AI-to-Create-the-Industrys-First-Trusted-Data-Platform-for-Accelerating-Safe-AI-at-Scale，发布于 2025-12-11；检索于 2026-11-01。已披露 $1.725B；据 `data/staging/ch39-ma_deals.csv`，于 2025-10-21 宣布。
 [^ep-cp]: Blocks & Files, "Everpure extends data and control planes for agentic AI," https://www.blocksandfiles.com/data-management/2026/06/17/everpure-extends-data-and-control-planes-for-agentic-ai/5257407，发布于 2026-06-17；TechTarget, "7 highlights from Pure Accelerate 2026," https://www.techtarget.com/it-infrastructure/opinion/7-highlights-from-Pure-Accelerate-2026，发布于 2026-06；检索于 2026-11-01。
-[^tk-bridge]: Samsung HBM-PIM（2021 年发布）、SK hynix GDDR6-AiM（2022）、Arm Neoverse Compute Subsystems（2023），以及有关 Arm 正在设计自有芯片的媒体报道（2025）；训练知识（2025 年年中之前），未于 2026-11-01 重新核实 [VERIFY: 各项的一手公告]。
+[^tk-bridge]: Samsung, "Samsung Develops Industry's First High Bandwidth Memory with AI Processing Power," https://news.samsung.com/global/samsung-develops-industrys-first-high-bandwidth-memory-with-ai-processing-power，发布于 2021-02-17；SK hynix, "SK hynix Develops PIM, Next-Generation AI Accelerator"（GDDR6-AiM），https://news.skhynix.com/sk-hynix-develops-pim-next-generation-ai-accelerator/，发布于 2022-02-16；Arm, "Driving the Custom Silicon Revolution with Arm Neoverse Compute Subsystems," https://newsroom.arm.com/news/arm-neoverse-subsystems，发布于 2023-08-28；Arm, "Arm expands compute platform to silicon products in historic company first," https://newsroom.arm.com/news/arm-agi-cpu-launch，发布于 2026-03-24；检索于 2026-12-30。关于采用缓慢以及与被授权方冲突的看法为作者观点。
 [^dell-aidp]: ITPro, "Dell Technologies just announced a major data platform overhaul – here's what customers can expect," https://itpro.com/infrastructure/dell-technologies-touts-major-data-platform-overhaul-with-nvidia-elastic-and-starburst-collaborations，发布于 2025-10；SiliconANGLE, https://siliconangle.com/2025/10/22/dell-unveils-ai-platform-unlock-enterprise-data-ai-era-dellaidataplatform/，发布于 2025-10-22；Blocks & Files, https://www.blocksandfiles.com/ai-ml/2025/10/22/dell-expands-ai-data-platform-with-search-analytics/1607930，发布于 2025-10-22；检索于 2026-11-01。Data Analytics Engine 的 MCP 服务器计划于 Feb 2026 推出，Data Search Engine 计划于 1H 2026 推出（发布时的厂商声明）。
 [^ep-10q]: Everpure, Inc., Form 10-Q for the quarter ended 2026-05-03, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，发布于 2026-06；Cleary Gottlieb, "Everpure Completes Acquisition of 1touch," https://www.clearygottlieb.com/news-and-insights/news-listing/everpure-completes-acquisition-of-1touch，发布于 2026-05-11；检索于 2026-11-01。所述现金对价为 $125.0M，可能根据调整和托管安排变动；2026-05-07 完成。
-[^tk-vast]: VAST Data 产品公告：VAST DataBase（2023）、DataEngine 以及"AI 操作系统"定位（2025）；训练知识（2025 年年中之前），未于 2026-11-01 重新核实 [VERIFY]。
+[^tk-vast]: VAST Data 新闻稿："VAST Data Unveils the VAST Data Platform," https://www.vastdata.com/press-releases/vast-unveils-vast-data-platform，发布于 2023-08-01（DataBase 发布时即可用；DataEngine 承诺于 2024 年推出）；"VAST Data Unveils the Operating System for the Thinking Machine," https://www.vastdata.com/press-releases/vast-data-unveils-ai-os-for-thinking-machines，发布于 2025-05-21；VAST DataEngine 产品页，https://www.vastdata.com/platform/dataengine，动态页面；检索于 2026-12-30。
 [^vast-ie]: VAST Data, "VAST Data Unveils VAST InsightEngine with NVIDIA," press release, https://www.vastdata.com/press-releases/vast-data-unveils-vast-insightengine-with-nvidia，发布于 2024-10-01；检索于 2026-11-01。
 [^vast-f]: AI Data Atlas 数据集 `data/private_funding.csv`，VAST Data F 轮一行（以 $30B 投后估值融资 $1B，公司披露，约一半为老股转让），引用 Quartz, https://qz.com/nvidia-vast-data-series-f-billion-valuation-042226，发布于 2026-04-22；检索于 2026-11-01。
 [^netapp-aide]: Blocks & Files, "NetApp disaggregates ONTAP storage and provides an AI Data Engine," https://blocksandfiles.com/2025/10/14/netapp-disaggregates-ontap-storage-and-provides-an-ai-data-engine/，发布于 2025-10-14；TechTarget, https://www.techtarget.com/searchstorage/news/366632757/NetApp-adds-AI-Data-Engine-expands-Nvidia-partnership，2025-10；检索于 2026-11-01。
 [^datapelago]: NetApp press release, "NetApp Acquires DataPelago, Making Data AI-Ready at the Infrastructure Layer," https://www.netapp.com/en/newsroom/press-releases/news-rel-20260716-210092/，发布于 2026-07-16；检索于 2026-11-01。交易条款未披露。
-[^tk-weka-ddn]: WEKA 更名为 NeuralMesh（2025）及 DDN Infinia 对象存储；训练知识，未于 2026-11-01 重新核实 [VERIFY]。
+[^tk-weka-ddn]: WEKA, "WEKA Introduces NeuralMesh," https://www.weka.io/company/weka-newsroom/press-releases/weka-introduces-neuralmesh/，发布于 2025-06-18；DDN Infinia 产品页，https://www.ddn.com/products/infinia/，动态页面；DDN, "DDN Unveils Infinia 2.4 at RAISE," https://www.ddn.com/press-releases/ddn-unveils-infinia-2-4-at-raise-establishing-the-foundation-layer-for-production-ai-inference-economics-and-sovereign-ai-factories/，发布于 2026-07-07；检索于 2026-12-30。供应商说法。
 [^hammerspace-b]: NAND Research, "Research note: Hammerspace $100M Series B to accelerate AI infrastructure growth," https://nand-research.com/research-note-hammerspace-100m-series-b-to-accelerate-ai-infrastructure-growth/，发布于 2025-04；检索于 2026-11-01。估值"超过 $500M"，公司披露。
-[^tk-hammerspace]: Hammerspace 技术资料（全局数据平台，使用标准 Linux pNFS 客户端在现有存储之上进行元数据驱动的数据放置）；训练知识（2025 年年中之前），未于 2026-11-01 重新核实 [VERIFY]。
+[^tk-hammerspace]: Hammerspace 产品页（跨现有 NAS、对象和云存储的全局命名空间；自动化数据放置；支持 pNFS、NFS、SMB 和 S3 访问；Data Intelligence），https://hammerspace.com/software/，动态页面；Futurum Group, "Hammerspace Unveils Hyperscale NAS Addressing the AI/HPC Workloads," https://futurumgroup.com/insights/hammerspace-unveils-hyperscale-nas-addressing-the-ai-hpc-workloads/，发布于 2024-02-22（在现有 NAS 之上使用 pNFS Flex Files 和标准 Linux 客户端）；检索于 2026-12-30。
 [^cohesity]: Cohesity 关于完成与 Veritas 数据保护业务合并的新闻稿, https://www.cohesity.com/press/，发布于 2024-12-10；检索于 2026-11-01（依据 `data/ma_deals.csv`；合并后公司估值 >$7B，并非交易价格）。
-[^tk-backup-ai]: Cohesity Gaia（基于备份数据的 AI 搜索，2024）以及 Rubrik 基于备份副本的 AI 数据访问功能（2024–2025）；训练知识，未于 2026-11-01 重新核实 [VERIFY: 当前产品名称和状态]。
+[^tk-backup-ai]: Rubrik, "Rubrik Unlocks AI on Unstructured Data"（Annapurna），https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-unlocks-unstructured-data，发布于 2026-06-09；SiliconANGLE（Annapurna 首次发布，基于 Amazon Bedrock），https://siliconangle.com/2024/12/03/rubrik-expands-cybersecurity-ai-solutions-new-aws-amazon-bedrock-capabilities/，发布于 2024-12-03；Cohesity, "Cohesity Gaia is available now," https://www.cohesity.com/blogs/cohesity-gaia-is-available-now/，发布于 2024-03-15；Cohesity Maestro 新闻稿（Gaia 支持 MCP），https://www.cohesity.com/newsroom/press/cohesity-maestro-data-protection-recovery-and-security-intelligence/，发布于 2026-06-16；Cohesity–Cyera DSPM 新闻稿，https://www.cohesity.com/newsroom/press/cohesity-expands-data-security-portfolio-with-cyera-dspm/，发布于 2026-03-10；检索于 2026-12-30。供应商说法。
 [^ep-edc]: Blocks & Files, "Pure Storage Enterprise Data Cloud," https://blocksandfiles.com/2025/06/18/pure-storage-enterprise-data-cloud/，发布于 2025-06-18；IT Brief UK, "Pure Storage unveils Enterprise Data Cloud…," https://itbrief.co.uk/story/pure-storage-unveils-enterprise-data-cloud-flash-upgrades，2025-06；检索于 2026-11-01。
 [^ma-csv]: AI Data Atlas 数据集 `data/ma_deals.csv`，包括 EMC–Greenplum（2010-07-06）、Hitachi Data Systems–Pentaho（2015-02-10）、HPE–MapR（2019-08-05）、Pure Storage–Portworx（2020-09-16 宣布；据 Pure Storage 公告约 $370M 现金；为 2025 年前确定的公开记录，审阅者已核定，2026-11-01）、Rubrik–Laminar、Databricks–Tabular（约 $2B，媒体报道，TechCrunch 2024-08）和 SAP–Dremio 各行；各行来源列于 CSV 中（例如 EMC 新闻稿 https://corporate.delltechnologies.com/en-us/newsroom/announcements/2010/07/20100706-01.htm）；检索于 2026-11-01。
 [^varonis-8k]: Varonis Systems, Inc., Form 8-K Exhibit 99.1, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001361113/000121390026109901/ea030861001ex99-1.htm，发布于 2026-10-15；检索于 2026-11-01。每股 $49.75 现金；预计 1H 2027 完成。

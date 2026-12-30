@@ -568,7 +568,7 @@ A: Bronze (raw, as landed), silver (cleaned and conformed) and gold (business-re
 <details markdown="1">
 <summary>Q62: What is reverse ETL?</summary>
 
-A: Copying modelled data from the warehouse back into operational SaaS tools (CRM, ads, support) so business teams act on it. Census (which Fivetran agreed to buy in 2025) and Hightouch are the best-known vendors. (→ [Ch 9](../02-pipelines-and-governance/ch09-pipeline-patterns.md))
+A: Copying modelled data from the warehouse back into operational SaaS tools (CRM, ads, support) so business teams act on it. Census (bought by Fivetran in 2025, now Fivetran Activations) and Hightouch are the best-known vendors. (→ [Ch 9](../02-pipelines-and-governance/ch09-pipeline-patterns.md))
 
 </details>
 
@@ -856,7 +856,7 @@ A: Ingest, parse, clean, chunk, enrich, embed and index. Parsing and chunking de
 <details markdown="1">
 <summary>Q101: What are the three tiers of document parsing and their list prices?</summary>
 
-A: Cheap OCR at about $1–2 per 1,000 pages, layout-aware parsing at about $10, and agentic parsing driven by a vision-language model at about $10–60 per 1,000 pages (list prices, late 2026).[^textract][^llamaparse] (→ [Ch 17](../03-ai-data-stack/ch17-unstructured-data-processing.md))
+A: Cheap OCR at about $1–2 per 1,000 pages, layout-aware parsing at about $10, and agentic parsing driven by a vision-language model at about $10–30 per 1,000 pages (list prices, late 2026).[^textract][^llamaparse] (→ [Ch 17](../03-ai-data-stack/ch17-unstructured-data-processing.md))
 
 </details>
 
@@ -1296,7 +1296,7 @@ A: Revenue of $30.7B, up 103% (GAAP segment revenue, including TPU system sales)
 <details markdown="1">
 <summary>Q160: Azure and OCI growth in the latest quarter?</summary>
 
-A: Azure grew 48% in Microsoft's Q1 FY2027 (Jul–Sep 2026; press-reported summary). Oracle's OCI grew 121% in its Q1 FY2027 (Jun–Aug 2026), and Oracle's RPO reached $664B (press-reported summary).[^msft-q1][^orcl-q1] (→ [Ch 28](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md))
+A: Azure grew 48% to $33.2B in Microsoft's Q1 FY2027 (Jul–Sep 2026; GAAP product line). Oracle's OCI grew 121% in its Q1 FY2027 (Jun–Aug 2026), and Oracle's RPO reached $664B (press-reported summary).[^msft-q1][^orcl-q1] (→ [Ch 28](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md))
 
 </details>
 
@@ -1415,7 +1415,7 @@ A: Collibra $5.25B (2021, press-reported), Alation $1.7B (2022, press-reported),
 <details markdown="1">
 <summary>Q177: How fast did Cyera's valuation rise?</summary>
 
-A: From $3B (November 2024, press-reported) to $12B post-money (June 2026), reaffirmed as "over $12B" with a $400M extension in September 2026 (company-stated): about 4x in 19 months, making it the main independent DSPM vendor left. It also bought Oasis Security for about $1B (press-reported).[^funding][^cyera-g][^ma] (→ [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md))
+A: From $3B (November 2024) to $12B post-money (June 2026), reaffirmed as "over $12B" with a $400M extension in September 2026 (company-stated): about 4x in 19 months, making it the main independent DSPM vendor left. It also bought Oasis Security for $1B (company-stated, closed 2026-09-03).[^funding][^cyera-g][^ma] (→ [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md))
 
 </details>
 
@@ -1691,7 +1691,7 @@ A: They measure different things (vendor revenue, end-user spend, company TAM cl
 <details markdown="1">
 <summary>Q211: How far do company TAMs run ahead of analyst markets?</summary>
 
-A: Far. Snowflake's ~$225B "current" TAM (weakly sourced) exceeds Gartner's entire 2026 DBMS forecast, and Confluent's $100B+ streaming TAM is about 17 times Gartner's $5.9B data-integration software market.[^sf-id26][^cflt-q1][^bf-di] (→ [Ch 41](../05-business-and-economics/ch41-market-sizing.md))
+A: Far. Snowflake's own $225B estimate for FY2026 exceeds Gartner's entire 2026 DBMS forecast, and Confluent's $100B+ streaming TAM is about 17 times Gartner's $5.9B data-integration software market.[^sf-id26][^cflt-q1][^bf-di] (→ [Ch 41](../05-business-and-economics/ch41-market-sizing.md))
 
 </details>
 
@@ -1871,7 +1871,7 @@ A: Practitioners led by Benn Stancil argued the stack had become a marketing cat
 <details markdown="1">
 <summary>Q233: What does "rebundling" mean in 2025–26?</summary>
 
-A: Fivetran agreed to buy Census (closing not separately confirmed), bought Tobiko and merged with dbt Labs; Datadog bought Metaplane; Snowflake bought Observe; Prefect bought Dagster; FICO and Boomi bought data-quality tools. Value pooled at platforms, consolidators and metadata control points.[^ma] (→ [Ch 43](../06-history-and-future/ch43-modern-data-stack.md))
+A: Fivetran bought Census and Tobiko and merged with dbt Labs; Datadog bought Metaplane; Snowflake bought Observe; Prefect bought Dagster; FICO and Boomi bought data-quality tools. Value pooled at platforms, consolidators and metadata control points.[^ma] (→ [Ch 43](../06-history-and-future/ch43-modern-data-stack.md))
 
 </details>
 
@@ -2263,7 +2263,7 @@ The two platforms have converged on product features. They still differ on where
 | Last full year | ~$2.6B revenue (FY ended Jan 2025) | $4,472.3M product, $4,683.9M total (FY2026) | Press-reported / GAAP[^cnbc-25][^sf-10k] |
 | Forward guide | None published | FY2027 product revenue **$6,232M** (+39%), raised three times | Company guidance[^sf-q3] |
 | Net retention | >140% (definition undisclosed) | 129% (trailing 12 months, Q3 FY2027) | Company-stated KPIs[^db-54][^sf-q3] |
-| $1M+ customers | >800 at >$1M run-rate (Jan 2026) | 906 at >$1M TTM product revenue (Oct 2026) | Company-stated KPIs[^db-54][^sf-q3] |
+| $1M+ customers | >1,000 at >$1M run-rate (Aug 2026) | 906 at >$1M TTM product revenue (Oct 2026) | Company-stated KPIs[^db-7b][^sf-q3] |
 | Gross margin | >80% non-GAAP subscription GM (Oct 2024 quarter) | 72.6% non-GAAP product GM; 69.2% GAAP (Q3 FY2027); FY2027 guide 73.5% | Non-GAAP / GAAP[^sf-q3] |
 | Profitability | Adjusted FCF positive TTM (no $ disclosed) | GAAP op. margin −12.9%; non-GAAP +16.6% (Q3 FY2027); FY2026 adj. FCF margin 25.5% | Company-stated / GAAP / non-GAAP[^db-7b][^sf-q3][^sf-fin] |
 | Value | **$190B** post-money (2026-08-13); talks at ~$225–232B reported, not closed | Market cap $105.30B; **EV $106.66B** (2026-12-02) | Company-stated; press-reported / market data[^db-7b][^db-talks][^comps-sf] |
@@ -2272,7 +2272,7 @@ The two platforms have converged on product features. They still differ on where
 | Default storage | Delta tables (with UniForm) in **customer** object storage | **Snowflake-managed** micro-partitions; Iceberg tables optional | Product docs (Ch 27) |
 | Catalog | Unity Catalog (open-sourced 2024; Linux Foundation) | Horizon (proprietary) plus donated Apache Polaris | Public record[^uc-oss][^polaris] |
 | Pricing unit | DBU, priced per workload SKU; classic compute excludes the cloud VM bill | Credit, priced per edition; infrastructure always included | Pricing pages (Ch 27) |
-| Postgres / OLTP | Lakebase (Neon), >$100M run-rate | Snowflake Postgres (Crunchy Data), GA Jun 2026 | Company-stated[^db-7b][^summit26] |
+| Postgres / OLTP | Lakebase (Neon), >$100M run-rate | Snowflake Postgres (Crunchy Data), GA Feb 2026 | Company-stated[^db-7b][^summit26] |
 | Agent layer | Agent Bricks; Genie One; Unity AI Gateway; always-on Genie and Genie Ontology GA (Nov 2026) | Cortex Agents; Snowflake CoWork; CoCo; Natoma (closed Jun 2026); Business Ontology (private preview, Nov 2026) | Product launches 2026[^summit26][^uc-dais26][^db-genie][^sf-expedition] |
 | M&A spend (deals with values) | ~$4.4B (MosaicML, Tabular, Neon, Arcion) | ~$1.87B filed; ~$2.36B with press figures | Our sum of `data/ma_deals.csv`[^ma] |
 | Hyperscaler channel | Azure Databricks is a first-party Microsoft service | Marketplace co-sell on AWS, Azure, Google Cloud; >$2B AWS Marketplace sales in CY2025; first-party OCI service planned (announced Oct 2026) | Company-stated[^sf-aws-2b][^sf-oci] |
@@ -2282,11 +2282,11 @@ The two platforms have converged on product features. They still differ on where
 
 **When each wins (author judgment, from [Ch 27](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)):**
 
-- **Databricks wins data engineering and ML at scale.** Spark heritage, Lakeflow, a cheap Jobs SKU, Mosaic AI and open files in the customer's bucket make it the default for engineering-heavy and data-science buyers.
+- **Databricks wins data engineering and ML at scale.** Spark heritage, Lakeflow, a cheap Jobs SKU, Model Serving (ex-Mosaic AI) and open files in the customer's bucket make it the default for engineering-heavy and data-science buyers.
 - **Snowflake wins SQL warehousing and BI for analyst-led organisations.** Incumbency, simplicity, concurrency and finance-team trust keep the analyst seat, although Databricks SQL (>$1.5B run-rate) keeps winning migrations.[^constellation]
 - **Snowflake wins data sharing, marketplace and clean rooms.** The older, denser sharing network (plus Samooha clean rooms) is a network effect that open protocols such as OpenSharing must displace, not just match.
 - **Databricks narrowly wins governance, Postgres and developer agents.** Unity Catalog governs more asset types and is open-sourced, Lakebase reached GA first with a measurable run-rate, and Agent Bricks plus the AI Gateway serve builders. Business-user agents (Genie One vs. CoWork) remain contested.
-- **Both win in the same account, and the hyperscalers win the bundle.** Most large enterprises run both platforms connected by Iceberg and sharing. Microsoft Fabric, BigQuery and AWS bundle substitutes into committed spend. A format-neutral storage posture serves both, which is the obvious option for Everpure to evaluate.
+- **Both win in the same account, and the hyperscalers win the bundle.** Many large enterprises run both platforms connected by Iceberg and sharing. Microsoft Fabric, BigQuery and AWS bundle substitutes into committed spend. A format-neutral storage posture serves both, which is the obvious option for Everpure to evaluate.
 
 ## Key terms
 
@@ -2314,7 +2314,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^codd]: E. F. Codd, "A Relational Model of Data for Large Shared Data Banks," *Communications of the ACM* 13(6), 377–387, https://doi.org/10.1145/362384.362685, published 1970-06; retrieved 2026-11-01 (canonical citation, not live-fetched).
 
-[^so25]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases, published 2025-07; 55.6% (all respondents) and 58.2% (professional developers) as reported by Vonng, "StackOverflow 2025 survey: PostgreSQL," https://blog.vonng.com/en/pg/so2025-pg/, published 2025; press-reported, not read from the survey page (re-check flagged and logged in Ch 2: exact 2025 percentages against survey.stackoverflow.co); retrieved 2026-11-01.
+[^so25]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases, published 2025-07; retrieved 2026-12-30. PostgreSQL: 55.6% of all respondents and 58.2% of professional developers.
 
 [^crdb-license]: Cockroach Labs, "Enterprise license update," https://cockroachlabs.com/enterprise-license-update, published 2024-08-15; SiliconANGLE, "Cockroach Labs changes self-hosting license to single enterprise model," https://siliconangle.com/2024/08/15/cockroach-labs-changes-self-hosting-license-single-enterprise-model/, published 2024-08-15; The Register, https://www.theregister.com/2024/08/19/cockroachdb_abandons_open_core/, published 2024-08-19; It's FOSS (licence history, telemetry), https://itsfoss.com/news/cockcroachdb-no-open-source/, published 2024-08; retrieved 2026-11-01.
 
@@ -2360,7 +2360,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^s3v]: AWS News Blog, "Amazon S3 Vectors now generally available with increased scale and performance," https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance, published 2025-12-02; AWS What's New, "Amazon S3 Vectors is now generally available with 40 times the scale of preview," https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/, published 2025-12-02; latency and cost claims per AWS, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025, published 2025-12; retrieved 2026-11-01. Company-stated.
 
-[^ma]: AI Data Atlas dataset `data/ma_deals.csv` (174 curated deals, the final December 2026 count: 171 dated 2010 to 2026-11-23 plus three 2007 BI deals added for Ch 42; the duplicate Rocket Software–Vertica row found on 2026-12-03 has been removed; each row carries its own source URL, publication date and value basis: disclosed, company-stated, press-reported or undisclosed), as_of 2026-12-03; retrieved 2026-12-03. Deal-table values and dataset statistics in this chapter are read directly from the file, on the same all-rows basis as Ch 39 (recomputed with pandas on 2026-12-03: 92 of 174 valued, 53%; 71 company-disclosed, 41%, counting the one company-stated row, Workday–Sana; median valued deal $882.5M; 82 deals announced in 2025–26, 38 valued, 46%). Rows cited for 2026 changes include MongoDB–Firebolt (MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm: ~$164M cash net of ~$85M cash acquired, closed 2026-11-16, disclosed; MongoDB blog, 2026-11-17), ClickHouse–Xata (ITPro, ~2026-11-09), Dynatrace–Arize (https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize, 2026-10-01), CrowdStrike–Fiddler (CrowdStrike release, 2026-11-03), Cyera–Oasis Security (TechCrunch, 2026-07-28; ~$1B press-reported), ServiceNow–data.world (closed Q3 2025 per ServiceNow's press room), ServiceNow–Pyramid Analytics (https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html, closed 2026-03-10), Snowflake–Natoma (10-Q for the quarter ended 2026-07-31: $128.3M preliminary consideration) and NetApp–PEAK:AIO (HPCwire, 2026-11-02).
+[^ma]: AI Data Atlas dataset `data/ma_deals.csv` (174 curated deals, the final December 2026 count: 171 dated 2010 to 2026-11-23 plus three 2007 BI deals added for Ch 42; the duplicate Rocket Software–Vertica row found on 2026-12-03 has been removed; each row carries its own source URL, publication date and value basis: disclosed, company-stated, press-reported or undisclosed), as_of 2026-12-03; retrieved 2026-12-03. Deal-table values and dataset statistics in this chapter are read directly from the file, on the same all-rows basis as Ch 39 (recomputed with pandas on 2026-12-03: 92 of 174 valued, 53%; 71 company-disclosed, 41%, counting the one company-stated row, Workday–Sana; median valued deal $882.5M; 82 deals announced in 2025–26, 38 valued, 46%). Rows cited for 2026 changes include MongoDB–Firebolt (MongoDB Form 10-Q for the quarter ended 2026-10-31, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm: ~$164M cash net of ~$85M cash acquired, closed 2026-11-16, disclosed; MongoDB blog, 2026-11-17), ClickHouse–Xata (ITPro, ~2026-11-09), Dynatrace–Arize (https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize, 2026-10-01), CrowdStrike–Fiddler (CrowdStrike release, 2026-11-03), Cyera–Oasis Security (Cyera release, 2026-09-03; $1B company-stated), ServiceNow–data.world (closed Q3 2025 per ServiceNow's press room), ServiceNow–Pyramid Analytics (https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html, closed 2026-03-10), Snowflake–Natoma (10-Q for the quarter ended 2026-07-31: $128.3M preliminary consideration) and NetApp–PEAK:AIO (HPCwire, 2026-11-02).
 
 [^redshift-2012]: Computerworld, "Amazon introduces data warehouse service" (Redshift launch; reserved pricing under $1,000/TB/year; AWS estimate of $19,000–25,000/TB/year in-house), https://www.computerworld.com/article/1401411/amazon-introduces-data-warehouse-service.html, published 2012-11-28; retrieved 2026-11-01. In-house figure is an AWS estimate cited from Jeff Barr's launch post.
 
@@ -2382,7 +2382,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster, published 2026-07-13; Dagster homepage banner "Dagster is now part of Prefect," https://dagster.io/, retrieved 2026-12-03; Dagster, "Customer FAQ: Prefect Acquisition," https://dagster.io/dagster-customer-faq, 2026-07; retrieved 2026-12-03. Terms undisclosed; closing date not published.
 
-[^gartner-129]: Reliable (reliamag.com), "The Cost of Bad Manufacturing Data (2026)," analysis of the provenance of Gartner's $12.9M figure (2020 Magic Quadrant for Data Quality Solutions, reference survey of 154 organizations), https://reliamag.com/topics/guides/cost-of-bad-manufacturing-data, published 2026; and Verato, "Gartner DQ," citing Gartner, "12 Actions Data and Analytics Leaders Can Take to Improve Data Quality" (July 2024), https://verato.com/resources/gartner-dq, n.d.; retrieved 2026-11-01. (re-check flagged and logged in Ch 13: confirm wording against the original Gartner document)
+[^gartner-129]: Reliable (reliamag.com), "The Cost of Bad Manufacturing Data (2026)," analysis of the provenance of Gartner's $12.9M figure (2020 Magic Quadrant for Data Quality Solutions, reference survey of 154 organizations), https://reliamag.com/topics/guides/cost-of-bad-manufacturing-data, published 2026-10-06; and TechTarget, "4 data quality challenges that hinder data operations," https://www.techtarget.com/news/4-data-quality-challenges-that-hinder-data-operations/843537/, published 2022-10-26; retrieved 2026-12-30. Press-reported: Gartner's own report is open to its clients only, so its exact wording could not be checked (tried 2026-12-30).
 
 [^mc-pillars]: Monte Carlo, "Introducing the 5 Pillars of Data Observability," https://montecarlodata.com/blog-introducing-the-5-pillars-of-data-observability, published c. 2020 (re-check flagged and logged in Ch 13: original publication date); Monte Carlo, "What Is Data Observability?," https://www.montecarlodata.com/blog-what-is-data-observability/, updated 2025-07-31; retrieved 2026-11-01.
 
@@ -2412,7 +2412,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^textract]: AWS, "Amazon Textract pricing," https://aws.amazon.com/textract/pricing/, living document; and AWS News Blog, "Amazon Textract updates: up to 32% price reduction in 8 AWS Regions…," https://aws.amazon.com/blogs/aws/amazon-textract-updates-up-to-32-price-reduction-in-8-aws-regions-and-up-to-50-reduction-in-asynchronous-job-processing-times, published 2021-08; retrieved 2026-11-01. Rates vary by region.
 
-[^llamaparse]: LlamaIndex, "LlamaParse pricing," https://developers.llamaindex.ai/llamaparse/general/pricing/, living document (tiers at 1/3/10/45 credits per page); credit price of $1.25 per 1,000 credits per usagepricing.com tracker, https://usagepricing.com/blueprint/llamaindex, 2026-08; retrieved 2026-11-01. (re-check flagged and logged in Ch 17: credit price on official page)
+[^llamaparse]: LlamaIndex, "LlamaParse pricing," https://developers.llamaindex.ai/llamaparse/general/pricing/, living document (tiers at 1/3/10/25 credits per page; $1.25 per 1,000 credits on Pay as you go); retrieved 2026-12-30.
 
 [^openai-emb]: OpenAI, "New embedding models and API updates," https://openai.com/index/new-embedding-models-and-api-updates/, published 2024-01-25; retrieved 2026-11-01 (not live-fetched).
 
@@ -2458,7 +2458,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^supabase-f]: Orrick, "Supabase Raises $500 Million at $10.5 Billion Valuation to Accelerate Lead in Agentic Infrastructure," https://www.orrick.com/en/News/2026/06/Supabase-Raises-500-Million-at-10-5-Billion-Valuation-to-Accelerate-Lead-in-Agentic-Infrastructure, published 2026-06; retrieved 2026-11-01. Atlas dataset `data/private_funding.csv`.
 
-[^md-redshift]: MotherDuck blog, "Redshift Files: The Hunt for Big Data," https://motherduck.com/blog/redshift-files-hunt-for-big-data/, published 2024 (re-check flagged and logged in Ch 23: exact date); retrieved 2026-11-01. Vendor analysis of the public Redset data; figures as summarized by search results.
+[^md-redshift]: MotherDuck blog, "Redshift Files: The Hunt for Big Data," https://motherduck.com/blog/redshift-files-hunt-for-big-data/, published 2024-08-07; retrieved 2026-12-30. Vendor analysis of the public Redset data; figures as summarized by search results.
 
 [^s3-pricing]: AWS, "Amazon S3 pricing" (S3 Standard storage, requests and data transfer, US East), https://aws.amazon.com/s3/pricing/, living document; retrieved 2026-11-01. Storage and egress tiers cross-checked against 2026 third-party guides (e.g., CloudForecast, https://www.cloudforecast.io/blog/amazon-s3-pricing-and-optimization-guide/, 2026). (re-check flagged and logged in Ch 24: request prices of $0.005 per 1,000 PUT/LIST and $0.0004 per 1,000 GET not re-confirmed on the live AWS page)
 
@@ -2476,7 +2476,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^sf-fin]: AI Data Atlas dataset `data/company_financials.csv`, Snowflake rows (quarterly product revenue and growth Q4 FY2026–Q2 FY2027; FY2026 SBC $1,599.5M, GAAP operating margin −30.6%, non-GAAP FCF margin 25.5%; FY2027 guidance incl. 74% non-GAAP product GM "lowered on AI workload mix"), sources Snowflake SEC filings and earnings releases (2026-02-25, 2026-05-27, 2026-09-02); retrieved 2026-11-01.
 
-[^summit26]: Flexera, "Snowflake Summit 2026 recap: rebrands, acquisition and 25+ announcements," https://www.flexera.com/blog/perspectives/snowflake-summit-2026/, published 2026-06; IT Brief Australia, "Snowflake renames AI tools amid broader platform push," https://itbrief.com.au/story/snowflake-renames-ai-tools-amid-broader-platform-push, published 2026-06; retrieved 2026-11-01. Secondary recaps (CoWork, CoCo, Cortex Training, Openflow GA, Snowflake Postgres GA).
+[^summit26]: Flexera, "Snowflake Summit 2026 recap: rebrands, acquisition and 25+ announcements," https://www.flexera.com/blog/perspectives/snowflake-summit-2026/, published 2026-06; IT Brief Australia, "Snowflake renames AI tools amid broader platform push," https://itbrief.com.au/story/snowflake-renames-ai-tools-amid-broader-platform-push, published 2026-06; retrieved 2026-11-01. Secondary recaps (CoWork, CoCo, Cortex Training, Openflow GA). Snowflake Postgres GA on 2026-02-24 per Snowflake release notes, https://docs.snowflake.com/release-notes/2026/other/2026-02-24-snowflake-postgres-ga, retrieved 2026-12-30.
 
 [^ceo-sf]: BIIA (reposting Snowflake announcement), "Frank Slootman Steps Down as Snowflake CEO, AI Lead Sridhar Ramaswamy Steps Up," https://www.biia.com/?p=111893, published 2024-02; retrieved 2026-11-01.
 
@@ -2488,7 +2488,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^goog-q3]: Alphabet Inc., Form 8-K Exhibit 99.1, "Alphabet Announces Third Quarter 2026 Results," https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm, published 2026-10-28; via `data/public_comps.csv`; retrieved 2026-11-01. GAAP.
 
-[^msft-q1]: Runtime Wire, "Microsoft revenue hits $92.3 billion as Azure growth accelerates to 48%," https://runtimewire.com/article/microsoft-revenue-hits-92-3-billion-as-azure-growth-accelerates-to-48, published 2026-10; 24/7 Wall St. coverage of the same release; via `data/public_comps.csv` and `meta/verified-facts.md` item 3 (revenue $92.3B +19%, Azure +48%, Microsoft Cloud $63.9B +30%, commercial RPO $677B +73%, capex $39.4B); retrieved 2026-11-01. Press-reported summary of the company release of 2026-10-28/29; FY2027 Q1 = Jul–Sep 2026 (Microsoft FY ends Jun 30). Azure dollar figure (~$33.2B) appears only in secondary coverage (re-check flagged and logged in Ch 28: vs Microsoft IR).
+[^msft-q1]: Microsoft Corp., Form 10-Q for the quarter ended 2026-09-30, https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm, and Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm, both filed 2026-10-28; retrieved 2026-12-30. Q1 FY2027 = Jul–Sep 2026 (FY ends Jun 30). Revenue $92,279M (+19%), Azure $33,165M against $22,384M (+48%), commercial RPO $677B (+73%) and additions to property and equipment $39,367M are GAAP disclosures; Microsoft Cloud $63.9B (+30%) is company-defined.
 
 [^orcl-q1]: StorageNewsletter, "Oracle fiscal 1Q27 financial results," https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results, published 2026-09-23; via `data/public_comps.csv`; retrieved 2026-11-01. Press-reported summary of Oracle's release; FY2027 Q1 = Jun–Aug 2026.
 
@@ -2500,7 +2500,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^redis8]: Phoronix, "Redis 8.0 Released: Now Tri-Licensed With AGPLv3," https://www.phoronix.com/news/Redis-8.0-Goes-AGPLv3, published 2025-05-01; retrieved 2026-11-01.
 
-[^cflt-fin]: AI Data Atlas dataset `data/ch30_confluent_financials.csv` (Confluent GAAP revenue FY2019–FY2025 and Confluent Cloud revenue FY2024–FY2025), compiled from Confluent S-1 and Form 10-K filings, SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001699838&type=10-K; retrieved 2026-11-01. FY2024 ($963.6M) and FY2025 ($1,166.7M; Cloud $624M) confirmed against the FY2025 10-K and release; FY2019–FY2023 values recalled from filings and not re-opened in this session (re-check flagged and logged in Ch 30); FY2024 Cloud revenue derived (estimate).
+[^cflt-fin]: AI Data Atlas dataset `data/ch30_confluent_financials.csv` (Confluent GAAP revenue FY2019–FY2025 and Confluent Cloud revenue FY2024–FY2025; fiscal year = calendar year), checked line by line against Confluent's Form 10-Ks: FY2021 (covers FY2019–FY2021), https://www.sec.gov/Archives/edgar/data/1699838/000095017022002008/cflt-20211231.htm, filed 2022-02-24; FY2023 (FY2021–FY2023), https://www.sec.gov/Archives/edgar/data/1699838/000095017024018036/cflt-20231231.htm, filed 2024-02-21; FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm, filed 2026-02-11. FY2024 Cloud revenue ($492M, +41%) from the Q4 2024 release, Form 8-K Ex. 99.1, https://www.sec.gov/Archives/edgar/data/1699838/000095017025017884/cflt-ex99_1.htm, published 2025-02-11; retrieved 2026-12-30.
 
 [^comps-cflt]: AI Data Atlas dataset `data/public_comps.csv`, Confluent row (EV ~$11.0B; FY2025 revenue $1,167M, +21%; Confluent Cloud $624M, +27%; 9.4x EV/trailing revenue), as of 2026-03-17; sources: IBM 10-Q (above) and Confluent Form 10-K FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm, published 2026; retrieved 2026-11-01. FY2025 figures confirmed against the 10-K and the Business Wire Q4/FY2025 release (meta/verified-facts.md #1).
 
@@ -2554,7 +2554,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^sf-aws-2b]: Snowflake via Business Wire, "Snowflake Doubles AWS Marketplace Growth YoY, Eclipses $2 Billion in Sales…," https://www.businesswire.com/news/home/20251203483596/en/, published 2025-12-03; Amazon press, https://press.aboutamazon.com/aws/2025/12/snowflake-doubles-aws-marketplace-growth-yoy-eclipses-2-billion-in-sales-as-new-integrations-accelerate-enterprise-data-and-ai-adoption, 2025-12; retrieved 2026-11-01. Company-stated.
 
-[^aws-fees]: AWS, "AWS Marketplace announces simplified and reduced listing fees for sellers," https://aws.amazon.com/about-aws/whats-new/2024/01/aws-marketplace-simplified-reduced-listing-fees/, published 2024-01; AWS Marketplace Seller Guide, "Understanding listing fees for AWS Marketplace sellers," https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html, living document (fees effective 2024-01-05; CPPO +0.5 pt); retrieved 2026-11-01. A 2026 CRN Australia report says the professional-services listing fee fell from 2.5% to 0.5%, https://www.crn.com.au/news/2026/cloud/aws-marketplace-slashes-listing-fee-for-professional-service (re-check flagged and logged in Ch 40: date and effective terms).
+[^aws-fees]: AWS, "AWS Marketplace announces simplified and reduced listing fees for sellers," https://aws.amazon.com/about-aws/whats-new/2024/01/aws-marketplace-simplified-reduced-listing-fees/, published 2024-01; AWS Marketplace Seller Guide, "Understanding listing fees for AWS Marketplace sellers," https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html, living document (fees effective 2024-01-05; CPPO +0.5 pt); retrieved 2026-12-30. Professional-services private offers pay 0.5%, down from 2.5%, since 2026-06-16 (new offers only), https://aws.amazon.com/about-aws/whats-new/2026/06/reduce-listing-fee-professional-services-aws-marketplace/; and 0% when sold in a qualifying multi-product offer accepted on or after 2026-09-01, https://aws.amazon.com/about-aws/whats-new/2026/09/aws-marketplace-fee-professional-services/.
 
 [^gcp-vrs]: Google Cloud documentation, "Overview of the Vendor Net Revenue Schedule," https://docs.cloud.google.com/marketplace/docs/partners/migrations/variable-revenue-share, living document (effective 2025-04-21); Google Cloud blog, "Upgrades to Google Cloud Marketplace for partners," https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners, 2025; retrieved 2026-11-01.
 
@@ -2564,7 +2564,7 @@ The two platforms have converged on product features. They still differ on where
 
 [^g-dbms-fc]: Gartner, "Forecast: Database Management Systems, Worldwide, 2023–2029, 2025 Update," abstract, https://www.gartner.com/en/documents/7229830, published 2025-12; retrieved 2026-11-01. Analyst forecast.
 
-[^sf-id26]: Platform Aeronaut transcript summary, "Summit and welcome to Investor Day 2026," https://transcripts.platformaeronaut.com/summaries/summit-and-welcome-to-investor-day-2026-06-02-SNOW, published 2026-06-02; retrieved 2026-11-01. AI-generated summary; weak source. (re-check flagged and logged in Ch 41: ~$225B and >$460B on Snowflake's 2026 deck)
+[^sf-id26]: Snowflake, "Investor Day 2026" presentation, market-opportunity slide, https://s26.q4cdn.com/463892824/files/doc_presentations/2026/Jun/02/Snowflake-Investor_Day_2026_vF.pdf, published 2026-06-02; retrieved 2026-12-30. Company estimate: $225B in FY26, $460B in FY31.
 
 [^cflt-q1]: MarketBeat, Confluent Q1 2025 earnings call transcript (CEO cites $100B+ addressable market), https://www.marketbeat.com/earnings/reports/2025-4-30-confluent-inc-stock, published 2025-04-30; retrieved 2026-11-01. Company-stated.
 

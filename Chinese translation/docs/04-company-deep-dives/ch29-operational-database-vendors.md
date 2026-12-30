@@ -20,10 +20,10 @@
 | Supabase | 非上市，风险投资支持 | Paul Copplestone（联合创始人） | 未披露收入；开发者 >13M（公司披露） | n/d | 投后估值 $10.5B（2026 年 6 月，最新定价估值）；2026 年 10 月由 GIC 领投追加 $150M，未披露估值[^supabase-f][^supabase-turso] |
 | Neon → Databricks Lakebase | 被 Databricks 收购（2025 年 5 月宣布） | n/a（已并入 Databricks） | Lakebase 年化运行率 >$100M（2026 年 7 月） | 公司披露的年化运行率[^db-7b] | 交易约 $1B（媒体报道）[^neon-deal] |
 | Crunchy Data → Snowflake Postgres | 被 Snowflake 收购（2025 年 6 月） | n/a（已并入 Snowflake） | Snowflake Postgres 正式发布（GA，2026 年 6 月） | 公司披露[^sf-pg] | 收购对价 $164.5M（10-Q）；媒体报道约 $250M（WSJ）[^crunchy] |
-| Redis Inc. | 非上市，风险投资支持 | Rowan Trollope [VERIFY] | 未披露收入 | n/d | >$2B（G 轮，$110M，由 Tiger Global 领投，2021 年 4 月；公司披露）[^redis-g] |
+| Redis Inc. | 非上市，风险投资支持 | Rowan Trollope | 未披露收入 | n/d | >$2B（G 轮，$110M，由 Tiger Global 领投，2021 年 4 月；公司披露）[^redis-g] |
 | Couchbase | 非上市（Haveli 私有化于 2025 年 9 月完成） | n/d | 最后一个公开财年收入 $209.5M，+16%（FY2025，截至 2025-01-31） | GAAP，退市前[^couchbase-fy25] | 按每股 $24.50 计股权价值约 $1.5B（约为过去 12 个月收入的 7 倍，我们的计算）[^couchbase] |
 | Cockroach Labs | 非上市，风险投资支持 | Spencer Kimball（联合创始人） | 未披露收入 | n/d | $5B（F 轮，2021 年 12 月；媒体报道）[^crdb-f] |
-| SingleStore | 非上市（Vector Capital 控股收购，2025 年 9 月） | n/d | 未披露收入 | n/d | 股权价值约 $500M（Bloomberg 援引知情人士，非公司披露）[^singlestore] |
+| SingleStore | 非上市（Vector Capital 控股收购，2025 年 10 月完成） | Raj Verma | 未披露收入 | n/d | 股权价值约 $500M（Bloomberg 援引知情人士，非公司披露）[^singlestore] |
 | DataStax | 被 IBM 收购（2025 年 5 月完成） | n/a | n/d | n/d | 交易金额未披露[^datastax] |
 | Xata → ClickHouse Managed Postgres | 被 ClickHouse 收购（2026-11-09） | n/a（已并入 ClickHouse） | ClickHouse Managed Postgres 同日在 AWS 上正式可用 | 公司披露[^ch-xata] | 未披露 |
 
@@ -37,13 +37,13 @@
 
 剥去品牌名称后，运营型数据库市场的形态其实很简单。
 
-**第 1 层：商业关系型在位者。** Oracle Database、Microsoft SQL Server 和 IBM Db2 仍在运行全球大部分记录系统（systems of record）：ERP、核心银行、计费、电信。它们的收入主要来自多年前售出许可证的维护与支持费用，以及迁移到各厂商自有云的路径。DB-Engines 的流行度排名统计的是网络提及、招聘和搜索热度而非收入，它仍将 Oracle、MySQL（同样归 Oracle 所有）和 SQL Server 列为前三，PostgreSQL 第四，MongoDB 第五（2026 年 7 月，二手报道）。[^dbe-jul]
+**第 1 层：商业关系型在位者。** Oracle Database、Microsoft SQL Server 和 IBM Db2 仍在运行全球大部分记录系统（systems of record）：ERP、核心银行、计费、电信。它们的收入主要来自多年前售出许可证的维护与支持费用，以及迁移到各厂商自有云的路径。DB-Engines 的流行度排名统计的是网络提及、招聘和搜索热度而非收入，它仍将 Oracle、MySQL（同样归 Oracle 所有）和 SQL Server 列为前三，PostgreSQL 第四，MongoDB 第五（2026 年 12 月）。PostgreSQL 与 SQL Server 的差距已不足 0.5 分（689.2 对 689.7）。[^dbe-jul]
 
-**第 2 层：超大规模云厂商的托管数据库。** Amazon RDS 和 Aurora、Azure SQL 和 Azure Database for PostgreSQL、Google Cloud SQL、AlloyDB 和 Spanner，以及 DynamoDB 和 Cosmos DB。它们如今是新增 OLTP 容量的最大渠道。Gartner 的公开摘要显示云 DBMS 约占市场的五分之三，但这一份额是推算出来的参考数字。[^gartner-cloud] [第 28 章](ch28-hyperscaler-data-platforms.md)深入介绍了超大规模云厂商。
+**第 2 层：超大规模云厂商的托管数据库。** Amazon RDS 和 Aurora、Azure SQL 和 Azure Database for PostgreSQL、Google Cloud SQL、AlloyDB 和 Spanner，以及 DynamoDB 和 Cosmos DB。它们如今是新增 OLTP 容量的最大渠道。Gartner 估计 2022 年云服务占 DBMS 市场的 55%；AWS 对 Gartner 2025 年研究的摘要称，在 2024 年 $119.7B 的市场中云占 64%（分析机构估计）。[^gartner-cloud] [第 28 章](ch28-hyperscaler-data-platforms.md)深入介绍了超大规模云厂商。
 
 **第 3 层：独立厂商。** MongoDB 是已形成规模的幸存者。围绕它的是一圈风险投资支持的专业厂商：分布式 SQL（Cockroach Labs、Yugabyte、PingCAP）、内存与键值（Redis、Aerospike）、宽列（ScyllaDB、DataStax），以及多模型或混合事务分析处理（HTAP）引擎（Couchbase、SingleStore）。它们大多按 2021 年的估值融资，此后要么被出售、要么被私有化，要么再没有新的定价轮次。
 
-**第 4 层：Postgres 生态。** PostgreSQL 本身是一个采用宽松许可证、不受任何公司控制的社区项目。商业价值来自围绕它的包装：托管服务（managed service）（Supabase、Neon、Crunchy、PlanetScale、EDB，以及每一家超大规模云厂商）和扩展（pgvector、PostGIS、TimescaleDB、Citus）。开发者调查显示了这一结果。在 Stack Overflow 的调查中，PostgreSQL 的使用率从 2024 年占受访者的 48.7% 上升到 2025 年媒体报道的 55.6%，为所有数据库中最高。2026 年上半年，PostgreSQL 在 DB-Engines 上的得分增幅也居所有系统之首。[^so24][^so25][^dbe-h1]
+**第 4 层：Postgres 生态。** PostgreSQL 本身是一个采用宽松许可证、不受任何公司控制的社区项目。商业价值来自围绕它的包装：托管服务（managed service）（Supabase、Neon、Crunchy、PlanetScale、EDB，以及每一家超大规模云厂商）和扩展（pgvector、PostGIS、TimescaleDB、Citus）。开发者调查显示了这一结果。在 Stack Overflow 的调查中，PostgreSQL 的使用率从 2024 年占受访者的 48.7% 上升到 2025 年的 55.6%，为所有数据库中最高。2026 年上半年，PostgreSQL 在 DB-Engines 上的得分增幅也居所有系统之首。[^so24][^so25][^dbe-h1]
 
 <a id="the-strategic-arc-20182026"></a>
 ### 战略演进，2018–2026
@@ -62,7 +62,7 @@ timeline
     2026 : Supabase 估值达 105 亿美元 : Lakebase 与 Snowflake Postgres 正式发布 : Databricks 收购 Electric : Desai 离开 MongoDB 加入 Meta，Ittycheria 回归任临时 CEO : Supabase 收购 Turso : ClickHouse 收购 Xata : MongoDB 收购 Firebolt : Azure HorizonDB 正式可用
 ```
 
-*图 29.2 — 许可证变更集中在 2018–2019 年和 2024 年；收购集中在 2025–2026 年。第一波浪潮旨在抵御云转售商；第二波旨在掌控 AI 构建的应用所起步的数据库。MongoDB 收购 Firebolt（2026 年 11 月）是首次反方向的举动：一家运营型数据库厂商收购了一个分析引擎。*[^mdb-firebolt][^ch-xata][^mdb-sspl][^crdb-license][^yb-license][^redis-2024][^valkey][^scylla][^redis][^neon-deal][^crunchy][^couchbase][^singlestore][^electric][^supabase-turso]
+*图 29.2 — 许可证变更集中在 2018–2019 年和 2024 年；收购集中在 2025–2026 年。第一波浪潮旨在抵御云转售商；第二波旨在掌控 AI 构建的应用所起步的数据库。MongoDB 收购 Firebolt 和 EDB 收购 Altinity（均在 2026 年 11 月）是首批反方向的举动：运营型数据库厂商收购分析业务。*[^edb-altinity][^mdb-firebolt][^ch-xata][^mdb-sspl][^crdb-license][^yb-license][^redis-2024][^valkey][^scylla][^redis][^neon-deal][^crunchy][^couchbase][^singlestore][^electric][^supabase-turso]
 
 > **类比：重新授权相当于修改版税表。** 从 Apache 或 BSD 切换到 SSPL、BSL 或 RSAL，在经济上类似于知识产权（IP）授权方针对某一类被许可方重写版税表。自行部署的终端用户仍然一分不付。而规模化变现该 IP 的那一类，即以服务形式提供该数据库的云厂商，如今被要求要么付费，要么开源其整个服务栈，而没有任何超大规模云厂商会这样做。与半导体 IP 一样，授权方的议价能力取决于转换成本。当被许可方有能力资助一个兼容的替代品（Redis 的 Valkey、MongoDB API 的 DocumentDB）时，修改版税表的结果不是提高版税，而是把最大的被许可方推出生态。
 
@@ -200,16 +200,16 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 
 *图 29.5 — MongoDB 年度收入（GAAP）。FY2021 至 FY2026 收入大约翻了两番，但增速从约 48% 放缓至约 19%（FY2025），随后在 FY2026（2025 年 2 月–2026 年 1 月）重新加速至约 23%。资料来源：`data/company_financials.csv`。*
 
-![MongoDB 季度 GAAP 收入双面板图，从 Q1 FY2024 的 $368M 增至 Q2 FY2027 的 $772M，同比增速在 Q2 FY2025 降至约 13%、Q3 FY2026 为 19%，随后在 Q4 FY2026 回升至 27%、Q2 FY2027 约 30%](../../../docs/assets/charts/ch29_mongodb_atlas.png)
+![MongoDB 季度 GAAP 收入双面板图，从 Q1 FY2024 的 $368M 增至 Q3 FY2027 的 $782M，同比增速在 Q2 FY2025 降至约 13%、Q3 FY2026 为 19%，随后在 Q4 FY2026 回升至 27%、Q2 FY2027 约 30%，Q3 FY2027 放缓至 24%](../../../docs/assets/charts/ch29_mongodb_atlas.png)
 
-*图 29.6 — 季度视角。增速在 Q2 FY2025 触及 13% 的低点、Q3 FY2026 为 19%，随后重新加速至 27% 和约 30%，之后在 Q3 FY2027 放缓至 24%（Q1 FY2027 $687.6M，+25%；Q3 FY2027 $781.7M，+24%）。[^mdb-q1][^mdb-q3] 资料来源：`data/ch29_mongodb_quarterly.csv`；Q4 FY2026 之前的季度未经实时核实，但与 10-K 年度合计数一致。*[^mdb-qtr]
+*图 29.6 — 季度视角。增速在 Q2 FY2025 触及 13% 的低点、Q3 FY2026 为 19%，随后重新加速至 27% 和约 30%，之后在 Q3 FY2027 放缓至 24%（Q1 FY2027 $687.6M，+25%；Q3 FY2027 $781.7M，+24%）。[^mdb-q1][^mdb-q3] 资料来源：`data/ch29_mongodb_quarterly.csv`，取自 MongoDB 季度业绩新闻稿（Form 8-K）。*[^mdb-qtr]
 
 | 指标 | Q3 FY2027（2026 年 8–10 月；最新） | Q2 FY2027（2026 年 5–7 月） | 口径 | 来源 |
 |---|---|---|---|---|
 | 总收入 | $781.7M，同比 +24% | $771.8M，同比 +30% | GAAP | [^mdb-q3][^mdb-q2] |
 | 订阅 / 服务收入 | $757.7M / $24.0M | $747.1M / $24.6M | GAAP | [^mdb-q3][^mdb-q2] |
 | Atlas 收入增速 | 同比 +29% | 同比 +29% | 公司披露 | [^mdb-q3][^mdb-q2] |
-| Atlas 收入占比 | 约 77%（据 10-Q 为 $605.4M） | 约 73%（约 $565.9M，第三方拆分）；FY2026 为 73%；FY2025 为 70% | 10-Q 收入分解；百分比为我们的计算或公司披露 | [^mdb-10q-q3][^mdb-ars][^mdb-q2] |
+| Atlas 收入占比 | 约 77%（据 10-Q 为 $605.4M） | 约 73%（据 10-Q 为 $565.9M）；FY2026 为 73%；FY2025 为 70% | 10-Q 收入分解；百分比为我们的计算或公司披露 | [^mdb-10q-q3][^mdb-ars][^mdb-q2] |
 | Enterprise Advanced 及其他 | 同比 +10% | 同比 +36% | 公司披露 | [^mdb-q3][^mdb-q2] |
 | 毛利率 | 非 GAAP 74.6% | GAAP 74% / 非 GAAP 76% | GAAP / 非 GAAP | [^mdb-q3][^mdb-q2] |
 | 营业利润 | GAAP $34.1M；非 GAAP $161.0M（利润率 20.6%） | GAAP $28.4M；非 GAAP 利润率 24%（一年前为 15%） | GAAP / 非 GAAP | [^mdb-q3][^mdb-q2] |
@@ -219,12 +219,12 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | 指引 | FY2027 $3,055–3,060M（上调）；Q4 FY2027 $814–819M；FY2027 非 GAAP 营业利润 $641.7–645.7M | FY2027 $2.99–3.03B；Atlas 约 27%；Q3 $756–761M | 公司指引 | [^mdb-q3][^mdb-q2] |
 | EV / 未来 12 个月收入 | 6.4x（EV $19.47B ÷ 指引中值 $3.058B，2026-12-02） | 9.0x（EV $27.14B ÷ $3.01B，2026-10-20） | 市场数据；未来 12 个月收入为替代值 | [^comps-mdb] |
 
-*图 29.7 — MongoDB 关键数字，最近两个季度。Q2 FY2027 的 Atlas 占比、营业利润率、净利润和 EA 增速依据整合者对新闻稿的实时核查（`meta/verified-facts.md` 第 7 项）；Q3 FY2027 数据依据 2026-12-01 的新闻稿和 10-Q。两个季度显示了期限许可证确认时点的影响：Q2 包含了波动较大的一次性确认的 Enterprise Advanced 许可证收入（EA +36%），Q3 则没有（EA +10%），因此总增速从 30% 降至 24%，而 Atlas 保持在 29%。Q3 收入仍比 $756–761M 的指引高出约 $21–26M，且本财年三次发布业绩时每次都上调了全年指引（Q1：$2.92–2.96B）。[^mdb-q1]*
+*图 29.7 — MongoDB 关键数字，最近两个季度。两个季度的数据均依据提交给 SEC 的业绩新闻稿和 10-Q。两个季度显示了期限许可证确认时点的影响：Q2 包含了波动较大的一次性确认的 Enterprise Advanced 许可证收入（EA +36%），Q3 则没有（EA +10%），因此总增速从 30% 降至 24%，而 Atlas 保持在 29%。Q3 收入仍比 $756–761M 的指引高出约 $21–26M，且本财年三次发布业绩时每次都上调了全年指引（Q1：$2.92–2.96B）。[^mdb-q1]*
 
 **增速为何重新加速。** 三股力量共同作用，按重要性大致排序如下：
 
-1. **Atlas 用量恢复。** 在 FY2024–25，客户优化云支出、新工作负载爬坡缓慢，Atlas 增速逐步滑落至 20% 区间中段 [VERIFY: FY2025–FY2026 各季度 Atlas 增速]。Atlas 在大得多的基数上于 Q1、Q2 和 Q3 FY2027 各增长 29%（公司披露），媒体摘要称全年 Atlas 展望已上调至约 28%（媒体报道）。[^mdb-q1][^mdb-q2][^mdb-q3] 按 Atlas 约占四分之三的收入结构计算，仅 Atlas 就贡献了约 21–22 个百分点的总增速（0.73–0.75 × 29%，我们的计算）。这就是为什么 Q3 放缓至 24% 并不像表面看起来那么严重：几乎全部放缓都来自业务中非 Atlas 的那四分之一。
-2. **Enterprise Advanced 不再拖累。** FY2025 面临前一年一次性确认的异常大额多年期 EA 交易带来的高基数，管理层曾将此列为不利因素 [VERIFY: FY2025 多年期许可证不利因素的规模]。这在图 29.6 中 Q2 FY2025 13% 的增速上清晰可见。高基数消化后，业务中非 Atlas 的那四分之一不再拉低增速，Q4 FY2026（+27%）显示 EA 重新作出贡献。同样的机制如今反向起作用：Q2 FY2027 强劲的 EA 季度（+36%）导致 Q3 仅 +10%，而 Q4 的比较基数 Q4 FY2026 本身也是一个 EA 占比较高的季度。
+1. **Atlas 用量恢复。** 在 FY2024–25，客户优化云支出、新工作负载爬坡缓慢，Atlas 增速从 Q1 FY2025 的 32% 逐季滑落至 27%、26%，并在 Q4 FY2025 触及 24% 的低点；随后在 FY2026 的四个季度回升至 26%、29%、30% 和 29%（公司披露）。[^mdb-qtr] Atlas 在大得多的基数上于 Q1、Q2 和 Q3 FY2027 各增长 29%（公司披露），管理层于 2026-12-01 将全年 Atlas 增速预期从 27% 上调至约 28%（公司指引）。[^mdb-q1][^mdb-q2][^mdb-q3] 按 Atlas 约占四分之三的收入结构计算，仅 Atlas 就贡献了约 21–22 个百分点的总增速（0.73–0.75 × 29%，我们的计算）。这就是为什么 Q3 放缓至 24% 并不像表面看起来那么严重：几乎全部放缓都来自业务中非 Atlas 的那四分之一。
+2. **Enterprise Advanced 不再拖累。** FY2025 面临前一年一次性确认的异常大额多年期 EA 交易带来的高基数，管理层曾将此列为不利因素。管理层估算，FY2024 多出的多年期许可证收入约 $40M，另有超过 $40M 来自未使用的 Atlas 承诺额，后者在 FY2025 将降至接近零（公司披露）。这在图 29.6 中 Q2 FY2025 13% 的增速上清晰可见：当季非 Atlas 订阅收入下降 13%，至 $124.1M（GAAP，百分比为我们的计算）。FY2026 又被提示将再失去约 $50M 多年期收入（媒体报道），Q3 FY2026（即增速 19% 的低谷季度）非 Atlas 订阅收入下降 7%。[^mdb-multiyear] 高基数消化后，业务中非 Atlas 的那四分之一不再拉低增速，Q4 FY2026（+27%）显示 EA 重新作出贡献。同样的机制如今反向起作用：Q2 FY2027 强劲的 EA 季度（+36%）导致 Q3 仅 +10%，而 Q4 的比较基数 Q4 FY2026 本身也是一个 EA 占比较高的季度。
 3. **AI 时代的新工作负载。** MongoDB 认为，AI 应用需要灵活的模式以及紧邻运营数据的向量检索，而 Voyage 的模型能提升检索质量。[^voyage][^mdb-vs] 更干净的证据是 Atlas 的加速。公司未披露任何 AI 专项收入数字，因此应将增长归因于 AI 视为管理层叙事加相关性。
 
 **管理层。** 自 2014 年起担任 CEO 的 Dev Ittycheria 将职位交给了 **Chirantan "CJ" Desai**，后者此前任 Cloudflare 产品与工程总裁。MongoDB 于 2025-11-03 宣布此次变更，2025-11-10 生效。Desai 的任期很短：**2026-09-28，他卸任并加入 Meta**，董事会在物色正式继任者期间**任命 Ittycheria 为临时总裁兼 CEO**。2026-12-01 发布的 Q3 FY2027 新闻稿仍称 Ittycheria 为临时 CEO，截至 2026-12-03 尚未宣布正式任命。[^mdb-ceo][^mdb-q3] 这位临时 CEO 并非看守者：Firebolt 收购在他第二个任期开始七周后即完成交割。[^mdb-10q-q3] 重新加速始于第一次交接前后的几个季度，因此主要建立在 Ittycheria 任内推行的市场进入（GTM）调整之上，而他如今又重新掌舵。对分析师而言，问题在于执行风险和继任者搜寻的时长，而非战略转向：临时 CEO 正是当前 Atlas 优先模式的缔造者。不过，CEO 在任十个月便离职，仍是值得追问的公司治理黄灯信号。
@@ -234,7 +234,7 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 <a id="the-private-postgres-and-nosql-companies"></a>
 ### 非上市的 Postgres 与 NoSQL 公司
 
-本章中没有任何非上市厂商公布经审计的收入。估值定价反而说明了问题。Supabase 的估值从 $2B（2025 年 4 月）升至 $5B（2025 年 10 月），再升至 $10.5B（2026 年 6 月），投资者明确表示买的是"智能体式基础设施"。其 2026 年 10 月由 GIC 领投的 $150M 追加融资未披露估值；早前单一来源报道的 $10.65B 看起来只是简单相加，不应采用。Supabase 称有超过 13M 开发者使用其平台，约 70% 的新数据库由智能体或 AI 工具创建（公司披露）。[^supabase-e][^supabase-f][^supabase-turso] Cockroach Labs 的 $5B 估值来自 2021 年 12 月，此后未发现新的定价轮次。[^crdb-f] Couchbase、SingleStore 和 DataStax 通过私募股权或战略买家退出，按多数说法，成交价格低于其 2021 年的峰值 [VERIFY: DataStax 与 SingleStore 2021–22 年的估值]。
+本章中没有任何非上市厂商公布经审计的收入。估值定价反而说明了问题。Supabase 的估值从 $2B（2025 年 4 月）升至 $5B（2025 年 10 月），再升至 $10.5B（2026 年 6 月），投资者明确表示买的是"智能体式基础设施"。其 2026 年 10 月由 GIC 领投的 $150M 追加融资未披露估值；早前单一来源报道的 $10.65B 看起来只是简单相加，不应采用。Supabase 称有超过 13M 开发者使用其平台，约 70% 的新数据库由智能体或 AI 工具创建（公司披露）。[^supabase-e][^supabase-f][^supabase-turso] Cockroach Labs 的 $5B 估值来自 2021 年 12 月，此后未发现新的定价轮次。[^crdb-f] Couchbase、SingleStore 和 DataStax 通过私募股权或战略买家退出，而可以核对的估值表明结果并不理想。Couchbase 以每股 $24.50 私有化，四年前的 IPO 发行价为 $24.00。[^couchbase] SingleStore 在 2022 年 7 月自称估值超过 $1.3B（公司披露），2025 年的收购据报股权价值约 $500M（媒体报道）。[^singlestore] DataStax 在 2022 年 6 月的估值为 $1.6B（媒体报道），IBM 未披露收购价格。[^datastax]
 
 <a id="customers-and-go-to-market"></a>
 ## 客户与市场进入
@@ -243,7 +243,7 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 
 **MongoDB** 采用双速模式。自助式开发者漏斗（Community Edition、Atlas 免费层、高校项目）为企业现场销售团队输送线索，后者销售 Atlas 承诺合同和 EA。截至 FY2026 年末，MongoDB 拥有超过 65,200 名客户；截至 Q3 FY2027 末超过 71,900 名，其中超过 70,600 名使用 Atlas，3,080 名的 ARR 至少为 $100K（公司披露）。[^mdb-q4][^mdb-q3] 超大规模云厂商的云市场（marketplace）也是合作伙伴：Atlas 通过 AWS、Azure 和 Google 的云市场销售，客户因此可以用它来抵扣云承诺消费额度（committed spend）。
 
-**Postgres 挑战者**由开发者主导，并越来越多地由智能体主导。Supabase 把自己定位为 AI 应用构建工具的默认后端，并称其平台上约 70% 的新数据库如今由智能体或 AI 工具创建（公司披露，2026 年 10 月）。[^supabase-turso]Neon 在被 Databricks 收购时表示，其平台上创建的数据库中超过 80% 是由 AI 智能体自动配置的（公司披露，媒体报道）。[^neon-deal] 这一个统计数字就解释了 2025–26 年的大部分交易。如果由智能体创建数据库，那么智能体默认选用的平台无需一通销售电话就能拿下新工作负载。
+**Postgres 挑战者**由开发者主导，并越来越多地由智能体主导。Supabase 把自己定位为 AI 应用构建工具的默认后端，并称其平台上约 70% 的新数据库如今由智能体或 AI 工具创建（公司披露，2026 年 10 月）。[^supabase-turso]Neon 在被 Databricks 收购时表示，其平台上创建的数据库中超过 80% 是由 AI 智能体自动配置的（公司披露）。[^neon-deal] 这一个统计数字就解释了 2025–26 年的大部分交易。如果由智能体创建数据库，那么智能体默认选用的平台无需一通销售电话就能拿下新工作负载。
 
 <a id="ma-and-investments"></a>
 ## 并购与投资
@@ -257,14 +257,15 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | 2025 年 5 月 | Databricks | Neon | 约 $1B（媒体报道） | 面向智能体的无服务器 Postgres | Lakebase；至 2026 年 7 月年化运行率 >$100M[^neon-deal][^db-7b] |
 | 2025 年 6 月 | Snowflake | Crunchy Data | $164.5M（10-Q；媒体报道约 $250M） | 企业级 Postgres | Snowflake Postgres 于 2026 年 6 月正式发布；镜像至 Snowflake[^crunchy][^sf-pg] |
 | 2025 年 6–9 月 | Haveli Investments | Couchbase | 约 $1.5B（每股 $24.50 现金） | 私募股权对一家增长较慢的 NoSQL 厂商进行私有化 | 2025-09-24 完成；退市[^couchbase] |
-| 2025 年 9 月 | Vector Capital | SingleStore | 股权价值约 $500M（Bloomberg 援引知情人士） | 控股收购 | 交割未获确认 [VERIFY][^singlestore] |
+| 2025 年 9–10 月 | Vector Capital | SingleStore | 股权价值约 $500M（Bloomberg 援引知情人士） | 控股收购 | 2025-10-16 完成（公司披露）；Vector 持多数股权，GV、Dell Technologies Capital 和 IBM 继续持股[^singlestore] |
 | 2025 年 10 月 | Databricks | Mooncake Labs | 未披露 | Postgres 到列式存储的镜像 | 并入 Lakebase[^mooncake] |
 | 2026 年 8 月 | Databricks | Electric（PGlite） | 未披露 | 面向智能体沙箱的嵌入式/本地 Postgres | 已宣布；截至 2026-12-03 交割未见报道[^electric] |
 | 2026 年 10 月 | Supabase | Turso | 未披露 | 基于 SQLite 的智能体数据库 | 与 $150M 融资一同宣布；2026 年 11 月下旬仍列为计划中[^supabase-turso] |
+| 2026 年 11 月 | EDB | Altinity | 未披露 | 为 EDB Postgres AI 引入基于 ClickHouse 的实时分析 | 2026-11-05 宣布；Altinity 工程师并入 EDB[^edb-altinity] |
 | 2026 年 11 月 | ClickHouse | Xata | 未披露 | 智能体原生 Postgres：即时分支、缩容至零 | 已完成；并入 ClickHouse Managed Postgres（同日正式可用）[^ch-xata] |
 | 2026 年 11 月 | MongoDB | Firebolt | 现金约 $164M，已扣除所获得的约 $85M 现金（10-Q） | 紧邻运营型数据库的实时分析引擎 | 2026-11-16 完成；“实时分析”处于候补名单阶段[^mdb-firebolt][^mdb-10q-q3] |
 
-*图 29.8 — 交易。有三个模式尤为突出。分析型平台在收购 Postgres（Neon、Crunchy、Mooncake、Electric，如今还有 ClickHouse–Xata）。私募股权或战略买家在吸收那些缺乏自有云的 NoSQL 厂商（Couchbase、SingleStore、DataStax）。而在 2026 年 11 月，方向首次逆转：一家运营型数据库厂商收购了一个分析引擎（MongoDB–Firebolt）。资料来源：`data/ma_deals.csv`、`data/private_funding.csv`。*
+*图 29.8 — 交易。有三个模式尤为突出。分析型平台在收购 Postgres（Neon、Crunchy、Mooncake、Electric，如今还有 ClickHouse–Xata）。私募股权或战略买家在吸收那些缺乏自有云的 NoSQL 厂商（Couchbase、SingleStore、DataStax）。而在 2026 年 11 月，方向首次逆转：运营型数据库厂商开始收购分析业务（EDB–Altinity、MongoDB–Firebolt）。资料来源：`data/ma_deals.csv`、`data/private_funding.csv`。*
 
 **迄今为止的整合结果。** Neon 是最明确的成功案例。Lakebase 在交易宣布约 14 个月后突破了公司披露的 $100M 年化运行率。[^db-7b] Crunchy 的价格是解读媒体报道的一课：10-Q 显示现金对价为 $164.5M，而宣布时的报道约为 $250M。[^crunchy] MongoDB"收购托管商"的模式（mLab，2018 年）在业内被反复复制，而 Voyage 是一种更新的"收购模型"变体。IBM 收购 DataStax 是押注 Langflow 和向量检索能把 watsonx 带入 AI 应用构建。其成效尚未在 IBM 的披露中体现。
 
@@ -285,20 +286,20 @@ Oracle 的合并数据如今由 AI 基础设施驱动，而非数据库。Q1 FY2
 | Neon / Lakebase | 无服务器 Postgres | Apache 2.0（Neon） | Databricks 云 | Databricks | 交易约 $1B（2025 年 5 月） | Lakebase 年化运行率 >$100M（公司披露，2026 年 7 月） | 智能体创建的数据库；分支 |
 | Crunchy / Snowflake Postgres | Postgres | Postgres License | Snowflake 云 | Snowflake | 交易 $164.5M（2025 年 6 月） | n/d | 镜像至 Snowflake AI 技术栈 |
 | PlanetScale | MySQL（Vitess）与 Postgres | Vitess 为 Apache 2.0；服务为专有 | 云；Metal NVMe | 非上市 | 最近披露轮次：由 Kleiner Perkins 领投的 $50M C 轮（2021 年 11 月）；未披露估值[^planetscale-c] | n/d | n/d |
-| EDB | 企业级 Postgres | Postgres License + 专有工具 | 本地、云 | Bain Capital [VERIFY] | n/d | n/d | EDB Postgres AI [VERIFY] |
+| EDB | 企业级 Postgres | Postgres License + 专有工具 | 本地、云 | Bain Capital（自 2022 年起持多数股权） | n/d | n/d | EDB Postgres AI 平台；经由 Altinity 获得 ClickHouse 分析能力（2026 年 11 月收购）[^edb-altinity] |
 | Redis | 内存键值、向量 | RSALv2 / SSPLv1 / AGPLv3（Redis 8） | Redis Cloud；软件 | 非上市 | >$2B（2021 年 4 月，公司披露） | n/d | 向量集合；语义缓存；智能体记忆 |
-| Valkey | 内存键值 | BSD-3 | AWS、Google、自部署 | Linux Foundation | n/a | n/a | 向量检索开发中 [VERIFY] |
-| Couchbase | 文档，内存优先 | BSL（服务器）[VERIFY] | Capella 云；自管理；移动端 | Haveli（非上市） | 私有化约 $1.5B（2025 年 9 月） | FY2025 $209.5M（GAAP，最后一个公开年度）；退市后 n/d | Capella AI 服务 [VERIFY] |
-| CockroachDB | 分布式 SQL（Postgres 线协议） | 专有企业许可证（收入低于 $10M 者免费） | 自托管；Cockroach Cloud | 非上市 | $5B（2021 年 12 月） | n/d | 向量索引 [VERIFY] |
-| YugabyteDB | 分布式 SQL（兼容 Postgres） | Apache 2.0 | 自托管；托管服务 | 非上市 | $1.3B（2021 年 10 月）[VERIFY] | n/d | 兼容 pgvector [VERIFY] |
-| TiDB（PingCAP） | 分布式 SQL（兼容 MySQL），HTAP | Apache 2.0 | 自托管；TiDB Cloud | 非上市 | n/d | n/d | TiDB Cloud 中的向量检索 [VERIFY] |
+| Valkey | 内存键值 | BSD-3 | AWS、Google、自部署 | Linux Foundation | n/a | n/a | 通过官方 valkey-search 模块提供向量检索（自 2025 年 7 月起） |
+| Couchbase | 文档，内存优先 | BSL 1.1（服务器源码，自 v7.0 起） | Capella 云；自管理；移动端 | Haveli（非上市） | 私有化约 $1.5B（2025 年 9 月） | FY2025 $209.5M（GAAP，最后一个公开年度）；退市后 n/d | AI Data Plane（2026 年 6 月正式可用；前身为 Capella AI Services） |
+| CockroachDB | 分布式 SQL（Postgres 线协议） | 专有企业许可证（收入低于 $10M 者免费） | 自托管；Cockroach Cloud | 非上市 | $5B（2021 年 12 月） | n/d | 向量索引（自 v25.4 起正式可用） |
+| YugabyteDB | 分布式 SQL（兼容 Postgres） | Apache 2.0 | 自托管；托管服务 | 非上市 | >$1.3B（2021 年 10 月，公司披露） | n/d | 内置 pgvector，配分布式向量索引 |
+| TiDB（PingCAP） | 分布式 SQL（兼容 MySQL），HTAP | Apache 2.0 | 自托管；TiDB Cloud | 非上市 | n/d | n/d | 向量检索（公开预览；TiDB Cloud Starter 及自托管 v8.4+） |
 | SingleStore | HTAP（行 + 列） | 专有 | 云；自管理 | Vector Capital（非上市） | 股权价值约 $500M（2025 年 9 月，Bloomberg） | n/d | 向量函数 |
-| ScyllaDB | 宽列（兼容 Cassandra） | 自 2024 年 12 月起源码可用 | 云；自管理 | 非上市 | n/d | n/d | 向量检索 [VERIFY] |
+| ScyllaDB | 宽列（兼容 Cassandra） | 自 2025.1 版起源码可用（2024 年 12 月宣布） | 云；自管理 | 非上市 | n/d | n/d | 向量检索（2026 年 1 月正式可用，仅限 ScyllaDB Cloud） |
 | DataStax | 宽列（Cassandra）、向量 | Apache 2.0（Cassandra）；服务为专有 | Astra DB 云 | IBM | 未披露（2025 年 5 月） | n/d | Astra 向量；Langflow |
-| Aerospike | 键值 / 文档，闪存优化 | 专有企业版；社区版 | 自管理；云 | 非上市 | E 轮 $109M（2024 年 4 月）[VERIFY] | n/d | 向量检索 [VERIFY] |
+| Aerospike | 键值 / 文档，闪存优化 | 专有企业版；社区版 | 自管理；云 | 非上市 | 由 Sumeru 领投的 $109M 成长轮（2024 年 4 月；媒体称 E 轮）；估值未披露 | n/d | 原生向量类型与距离排序，无向量索引（Database 8.2.1，2026 年 12 月） |
 | ClickHouse Managed Postgres（含 Xata） | Postgres | Postgres License；服务为专有 | ClickHouse Cloud（AWS 上正式可用；GCP 私有预览） | ClickHouse（非上市，$15B，2026 年 1 月，媒体报道） | Xata 收购价未披露（2026 年 11 月） | n/d | 面向智能体的分支与缩容至零（计划来自 Xata） |
 
-*图 29.9 — 厂商矩阵（19 家厂商 × 7 个维度；数据截至 2026-12-03）。"n/d" = 未披露。只有两家上市公司有收入数据。AI 功能大多是向量检索，这使其成为入场门槛而非差异化因素。资料来源：`data/public_comps.csv`、`data/private_funding.csv`、`data/ma_deals.csv` 以及本章脚注。*
+*图 29.9 — 厂商矩阵（19 家厂商 × 7 个维度；数据截至 2026-12-03，AI 功能与许可证于 2026-12-30 重新核对）。[^matrix-docs] "n/d" = 未披露。只有两家上市公司有收入数据。AI 功能大多是向量检索，这使其成为入场门槛而非差异化因素。资料来源：`data/public_comps.csv`、`data/private_funding.csv`、`data/ma_deals.csv` 以及本章脚注。*
 
 <a id="positioning"></a>
 ### 定位
@@ -432,16 +433,17 @@ quadrantChart
 ## 资料来源
 
 [^gartner]: AI Data Atlas 数据集 `data/market_sizes.csv`，DBMS 2024 行（$119.7B，+13.4%），来源为 Gartner 市场份额摘要，https://www.gartner.com/en/documents/6494271，发布 2025-05；检索 2026-11-01。分析师估算；完整报告需付费。
-[^gartner-cloud]: AI Data Atlas 数据集 `data/market_sizes.csv`，云 DBMS 2024 行（推算：61% 云份额 × $119.7B），Gartner 摘要 https://www.gartner.com/en/documents/5441963，发布 2025；检索 2026-11-01。仅为推算的参考值 [VERIFY]。
+[^gartner-cloud]: Gartner，"Magic Quadrant for Cloud Database Management Systems"，2023-12-18，Databricks 托管的转载版，https://databricks.com/sites/default/files/2024-09/magic-quadrant-for-c-784704-ndx.pdf（占 2022 年整体市场的 55%）；Amazon Web Services，经 TechTarget，"AWS Named a Cloud Database Leader"，https://www.techtarget.com/hub/asset/1784143272_204，发布 2026-07-15（占 $119.7B 的 64%；厂商对 Gartner 2025 年版的摘要）；检索 2026-12-30。分析机构估计；64% 的份额与[第 41 章](../05-business-and-economics/ch41-market-sizing.md)一致。
 [^so24]: Stack Overflow，"2024 Developer Survey — Technology: Databases"，https://survey.stackoverflow.co/2024/technology#1-databases，发布 2024-07；数字（全体受访者 48.7%）据 DevClass 报道，https://www.devclass.com/development/2024/08/02/little-sign-of-migration-from-c-or-c-to-rust-in-latest-dev-survey-but-postgresql-is-winning-against-mysql/1622783，发布 2024-08-02；检索 2026-11-01。
-[^so25]: Stack Overflow，"2025 Developer Survey — Technology: Databases"，https://survey.stackoverflow.co/2025/technology#1-databases，发布 2025-07；55.6%（全体受访者）据 Vonng 报道，https://blog.vonng.com/en/pg/so2025-pg/，发布 2025；媒体报道 [VERIFY: 与调查页面核对]；检索 2026-11-01。
+[^so25]: Stack Overflow，"2025 Developer Survey — Technology: Databases"，https://survey.stackoverflow.co/2025/technology#1-databases，发布 2025-07；全体受访者 55.6%，专业开发者 58.2%，读自调查页面自带图表；检索 2026-12-30。
 [^dbe-h1]: Redgate，"DB-Engines: PostgreSQL leads H1 2026 database growth as data platforms gain momentum"，https://www.red-gate.com/our-company/newsroom/press-releases/db-engines-postgresql-leads-h1-2026-database-growth-as-data-platforms-gain-momentum/，发布 2026-06；检索 2026-11-01。
-[^dbe-jul]: HelloGitHub，DB-Engines 2026 年 7 月排名报道，https://hellogithub.com/report/db-engines，发布 2026-07；系对 https://db-engines.com/en/ranking 的二手报道 [VERIFY: 当前排名位置]；检索 2026-11-01。
-[^mdb-q2]: MongoDB, Inc.，"MongoDB, Inc. Announces Second Quarter Fiscal 2027 Financial Results"，https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial，发布 2026-09-01；检索 2026-11-01（数值依据 `data/company_financials.csv` 和 `meta/verified-facts.md` 第 7 项：Atlas +29%，约占收入 73%，EA/其他 +36%，GAAP 净利润 $40.9M，非 GAAP 营业利润率 24%（上年同期 15%），Q3 指引 $756–761M；Atlas 客户数仅来自搜索摘要 [VERIFY]）。FY2027 = 2026 年 2 月–2027 年 1 月。
+[^dbe-jul]: DB-Engines，"DB-Engines Ranking"，https://db-engines.com/en/ranking，2026 年 12 月版（Oracle 1,068.8；MySQL 812.9；SQL Server 689.7；PostgreSQL 689.2；MongoDB 366.2）；HelloGitHub 载有同一表格，https://hellogithub.com/report/db-engines；检索 2026-12-30。流行度指数，非收入。
+[^mdb-q2]: MongoDB, Inc.，"MongoDB, Inc. Announces Second Quarter Fiscal 2027 Financial Results"，Form 8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/1441816/000162828026059794/mdb-073126xex991xrelease.htm，发布 2026-09-01；截至 2026-07-31 季度的 Form 10-Q，https://www.sec.gov/Archives/edgar/data/1441816/000162828026059830/mdb-20260731.htm，提交于 2026-09-01；检索 2026-12-30。Atlas +29%，EA 及其他 +36%（公司披露）；Atlas 相关收入 $565.9M，占总收入 73%（10-Q）；GAAP 净利润 $40.9M；非 GAAP 营业利润率 24%（上年同期 15%）；Q3 指引 $756–761M；Atlas 客户超过 69,300 家。FY2027 = 2026 年 2 月–2027 年 1 月。
 [^mdb-q4]: MongoDB, Inc.，Form 8-K Exhibit 99.1，Q4 及 FY2026 业绩，https://www.sec.gov/Archives/edgar/data/1441816/000162828026013199/mdb-13126xex991xrelease.htm，发布 2026-03-02；检索 2026-11-01。GAAP；客户数为公司披露。
-[^mdb-ars]: MongoDB, Inc.，Annual Report to Shareholders FY2026，SEC EDGAR，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026036431/ars.htm，发布 2026 [VERIFY: 日期]；检索 2026-11-01。Atlas 收入占比 73%（FY2026）和 70%（FY2025），公司披露。
+[^mdb-ars]: MongoDB, Inc.，Annual Report to Shareholders FY2026，SEC EDGAR，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026036431/ars.htm，提交于 2026-05-19；检索 2026-12-30。Atlas 收入占比 73%（FY2026）和 70%（FY2025），公司披露。
+[^mdb-multiyear]: The Motley Fool，"MongoDB (MDB) Q4 2024 Earnings Call Transcript"，https://www.fool.com/earnings/call-transcripts/2024/03/07/mongodb-mdb-q4-2024-earnings-call-transcript/，发布 2024-03-07（FY2025 展望；公司披露）。非 Atlas（"其他"）订阅收入，GAAP：截至 2024-07-31 季度的 Form 10-Q（$124.1M，上年同期 $142.1M），https://www.sec.gov/Archives/edgar/data/1441816/000144181624000188/mdb-20240731.htm；截至 2025-10-31 季度的 Form 10-Q（$138.7M，上年同期 $149.6M），https://www.sec.gov/Archives/edgar/data/1441816/000162828025054768/mdb-20251031.htm。FY2026 的 $50M 不利因素：The Motley Fool，经 Yahoo Finance，"Why MongoDB Stock Lost 34% in March"，https://finance.yahoo.com/news/why-mongodb-stock-lost-34-171919811.html，发布 2025-04-08（媒体报道）；检索 2026-12-30。
 [^mdb-call]: The Motley Fool，"MongoDB (MDB) Q4 2026 Earnings Call Transcript"，https://www.fool.com/earnings/call-transcripts/2026/03/02/mongodb-mdb-q4-2026-earnings-call-transcript/，发布 2026-03-02；检索 2026-11-01。Atlas 占 Q4 收入 72%，公司披露。
-[^mdb-qtr]: AI Data Atlas 数据集 `data/ch29_mongodb_quarterly.csv`（MongoDB 季度业绩新闻稿，以 8-K 附件形式提交，SEC EDGAR，https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001441816&type=8-K），as_of 2026-11-01。GAAP。Q4 FY2026 之前的季度本次未实时抓取；它们与 `data/company_financials.csv` 中的 10-K 年度合计数一致 [VERIFY: 逐季核对]。
+[^mdb-qtr]: AI Data Atlas 数据集 `data/ch29_mongodb_quarterly.csv`（MongoDB 季度业绩新闻稿，以 8-K 附件形式提交，SEC EDGAR，https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001441816&type=8-K），as_of 2026-12-30。GAAP；Atlas 增速为公司披露。每个季度均已与对应的业绩新闻稿核对，链接见数据集各行。
 [^mdb-10k]: MongoDB, Inc.，Form 10-K 年度报告（业务描述：Atlas、Enterprise Advanced、Community；历史沿革，包括 2016 年推出 Atlas 以及 4.0 版的多文档事务），SEC EDGAR，https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001441816&type=10-K；检索 2026-11-01（标准引用，未实时抓取）。
 [^mdb-ceo]: MongoDB, Inc.，"MongoDB Announces CEO Transition"，https://www.mongodb.com/company/newsroom/press-releases/mongodb-announces-ceo-transition，发布 2026-09-28（Desai 离职加入 Meta；Ittycheria 任临时总裁兼 CEO）；检索 2026-12-03，经由更新备注 r4-product。较早来源：MongoDB, Inc.，"MongoDB Announces Leadership Transition"，https://www.mongodb.com/press/mongodb-announces-leadership-transition（另见 https://investors.mongodb.com），发布 2025-11-03（Desai 获任总裁兼 CEO，2025-11-10 生效）；StorageNewsletter，"MongoDB Announces CEO Transition"，发布 2026-09（Desai 离职加入 Meta；Ittycheria 获任临时总裁兼 CEO；正式继任者搜寻进行中）；二者均依据 `meta/verified-facts.md` 第 9 项（整合者于 2026-11-01 实时核实）；检索 2026-11-01。公司披露。
 [^mdb-vs]: Constellation Research，"MongoDB Atlas Vector Search, Atlas Search Nodes generally available"，https://www.constellationr.com/insights/news/mongodb-atlas-vector-search-atlas-search-nodes-generally-available，发布 2023-12-04；MongoDB，"Now GA: MongoDB Search and Vector Search for Community Edition"，https://www.mongodb.com/products/updates/now-ga-mongodb-search-and-vector-search-for-community-edition/，发布 2026-06-30；检索 2026-11-01。
@@ -452,10 +454,10 @@ quadrantChart
 [^comps-sf]: AI Data Atlas 数据集 `data/public_comps.csv`，Snowflake 行（EV $106.66B，未来 12 个月收入 $6.43B，16.6x；2026-12-02 收盘，Q3 FY2027 新闻稿发布之前），检索 2026-12-03；较早快照 16.9x（2026-10-30）。Snowflake Q3 FY2027（2026 年 8–10 月）业绩：产品收入 $1,681.7M（+45%），总收入 $1,735.4M（+43%），非 GAAP 产品毛利率 72.6%，Snowflake Form 8-K exhibit，https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000046/fy2027q3earnings.htm，发布 2026-12-02（`meta/verified-facts.md` 第 26 项）；检索 2026-12-03。
 [^comps-orcl]: AI Data Atlas 数据集 `data/public_comps.csv`，Oracle 行（市值 $334.19B，EV $466.25B，基于"至少 $90B"的 FY2027 指引计算的 EV/未来 12 个月收入 5.2x，2026-12-02 收盘，检索 2026-12-03；较早快照为 2026-10-23 的 $382.45B、EV $514.52B、5.7x；Q1 FY2027 收入约 $19.35B，OCI +121%，RPO $664B；过去 12 个月 FCF −$28.72B），stockanalysis.com 2026-10-23 及 StorageNewsletter，"Oracle fiscal 1Q27 financial results"，https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results，发布 2026-09-23；检索 2026-11-01。Oracle 财年截至 5 月 31 日。
 [^orcl-fy25]: Oracle Corporation，"Oracle Announces Fiscal 2025 Fourth Quarter and Fiscal Full Year Financial Results"，https://investor.oracle.com/investor-news/news-details/2025/Oracle-Announces-Fiscal-2025-Fourth-Quarter-and-Fiscal-Full-Year-Financial-Results/default.aspx，发布 2025-06-11；Oracle Form 10-K FY2025（云服务与许可证支持 $44,029M，上年为 $39,383M），https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm；检索 2026-12-03。GAAP；FY2025 = 2024 年 6 月–2025 年 5 月；总收入 $57.4B（+8%），云服务与许可证支持 $44.0B（+12%）。
-[^orcl-sig]: Oracle，"Software Investment Guide" 与 "Technical Support Policies"，https://www.oracle.com/support/policies.html，n.d.；检索 2026-11-01。约 22% 的年度支持费率是广泛记载的行业惯例，并非取自实时抓取的 Oracle 页面 [VERIFY]。
+[^orcl-sig]: Oracle，"Oracle Technology Global Price List"，https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf，日期 2026-09-15（Database Enterprise Edition：每处理器许可证 $47,500，年度支持 $10,450，即 22%；目录价）；Oracle，"Technical Support Policies"，https://www.oracle.com/support/policies.html，n.d.；检索 2026-12-30。
 [^orcl-aiworld]: Oracle，"Oracle Database@Google Cloud adds new Oracle AI Database services"，https://www.oracle.com/news/announcement/ai-world-oracle-database-at-google-cloud-adds-new-oracle-ai-database-services-2025-10-14/，发布 2025-10-14；检索 2026-11-01（经 `meta/research-briefing.md`）。
 [^orcl-azure]: Oracle，"Oracle Database@Azure powers cloud migrations for organizations across the world"，https://www.oracle.com/news/announcement/ai-world-oracle-database-at-azure-powers-cloud-migrations-for-organizations-across-the-world-2025-10-14/，发布 2025-10-14；检索 2026-11-01。
-[^neon-deal]: TechRepublic，"Databricks to Acquire Neon in $1 Billion Deal"，https://www.techrepublic.com/article/news-databricks-neon-acquisition/，发布 2025-05-15；检索 2026-11-01。约 $1B 为媒体报道。">80% 的数据库由 AI 智能体创建"这一数字是 Neon 在宣布交易时公司披露的遥测数据 [VERIFY: Databricks 新闻稿中的确切措辞]。
+[^neon-deal]: Databricks，"Databricks Agrees to Acquire Neon to Deliver Serverless Postgres for Developers + AI Agents"，https://www.databricks.com/company/newsroom/press-releases/databricks-agrees-acquire-neon-help-developers-deliver-ai-systems，发布 2025-05-14（Neon 上超过 80% 的数据库由 AI 智能体自动创建，来自 Neon 内部遥测；公司披露）；TechCrunch，"Databricks to buy open source database startup Neon for $1B"，https://techcrunch.com/2025/05/14/databricks-to-buy-open-source-database-startup-neon-for-1b/，发布 2025-05-14（约 $1B；媒体报道）；检索 2026-12-30。
 [^neon-arch]: Neon，"Neon architecture"（文档），https://neon.tech/docs/introduction/architecture-overview，n.d.；Neon 博客，"Get page at LSN"，https://neon.com/blog/get-page-at-lsn，n.d.；检索 2026-11-01。
 [^db-7b]: Databricks，"Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate, Scales Lakebase, Genie and Unity AI Gateway"，https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales，发布 2026-08-13；检索 2026-11-01。公司披露的年化运行率，未经审计。
 [^crunchy]: Snowflake Inc.，截至 2025-10-31 季度的 Form 10-Q（Crunchy Data 对价 $164.5M），https://www.sec.gov/Archives/edgar/data/1640147/000164014725000211/snow-20251031.htm，发布 2025-12；TechCrunch，"Snowflake to acquire database startup Crunchy Data"，https://www.techcrunch.com/2025/06/02/snowflake-to-acquire-database-startup-crunchy-data/，发布 2025-06-02；检索 2026-11-01。
@@ -475,20 +477,22 @@ quadrantChart
 [^pg18]: PostgreSQL Global Development Group，"PostgreSQL 18 Released!"，https://www.postgresql.org/about/news/postgresql-18-released-3142/，发布 2025-09-25；检索 2026-11-01。
 [^redis]: Phoronix，"Redis 8.0 Released: Now Tri-Licensed With AGPLv3"，https://www.phoronix.com/news/Redis-8.0-Goes-AGPLv3，发布 2025-05-01；SD Times，"Open source wins again! Redis adds GNU AGPL license to its offering"，https://sdtimes.com/os/open-source-wins-again-redis-adds-gnu-agpl-license-to-its-offering/，发布 2025-05；检索 2026-11-01。
 [^redis-2024]: Redis，"Redis Adopts Dual Source-Available Licensing"，https://redis.io/blog/redis-adopts-dual-source-available-licensing/，发布 2024-03-20；检索 2026-11-01（标准引用，未实时抓取）。
-[^redis-g]: Redis Labs，经 Business Wire，"Redis Labs Raises $110 Million Led by Tiger Global Management"，https://www.businesswire.com/news/home/20210407005330/en/Redis-Labs-Raises-110-Million-Led-by-Tiger-Global-Management，发布 2021-04-07（另见 https://redis.io/press/redis-labs-110-million-series-g-led-by-tiger-global/）；检索 2026-12-03。公司披露的估值为 "more than $2 billion"；SoftBank Vision Fund 2 和 TCV 参投；另一笔 $200M 的老股交易不属于本轮。
+[^redis-g]: Redis Labs，经 Business Wire，"Redis Labs Raises $110 Million Led by Tiger Global Management"，https://www.businesswire.com/news/home/20210407005330/en/Redis-Labs-Raises-110-Million-Led-by-Tiger-Global-Management，发布 2021-04-07（另见 https://redis.io/press/redis-labs-110-million-series-g-led-by-tiger-global/）；检索 2026-12-03。公司披露的估值为 "more than $2 billion"；SoftBank Vision Fund 2 和 TCV 参投；另一笔 $200M 的老股交易不属于本轮。CEO 依据 Redis 管理层页面，https://redis.io/company/team/，检索 2026-12-30。
 [^valkey]: Linux Foundation，"Linux Foundation Launches Open Source Valkey Community"，https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community，发布 2024-03-28；检索 2026-11-01（标准引用，未实时抓取；支持方名单依据该公告）。
-[^scylla]: ScyllaDB，"Why We're Moving to a Source Available License"，https://www.scylladb.com/2024/12/18/why-were-moving-to-a-source-available-license/，发布 2024-12-18；检索 2026-11-01（标准引用，未实时抓取 [VERIFY]）。
+[^scylla]: ScyllaDB，"Why We're Moving to a Source Available License"，https://www.scylladb.com/2024/12/18/why-were-moving-to-a-source-available-license/，发布 2024-12-18；检索 2026-12-30。自 ScyllaDB Enterprise 2025.1 起生效；6.2 版为最后一个 AGPL 版本。
 [^crdb-license]: Cockroach Labs，"Enterprise license update"，https://cockroachlabs.com/enterprise-license-update，发布 2024-08-15；SiliconANGLE，https://siliconangle.com/2024/08/15/cockroach-labs-changes-self-hosting-license-single-enterprise-model/，发布 2024-08-15；检索 2026-11-01。
 [^crdb-f]: CNBC，"Software start-up Cockroach Labs doubles valuation in latest funding"，https://www.cnbc.com/2021/12/16/software-start-up-cockroach-labs-doubles-valuation-in-latest-funding.html，发布 2021-12-16；检索 2026-11-01（与 `data/private_funding.csv` 一致）。
+[^matrix-docs]: 图 29.9 中重新核对的单元格所依据的页面，检索 2026-12-30。EDB：Bain Capital 案例页（2022 年与 Great Hill Partners 共同完成多数股权资本重组；状态为持有中），https://baincapital.com/technology/case-studies/edb.html；EDB Postgres AI 文档，https://www.enterprisedb.com/docs/edb-postgres-ai/latest/。Valkey："Introducing Vector Search To Valkey"，https://valkey.io/blog/introducing-valkey-search/，发布 2025-07-07。Couchbase：BSL 1.1 依据其 IPO 招股书，https://www.sec.gov/Archives/edgar/data/1845022/000119312521221914/d73036d424b4.htm，日期 2021-07-21；AI Data Plane 正式可用，https://www.nasdaq.com/press-release/couchbase-launches-ai-data-plane-operational-data-foundation-agentic-enterprise-2026，发布 2026-06-30；文档发布说明（前身为 AI Services），https://docs.couchbase.com/ai/reference/release-notes.md。CockroachDB：v25.4 发布说明，https://www.cockroachlabs.com/docs/releases/v25.4。Yugabyte：C 轮博客（超过 $1.3B，公司披露），https://www.yugabyte.com/blog/yugabyte-raises-188-million-series-c-to-make-distributed-sql-ubiquitous/，发布 2021-10-28；pgvector 文档，https://docs.yugabyte.com/stable/additional-features/pg-extensions/extension-pgvector/。TiDB：向量检索文档，https://docs.pingcap.com/ai/vector-search-overview/。ScyllaDB：向量检索正式可用，https://www.scylladb.com/press-release/scylladb-brings-massive-scale-vector-search-to-real-time-ai/，发布 2026-01-20；文档（仅限 ScyllaDB Cloud），https://docs.scylladb.com/manual/stable/features/vector-search.html。Aerospike：融资新闻稿（称为"成长资本"），https://aerospike.com/news/aerospike-closes-109m-in-growth-capital-from-sumeru-equity-partners/，发布 2024-04-04；TechCrunch（称为 E 轮），https://techcrunch.com/2024/04/04/aerospike-raises-100m-for-its-real-time-database-platform-to-capitalize-on-the-ai-boom/，发布 2024-04-04；Database 8.2.1 发布说明，https://aerospike.com/docs/database/release/8-2-1.md，发布 2026-12-10。
+[^edb-altinity]: EDB，"EDB Acquires Altinity to Bring Together the Two Leading Open Source Databases, Advancing Its Sovereign AI Data System and Reducing Overall Costs for Customers"，https://enterprisedb.com/press-releases/edb-acquires-altinity-bring-together-two-leading-open-source-databases-advancing-its，发布 2026-11-05；检索 2026-12-30。Altinity 为 ClickHouse 提供软件、托管服务与支持；新闻稿未给出价格。
 [^yb-license]: Yugabyte，"Why We Changed YugabyteDB Licensing to 100% Open Source"，https://www.yugabyte.com/blog/why-we-changed-yugabyte-db-licensing-to-100-open-source/，发布 2019-07；检索 2026-11-01。
-[^couchbase]: Couchbase，"Haveli Investments Completes Acquisition of Couchbase"，https://www.couchbase.com/press-releases/haveli-investments-completes-acquisition-of-couchbase/，发布 2025-09-24；检索 2026-11-01。每股 $24.50 现金；股权价值约 $1.5B（已披露）。宣布日期（2025-06-20）依据 `data/ma_deals.csv` [VERIFY]。
-[^datastax]: DBTA，"IBM Officially Closes Acquisition of DataStax"，https://www.dbta.com/Editorial/News-Flashes/IBM-Officially-Closes-Acquisition-of-DataStax-169711.aspx，发布 2025-05/06；检索 2026-11-01。2025-02-25 宣布，2025-05-28 完成；金额未披露。
-[^singlestore]: Bloomberg，"Google and Dell-backed SingleStore nears sale to Vector Capital"，https://www.bloomberg.com/news/articles/2025-09-10/google-and-dell-backed-singlestore-nears-sale-to-vector-capital，发布 2025-09-10；检索 2026-11-01。股权价值约 $500M，据知情人士（媒体报道，非公司披露）；交割情况 [VERIFY]。
+[^couchbase]: Couchbase，"Haveli Investments Completes Acquisition of Couchbase"，Form 8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/1845022/000114036125035929/ef20055964_ex99-1.htm，发布 2025-09-24；交易公告，Form 8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/1845022/000119312525143735/d934361dex991.htm，发布 2025-06-20；IPO 发行价 $24.00，招股书，https://www.sec.gov/Archives/edgar/data/1845022/000119312521221914/d73036d424b4.htm，日期 2021-07-21；检索 2026-12-30。每股 $24.50 现金；全现金交易，估值约 $1.5B（已披露）。
+[^datastax]: DBTA，"IBM Officially Closes Acquisition of DataStax"，https://www.dbta.com/Editorial/News-Flashes/IBM-Officially-Closes-Acquisition-of-DataStax-169711.aspx，发布 2025-05/06；检索 2026-11-01。2025-02-25 宣布，2025-05-28 完成；金额未披露。2022 年 6 月融资（$115M，估值 $1.6B，媒体报道）：TechCrunch，https://techcrunch.com/2022/06/15/datastax-proves-its-still-possible-to-raise-nine-figures-at-higher-valuation-in-2022，发布 2022-06-15；检索 2026-12-30。
+[^singlestore]: SingleStore，"A New Chapter for SingleStore: Accelerating Our Growth with Vector Capital"，https://www.singlestore.com/blog/a-new-chapter-for-singlestore-accelerating-our-growth-with-vector-capital/，发布 2025-10-16（收购完成）；"SingleStore Announces Growth Buyout Led by Vector Capital"，https://www.singlestore.com/media-hub/releases/singlestore-announces-growth-buyout-led-by-vector-capital/，发布 2025-09-10（多数股权；条款未披露）；2022 年估值，https://www.singlestore.com/blog/celebrating-singlestore-successes/，发布 2022-07（公司披露）；检索 2026-12-30。股权价值约 $500M，据知情人士：Bloomberg，https://www.bloomberg.com/news/articles/2025-09-10/google-and-dell-backed-singlestore-nears-sale-to-vector-capital，发布 2025-09-10；检索 2026-11-01（媒体报道，非公司披露）。
 [^portworx]: AI Data Atlas 数据集 `data/ma_deals.csv`，Pure Storage（现 Everpure）–Portworx 行（2020-09-16 宣布，约 $370M，公司公告）；已在为第 39 章进行的实时搜索中确认，见 `meta/verified-facts.md` 第 22 项；检索 2026-12-03。
 [^everpure-di]: Techzine，"Stop vectorizing garbage: inside Everpure's smart AI data pipeline"，https://www.techzine.eu/blogs/infrastructure/144105/stop-vectorizing-garbage-inside-everpures-smart-ai-data-pipeline/，发布 2026-06；Computer Weekly，"Everpure aims to bridge AI data gap with Universal Data Intelligence"，https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，发布 2026-06；检索 2026-11-01。
-[^mdb-q3]: MongoDB, Inc.，"MongoDB, Inc. Announces Third Quarter Fiscal 2027 Financial Results"，https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-third-quarter-fiscal-2027-financial，发布 2026-12-01；检索 2026-12-03（数值依据 `data/company_financials.csv` 及更新备注 r1-public）。Q3 FY2027 = 2026 年 8–10 月；收入、营业利润和净利润为 GAAP；非 GAAP 毛利率、非 GAAP 营业利润和 FCF 为非 GAAP；客户数和 Atlas 增速为公司披露；指引为公司指引。新闻稿中仍注明临时 CEO。约 28% 的全年 Atlas 展望为媒体报道（BigGo Finance，https://finance.biggo.com/news/US_MDB_2026-12-01，2026-12-01）。
+[^mdb-q3]: MongoDB, Inc.，"MongoDB, Inc. Announces Third Quarter Fiscal 2027 Financial Results"，Form 8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm，及附件 99.2（管理层季度综述），https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/q3managementcommentary-leg.htm，发布 2026-12-01；检索 2026-12-30。Q3 FY2027 = 2026 年 8–10 月；收入、营业利润和净利润为 GAAP；非 GAAP 毛利率、非 GAAP 营业利润和 FCF 为非 GAAP；客户数和 Atlas 增速为公司披露；指引为公司指引。新闻稿中仍注明临时 CEO。全年 Atlas 增速预期约 28%（此前为 27%）为附件 99.2 中的公司指引。
 [^mdb-10q-q3]: MongoDB, Inc.，截至 2026-10-31 季度的 Form 10-Q，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm，提交于 2026-12；检索 2026-12-03。附注 8（本季度与 Atlas 相关的收入 $605,416 千）；附注 12，期后事项（2026-11-16 收购 Firebolt Analytics Inc.，总对价约 $164M 现金，已扣除所获得的约 $85M 现金，可按惯例调整；购买价格分摊将于 Q4 FY2027 完成）。GAAP 披露；约 $249M 的总额为我们的计算。
-[^mdb-q1]: MongoDB, Inc.，"MongoDB, Inc. Announces First Quarter Fiscal 2027 Financial Results"，https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-first-quarter-fiscal-2027-financial，发布 2026-05-28；2026-12-03 经由搜索摘要检索。Q1 FY2027（2026 年 2–4 月）收入 $687.6M（+25%，GAAP）；Atlas +29%，占收入 75%（公司披露）；FY2027 指引上调至 $2.92–2.96B。
+[^mdb-q1]: MongoDB, Inc.，"MongoDB, Inc. Announces First Quarter Fiscal 2027 Financial Results"，Form 8-K 附件 99.1，https://www.sec.gov/Archives/edgar/data/1441816/000162828026038798/mdb-043026xex991xrelease.htm，发布 2026-05-28；截至 2026-04-30 季度的 Form 10-Q（Atlas 收入占比），https://www.sec.gov/Archives/edgar/data/1441816/000162828026039150/mdb-20260430.htm；检索 2026-12-30。Q1 FY2027（2026 年 2–4 月）收入 $687.6M（+25%，GAAP）；Atlas +29%，占收入 75%（公司披露）；FY2027 指引上调至 $2.92–2.96B。
 [^mdb-firebolt]: MongoDB 博客，"MongoDB acquires Firebolt"，https://mongodb.com/company/blog/news/mongodb-acquires-firebolt，发布 2026-11-17；Calcalist，https://www.calcalistech.com/ctechnews/article/anq8b3yg3，发布 2026-11-17（价格远低于 2022 年 $1.4B 的估值；累计融资约 $270M；媒体报道）；`meta/verified-facts.md` 第 24 项；检索 2026-12-03。
 [^ch-xata]: ClickHouse 博客，"ClickHouse Managed Postgres is generally available, and ClickHouse acquires Xata"，https://clickhouse.com/blog/managed-postgres-ga-xata-acquisition，发布 2026-11-09；ITPro，https://www.itpro.com/business/acquisition/clickhouse-expands-enterprise-platform-with-xata-acquisition，约 2026-11-09；检索 2026-12-03。条款未披露；Managed Postgres 在 AWS 上正式可用，GCP 处于私有预览（公司披露）。
 [^ignite26]: Microsoft，"Microsoft Ignite 2026 Book of News"，https://news.microsoft.com/events/ignite/2026/book-of-news/，发布 2026-11-17；检索 2026-12-03。Azure HorizonDB 正式可用；AI 功能和 Fabric 镜像处于预览（公司披露）。

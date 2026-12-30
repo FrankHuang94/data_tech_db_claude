@@ -575,7 +575,7 @@ mindmap
 <details markdown="1">
 <summary>Q62：什么是反向 ETL？</summary>
 
-答：反向 ETL（reverse ETL）是把数据仓库中建模好的数据复制回运营类 SaaS 工具（CRM、广告、客服），以便业务团队据此采取行动。Census（Fivetran 于 2025 年同意收购）和 Hightouch 是最知名的厂商。（→ [第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)）
+答：反向 ETL（reverse ETL）是把数据仓库中建模好的数据复制回运营类 SaaS 工具（CRM、广告、客服），以便业务团队据此采取行动。Census（2025 年被 Fivetran 收购，现名 Fivetran Activations）和 Hightouch 是最知名的厂商。（→ [第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)）
 
 </details>
 
@@ -864,7 +864,7 @@ mindmap
 <details markdown="1">
 <summary>Q101：文档解析的三个层级及其标价分别是什么？</summary>
 
-答：廉价 OCR 约每 1,000 页 $1–2，版面感知解析约 $10，由视觉语言模型驱动的智能体式解析约每 1,000 页 $10–60（标价，2026 年末）。[^textract][^llamaparse]（→ [第 17 章](../03-ai-data-stack/ch17-unstructured-data-processing.md)）
+答：廉价 OCR 约每 1,000 页 $1–2，版面感知解析约 $10，由视觉语言模型驱动的智能体式解析约每 1,000 页 $10–30（标价，2026 年末）。[^textract][^llamaparse]（→ [第 17 章](../03-ai-data-stack/ch17-unstructured-data-processing.md)）
 
 </details>
 
@@ -1305,7 +1305,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q160：Azure 和 OCI 最近一个季度的增速是多少？</summary>
 
-答：在 Microsoft 的 Q1 FY2027（2026 年 7–9 月），Azure 增长 48%（媒体报道的摘要）。Oracle 的 OCI 在其 Q1 FY2027（2026 年 6–8 月）增长 121%，Oracle 的剩余履约义务（RPO）达到 $664B（媒体报道的摘要）。[^msft-q1][^orcl-q1]（→ [第 28 章](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md)）
+答：在 Microsoft 的 Q1 FY2027（2026 年 7–9 月），Azure 增长 48%，达到 $33.2B（GAAP 产品线）。Oracle 的 OCI 在其 Q1 FY2027（2026 年 6–8 月）增长 121%，Oracle 的剩余履约义务（RPO）达到 $664B（媒体报道的摘要）。[^msft-q1][^orcl-q1]（→ [第 28 章](../04-company-deep-dives/ch28-hyperscaler-data-platforms.md)）
 
 </details>
 
@@ -1424,7 +1424,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q177：Cyera 的估值上涨有多快？</summary>
 
-答：从 $3B（2024 年 11 月，媒体报道）升至投后 $12B（2026 年 6 月），并于 2026 年 9 月随一笔 $400M 的追加融资被重申为“超过 $12B”（公司披露）：19 个月内约 4 倍，使其成为仅存的主要独立数据安全态势管理（DSPM）厂商。它还以约 $1B（媒体报道）收购了 Oasis Security。[^funding][^cyera-g][^ma]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
+答：从 $3B（2024 年 11 月）升至投后 $12B（2026 年 6 月），并于 2026 年 9 月随一笔 $400M 的追加融资被重申为“超过 $12B”（公司披露）：19 个月内约 4 倍，使其成为仅存的主要独立数据安全态势管理（DSPM）厂商。它还以 $1B（公司披露，2026-09-03 完成）收购了 Oasis Security。[^funding][^cyera-g][^ma]（→ [第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)）
 
 </details>
 
@@ -1701,7 +1701,7 @@ xychart-beta
 <details markdown="1">
 <summary>Q211：公司自称的 TAM 比分析机构的市场规模超前多少？</summary>
 
-答：超前很多。Snowflake 约 $225B 的“当前”TAM（来源依据薄弱）超过了 Gartner 对 2026 年整个 DBMS 市场的预测，而 Confluent $100B+ 的流处理 TAM 约为 Gartner $5.9B 数据集成软件市场的 17 倍。[^sf-id26][^cflt-q1][^bf-di]（→ [第 41 章](../05-business-and-economics/ch41-market-sizing.md)）
+答：超前很多。Snowflake 自己估算的 FY2026 TAM 为 $225B，超过了 Gartner 对 2026 年整个 DBMS 市场的预测，而 Confluent $100B+ 的流处理 TAM 约为 Gartner $5.9B 数据集成软件市场的 17 倍。[^sf-id26][^cflt-q1][^bf-di]（→ [第 41 章](../05-business-and-economics/ch41-market-sizing.md)）
 
 </details>
 
@@ -1882,7 +1882,7 @@ timeline
 <details markdown="1">
 <summary>Q233：2025–26 年的"再整合"（rebundling）指什么？</summary>
 
-答：Fivetran 同意收购 Census（交割未单独确认）、收购了 Tobiko 并与 dbt Labs 合并；Datadog 收购 Metaplane；Snowflake 收购 Observe；Prefect 收购了 Dagster；FICO 和 Boomi 收购了数据质量工具。价值向平台、整合者和元数据控制点集中。[^ma]（→ [第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）
+答：Fivetran 收购了 Census 和 Tobiko，并与 dbt Labs 合并；Datadog 收购 Metaplane；Snowflake 收购 Observe；Prefect 收购了 Dagster；FICO 和 Boomi 收购了数据质量工具。价值向平台、整合者和元数据控制点集中。[^ma]（→ [第 43 章](../06-history-and-future/ch43-modern-data-stack.md)）
 
 </details>
 
@@ -2279,7 +2279,7 @@ flowchart TB
 | 最近完整年度 | 收入约 $2.6B（截至 2025 年 1 月的财年） | 产品收入 $4,472.3M，总收入 $4,683.9M（FY2026） | 媒体报道 / GAAP[^cnbc-25][^sf-10k] |
 | 前瞻指引 | 未公布 | FY2027 产品收入 **$6,232M**（+39%），已三次上调 | 公司指引[^sf-q3] |
 | 净留存率 | >140%（定义未披露） | 129%（过去 12 个月，Q3 FY2027） | 公司披露的 KPI[^db-54][^sf-q3] |
-| $1M+ 客户 | 年化运行率 >$1M 的客户超过 800 家（2026 年 1 月） | 过去 12 个月产品收入 >$1M 的客户 906 家（2026 年 10 月） | 公司披露的 KPI[^db-54][^sf-q3] |
+| $1M+ 客户 | 年化运行率 >$1M 的客户超过 1,000 家（2026 年 8 月） | 过去 12 个月产品收入 >$1M 的客户 906 家（2026 年 10 月） | 公司披露的 KPI[^db-7b][^sf-q3] |
 | 毛利率 | 非 GAAP 订阅毛利率 >80%（2024 年 10 月所在季度） | 非 GAAP 产品毛利率 72.6%；GAAP 69.2%（Q3 FY2027）；FY2027 指引 73.5% | 非 GAAP / GAAP[^sf-q3] |
 | 盈利能力 | 过去 12 个月调整后 FCF 为正（未披露金额） | GAAP 营业利润率 −12.9%；非 GAAP +16.6%（Q3 FY2027）；FY2026 调整后 FCF 利润率 25.5% | 公司披露 / GAAP / 非 GAAP[^db-7b][^sf-q3][^sf-fin] |
 | 价值 | 投后估值 **$190B**（2026-08-13）；媒体报道约 $225–232B 的融资洽谈，尚未完成 | 市值 $105.30B；**EV $106.66B**（2026-12-02） | 公司披露；媒体报道 / 市场数据[^db-7b][^db-talks][^comps-sf] |
@@ -2288,7 +2288,7 @@ flowchart TB
 | 默认存储 | 存放在**客户**对象存储中的 Delta 表（支持 UniForm） | **Snowflake 托管**的微分区；Iceberg 表可选 | 产品文档（第 27 章） |
 | 目录 | Unity Catalog（2024 年开源；Linux Foundation） | Horizon（专有）加捐赠的 Apache Polaris | 公开记录[^uc-oss][^polaris] |
 | 计价单位 | DBU，按工作负载 SKU 定价；经典计算不含云虚拟机账单 | Credit，按版本定价；始终包含基础设施 | 定价页面（第 27 章） |
-| Postgres / OLTP | Lakebase（Neon），年化运行率 >$100M | Snowflake Postgres（Crunchy Data），2026 年 6 月正式商用 | 公司披露[^db-7b][^summit26] |
+| Postgres / OLTP | Lakebase（Neon），年化运行率 >$100M | Snowflake Postgres（Crunchy Data），2026 年 2 月正式商用 | 公司披露[^db-7b][^summit26] |
 | 智能体层 | Agent Bricks；Genie One；Unity AI Gateway；常驻（always-on）Genie 与 Genie Ontology 正式商用（2026 年 11 月） | Cortex Agents；Snowflake CoWork；CoCo；Natoma（2026 年 6 月完成交割）；Business Ontology（私有预览，2026 年 11 月） | 2026 年产品发布[^summit26][^uc-dais26][^db-genie][^sf-expedition] |
 | 并购支出（有金额的交易） | 约 $4.4B（MosaicML、Tabular、Neon、Arcion） | 申报口径约 $1.87B；含媒体数字约 $2.36B | 本书对 `data/ma_deals.csv` 的加总[^ma] |
 | 超大规模云渠道 | Azure Databricks 是 Microsoft 的第一方服务 | 在 AWS、Azure、Google Cloud 云市场联合销售；CY2025 AWS Marketplace 销售额 >$2B；计划推出 OCI 第一方服务（2026 年 10 月宣布） | 公司披露[^sf-aws-2b][^sf-oci] |
@@ -2298,11 +2298,11 @@ flowchart TB
 
 **各自在何处胜出（作者判断，依据[第 27 章](../04-company-deep-dives/ch27-databricks-vs-snowflake.md)）：**
 
-- **Databricks 在大规模数据工程与机器学习上胜出。** Spark 基因、Lakeflow、廉价的 Jobs SKU、Mosaic AI 以及存放在客户存储桶中的开放文件，使其成为工程密集型和数据科学型买家的默认选择。
+- **Databricks 在大规模数据工程与机器学习上胜出。** Spark 基因、Lakeflow、廉价的 Jobs SKU、Model Serving（原 Mosaic AI）以及存放在客户存储桶中的开放文件，使其成为工程密集型和数据科学型买家的默认选择。
 - **Snowflake 在以分析师为主导的组织中，于 SQL 数据仓库与 BI 上胜出。** 在位优势、简洁性、并发能力以及财务团队的信任让它守住了分析师这一席位，尽管 Databricks SQL（年化运行率 >$1.5B）仍在不断赢得迁移项目。[^constellation]
 - **Snowflake 在数据共享、云市场和数据洁净室上胜出。** 更早建立、更密集的共享网络（加上 Samooha 洁净室）构成网络效应，OpenSharing 等开放协议必须将其取而代之，而不只是与之持平。
 - **Databricks 在数据治理、Postgres 和开发者智能体上小幅胜出。** Unity Catalog 治理的资产类型更多且已开源，Lakebase 率先正式商用并有可衡量的年化运行率，Agent Bricks 加 AI Gateway 服务于开发者。面向业务用户的智能体（Genie One 对 CoWork）仍胜负未分。
-- **两者在同一客户中共赢，而超大规模云厂商赢得捆绑。** 大多数大型企业同时运行两个平台，并通过 Iceberg 和数据共享相连。Microsoft Fabric、BigQuery 和 AWS 把替代品捆绑进承诺消费额度。格式中立的存储姿态可同时服务两者，这是 Everpure 显而易见值得评估的选项。
+- **两者在同一客户中共赢，而超大规模云厂商赢得捆绑。** 许多大型企业同时运行两个平台，并通过 Iceberg 和数据共享相连。Microsoft Fabric、BigQuery 和 AWS 把替代品捆绑进承诺消费额度。格式中立的存储姿态可同时服务两者，这是 Everpure 显而易见值得评估的选项。
 
 <a id="key-terms"></a>
 ## 关键术语
@@ -2332,7 +2332,7 @@ flowchart TB
 
 [^codd]: E. F. Codd, "A Relational Model of Data for Large Shared Data Banks," *Communications of the ACM* 13(6), 377–387, https://doi.org/10.1145/362384.362685 ，发布于 1970-06；检索于 2026-11-01（标准引用，未实时抓取）。
 
-[^so25]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases ，发布于 2025-07；55.6%（全部受访者）和 58.2%（专业开发者）据 Vonng 报道，"StackOverflow 2025 survey: PostgreSQL," https://blog.vonng.com/en/pg/so2025-pg/ ，发布于 2025；媒体报道，未从调查页面直接读取（已在第 2 章标记复核并记录：需对照 survey.stackoverflow.co 核实 2025 年的确切百分比）；检索于 2026-11-01。
+[^so25]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases ，发布于 2025-07；检索于 2026-12-30。PostgreSQL：全体受访者 55.6%，专业开发者 58.2%。
 
 [^crdb-license]: Cockroach Labs, "Enterprise license update," https://cockroachlabs.com/enterprise-license-update ，发布于 2024-08-15；SiliconANGLE, "Cockroach Labs changes self-hosting license to single enterprise model," https://siliconangle.com/2024/08/15/cockroach-labs-changes-self-hosting-license-single-enterprise-model/ ，发布于 2024-08-15；The Register, https://www.theregister.com/2024/08/19/cockroachdb_abandons_open_core/ ，发布于 2024-08-19；It's FOSS（许可证沿革、遥测），https://itsfoss.com/news/cockcroachdb-no-open-source/ ，发布于 2024-08；检索于 2026-11-01。
 
@@ -2378,7 +2378,7 @@ flowchart TB
 
 [^s3v]: AWS News Blog, "Amazon S3 Vectors now generally available with increased scale and performance," https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance ，发布于 2025-12-02；AWS What's New, "Amazon S3 Vectors is now generally available with 40 times the scale of preview," https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/ ，发布于 2025-12-02；延迟与成本数据依据 AWS, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025 ，发布于 2025-12；检索于 2026-11-01。公司披露。
 
-[^ma]: AI Data Atlas 数据集 `data/ma_deals.csv`（174 笔精选交易，为 2026 年 12 月的最终计数：171 笔日期介于 2010 年至 2026-11-23，另加为第 42 章补充的三笔 2007 年 BI 交易；2026-12-03 发现的重复 Rocket Software–Vertica 行已删除；每行均附有各自的来源 URL、发布日期和金额口径：已披露、公司披露、媒体报道或未披露），as_of 2026-12-03；检索于 2026-12-03。本章交易表中的金额与数据集统计均直接从该文件读取，与第 39 章采用相同的全部行口径（2026-12-03 用 pandas 重新计算：174 笔中 92 笔有金额，占 53%；71 笔为公司披露，占 41%，其中计入唯一一笔公司披露口径的行 Workday–Sana；有金额交易的中位数为 $882.5M；2025–26 年宣布的交易 82 笔，其中 38 笔有金额，占 46%）。为 2026 年变化所引用的行包括：MongoDB–Firebolt（MongoDB 截至 2026-10-31 季度的 Form 10-Q，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm ：现金约 $164M，已扣除所获现金约 $85M，2026-11-16 完成交割，已披露；MongoDB blog，2026-11-17）、ClickHouse–Xata（ITPro，约 2026-11-09）、Dynatrace–Arize（https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize ，2026-10-01）、CrowdStrike–Fiddler（CrowdStrike 新闻稿，2026-11-03）、Cyera–Oasis Security（TechCrunch，2026-07-28；约 $1B，媒体报道）、ServiceNow–data.world（据 ServiceNow 新闻室，于 2025 年第三季度完成交割）、ServiceNow–Pyramid Analytics（https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html ，2026-03-10 完成交割）、Snowflake–Natoma（截至 2026-07-31 季度的 10-Q：初步对价 $128.3M）以及 NetApp–PEAK:AIO（HPCwire，2026-11-02）。
+[^ma]: AI Data Atlas 数据集 `data/ma_deals.csv`（174 笔精选交易，为 2026 年 12 月的最终计数：171 笔日期介于 2010 年至 2026-11-23，另加为第 42 章补充的三笔 2007 年 BI 交易；2026-12-03 发现的重复 Rocket Software–Vertica 行已删除；每行均附有各自的来源 URL、发布日期和金额口径：已披露、公司披露、媒体报道或未披露），as_of 2026-12-03；检索于 2026-12-03。本章交易表中的金额与数据集统计均直接从该文件读取，与第 39 章采用相同的全部行口径（2026-12-03 用 pandas 重新计算：174 笔中 92 笔有金额，占 53%；71 笔为公司披露，占 41%，其中计入唯一一笔公司披露口径的行 Workday–Sana；有金额交易的中位数为 $882.5M；2025–26 年宣布的交易 82 笔，其中 38 笔有金额，占 46%）。为 2026 年变化所引用的行包括：MongoDB–Firebolt（MongoDB 截至 2026-10-31 季度的 Form 10-Q，https://www.sec.gov/Archives/edgar/data/0001441816/000162828026076464/mdb-20261031.htm ：现金约 $164M，已扣除所获现金约 $85M，2026-11-16 完成交割，已披露；MongoDB blog，2026-11-17）、ClickHouse–Xata（ITPro，约 2026-11-09）、Dynatrace–Arize（https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize ，2026-10-01）、CrowdStrike–Fiddler（CrowdStrike 新闻稿，2026-11-03）、Cyera–Oasis Security（Cyera 新闻稿，2026-09-03；$1B，公司披露）、ServiceNow–data.world（据 ServiceNow 新闻室，于 2025 年第三季度完成交割）、ServiceNow–Pyramid Analytics（https://www.servicenow.com/workflow/news/pyramid-analytics-expanding-data-driven-ai.html ，2026-03-10 完成交割）、Snowflake–Natoma（截至 2026-07-31 季度的 10-Q：初步对价 $128.3M）以及 NetApp–PEAK:AIO（HPCwire，2026-11-02）。
 
 [^redshift-2012]: Computerworld, "Amazon introduces data warehouse service"（Redshift 发布；预留定价低于 $1,000/TB/年；AWS 估算自建成本为 $19,000–25,000/TB/年），https://www.computerworld.com/article/1401411/amazon-introduces-data-warehouse-service.html ，发布于 2012-11-28；检索于 2026-11-01。自建成本数字为 AWS 估算，引自 Jeff Barr 的发布博文。
 
@@ -2400,7 +2400,7 @@ flowchart TB
 
 [^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster ，发布于 2026-07-13；Dagster 官网首页横幅 "Dagster is now part of Prefect," https://dagster.io/ ，检索于 2026-12-03；Dagster, "Customer FAQ: Prefect Acquisition," https://dagster.io/dagster-customer-faq ，2026-07；检索于 2026-12-03。条款未披露；交割日期未公布。
 
-[^gartner-129]: Reliable (reliamag.com), "The Cost of Bad Manufacturing Data (2026)"，对 Gartner $12.9M 数字出处的分析（2020 Magic Quadrant for Data Quality Solutions，对 154 家机构的参考调查），https://reliamag.com/topics/guides/cost-of-bad-manufacturing-data ，发布于 2026；以及 Verato, "Gartner DQ"，引用 Gartner, "12 Actions Data and Analytics Leaders Can Take to Improve Data Quality"（2024 年 7 月），https://verato.com/resources/gartner-dq ，无日期；检索于 2026-11-01。（已在第 13 章标记复核并记录：需对照 Gartner 原始文件确认措辞）
+[^gartner-129]: Reliable (reliamag.com), "The Cost of Bad Manufacturing Data (2026)"，对 Gartner $12.9M 数字出处的分析（2020 Magic Quadrant for Data Quality Solutions，对 154 家机构的参考调查），https://reliamag.com/topics/guides/cost-of-bad-manufacturing-data ，发布于 2026-10-06；以及 TechTarget, "4 data quality challenges that hinder data operations"，https://www.techtarget.com/news/4-data-quality-challenges-that-hinder-data-operations/843537/ ，发布于 2022-10-26；检索于 2026-12-30。媒体报道：Gartner 原始报告仅对其客户开放，无法核对原文措辞（2026-12-30 尝试）。
 
 [^mc-pillars]: Monte Carlo, "Introducing the 5 Pillars of Data Observability," https://montecarlodata.com/blog-introducing-the-5-pillars-of-data-observability ，约发布于 2020（已在第 13 章标记复核并记录：原始发布日期）；Monte Carlo, "What Is Data Observability?," https://www.montecarlodata.com/blog-what-is-data-observability/ ，更新于 2025-07-31；检索于 2026-11-01。
 
@@ -2430,7 +2430,7 @@ flowchart TB
 
 [^textract]: AWS, "Amazon Textract pricing," https://aws.amazon.com/textract/pricing/ ，持续更新文档；以及 AWS News Blog, "Amazon Textract updates: up to 32% price reduction in 8 AWS Regions…," https://aws.amazon.com/blogs/aws/amazon-textract-updates-up-to-32-price-reduction-in-8-aws-regions-and-up-to-50-reduction-in-asynchronous-job-processing-times ，发布于 2021-08；检索于 2026-11-01。费率因区域而异。
 
-[^llamaparse]: LlamaIndex, "LlamaParse pricing," https://developers.llamaindex.ai/llamaparse/general/pricing/ ，持续更新文档（各档位为每页 1/3/10/45 credits）；credit 价格为每 1,000 credits $1.25，依据 usagepricing.com 追踪页面，https://usagepricing.com/blueprint/llamaindex ，2026-08；检索于 2026-11-01。（已在第 17 章标记复核并记录：需在官方页面核实 credit 价格）
+[^llamaparse]: LlamaIndex, "LlamaParse pricing," https://developers.llamaindex.ai/llamaparse/general/pricing/ ，持续更新文档（各档位为每页 1/3/10/25 credits；按量付费每 1,000 credits $1.25）；检索于 2026-12-30。
 
 [^openai-emb]: OpenAI, "New embedding models and API updates," https://openai.com/index/new-embedding-models-and-api-updates/ ，发布于 2024-01-25；检索于 2026-11-01（未实时抓取）。
 
@@ -2476,7 +2476,7 @@ flowchart TB
 
 [^supabase-f]: Orrick, "Supabase Raises $500 Million at $10.5 Billion Valuation to Accelerate Lead in Agentic Infrastructure," https://www.orrick.com/en/News/2026/06/Supabase-Raises-500-Million-at-10-5-Billion-Valuation-to-Accelerate-Lead-in-Agentic-Infrastructure ，发布于 2026-06；检索于 2026-11-01。本书数据集 `data/private_funding.csv`。
 
-[^md-redshift]: MotherDuck blog, "Redshift Files: The Hunt for Big Data," https://motherduck.com/blog/redshift-files-hunt-for-big-data/ ，发布于 2024（已在第 23 章标记复核并记录：确切日期）；检索于 2026-11-01。厂商对公开 Redset 数据的分析；数字依据搜索结果摘要。
+[^md-redshift]: MotherDuck blog, "Redshift Files: The Hunt for Big Data," https://motherduck.com/blog/redshift-files-hunt-for-big-data/ ，发布于 2024-08-07；检索于 2026-12-30。厂商对公开 Redset 数据的分析；数字依据搜索结果摘要。
 
 [^s3-pricing]: AWS, "Amazon S3 pricing"（S3 Standard 存储、请求与数据传输，US East），https://aws.amazon.com/s3/pricing/ ，持续更新文档；检索于 2026-11-01。存储与出口流量费档位已对照 2026 年第三方指南交叉核对（例如 CloudForecast, https://www.cloudforecast.io/blog/amazon-s3-pricing-and-optimization-guide/ ，2026）。（已在第 24 章标记复核并记录：每 1,000 次 PUT/LIST $0.005 与每 1,000 次 GET $0.0004 的请求价格未在 AWS 实时页面上重新确认）
 
@@ -2494,7 +2494,7 @@ flowchart TB
 
 [^sf-fin]: AI Data Atlas 数据集 `data/company_financials.csv`，Snowflake 各行（Q4 FY2026–Q2 FY2027 季度产品收入及增长；FY2026 SBC $1,599.5M，GAAP 营业利润率 −30.6%，非 GAAP FCF 利润率 25.5%；FY2027 指引含 74% 非 GAAP 产品毛利率，"lowered on AI workload mix"（因 AI 工作负载结构而下调）），来源为 Snowflake SEC 申报文件与业绩公告（2026-02-25、2026-05-27、2026-09-02）；检索于 2026-11-01。
 
-[^summit26]: Flexera, "Snowflake Summit 2026 recap: rebrands, acquisition and 25+ announcements," https://www.flexera.com/blog/perspectives/snowflake-summit-2026/ ，发布于 2026-06；IT Brief Australia, "Snowflake renames AI tools amid broader platform push," https://itbrief.com.au/story/snowflake-renames-ai-tools-amid-broader-platform-push ，发布于 2026-06；检索于 2026-11-01。二手回顾（CoWork、CoCo、Cortex Training、Openflow 正式商用、Snowflake Postgres 正式商用）。
+[^summit26]: Flexera, "Snowflake Summit 2026 recap: rebrands, acquisition and 25+ announcements," https://www.flexera.com/blog/perspectives/snowflake-summit-2026/ ，发布于 2026-06；IT Brief Australia, "Snowflake renames AI tools amid broader platform push," https://itbrief.com.au/story/snowflake-renames-ai-tools-amid-broader-platform-push ，发布于 2026-06；检索于 2026-11-01。二手回顾（CoWork、CoCo、Cortex Training、Openflow 正式商用）。Snowflake Postgres 于 2026-02-24 正式商用，依据 Snowflake 发布说明，https://docs.snowflake.com/release-notes/2026/other/2026-02-24-snowflake-postgres-ga ，检索于 2026-12-30。
 
 [^ceo-sf]: BIIA（转载 Snowflake 公告），"Frank Slootman Steps Down as Snowflake CEO, AI Lead Sridhar Ramaswamy Steps Up," https://www.biia.com/?p=111893 ，发布于 2024-02；检索于 2026-11-01。
 
@@ -2506,7 +2506,7 @@ flowchart TB
 
 [^goog-q3]: Alphabet Inc., Form 8-K Exhibit 99.1, "Alphabet Announces Third Quarter 2026 Results," https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm ，发布于 2026-10-28；经由 `data/public_comps.csv`；检索于 2026-11-01。GAAP。
 
-[^msft-q1]: Runtime Wire, "Microsoft revenue hits $92.3 billion as Azure growth accelerates to 48%," https://runtimewire.com/article/microsoft-revenue-hits-92-3-billion-as-azure-growth-accelerates-to-48 ，发布于 2026-10；24/7 Wall St. 对同一公告的报道；经由 `data/public_comps.csv` 及 `meta/verified-facts.md` 第 3 项（收入 $92.3B +19%，Azure +48%，Microsoft Cloud $63.9B +30%，商业 RPO $677B +73%，资本开支 $39.4B）；检索于 2026-11-01。对公司 2026-10-28/29 公告的媒体报道摘要；FY2027 Q1 = 2026 年 7–9 月（Microsoft 财年于 6 月 30 日结束）。Azure 的美元金额（约 $33.2B）仅见于二手报道（已在第 28 章标记复核并记录：需对照 Microsoft IR）。
+[^msft-q1]: Microsoft Corp., 截至 2026-09-30 季度的 Form 10-Q, https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm，以及 Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-ex99_1.htm，均于 2026-10-28 提交；2026-12-30 检索。Q1 FY2027 = 2026 年 7–9 月（财年截至 6 月 30 日）。收入 $92,279M（+19%）、Azure $33,165M（上年同期 $22,384M，+48%）、商业 RPO $677B（+73%）以及购建物业及设备支出 $39,367M 为 GAAP 披露；Microsoft Cloud $63.9B（+30%）为公司自定义口径。
 
 [^orcl-q1]: StorageNewsletter, "Oracle fiscal 1Q27 financial results," https://storagenewsletter.com/2026/09/23/oracle-fiscal-1q27-financial-results ，发布于 2026-09-23；经由 `data/public_comps.csv`；检索于 2026-11-01。对 Oracle 公告的媒体报道摘要；FY2027 Q1 = 2026 年 6–8 月。
 
@@ -2518,7 +2518,7 @@ flowchart TB
 
 [^redis8]: Phoronix, "Redis 8.0 Released: Now Tri-Licensed With AGPLv3," https://www.phoronix.com/news/Redis-8.0-Goes-AGPLv3 ，发布于 2025-05-01；检索于 2026-11-01。
 
-[^cflt-fin]: AI Data Atlas 数据集 `data/ch30_confluent_financials.csv`（Confluent FY2019–FY2025 GAAP 收入及 FY2024–FY2025 Confluent Cloud 收入），整理自 Confluent S-1 与 Form 10-K 申报文件，SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001699838&type=10-K ；检索于 2026-11-01。FY2024（$963.6M）与 FY2025（$1,166.7M；Cloud $624M）已对照 FY2025 10-K 及业绩公告确认；FY2019–FY2023 数值凭记忆取自申报文件，本次会话未重新打开（已在第 30 章标记复核并记录）；FY2024 Cloud 收入为推算（估算）。
+[^cflt-fin]: AI Data Atlas 数据集 `data/ch30_confluent_financials.csv`（Confluent FY2019–FY2025 GAAP 收入及 FY2024–FY2025 Confluent Cloud 收入；财年 = 自然年），已逐项与 Confluent 的 Form 10-K 核对：FY2021（涵盖 FY2019–FY2021）, https://www.sec.gov/Archives/edgar/data/1699838/000095017022002008/cflt-20211231.htm，提交 2022-02-24；FY2023（FY2021–FY2023）, https://www.sec.gov/Archives/edgar/data/1699838/000095017024018036/cflt-20231231.htm，提交 2024-02-21；FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm，提交 2026-02-11。FY2024 Cloud 收入（$492M，+41%）取自 Q4 2024 业绩公告，Form 8-K Ex. 99.1, https://www.sec.gov/Archives/edgar/data/1699838/000095017025017884/cflt-ex99_1.htm，发布 2025-02-11；检索 2026-12-30。
 
 [^comps-cflt]: AI Data Atlas 数据集 `data/public_comps.csv`，Confluent 行（EV 约 $11.0B；FY2025 收入 $1,167M，+21%；Confluent Cloud $624M，+27%；EV/过往收入 9.4 倍），截至 2026-03-17；来源：IBM 10-Q（见上）及 Confluent Form 10-K FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm ，发布于 2026；检索于 2026-11-01。FY2025 数字已对照 10-K 及 Business Wire Q4/FY2025 公告确认（meta/verified-facts.md #1）。
 
@@ -2572,7 +2572,7 @@ flowchart TB
 
 [^sf-aws-2b]: Snowflake via Business Wire, "Snowflake Doubles AWS Marketplace Growth YoY, Eclipses $2 Billion in Sales…," https://www.businesswire.com/news/home/20251203483596/en/ ，发布于 2025-12-03；Amazon 新闻稿，https://press.aboutamazon.com/aws/2025/12/snowflake-doubles-aws-marketplace-growth-yoy-eclipses-2-billion-in-sales-as-new-integrations-accelerate-enterprise-data-and-ai-adoption ，2025-12；检索于 2026-11-01。公司披露。
 
-[^aws-fees]: AWS, "AWS Marketplace announces simplified and reduced listing fees for sellers," https://aws.amazon.com/about-aws/whats-new/2024/01/aws-marketplace-simplified-reduced-listing-fees/ ，发布于 2024-01；AWS Marketplace Seller Guide, "Understanding listing fees for AWS Marketplace sellers," https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html ，持续更新文档（费率自 2024-01-05 起生效；CPPO +0.5 个百分点）；检索于 2026-11-01。CRN Australia 2026 年的一篇报道称专业服务上架费从 2.5% 降至 0.5%，https://www.crn.com.au/news/2026/cloud/aws-marketplace-slashes-listing-fee-for-professional-service （已在第 40 章标记复核并记录：日期与生效条款）。
+[^aws-fees]: AWS, "AWS Marketplace announces simplified and reduced listing fees for sellers," https://aws.amazon.com/about-aws/whats-new/2024/01/aws-marketplace-simplified-reduced-listing-fees/ ，发布于 2024-01；AWS Marketplace Seller Guide, "Understanding listing fees for AWS Marketplace sellers," https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html ，持续更新文档（费率自 2024-01-05 起生效；CPPO +0.5 个百分点）；检索于 2026-12-30。专业服务私有报价自 2026-06-16 起按 0.5% 收费（原为 2.5%；仅限新报价），https://aws.amazon.com/about-aws/whats-new/2026/06/reduce-listing-fee-professional-services-aws-marketplace/；在符合条件的多产品报价中，2026-09-01 起接受的专业服务为 0%，https://aws.amazon.com/about-aws/whats-new/2026/09/aws-marketplace-fee-professional-services/。
 
 [^gcp-vrs]: Google Cloud 文档, "Overview of the Vendor Net Revenue Schedule," https://docs.cloud.google.com/marketplace/docs/partners/migrations/variable-revenue-share ，持续更新文档（自 2025-04-21 起生效）；Google Cloud blog, "Upgrades to Google Cloud Marketplace for partners," https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners ，2025；检索于 2026-11-01。
 
@@ -2582,7 +2582,7 @@ flowchart TB
 
 [^g-dbms-fc]: Gartner, "Forecast: Database Management Systems, Worldwide, 2023–2029, 2025 Update," 摘要, https://www.gartner.com/en/documents/7229830 ，发布于 2025-12；检索于 2026-11-01。分析师预测。
 
-[^sf-id26]: Platform Aeronaut 会议纪要摘要, "Summit and welcome to Investor Day 2026," https://transcripts.platformaeronaut.com/summaries/summit-and-welcome-to-investor-day-2026-06-02-SNOW ，发布于 2026-06-02；检索于 2026-11-01。AI 生成的摘要；来源可靠性弱。（已在第 41 章标记复核并记录：需在 Snowflake 2026 年演示材料上核实约 $225B 与 >$460B）
+[^sf-id26]: Snowflake, "Investor Day 2026" 演示材料，市场机会页，https://s26.q4cdn.com/463892824/files/doc_presentations/2026/Jun/02/Snowflake-Investor_Day_2026_vF.pdf，发布 2026-06-02；检索 2026-12-30。公司估算：FY26 为 $225B，FY31 为 $460B。
 
 [^cflt-q1]: MarketBeat，Confluent Q1 2025 业绩电话会议纪要（CEO 提及 $100B+ 可服务市场），https://www.marketbeat.com/earnings/reports/2025-4-30-confluent-inc-stock ，发布于 2025-04-30；检索于 2026-11-01。公司披露。
 

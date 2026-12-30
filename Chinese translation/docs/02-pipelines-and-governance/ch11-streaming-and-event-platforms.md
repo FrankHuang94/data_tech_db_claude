@@ -5,7 +5,7 @@
 ## 要点速览（TL;DR）
 
 - **核心思想是日志。** Apache Kafka 把数据库内部的预写日志（write-ahead log, WAL）变成了一种共享的、只追加的、分区化的日志，任意数量的系统都可以按各自的节奏向其写入和从中读取。这一个抽象就让生产者与消费者解耦，这也是 Kafka 成为默认事件骨干的原因。[^kreps-log][^netdb]
-- **架构正在围绕对象存储（object storage）重建。** 经典 Kafka 会把每个字节复制到分布在三个可用区（AZ）的三个 broker 上。在 AWS 上，跨可用区流量按每个方向 $0.01/GB 计费，因此对于高流量负载，网络账单可能超过计算账单。[^aws-xaz] WarpStream、Confluent Freight、AutoMQ、Bufstream、StreamNative Ursa、Redpanda Cloud Topics，以及 Apache Kafka 自己已获采纳的"无盘"（diskless）提案（KIP-1150），都改为直接写入 S3，以数百毫秒的延迟换取低得多的成本。[^warpstream-acq][^freight][^kip1150]
+- **架构正在围绕对象存储（object storage）重建。** 经典 Kafka 会把每个字节复制到分布在三个可用区（AZ）的三个 broker 上。在 AWS 上，跨可用区流量按每个方向 $0.01/GB 计费，因此对于高流量负载，网络账单可能超过计算账单。[^aws-xaz] WarpStream、Confluent Freight、AutoMQ、StreamNative Ursa、Redpanda Cloud Topics，以及 Apache Kafka 自己已获采纳的"无盘"（diskless）提案（KIP-1150），都改为直接写入 S3，以数百毫秒的延迟换取低得多的成本。[^warpstream-acq][^freight][^kip1150]
 - **流正在变成表。** Confluent Tableflow 和 Redpanda Iceberg Topics 把 topic 物化为 Apache Iceberg 表，从而把经典的"Kafka → ETL 作业 → 数据湖"数据管道压缩成一个存储层面的配置项。[^tableflow][^rp-iceberg]
 - **处理层正向 Flink 集中，Spark 正在追赶。** Apache Flink 是有状态、基于事件时间的流处理器的事实标准。Spark 4.1 增加了实时模式，而流式数据库（RisingWave、Materialize）则通过 SQL 物化视图提供同样的结果。[^flink-docs][^spark-rtm]
 - **这门生意如今具有战略意义。** IBM 于 2026 年 3 月 17 日完成了对 Confluent 约 $11B（企业价值，公告值）的收购，把这一品类定位为企业 AI 智能体的实时数据源。Redpanda 于 2025 年 4 月以 $1B 估值（公司披露）融资 $100M。[^ibm-close][^rp-fund]
@@ -231,7 +231,7 @@ xychart-beta
 
 **无盘方案的最强版本论证。** 按字节量计，大多数流数据是日志、指标和点击流数据，它们能容忍一秒的延迟。对这些数据而言，为跨可用区的三份副本付费纯属浪费。Apache Kafka 社区自己在 2026 年 3 月采纳了 KIP-1150 无盘 topic 设计（实现尚待完成），这表明主流已经认同这一方向。[^kip1150]
 
-**流变成表。** Tableflow（Iceberg 于 2025 年 3 月 GA；Delta Lake 最初为预览）和 Redpanda Iceberg Topics（于 2025 年 4 月随 Redpanda 25.1 GA）把 topic 数据写成 Parquet 文件加 Iceberg 元数据，并使用模式注册表（schema registry）来定义表结构。[^tableflow][^rp-iceberg] Bufstream 和 Ursa 原生做到了同样的事情。[^bufstream][^ursa] 这样一来，分析副本就不再需要单独的连接器集群，[开放表格式（open table format）](../01-data-systems-foundations/ch07-open-table-formats.md)成为流处理与湖仓一体（lakehouse）之间的交接点。关于在此之上的实时分析服务，参见[第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)。
+**流变成表。** Tableflow（Iceberg 于 2025 年 3 月 GA；Delta Lake 最初为预览）和 Redpanda Iceberg Topics（于 2025 年 4 月随 Redpanda 25.1 GA）把 topic 数据写成 Parquet 文件加 Iceberg 元数据，并使用模式注册表（schema registry）来定义表结构。[^tableflow][^rp-iceberg] Ursa 原生做到了同样的事情，Bufstream 此前也是如此。[^bufstream][^ursa] 这样一来，分析副本就不再需要单独的连接器集群，[开放表格式（open table format）](../01-data-systems-foundations/ch07-open-table-formats.md)成为流处理与湖仓一体（lakehouse）之间的交接点。关于在此之上的实时分析服务，参见[第 23 章](../03-ai-data-stack/ch23-real-time-analytics-htap.md)。
 
 <a id="whos-who"></a>
 ## 主要参与者
@@ -240,8 +240,8 @@ xychart-beta
 |---|---|---|---|---|---|---|
 | Apache Kafka / Confluent | Apache 项目；Confluent 自 2026-03-17 起归 IBM 所有 | Kafka | broker 磁盘加分层存储；Confluent Cloud 中的 Kora 引擎；Freight（直写对象存储） | 低毫秒级（标准）；约 1–2 s（Freight） | 自托管、Confluent Cloud、Platform | Tableflow |
 | Redpanda | 私营（D 轮，2025 年 4 月） | Kafka API | C++ 每核一线程，每分区 Raft；分层存储；基于对象存储的 Cloud Topics（26.1 GA，2026 年 3 月） | 低毫秒级（厂商）；Cloud Topics 约 1–2 秒 | 自托管、BYOC、无服务器 | Iceberg Topics（25.1 GA） |
-| WarpStream | Confluent（2024 年 9 月收购），现属 IBM | Kafka API | 无状态代理，仅用 S3 | 约 0.2–1 s | 自带云（BYOC） | Tableflow 式表输出（WarpStream Tableflow）[VERIFY: 产品状态] |
-| AutoMQ | 私营；开源 Kafka 分支 | Kafka（分支） | 基于 S3 的共享存储，配合预写日志（S3、EBS 或 FSx） | 数十毫秒到亚秒级（厂商） | 自托管、BYOC | Table topic [VERIFY: GA 状态] |
+| WarpStream | Confluent（2024 年 9 月收购），现属 IBM | Kafka API | 无状态代理，仅用 S3 | 约 0.2–1 s | 自带云（BYOC） | WarpStream Tableflow 写入 Iceberg 表（2026-02-02 GA）[^warpstream-tf] |
+| AutoMQ | 私营；开源 Kafka 分支 | Kafka（分支） | 基于 S3 的共享存储，配合预写日志（S3、EBS 或 FSx） | 数十毫秒到亚秒级（厂商） | 自托管、BYOC | Table Topic 写入 Iceberg 表（随 1.5.0 正式版 GA，2025 年 8 月） |
 | Apache Pulsar / StreamNative | Apache 项目；StreamNative 提供商业版 | Pulsar 加 Kafka API（Ursa） | broker 加 BookKeeper；Ursa 是基于对象存储的无 leader 架构 | 低毫秒级（经典）；更高（Ursa） | 自托管、云、BYOC | Ursa 写入 Iceberg/Delta |
 | Amazon Kinesis / MSK | AWS | Kinesis API / Kafka | 分片（Kinesis）；MSK Standard 与 Express broker | 数十毫秒 | 托管 | 通过 Firehose 写入 S3 Tables/Iceberg |
 | Google Pub/Sub / Managed Kafka | Google Cloud | Pub/Sub API / Kafka | 全球托管服务；Managed Service for Apache Kafka | 数十毫秒 | 托管 | BigQuery 订阅；BigLake Iceberg |
@@ -255,7 +255,7 @@ xychart-beta
 
 - **Confluent（IBM）** 拥有最广的产品组合：开源 Kafka 的主导维护、Confluent Cloud、用于 BYOC 的 WarpStream、通过 2023 年收购 Immerok 获得的 Flink（据其 10-Q 为 $54.9M 现金）以及 Tableflow。在 IBM 旗下，它将被拉向 watsonx、MQ、webMethods 和 IBM Z。[^cflt-10q][^ibm-close]
 - **Redpanda** 主打性能与简洁（无 JVM、单一二进制），并大力推进智能体工具和 Iceberg。其 Cloud Topics 层在 Streamfest 2025 上发布，并在 Redpanda Streaming 26.1（2026-03-31 宣布）中正式发布（GA）。它把消息数据直接写入对象存储，从而把对象存储的经济性带入同一集群；Redpanda 称，在公有云对象存储上端到端延迟预计为 1–2 秒，并宣称可节省超过 90% 的跨可用区（cross-AZ）网络费用（公司说法）。[^rp-streamfest][^rp-261]
-- **AutoMQ 和 Bufstream** 在价格上竞争。AutoMQ 保留 Kafka 自身的代码，底层改用 S3；Bufstream 在 broker 层增加了 Protobuf 模式校验，并通过了 Jepsen 测试。[^automq][^bufstream]
+- **AutoMQ** 以价格竞争，保留 Kafka 自身的代码，底层改用 S3。**Bufstream** 曾在 broker 层强制执行 Protobuf 模式校验，并通过了 Jepsen 测试，但已退出公开市场：CoreWeave 于 2026 年 5 月从 Buf 手中将其收购（条款未披露），用于自己的内部平台。[^automq][^bufstream]
 - **超大规模云厂商**在各自云内凭默认地位取胜。MSK Express broker（2024 年 11 月 GA）宣称单 broker 吞吐量最高提升 3 倍，Google 在 Pub/Sub 之外运营一项托管 Kafka 服务，Event Hubs 则无需修改即可接入 Kafka 客户端。[^msk-express][^gcp-kafka][^eventhubs] Kinesis 仍然是 AWS 原生服务，每个分片按 1 MB/s 的写入能力预置。[^kinesis] AWS 还于 2026 年 11 月推出了 S3 Tables **PutRows** API，可把应用的数据行直接流式写入 Iceberg 表，约一分钟内即可查询（AWS 披露）。对于落入数据湖的简单仅追加（append-only）数据流，它把 broker 从路径中彻底移除。[^s3t-putrows]
 
 公司层面的经济性与交易历史见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
@@ -307,9 +307,9 @@ timeline
 <a id="storage-bridge"></a>
 ## 存储桥接
 
-> **存储桥接。** 无盘流处理把事件平台变成了一种对象存储负载：每隔几百毫秒一次大块顺序 PUT，重放时突发的并行 GET，以及以周或月而不是以天计的保留期。这使需求从 broker 上复制的块存储卷转向廉价、高吞吐的 S3 兼容容量，也就是 FlashBlade 类系统的典型画像。AutoMQ 和 Bufstream 已在文档中说明支持自托管的 S3 兼容存储，因此本地部署的"基于对象存储的 Kafka"是一种真实存在的部署模式。关于对象存储吞吐量和纠删码的细节，参见配套的 *Everpure Tech Atlas*。[^automq][^bufstream]
+> **存储桥接。** 无盘流处理把事件平台变成了一种对象存储负载：每隔几百毫秒一次大块顺序 PUT，重放时突发的并行 GET，以及以周或月而不是以天计的保留期。这使需求从 broker 上复制的块存储卷转向廉价、高吞吐的 S3 兼容容量，也就是 FlashBlade 类系统的典型画像。AutoMQ 和 WarpStream 已在文档中说明支持客户自行运行的 S3 兼容存储，因此本地部署的"基于对象存储的 Kafka"是一种真实存在的部署模式。关于对象存储吞吐量和纠删码的细节，参见配套的 *Everpure Tech Atlas*。[^automq][^ws-s3]
 
-基于公开信息，战略团队可能评估的选项包括：将 Everpure 对象存储认证为 Kafka 兼容无盘引擎（WarpStream BYOC、AutoMQ、Bufstream、Redpanda Cloud Topics）的后端；把 Data Stream 定位为 Kafka 和 CDC topic 的消费者，以保持向量索引的新鲜；以及跟踪 IBM–Confluent 的整合进展，因为 IBM 既是存储领域的竞争对手，也是潜在的渠道。
+基于公开信息，战略团队可能评估的选项包括：将 Everpure 对象存储认证为 Kafka 兼容无盘引擎（WarpStream BYOC、AutoMQ、Redpanda Cloud Topics）的后端；把 Data Stream 定位为 Kafka 和 CDC topic 的消费者，以保持向量索引的新鲜；以及跟踪 IBM–Confluent 的整合进展，因为 IBM 既是存储领域的竞争对手，也是潜在的渠道。
 
 <a id="conversation-playbook"></a>
 ## 对话手册
@@ -388,9 +388,10 @@ timeline
 [^msk-pricing]: Amazon Web Services, "Amazon MSK pricing," https://aws.amazon.com/msk/pricing/, n.d.；检索 2026-11-01。
 [^msk-express]: Amazon Web Services, "Express brokers for Amazon MSK is now generally available," https://aws.amazon.com/about-aws/whats-new/2024/11/express-brokers-amazon-msk-generally-available, 发布 2024-11-07；检索 2026-11-01。
 [^kinesis]: Amazon Web Services, "Amazon Kinesis Data Streams quotas and limits," https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html, n.d.；检索 2026-11-01。
-[^gcp-kafka]: Google Cloud, "Managed Service for Apache Kafka release notes," https://cloud.google.com/managed-kafka/docs/release-notes, n.d.；检索 2026-11-01。[VERIFY: 服务 GA 日期]
+[^gcp-kafka]: Google Cloud, "Managed Service for Apache Kafka release notes," https://cloud.google.com/managed-kafka/docs/release-notes，持续更新文档（服务于 2024-11-12 GA）；检索 2026-12-30。
 [^eventhubs]: Microsoft, "Azure Event Hubs for Apache Kafka overview," Microsoft Learn, https://learn.microsoft.com/en-us/azure/event-hubs/azure-event-hubs-apache-kafka-overview, n.d.；检索 2026-11-01。
 [^warpstream-acq]: Confluent, "Confluent Acquires WarpStream to Advance Next Gen BYOC Data Streaming," Business Wire, https://www.businesswire.com/news/home/20240909282386/en/Confluent-Acquires-WarpStream-to-Advance-Next-Gen-BYOC-Data-Streaming, 发布 2024-09-09；检索 2026-11-01。
+[^warpstream-tf]: WarpStream, "WarpStream Tableflow Is Now Generally Available," https://www.warpstream.com/blog/warpstream-tableflow-is-now-generally-available, 发布 2026-02-02；检索 2026-12-30。
 [^warpstream-bench]: WarpStream, "WarpStream S3 Express One Zone benchmark and total cost of ownership," https://www.warpstream.com/blog/warpstream-s3-express-one-zone-benchmark-and-total-cost-of-ownership, n.d.；WarpStream, "Cost-effective logging at scale: ShareChat's journey to WarpStream," https://www.warpstream.com/blog/cost-effective-logging-at-scale-sharechats-journey-to-warpstream, n.d.；检索 2026-11-01。厂商报告。
 [^freight]: Confluent, "Freight Clusters Are Generally Available," https://www.confluent.io/blog/freight-clusters-are-generally-available/, 发布 2025（2025 年第一季度推出）；检索 2026-11-01。公司声称。
 [^cflt-10q]: Confluent, Inc., Form 10-Q for the quarter ended 2024-09-30, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/1699838/000095017024119042/cflt-20240930.htm, 发布 2024-11；检索 2026-11-01。（Immerok 对价依据更早的一份 2023 年 10-Q，已记录于 data/ma_deals.csv。）
@@ -402,12 +403,13 @@ timeline
 [^rp-streamfest]: Redpanda, "Streamfest day 2: Smarter streaming in the cloud and the future of Kafka," https://www.redpanda.com/blog/redpanda-streamfest-2025-day-2, 发布 2025；检索 2026-11-01。
 [^rp-docs]: Redpanda, "How Redpanda Works"（架构文档）, https://docs.redpanda.com/current/get-started/architecture/, n.d.；并经 Conduktor 佐证，"Redpanda vs Kafka: Architecture, Trade-offs," https://conduktor.io/glossary/redpanda-vs-kafka, n.d.；检索 2026-11-01。
 [^rp-fund]: Redpanda, "Redpanda Raises $100M Series D," https://www.redpanda.com/press/redpanda-raises-100m-launches-enterprise-agentic-ai-platform, 发布 2025-04；Bloomberg Law, "GV, Lightspeed Funding Lifts Redpanda to Unicorn Valuation," https://news.bloomberglaw.com/ip-law/gv-lightspeed-funding-deal-lifts-redpanda-to-unicorn-valuation, 发布 2025-04；检索 2026-11-01。
-[^automq]: AutoMQ, "AutoMQ"（GitHub 仓库及 README）, https://github.com/automq/automq, n.d.；AutoMQ, "AutoMQ x FSx: 10ms latency diskless Kafka on AWS," https://www.automq.com/blog/automq-fsx-10ms-latency-diskless-kafka-on-aws, 发布 2025-12；检索 2026-11-01。
-[^bufstream]: Buf Technologies, "Bufstream documentation," https://buf.build/docs/bufstream, n.d.；检索 2026-11-01。
+[^automq]: AutoMQ, "AutoMQ"（GitHub 仓库及 README）, https://github.com/automq/automq, n.d.；AutoMQ, "AutoMQ x FSx: 10ms latency diskless Kafka on AWS," https://www.automq.com/blog/automq-fsx-10ms-latency-diskless-kafka-on-aws, 发布 2025-12，检索 2026-11-01；AutoMQ, "Announcing the General Availability of AutoMQ 1.5.0"（Table Topic），https://www.automq.com/blog/announcing-the-general-availability-of-automq-150，发布 2025-08-12，检索 2026-12-30。
+[^bufstream]: Buf, "CoreWeave Acquires Bufstream," https://buf.build/blog/coreweave-acquires-bufstream，发布 2026-05-08；检索 2026-12-30。原 Bufstream 文档（https://buf.build/docs/bufstream ，检索 2026-11-01）现已跳转到该文章。
+[^ws-s3]: WarpStream Docs，对象存储指南（MinIO、Ceph、R2 等）, https://docs.warpstream.com/warpstream/byoc/deploy/different-object-stores，持续更新的文档；检索 2026-12-30。
 [^ursa]: StreamNative, "Ursa: A Lakehouse-Native Data Streaming Engine for Kafka," PVLDB 18(12): 5184–5196, https://www.vldb.org/pvldb/vol18/p5184-guo.pdf, 发布 2025；检索 2026-11-01。
 [^flink-docs]: Apache Flink, "Timely Stream Processing" 与 "Checkpointing" 文档, https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/ 与 https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/fault-tolerance/checkpointing/, n.d.；检索 2026-11-01。
 [^flink2]: Mei et al., "Disaggregated State Management in Apache Flink 2.0," PVLDB 18, https://www.vldb.org/pvldb/vol18/p4846-mei.pdf, 发布 2025；Ververica, "Embracing the Future with Apache Flink 2.0," https://www.ververica.com/blog/embracing-the-future-apache-flink-2-0, 发布 2025；检索 2026-11-01。
-[^spark-rtm]: Databricks, "Introducing Apache Spark 4.1," https://www.databricks.com/blog/introducing-apache-sparkr-41, 发布 2025-12 [VERIFY: 具体日期]；Apache Spark, "Real-time mode" documentation, https://apache.googlesource.com/spark/+/master/docs/streaming/real-time-mode.md, n.d.；检索 2026-11-01。厂商声称。
+[^spark-rtm]: Databricks, "Introducing Apache Spark 4.1," https://www.databricks.com/blog/introducing-apache-sparkr-41, 发布 2025-12-22；Apache Spark, "Real-time mode" documentation, https://apache.googlesource.com/spark/+/master/docs/streaming/real-time-mode.md, n.d.；检索 2026-11-01。厂商声称。
 [^streamdb]: Materialize, "Materialize Secures $60M Series C Funding," https://materialize.com/materialize-raises-a-series-c/, 发布 2021-09-30；TechTarget, "RisingWave Labs raises $36M for stream processing database," https://www.techtarget.com/searchdatamanagement/news/252526292/RisingWave-Labs-raises-36M-for-stream-processing-database, 发布 2022-10；检索 2026-11-01。
 [^confluent-intel]: Confluent, "Introducing Real-Time Context Engine," https://www.confluent.io/blog/introducing-real-time-context-engine-ai/, 发布 2025-10；检索 2026-11-01。
 [^everpure-ds]: Everpure, "Everpure Announces Data Stream," https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-data-stream.html, 发布 2026-06-17；检索 2026-11-01。

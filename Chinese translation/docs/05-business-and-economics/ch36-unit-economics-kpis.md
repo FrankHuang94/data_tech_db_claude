@@ -80,7 +80,7 @@ flowchart TB
 
 **为什么在按用量计费模式下 NRR 领先于收入增长。** Snowflake 只在客户消耗 credit 时确认产品收入，因此去年的客户贡献了今年大部分收入。新客户起步小，需要数个季度爬坡。近似地，产品收入增速 ≈（NRR − 1）×（群组贡献的收入占比）+ 群组以外客户的贡献。NRR 为 126% 且群组贡献大部分收入时，仅存量客户就带来约 20–26 个百分点的增长。Q2 FY2027 37% 的产品收入增速中，剩余约 11 个百分点或更多来自新客户的爬坡（作者近似估算；由于 NRR 为 12 个月滚动口径、增速为季度同比口径，两者窗口不同）。[^sf-q2] Q3 FY2027 的数据也符合同样的算术。129% 的 NRR 意味着存量群组贡献约 23–29 个百分点，45% 的产品收入增速中约 16 个百分点或更多来自新客户。新客户的贡献比 Q2 更大。[^sf-q3] 由于群组支出具有持续性，稳定或上升的 NRR 为下一年的增长设定了底线。NRR 下降是增长底线正在下移的最早的硬证据。
 
-![Snowflake 各财务期净收入留存率折线图：从 FY2020 的 158% 和 FY2022 178% 的峰值，降至 FY2024 的 131%，自 FY2025 至 Q2 FY2027 保持在 125–126%，随后在 Q3 FY2027 升至 129%](../../../docs/assets/charts/snowflake_nrr.png)
+![Snowflake 各财务期净收入留存率折线图：从 FY2020 的 169% 升至 FY2022 178% 的峰值，再降至 FY2024 的 131%，自 FY2025 至 Q2 FY2027 保持在 125–126%，随后在 Q3 FY2027 升至 129%](../../../docs/assets/charts/snowflake_nrr.png)
 
 *图 36.2 — Snowflake NRR（公司披露 KPI）。2022–2024 年 NRR 从 178% 滑落至 131%，同期增速从 106% 降至 38%。NRR 在 125–126% 企稳，恰逢增速稳定在 29% 左右，随后在 Q2 FY2027 重新加速至 37%。NRR 在 Q3 FY2027 回升至 129%，当季产品收入增速达到 45%。来源：`data/company_financials.csv`。*
 
@@ -419,5 +419,5 @@ timeline
 [^now]: ServiceNow, Inc., "ServiceNow Reports Third Quarter 2026 Financial Results," Form 8-K, https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000092/erq3fy26.htm，提交于 2026-10-28（日期已于 2026-12-03 在 EDGAR 上确认）；检索 2026-11-01（总收入 $4,106M，+20.5%；cRPO $13.65B；FY2026 FCF 利润率指引上调至 36%）。
 [^ntap]: NetApp, Inc., "NetApp Reports First Quarter of Fiscal Year 2027 Results," https://netapp.com/newsroom/press-releases/news-rel-20260902-results-607632，发布 2026-09-02；检索 2026-11-01（收入 $2,025M，+30%；开票额 $2.06B，+36%；FCF $401M；该季度多一周，媒体报道）。NetApp 财年截至 4 月最后一个星期五。
 [^feld]: Brad Feld, "The Rule of 40% For a Healthy SaaS Company," https://feld.com/archives/2015/02/rule-40-healthy-saas-company.html，发布 2015-02-02；检索 2026-11-01（经由二手摘要，例如 Tomasz Tunguz, https://tomtunguz.com/rule-of-40/）。
-[^scale]: Scale Venture Partners, "A History of the Magic Number," https://www.scalevp.com/blog/a-history-of-the-magic-number，发布 [VERIFY: 日期]；检索 2026-11-01（该术语由 Rory O'Driscoll 于 2005 年提出；约 0.7 为健康基准）。
+[^scale]: Scale Venture Partners, "A History of the Magic Number," https://www.scalevp.com/blog/a-history-of-the-magic-number，作者 Dale Chang，发布 2020-09-11；检索 2026-12-30（该术语由 Rory O'Driscoll 于 2005 年提出；约 0.7 为健康基准）。
 [^sec-kpi]: U.S. Securities and Exchange Commission, "Commission Guidance on Management's Discussion and Analysis of Financial Condition and Results of Operations," Release No. 33-10751, https://www.sec.gov/rules/final/33-10751.htm，发布 2020-01-30（2020-02-25 生效）；检索 2026-11-01。

@@ -7,7 +7,7 @@
 - **云数据仓库催生了现代数据栈。** Redshift（2012 年 11 月发布）、BigQuery 和 Snowflake（2015 年 6 月正式上线）让算力变得足够弹性、足够便宜，以至于可以先加载原始数据、再做转换。[^redshift-2012][^dremel20][^snowflake16] 从 ETL 到 [ELT](../glossary.md#elt) 的这一个变化，为围绕数据仓库的十几种专业"单点工具"打开了空间。
 - **这一名称是在顶峰时出现的。** Andreessen Horowitz 的《Emerging Architectures for Modern Data Infrastructure》（2020 年 10 月）为这一模式提供了参考架构图。[^a16z] Fivetran 以 $5.6B 估值融资（2021 年 9 月），dbt Labs 以 $4.2B 估值融资（2022 年 2 月），均为公司披露。[^funding-csv] 在我们整理的数据集中，六大核心[现代数据栈（modern data stack）](../glossary.md#modern-data-stack)品类的已披露融资从 2021 年的约 $1.2B 降至 2023 年的 $50M。
 - **批评针对的是买家的账单，而非技术。** 以 Benn Stancil 为代表的从业者认为，"栈"已经变成一个营销品类。客户在支付一种[集成税（integration tax）](../glossary.md#integration-tax)：合同众多、故障点众多，且没有人对端到端的结果负责。[^stancil]
-- **2025–26 年是再捆绑期。** Fivetran 同意收购 Census，收购了 Tobiko，并与 dbt Labs 完成全股票合并（合并 ARR "接近 $600M"，公司披露）。[^merger-close] Datadog 收购了 Metaplane，Snowflake 收购了 Observe（据其 10-K，初步对价 $596.2M），Prefect 收购了 Dagster，FICO 和 Boomi 也收购了数据质量工具。[^dd-metaplane][^sf-observe][^prefect-dagster][^gx-2026][^elementary] 尾声出现在 2026 年末：Apple 与数据管道自动化初创公司 Ascend.io 达成许可加招聘交易，Ascend.io 正在关停；MongoDB 以未披露的价格收购了 Firebolt，这家云数据仓库挑战者在 2022 年的最近估值为 $1.4B。[^apple-ascend][^mdb-firebolt]
+- **2025–26 年是再捆绑期。** Fivetran 收购了 Census 和 Tobiko，并与 dbt Labs 完成全股票合并（合并 ARR "接近 $600M"，公司披露）。[^merger-close] Datadog 收购了 Metaplane，Snowflake 收购了 Observe（据其 10-K，初步对价 $596.2M），Prefect 收购了 Dagster，FICO 和 Boomi 也收购了数据质量工具。[^dd-metaplane][^sf-observe][^prefect-dagster][^gx-2026][^elementary] 尾声出现在 2026 年末：Apple 与数据管道自动化初创公司 Ascend.io 达成许可加招聘交易，Ascend.io 正在关停；MongoDB 以未披露的价格收购了 Firebolt，这家云数据仓库挑战者在 2022 年的最近估值为 $1.4B。[^apple-ascend][^mdb-firebolt]
 - **价值汇聚到平台和元数据控制点。** 幸存者要么成为平台（Snowflake、Databricks），要么成为整合者（Fivetran），要么掌握某个控制点（control point），例如[数据目录（data catalog）](../glossary.md#data-catalog)或[语义层（semantic layer）](../glossary.md#semantic-layer)。后现代数据栈是：建立在[开放表格式（open table format）](../glossary.md#open-table-format)之上的[湖仓一体（lakehouse）](../glossary.md#lakehouse)、一个负责治理的目录、少数几个平台，以及位于顶层的智能体。
 
 <a id="why-this-matters-business--everpure-lens"></a>
@@ -74,7 +74,7 @@ flowchart LR
 
 反对 MDS 的理由主要关乎经济性。Mode 联合创始人 Benn Stancil 广泛撰文和发言，指出这个"栈"已经从对一种架构的描述漂移成一个营销品类。他认为，它让工具成倍增加，却没有解决让业务用户获得可信答案这一根本问题。[^stancil] 买家把它感受为一种集成税。一个中等规模的数据团队可能要运行六到十家厂商的产品。每家都有自己的合同、计费表（行数、积分、席位、模型）和故障模式，而没有人对端到端的结果负责。数据仓库的按用量账单让问题雪上加霜，因为每个单点工具都在客户自己的数据仓库上运行查询。
 
-2022 年利率上升后，CFO 们开始削减开支。在我们整理的数据集中，六大 MDS 品类的已披露融资从 2021 年的约 $1.2B 降至 2022 年的 $480M 和 2023 年的 $50M（图 43.5）。随后的退出规模小，而且往往是防御性的。ThoughtSpot 以 $200M 现金加股票收购了 Mode（2023 年），dbt Labs 收购了 Transform，Qlik 完成了对 Talend（当时已拥有 Stitch）的收购，Datafold 关停了其开源 data-diff 项目（2024 年）。[^mode][^transform][^qlik-talend][^datafold] 同一时期许多公司裁员或悄然关闭，但我们的数据集并未系统记录这些情况。`[VERIFY: 2022–2024 年具名 MDS 厂商的裁员与关停]`
+2022 年利率上升后，CFO 们开始削减开支。在我们整理的数据集中，六大 MDS 品类的已披露融资从 2021 年的约 $1.2B 降至 2022 年的 $480M 和 2023 年的 $50M（图 43.5）。随后的退出规模小，而且往往是防御性的。ThoughtSpot 以 $200M 现金加股票收购了 Mode（2023 年），dbt Labs 收购了 Transform，Qlik 完成了对 Talend（当时已拥有 Stitch）的收购，Datafold 关停了其开源 data-diff 项目（2024 年）。[^mode][^transform][^qlik-talend][^datafold] 裁员同时发生。dbt Labs 在 2023 年 5 月宣布裁减 15% 的员工；一位投资人的 2023 年行业综述点名 Fivetran、Collibra、Mode 和 Astronomer 都曾裁员。[^mds-cuts] 我们的数据集并未系统记录裁员情况。
 
 数据集中没有任何一家核心 MDS 公司在 2026 年之前以高于其 2021–22 年估值的价格重新定价。Fivetran 的 $5.6B 和 dbt Labs 的 $4.2B 从未在新一轮定价融资中接受检验。两者的合并是全股票交易，因此没有公布价格。[^merger-ann][^funding-csv]
 
@@ -83,7 +83,7 @@ flowchart LR
 
 再捆绑同时朝三个方向推进：
 
-1. **独立厂商合并成套件。** Fivetran 同意收购用于反向 ETL 的 Census（2025 年 5 月宣布；交割未单独确认），收购了拥有 SQLMesh 的 Tobiko Data（2025 年 9 月），随后与 dbt Labs 合并（2025 年 10 月宣布，2026 年 6 月 1 日完成）。[^census][^tobiko][^merger-close] Prefect 于 2026 年 7 月同意收购 Dagster，到 12 月 Dagster 官网已表明其成为 Prefect 的一部分。[^prefect-dagster] 在 FICO 收购 GX Cloud 时，Fivetran 还接手了 Great Expectations 开源项目的管理。[^gx-2026]
+1. **独立厂商合并成套件。** Fivetran 收购了用于反向 ETL 的 Census（2025 年 5 月）和拥有 SQLMesh 的 Tobiko Data（2025 年 9 月），随后与 dbt Labs 合并（2025 年 10 月宣布，2026 年 6 月 1 日完成）。[^census][^tobiko][^merger-close] Prefect 于 2026 年 7 月同意收购 Dagster，到 12 月 Dagster 官网已表明其成为 Prefect 的一部分。[^prefect-dagster] 在 FICO 收购 GX Cloud 时，Fivetran 还接手了 Great Expectations 开源项目的管理。[^gx-2026]
 2. **平台吸收相邻层。** Snowflake 收购了 Datavolo（集成，现为 Openflow）、Crunchy Data（Postgres）、Select Star（目录）和 Observe（可观测性）。[^datavolo][^crunchy][^selectstar][^sf-observe] Databricks 收购了 Tabular（Iceberg）、Neon（Postgres）以及 Tecton 的资产（特征）。[^tabular][^neon][^tecton] Snowflake 还原生运行 dbt 项目，自 2025 年 11 月起正式上线。[^dbt-sf]
 3. **相邻领域的巨头向下收购。** Salesforce 完成了对 Informatica 的收购（约 $8B，2025 年 11 月）。IBM 完成了对 Confluent 的收购（约 $11B 企业价值，2026 年 3 月）。Datadog 收购了 Metaplane，Boomi 先后收购了 Rivery 和 Elementary。[^infa-close][^ibm-close][^dd-metaplane][^rivery][^elementary]
 4. **长尾被吸收或关停（2026 年末）。** Apple 从 Ascend.io 获得了招聘权和一项非独家许可，Ascend.io 是一家智能体式数据工程与数据管道自动化公司。交易价格未公布，Ascend.io 表示将关停业务，客户需自行迁移。[^apple-ascend] Firebolt 曾于 2022 年以 $1.4B 估值融资，定位为更快的云数据仓库，后被 MongoDB 收购，用于在其运营型数据库旁运行分析；以色列媒体报道的价格远低于该估值。[^mdb-firebolt] 元数据和遥测领域的专业厂商继续被出售给更大的平台：Collibra 收购了 trail ML（AI 治理自动化），Cribl 收购了 Tero（遥测数据浪费分析），价格均未披露。[^collibra-trail][^cribl-tero] 这一模式与 2023 年相同：退出价格低于最近一轮私募估值，或者根本没有公布价格。
@@ -102,7 +102,7 @@ timeline
   2022 : dbt Labs 估值 4.2B : Monte Carlo 估值 1.6B : 利率上升，预算收紧
   2023 : ThoughtSpot 收购 Mode : dbt Labs 收购 Transform : Qlik 完成收购 Talend
   2024 : Databricks 收购 Tabular : Snowflake 收购 Datavolo : Boomi 收购 Rivery
-  2025 : Fivetran 同意收购 Census : Fivetran 收购 Tobiko : Datadog 收购 Metaplane : Salesforce 完成收购 Informatica
+  2025 : Fivetran 收购 Census : Fivetran 收购 Tobiko : Datadog 收购 Metaplane : Salesforce 完成收购 Informatica
   2026 : IBM 完成收购 Confluent : Fivetran 与 dbt Labs 合并 : Prefect 收购 Dagster : Boomi 收购 Elementary : MongoDB 收购 Firebolt : Apple 获得 Ascend.io 许可
 ```
 
@@ -146,14 +146,14 @@ timeline
 
 | 公司 | 品类 | 状态（2026 年 11 月） | 收购方、日期与价值（口径） | 幸存或出局的原因 |
 |---|---|---|---|---|
-| Fivetran | 数据摄取（ELT） | 独立；整合者 | 收购了 Tobiko 和 dbt Labs；同意收购 Census；最近估值 $5.6B（公司披露，2021）[^funding-csv] | 最广泛的托管连接器库；MAR 定价；自己成为了套件 |
+| Fivetran | 数据摄取（ELT） | 独立；整合者 | 收购了 Census 和 Tobiko，并与 dbt Labs 合并；最近估值 $5.6B（公司披露，2021）[^funding-csv] | 最广泛的托管连接器库；MAR 定价；自己成为了套件 |
 | dbt Labs | 数据转换 | 并入 Fivetran | 2026-06-01 完成；全股票，未披露[^merger-close] | 开源标准，但 >$100M ARR（2025 年 2 月）不足以独自支撑 $4.2B 的估值[^dbt-100m] |
 | Stitch | 数据摄取 | 被收购（两次） | Talend，2018 年，$60M（已披露）；Qlik 于 2023 年收购 Talend[^stitch][^qlik-talend] | 在繁荣期之前早早退出；成为套件中的一项功能 |
 | Looker | BI、语义建模 | 被收购 | Google，2019-06-06 宣布，2020 年 2 月完成，$2.6B（已披露）[^looker-acq] | LookML 语义层放在云厂商内部更有价值 |
 | Dataform | 数据转换 | 被收购 | Google，2020-12，未披露[^dataform] | 成为 BigQuery 内置的免费 dbt 替代品 |
 | Mode | BI 与 notebook | 被收购 | ThoughtSpot，2023-06，$200M 现金加股票（已披露）[^mode] | 被夹在 BI 套件与 notebook 之间 |
 | Transform | 指标层 | 被收购 | dbt Labs，2023-02，未披露[^transform] | 指标层是一项功能，而不是一家公司 |
-| Census | 反向 ETL | 被收购（已达成协议；交割未单独确认） | Fivetran，2025-05-01 宣布，未披露[^census] | 激活是数据管道的最后一步 |
+| Census | 反向 ETL | 已被收购；现名 Fivetran Activations | Fivetran，2025-05-01 宣布，未披露[^census] | 激活是数据管道的最后一步 |
 | Hightouch | 反向 ETL、数据激活 | 独立 | 估值 $2.75B（媒体报道，2026 年 4 月）[^hightouch] | 进入了营销预算（AI 营销） |
 | Monte Carlo | 数据可观测性 | 独立 | 最近估值 $1.6B（公司披露，2022 年 5 月）[^mc-d] | 品类开创者；正向智能体可观测性拓展 |
 | Metaplane | 数据可观测性 | 被收购 | Datadog，2025-04-23，未披露[^dd-metaplane] | 契合可观测性平台 |
@@ -236,7 +236,7 @@ timeline
 - "现代数据栈已死。"这些工具仍在生产环境中运行。终结的是"每个方框一家公司"的风投模式。
 - "dbt Labs 值 $4.2B。"那是 2022 年的私募估值，从未再次接受检验；合并是全股票交易，没有价格。
 - "平台会捆绑一切。"跨平台中立性和目录仍有争夺。拥有控制点的独立厂商（Atlan、Fivetran–dbt）依然存在。
-- "反向 ETL 失败了。"它正在成为套件的一项功能（Fivetran 同意收购的 Census；交割未单独确认），并在 Hightouch 那里成为一款营销产品。
+- "反向 ETL 失败了。"它正在成为套件的一项功能（Census，现名 Fivetran Activations），并在 Hightouch 那里成为一款营销产品。
 
 <a id="going-deeper"></a>
 ## 深入阅读
@@ -269,8 +269,8 @@ timeline
 [^redshift-2012]: Computerworld, "Amazon introduces data warehouse service"（Redshift 发布；预留定价低于 $1,000/TB/年；AWS 估算自建成本为 $19,000–25,000/TB/年），https://www.computerworld.com/article/1401411/amazon-introduces-data-warehouse-service.html，发布 2012-11-28；检索 2026-11-01。媒体引用的公司声称。
 [^dremel20]: S. Melnik et al., "Dremel: A Decade of Interactive SQL Analysis at Web Scale," PVLDB 13(12): 3461–3472, https://www.vldb.org/pvldb/vol13/p3461-melnik.pdf，发布 2020；检索 2026-11-01。
 [^snowflake16]: B. Dageville et al., "The Snowflake Elastic Data Warehouse," SIGMOD 2016, https://www.snowflake.com/resource/sigmod-2016-paper-snowflake-elastic-data-warehouse/，发布 2016-06；检索 2026-11-01。据该论文及第 5 章，2015 年 6 月正式上线。
-[^a16z]: Matt Bornstein, Jennifer Li, Martin Casado, "Emerging Architectures for Modern Data Infrastructure," Andreessen Horowitz, https://a16z.com/2020/10/15/emerging-architectures-for-modern-data-infrastructure/，发布 2020-10-15；更新版 https://a16z.com/emerging-architectures-for-modern-data-infrastructure/，2022 [VERIFY: 更新版的确切日期]；检索 2026-11-01。
-[^stancil]: dbt Labs, *The Analytics Engineering Podcast*, "Ep 56: The end of the modern data stack (w/ Benn Stancil, Mode)," https://roundup.getdbt.com/p/ep-56-the-end-of-the-modern-data，日期不详；以及 "Ep 23: The Bundling vs Unbundling Debate," https://roundup.getdbt.com/p/ep-26-the-bundling-vs-unbundling，日期不详；Stancil 的文章见 https://benn.substack.com（包括播客引用的 "The problem was the product: How the modern data stack got lost"）[VERIFY: 文章 URL 与发布日期]；检索 2026-11-01。观点概括为我们自己的表述。
+[^a16z]: Matt Bornstein, Jennifer Li, Martin Casado, "Emerging Architectures for Modern Data Infrastructure," Andreessen Horowitz, https://a16z.com/2020/10/15/emerging-architectures-for-modern-data-infrastructure/，发布 2020-10-15；更新版 https://a16z.com/emerging-architectures-for-modern-data-infrastructure/；页面未注明更新日期；检索 2026-12-30。
+[^stancil]: Benn Stancil, "The problem was the product," https://benn.substack.com/p/the-problem-was-the-product，发布 2024-02-16；dbt Labs, *The Analytics Engineering Podcast*, "Ep 56: The end of the modern data stack," https://roundup.getdbt.com/p/ep-56-the-end-of-the-modern-data，发布 2024-02-25，以及 "Ep 23: The Bundling vs Unbundling Debate," https://roundup.getdbt.com/p/ep-26-the-bundling-vs-unbundling，发布 2022-03-25；均检索于 2026-12-30。观点概括为我们自己的表述。
 [^funding-csv]: AI Data Atlas 数据集 `data/private_funding.csv`（Fivetran D 轮 2021-09-20，$565M，估值 $5.6B，公司披露，经由 Sacra https://sacra.com/c/fivetran/；dbt Labs D 轮 2022-02-24，$222M，估值 $4.2B，公司披露，经由 Sacra https://sacra.com/c/dbt/；Databricks 战略融资轮 2026-08-13，$190B，公司披露；品类加总由作者完成），包括经 ch43 staging 添加的 dbt Labs C 轮行（2021 年 6 月）；检索 2026-11-01。
 [^ab-seriesb]: Airbyte via Business Wire, "Airbyte Closes $150 Million Series B Funding Round Led by Altimeter Capital and Coatue Management," https://www.businesswire.com/news/home/20211217005648/en/，发布 2021-12-17；检索 2026-11-01。$1.5B 估值为公司披露。
 [^fishtown]: Newswire, "Fishtown Analytics Rebrands as dbt Labs; Closes $150M to Develop Open-Source Analytics Engineering Software," https://www.newswire.com/view/content/fishtown-analytics-rebrands-as-dbt-labs-closes-150m-to-develop-open-21427433，发布 2021-06；Technical.ly, "dbt Labs Series C," https://technical.ly/philly/2021/06/30/dbt-labs-series-c/，发布 2021-06-30；检索 2026-11-01。
@@ -282,9 +282,10 @@ timeline
 [^mode]: TechCrunch, "ThoughtSpot acquires Mode Analytics, a BI platform, for $200M in cash and stock," https://techcrunch.com/2023/06/26/thoughtspot-acquires-mode-analytics-a-bi-platform-for-200m-in-cash-and-stock，发布 2023-06-26；检索 2026-11-01。
 [^qlik-talend]: Qlik, "Qlik Acquires Talend," 新闻稿, https://www.qlik.com/us/news/company/press-room/press-releases/qlik-acquires-talend，发布 2023-05-16；检索 2026-11-01。条款未披露。
 [^datafold]: Datafold, "Sunsetting open-source data-diff," https://www.datafold.com/blog/sunsetting-open-source-data-diff，发布 2024-05-17；检索 2026-11-01。
+[^mds-cuts]: dbt Labs, "dbt Labs Update: a Message from CEO Tristan Handy," https://www.getdbt.com/blog/dbt-labs-update-a-message-from-ceo-tristan-handy，发布 2023-05-18；Matt Turck, "The 2023 MAD Landscape, Part II," https://mattturck.com/mad2023-part-ii/，发布 2023（引用 Layoffs.fyi）；均检索于 2026-12-30。
 [^merger-ann]: dbt Labs blog, "dbt Labs and Fivetran merge announcement," https://www.getdbt.com/blog/dbt-labs-and-fivetran-merge-announcement，发布 2025-10-13；Reuters via TradingView, "a16z-backed data firms Fivetran, dbt Labs to merge in all-stock deal," https://de.tradingview.com/news/reuters.com%2C2025%3Anewsml_L6N3VU00K%3A0-a16z-backed-data-firms-fivetran-dbt-labs-to-merge-in-all-stock-deal，发布 2025-10-13；检索 2026-11-01。
 [^merger-close]: Fivetran 新闻稿, "Fivetran & dbt Labs Complete Merger to Create the Data Infrastructure for Trusted AI Agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents，发布 2026-06-01；检索 2026-11-01。合并 ARR 为公司披露。
-[^census]: Business Wire, "Fivetran Signs Agreement to Acquire Census," https://www.businesswire.com/news/home/20250501266140/en，发布 2025-05-01；检索 2026-11-01。交割未单独确认 [VERIFY]。
+[^census]: Fivetran, "Fivetran Signs Agreement to Acquire Census," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era，发布 2025-05-01；Fivetran, "What is reverse ETL?," https://www.fivetran.com/blog/what-is-reverse-etl，发布 2026-03-03（称 2025 年 5 月完成收购）；均检索于 2026-12-30。确切交割日未公布。
 [^tobiko]: Fivetran 新闻稿, "Fivetran Acquires Tobiko Data to Power the Next Generation of Advanced, AI-Ready Data Transformation," https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation，发布 2025-09-03；检索 2026-11-01。
 [^prefect-dagster]: Dagster blog, "Prefect is acquiring Dagster," https://dagster.io/blog/prefect-is-acquiring-dagster，发布 2026-07-13；检索 2026-11-01。条款未披露。完成情况：Dagster 首页横幅 "Dagster is now part of Prefect," https://dagster.io/，检索 2026-12-03；交割日期未公布。
 [^gx-2026]: Great Expectations, "An update from Great Expectations," https://www.greatexpectations.io/blog/an-update-from-great-expectations，发布 2026-05-06；Fivetran, "Fivetran to Become Steward of the Great Expectations Open Source Community and GX Core Project," https://www.fivetran.com/press/fivetran-to-become-steward-of-the-great-expectations-open-source-community-and-gx-core-project，发布 2026-05-13；检索 2026-11-01。

@@ -110,12 +110,12 @@ dbt Core 把 SQL 当作文本处理：Jinja 渲染出一个字符串，由数据
 
 dbt Labs 的回应是在 2025 年 1 月收购了 Rust SQL 编译器初创公司 **SDF Labs**。[^sdf] 2025 年 5 月，它推出了 **dbt Fusion 引擎**，这是一个 Rust 重写版本，解析大型项目的速度比 dbt Core 快最多 30 倍（公司披露），并能原生理解各种 SQL 方言。[^fusion] 引发争议的是许可证。Fusion 以专有代码和 Elastic License 2.0（ELv2）下的源码可见代码混合形式发布，按 OSI 标准不属于开源，并禁止在竞争性托管服务中使用。dbt Core 仍保持 Apache 2.0。[^fusion-lic] 包括 Tobiko 在内的竞争对手称这是 dbt Core 衰落的开始。[^fusion-lic]
 
-合并改变了局面。此后 dbt Labs 发布了 **dbt Core v2**：一个 Apache 2.0 许可的 Rust 运行时，由此前承诺以 ELv2 发布的代码构建而成。功能更完整的 Fusion 二进制仍依据 dbt 的产品许可协议保持专有。[^core-v2] 截至本文撰写时，Core v2 处于 alpha/beta 阶段，Fusion 已在 Snowflake 上 GA，其他适配器处于预览阶段。[^core-v2][^fusion-avail] `[VERIFY: Core v2 发布日期及当前成熟度；Fusion 已 GA 的适配器]`
+合并改变了局面。2026 年 6 月 1 日，dbt Labs 发布了 **dbt Core v2** 的首个 alpha 版：一个 Apache 2.0 许可的 Rust 运行时，由此前以 ELv2 发布的代码构建而成。2026 年 9 月 16 日，整条产品线以 **dbt v2** 之名正式可用（GA），名称也随之改变。完整版（原 Fusion 引擎）如今就叫“dbt”，可免费使用，但含有受 dbt 产品许可协议约束的专有代码。其开源子集（原 Core v2）现名“dbt OSS”，仍为 Apache 2.0。基于 Python 的 dbt Core v1 也保持 Apache 2.0，dbt Labs 预计还会以关键修复的方式维护约三到五年。[^core-v2] 到 2026 年 11 月，dbt v2 已在 Snowflake、BigQuery、Databricks、Redshift 和 DuckDB 上 GA，ClickHouse 和 Apache Spark 处于 beta。[^fusion-avail]
 
 <a id="analytics-engineering-as-a-discipline"></a>
 ### 作为一门学科的分析工程
 
-更大的转变发生在人身上，而不是工具上。大约 2016 年以前，SQL 业务逻辑存在于 BI 工具、存储过程或分析师的笔记本电脑里。它没有版本控制、没有代码评审，也没有测试。dbt 于 2016 年起源于费城咨询公司 Fishtown Analytics，它把软件工程方法应用到 SQL 上：Git、pull request、每次变更都运行的 CI，以及能阻止合并的测试。[^fishtown] [分析工程师（analytics engineer）](../glossary.md#analytics-engineering)这一职位名称在大约 2018 年至 2020 年间通过 dbt 社区的写作传播开来。它描述的是介于负责搬运数据的数据工程师与负责解读数据的分析师之间的角色。`[VERIFY: "analytics engineer" 一词最早有据可查的使用]` 云数据仓库让这在经济上可行。一旦计算变得弹性且按用量计费，在数据仓库内部用 SQL 重建一切就胜过了单独的 ETL 服务器。
+更大的转变发生在人身上，而不是工具上。大约 2016 年以前，SQL 业务逻辑存在于 BI 工具、存储过程或分析师的笔记本电脑里。它没有版本控制、没有代码评审，也没有测试。dbt 于 2016 年起源于费城咨询公司 Fishtown Analytics，它把软件工程方法应用到 SQL 上：Git、pull request、每次变更都运行的 CI，以及能阻止合并的测试。[^fishtown] [分析工程师（analytics engineer）](../glossary.md#analytics-engineering)这一职位名称，据 dbt 自述，2018 年起在 dbt 团队与 Locally Optimistic 社区中使用，随后通过 2019 年初的两篇文章和 dbt 社区的写作传播开来。[^ae-origin] 它描述的是介于负责搬运数据的数据工程师与负责解读数据的分析师之间的角色。云数据仓库让这在经济上可行。一旦计算变得弹性且按用量计费，在数据仓库内部用 SQL 重建一切就胜过了单独的 ETL 服务器。
 
 <a id="data-contracts-moving-quality-upstream"></a>
 ### 数据契约：把质量前移到上游
@@ -206,8 +206,8 @@ Temporal 来自另一种传统：应用工作流，而非数据。开发者编�
 
 | 工具 | 范式 | 运行位置 | 许可证 / 模式 | 优势 | 主要弱点 |
 |---|---|---|---|---|---|
-| dbt Core（v1.x / v2） | SQL + Jinja 模型，`ref()` DAG | 通过适配器支持任意数据仓库 | Apache 2.0（Core v2 运行时为 Rust） | 庞大的生态系统和人才库 | 文本模板；v1 在大型项目上解析缓慢 |
-| dbt 平台（Cloud）/ Fusion | 同样的模型，加上 IDE、CI、语义层、Mesh | SaaS；Fusion 二进制在本地运行 | 专有 SaaS；Fusion 采用 dbt 许可证 | 企业最快的路径；理解 SQL | 现已归属 Fivetran；存在定价和路线图风险 |
+| dbt Core v1 / dbt OSS（v2） | SQL + Jinja 模型，`ref()` DAG | 通过适配器支持任意数据仓库 | Apache 2.0（v1 为 Python，dbt OSS 为 Rust） | 庞大的生态系统和人才库 | 文本模板；v1 在大型项目上解析缓慢 |
+| dbt 平台（Cloud）/ dbt v2（原 Fusion） | 同样的模型，加上 IDE、CI、语义层、Mesh | SaaS；dbt v2 二进制在本地运行 | 专有 SaaS；dbt v2 按 dbt 产品许可证免费使用 | 企业最快的路径；理解 SQL | 现已归属 Fivetran；存在定价和路线图风险 |
 | SQLMesh | 经解析的 SQL/Python，基于 plan 的部署 | 通过 SQLGlot 支持多种引擎 | Apache 2.0；Linux Foundation 项目（2026） | 虚拟环境、列级血缘、低成本 CI | 社区较小；其主要赞助方（Fivetran）同时拥有 dbt |
 | Coalesce | 可视化、元数据驱动，生成 SQL | 优先支持 Snowflake，陆续增加其他引擎 | 专有 SaaS | 对偏好 GUI 和模板的团队而言速度快 | 可移植性较差；生态系统较小 |
 | Dataform（Google） | BigQuery 中的 SQLX 模型 | 仅 BigQuery | 在 GCP 中免费（按查询付费） | 零额外成本，BigQuery 原生 | 单一云 |
@@ -235,7 +235,7 @@ Temporal 来自另一种传统：应用工作流，而非数据。开发者编�
 <a id="whos-who"></a>
 ## 主要参与者
 
-- **Fivetran + dbt Labs。** Fivetran 如今拥有默认的数据摄取连接器库、默认的数据转换框架（dbt）、其主要挑战者（SQLMesh，于 2026 年 3 月捐赠给 Linux Foundation）以及反向 ETL（Census，2025 年 5 月达成协议；截至 2026 年 12 月未找到交割公告）。[^merger-close][^sqlmesh-lf] 它是一家横亘在数据仓库与其客户之间的完整 ELT 厂商。George Fraser 担任 CEO，Tristan Handy 担任总裁。参见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
+- **Fivetran + dbt Labs。** Fivetran 如今拥有默认的数据摄取连接器库、默认的数据转换框架（dbt）、其主要挑战者（SQLMesh，于 2026 年 3 月捐赠给 Linux Foundation）以及反向 ETL（Census，2025 年 5 月收购，现名 Fivetran Activations）。[^merger-close][^sqlmesh-lf] 它是一家横亘在数据仓库与其客户之间的完整 ELT 厂商。George Fraser 担任 CEO，Tristan Handy 担任总裁。参见[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)。
 - **Astronomer。** Airflow 最主要的商业维护方和最大贡献者。它销售 Astro 托管服务，并于 2025 年 5 月完成 $93M 的 D 轮融资（媒体报道估值约 $775M）。[^astro-d] 其风险在于 AWS 和 Google 在自家计算服务旁边销售托管 Airflow。MWAA 自 2025 年 10 月起支持 Airflow 3.0。[^mwaa]
 - **Prefect + Dagster。** Prefect 于 2026 年 7 月 13 日宣布收购 Dagster Labs，条款未披露。该交易此后已经完成：截至 2026 年 12 月，Dagster 官网挂出了"Dagster is now part of Prefect"（Dagster 现已成为 Prefect 的一部分）的横幅，但两家公司均未公布交割日期。两款产品都保留各自的名称和许可证：Dagster 被定位为"成果"层，Prefect 被定位为"执行"层。[^prefect-dagster]
 - **Temporal。** 持久化执行领域的领导者，脱胎于 Uber 的 Cadence。它在 E 轮融资时披露拥有超过 4,300 家付费客户（媒体报道）。[^temporal]
@@ -257,7 +257,7 @@ timeline
   2023 : dbt Labs 为语义层收购 Transform : Dataform 在 BigQuery 中 GA
   2024 : Coalesce 完成 5000 万美元 B 轮
   2025 : dbt Labs 收购 SDF 并推出 Fusion : Airflow 3.0 于 4 月 GA : Fivetran 收购 Tobiko Data : Fivetran 与 dbt Labs 同意合并
-  2026 : SQLMesh 捐赠给 Linux Foundation : Fivetran 与 dbt Labs 完成合并 : Prefect 收购 Dagster : Temporal 估值 125.5 亿美元 : Ascend.io 在与 Apple 交易后关停
+  2026 : SQLMesh 捐赠给 Linux Foundation : Fivetran 与 dbt Labs 完成合并 : dbt v2 GA : Prefect 收购 Dagster : Temporal 估值 125.5 亿美元 : Ascend.io 在与 Apple 交易后关停
 ```
 
 *图 12.6 — 2014–2020 年的开源工具变成了 2021–2022 年获风险投资支持的公司，随后又成为 2025–2026 年的整合标的。*
@@ -292,7 +292,7 @@ timeline
 **向产品经理提的三个问题**
 
 1. "你们的客户中，在数据仓库原生功能内做数据转换的比例与使用 dbt 或 SQLMesh 的比例分别是多少？这一比例在变化吗？" 好的回答会给出带数字的趋势，并解释哪些负载最先迁移，通常是只用 Snowflake 的简单数据管道。
-2. "自 Fivetran–dbt 合并以来，你们 dbt 平台的续约以及从 Core 到 Cloud 的转化发生了什么变化？" 好的回答会把许可证焦虑（关于 Core v2 和 Fusion 的条款）与定价焦虑区分开来，并坦诚说出客户流失的去向。
+2. "自 Fivetran–dbt 合并以来，你们 dbt 平台的续约以及从 Core 到 Cloud 的转化发生了什么变化？" 好的回答会把许可证焦虑（关于 dbt v2 的产品许可证以及从 Core v1 迁移）与定价焦虑区分开来，并坦诚说出客户流失的去向。
 3. "智能体目前如何使用你们的编排器：作为调用方、作为工作流的编写者，还是作为负载？" 好的回答是具体的，例如"x% 的新 DAG 由智能体生成"，并会提到人在回路的审批关口。
 
 **向工程师提的三个问题**
@@ -305,7 +305,7 @@ timeline
 
 - "dbt 是一个数据库"或"dbt 搬运数据"。dbt 编译 SQL 并把它发送给引擎。它不存储任何东西，也不摄取任何东西。
 - "Airflow 处理数据。" Airflow 调度并跟踪工作。处理工作由 worker 或外部引擎完成。
-- "dbt 闭源了。" dbt Core 仍是 Apache 2.0，Core v2 也是 Apache 2.0。增强型引擎 Fusion 才是专有的。
+- "dbt 闭源了。" dbt Core v1 仍是 Apache 2.0，v2 的开源子集 dbt OSS 也是。完整版 dbt v2（原 Fusion）可免费使用，但含有专有代码。
 - 把"Delta Live Tables"当作当前的产品名称。它现在叫 Lakeflow Spark Declarative Pipelines。
 - "数据契约就是模式。" 它还涵盖所有权、含义、SLA 以及在生产者 CI 中的强制执行。
 
@@ -354,8 +354,8 @@ timeline
 [^sdf]: dbt Labs blog, "dbt Labs acquires SDF Labs," https://getdbt.com/blog/dbt-labs-acquires-sdf-labs, 发布 2025-01-14；SiliconANGLE, https://siliconangle.com/2025/01/14/big-data-company-dbt-labs-buys-sdf-labs-improve-sql-code-comprehension/, 2025-01-14；检索 2026-11-01。
 [^fusion]: dbt Labs blog, "dbt Labs redefines dbt with new Fusion engine," https://www.getdbt.com/blog/dbt-labs-redefines-dbt-with-new-fusion-engine, 发布 2025-05-28；BigDATAwire, "dbt Labs Cranks the Performance Dial with New Fusion Engine," https://www.bigdatawire.com/2025/05/28/dbt-labs-cranks-the-performance-dial-with-new-fusion-engine, 2025-05-28；检索 2026-11-01。
 [^fusion-lic]: dbt Labs blog, "New code, new license: understanding the new license for the dbt Fusion engine," https://www.getdbt.com/blog/new-code-new-license-understanding-the-new-license-for-the-dbt-fusion-engine, 发布 2025-05；Tobiko Data blog, "dbt Fusion: the death of dbt Core?," https://tobikodata.com/blog/dbt-fusion-death-of-dbt-core, 2025；检索 2026-11-01。
-[^core-v2]: dbt Labs developer blog, "dbt Core v2 is here," https://docs.getdbt.com/blog/dbt-core-v2-is-here, 2026（具体日期未核实；每周摘要将其置于 2026 年 7 月）；dbt Labs, "Licensing FAQ," https://www.getdbt.com/licenses-faq, n.d.；检索 2026-11-01。
-[^fusion-avail]: dbt Labs documentation, "About the dbt Fusion engine" 与 "Fusion readiness checklist," https://docs.getdbt.com/docs/fusion/about-fusion 与 https://docs.getdbt.com/docs/fusion/fusion-readiness, n.d.；检索 2026-11-01。
+[^core-v2]: dbt Labs developer blog, "dbt Core v2 is here," https://docs.getdbt.com/blog/dbt-core-v2-is-here, 发布 2026-06-01（首个 alpha 版）；Fivetran + dbt Labs 关于 dbt Summit 2026 的新闻稿（dbt v2 GA），https://www.fivetran.com/press/fivetran-dbt-labs-announces-new-capabilities-to-make-enterprise-data-agent-ready-at-dbt-summit-2026，发布 2026-09-16；dbt Labs, "Licensing FAQ"（名称与许可证），https://www.getdbt.com/licenses-faq，持续更新文档；检索 2026-12-30。
+[^fusion-avail]: dbt Labs 博客，"What's new in dbt: November 2026," https://www.getdbt.com/blog/whats-new-in-dbt-november-2026，发布 2026-11-17；dbt Labs 文档，"Upgrading to v2"（支持的适配器），https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2，更新 2026-12-16；检索 2026-12-30。
 [^merger-ann]: dbt Labs blog, "dbt Labs and Fivetran merge announcement," https://www.getdbt.com/blog/dbt-labs-and-fivetran-merge-announcement, 发布 2025-10-13；Reuters via TradingView, "a16z-backed data firms Fivetran, dbt Labs to merge in all-stock deal," https://de.tradingview.com/news/reuters.com%2C2025%3Anewsml_L6N3VU00K%3A0-a16z-backed-data-firms-fivetran-dbt-labs-to-merge-in-all-stock-deal, 2025-10-13；检索 2026-11-01。
 [^merger-close]: Fivetran press release, "Fivetran & dbt Labs Complete Merger to Create the Data Infrastructure for Trusted AI Agents," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents, 发布 2026-06-01；Pulse2, https://pulse2.com/fivetran-and-dbt-labs-complete-merger-to-build-trusted-ai-data-infrastructure/, 2026-06-05；检索 2026-11-01。
 [^tobiko]: Fivetran press release, "Fivetran Acquires Tobiko Data to Power the Next Generation of Advanced, AI-Ready Data Transformation," https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation, 发布 2025-09-03；Business Wire, https://www.businesswire.com/news/home/20250903275106/en/, 2025-09-03；检索 2026-11-01。
@@ -374,6 +374,7 @@ timeline
 [^jones]: Andrew Jones, *Driving Data Quality with Data Contracts*, Packt, 发布 2023-06, https://oreilly.com/library/view/driving-data-quality/9781837635009（前言将该术语追溯至 2020 年 8 月，首次公开撰文为 2021 年 4 月）；检索 2026-11-01。
 [^odcs]: Bitol (Linux Foundation AI & Data), "Open Data Contract Standard," https://github.com/bitol-io/open-data-contract-standard, n.d.；Bitol, "Bitol Announces ODCS v3.1.0," https://bitol.io/?p=302, 2025-12；检索 2026-11-01。
 [^fishtown]: Newswire, "Fishtown Analytics Rebrands as dbt Labs; Closes $150M to Develop Open-Source Analytics Engineering Software," https://www.newswire.com/view/content/fishtown-analytics-rebrands-as-dbt-labs-closes-150m-to-develop-open-21427433, 2021-06；Technical.ly, "dbt Labs Series C," https://technical.ly/philly/2021/06/30/dbt-labs-series-c/, 2021-06-30；Philadelphia Inquirer, https://www.inquirer.com/business/dbt-labs-fishtown-analytics-tristan-handy-fivetran-acquisition-20251218.html, 2025-12-18；检索 2026-11-01。
+[^ae-origin]: Claire Carroll, "What is analytics engineering?," dbt Labs, https://www.getdbt.com/blog/what-is-analytics-engineering, 发布 2019-03-26；"The Analytics Engineer," Locally Optimistic, https://locallyoptimistic.com/?p=202, 发布 2019-01-27；检索 2026-12-30。这是目前找到的最早文章，更早的非正式用法仍有可能。
 [^funding-csv]: `data/private_funding.csv` 中 dbt Labs D 轮（2022-02-24，$222M，$4.2B，公司披露，来源 Sacra https://sacra.com/c/dbt/）与 Fivetran D 轮（2021-09-20，$565M，$5.6B，公司披露，来源 Sacra https://sacra.com/c/fivetran/）的记录行；检索 2026-11-01。
 [^transform]: Technical.ly, "dbt Labs acquiring Transform," https://technical.ly/startups/dbt-labs-acquiring-transform/, 2023-02-08（已记录于 `data/ma_deals.csv`）；检索 2026-11-01。
 [^ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/, 发布 2026-10-30（依据欧盟委员会的一份通知）；9to5Mac, 发布 2026-10-30；检索 2026-12-03。价格未披露；Apple 未予置评。

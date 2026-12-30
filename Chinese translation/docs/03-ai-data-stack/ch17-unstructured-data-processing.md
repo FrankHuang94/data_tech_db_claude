@@ -6,7 +6,7 @@
 
 - 企业的大部分知识存在于合同、演示文稿、电子邮件、扫描件和录音之中，而不在表格里。常被引用的"80–90% 为非结构化数据"只是一条经验法则。它可追溯到 1998 年的一项说法，其现代版本是一份由 Box 赞助的 IDC 报告（2023 年 8 月），该报告将这一比例定在约 90%。[^idc-box][^grimes] 应将其视为方向正确、但测量基础薄弱的数字。
 - 要把一个文件变成 AI 系统可检索的内容，需要一条七步数据管道（pipeline）：数据摄取（ingestion）、[解析](../glossary.md#document-parsing)、清洗、[分块](../glossary.md#chunking)、富化、[嵌入（向量）（embedding）](../glossary.md#embedding)和建立索引。解析和分块决定回答质量；建立索引已接近商品化。
-- 解析已分化为三个层级。廉价 OCR 的成本约为每 1,000 页 $1–2；版面感知解析约为每 1,000 页 $10；由[视觉语言模型](../glossary.md#vision-language-model)驱动的智能体式（agentic）解析约为每 1,000 页 $10–60。以上均为截至 2026 年末的标价。[^textract][^gdocai][^mistral-ocr3][^llamaparse][^reducto-r1] 对典型语料库而言，所选方法比所选供应商更重要。
+- 解析已分化为三个层级。廉价 OCR 的成本约为每 1,000 页 $1–2；版面感知解析约为每 1,000 页 $10；由[视觉语言模型](../glossary.md#vision-language-model)驱动的智能体式（agentic）解析约为每 1,000 页 $10–30。以上均为截至 2026 年末的标价。[^textract][^gdocai][^mistral-ocr3][^llamaparse][^reducto-r1] 对典型语料库而言，所选方法比所选供应商更重要。
 - 企业真正的难题不在解析，而在于 **[ACL 传播](../glossary.md#acl-propagation)**（即每个分块都携带源文件的权限）和 **[增量同步](../glossary.md#incremental-sync)**（即索引能追踪编辑、权限变更和删除，而无需重新处理全部内容）。Microsoft 自己发布的 Copilot 过度共享指南表明，当源头权限混乱时会出现什么问题。[^m365]
 - 有四类参与者在争夺这一层：独立初创公司（Unstructured、LlamaIndex、Reducto）、超大规模云厂商的文档 AI API、将解析作为 SQL 函数提供的数据平台（Databricks `ai_parse_document`、Snowflake `AI_PARSE_DOCUMENT`），以及内容与存储平台（Box、Glean、NetApp AIDE、VAST、Everpure Data Stream）。存储厂商基于数据引力（data gravity）的论据最强，但在交付数据处理软件方面的记录最短。
 
@@ -135,33 +135,33 @@ stateDiagram-v2
 | 解析成本，版面模型（Azure Layout 或 Google Layout Parser，每 1,000 页 $10） | 40 × $0.010 | 约 $0.40 |
 | 解析成本，Textract 表格 + 表单 + 查询（每 1,000 页 $70） | 40 × $0.070 | 约 $2.80 |
 | 解析成本，Reducto r-1（约每页 1 美分） | 40 × $0.01 | 约 $0.40 |
-| 嵌入（假设每百万 token $0.02） | 34,000 token | 远低于 $0.01 |
+| 嵌入（OpenAI text-embedding-3-small，每百万 token $0.02）[^openai-embed] | 34,000 token | 远低于 $0.01 |
 
-*图 17.3 — 对单份合同而言，解析只需几美分，嵌入成本更低。价格来自图 17.4 所引用的供应商标价；数量为作者估算。* [VERIFY: 嵌入标价假设]
+*图 17.3 — 对单份合同而言，解析只需几美分，嵌入成本更低。价格来自图 17.4 所引用的供应商标价；数量为作者估算。*
 
-给高管的启示来自规模放大。一个 1,000 万页的文档资产，OCR 成本约为 $7,000–15,000（取决于用量档位），版面解析约为 $100,000，若使用 LlamaParse 最高的智能体式档位则约为 $560,000（按标价估算）。此后每一次解析器或模型升级，都要将该成本乘以重新处理的次数。固定大小分块还带有一种不会出现在账单上的质量成本：六张定价表中至少有两张会被切分到不同分块中，因此像"第三年的单价是多少？"这样的问题，检索到的会是一行没有列标题的数据。
+给高管的启示来自规模放大。一个 1,000 万页的文档资产，OCR 成本约为 $7,000–15,000（取决于用量档位），版面解析约为 $100,000，若使用 LlamaParse 最高的智能体式档位则约为 $310,000（按标价估算）。此后每一次解析器或模型升级，都要将该成本乘以重新处理的次数。固定大小分块还带有一种不会出现在账单上的质量成本：六张定价表中至少有两张会被切分到不同分块中，因此像"第三年的单价是多少？"这样的问题，检索到的会是一行没有列标题的数据。
 
 ```mermaid
 xychart-beta
     title "每 1,000 页标价，美元（2026 年末）"
     x-axis ["Mistral OCR 3 批量", "Textract OCR", "Mistral OCR 3", "Gemini 3 Flash 自建估算", "LlamaParse 经济档", "Azure 或 Google 版面", "Reducto r-1", "LlamaParse 智能体档", "Textract 表格", "LlamaParse 智能体增强档", "Textract 表格+表单+查询"]
     y-axis "每 1,000 页美元" 0 --> 75
-    bar [1, 1.5, 2, 2.5, 3.75, 10, 10, 12.5, 15, 56.25, 70]
+    bar [1, 1.5, 2, 2.5, 3.75, 10, 10, 12.5, 15, 31.25, 70]
 ```
 
-*图 17.4 — 标价跨度约达 70 倍。差距主要来自方法（纯 OCR、然后是版面、再到智能体式 VLM），而非供应商。资料来源：AWS、Google 和 Azure 定价页面；Mistral（2025 年 12 月）；Reducto（2026 年 9 月）；LlamaParse 积分按媒体报道的每 1,000 积分 $1.25 计算。Gemini 数字为作者估算（每页 258 个输入 token 和约 750 个输出 token，按聚合网站报道的标价计算）。*[^textract][^gdocai][^azure-di][^mistral-ocr3][^reducto-r1][^llamaparse][^gemini-doc][^gemini-price]
+*图 17.4 — 标价跨度约达 70 倍。差距主要来自方法（纯 OCR、然后是版面、再到智能体式 VLM），而非供应商。资料来源：AWS、Google 和 Azure 定价页面；Mistral（2025 年 12 月）；Reducto（2026 年 9 月）；LlamaParse 积分按按量付费标价每 1,000 积分 $1.25 计算。Gemini 数字为作者估算（每页约 560 个输入 token 和约 750 个输出 token，按 Google 标价计算）。*[^textract][^gdocai][^azure-di][^mistral-ocr3][^reducto-r1][^llamaparse][^gemini-doc][^gemini-price]
 
 | 方法 | 每 1,000 页美元 | 依据 | 来源 / 日期 |
 |---|---|---|---|
 | Mistral OCR 3，批量 API | $1 | 供应商标价 | Mistral，2025-12[^mistral-ocr3] |
 | AWS Textract DetectDocumentText（OCR） | $1.50（每月前 1M 页），超出部分 $0.60 | 供应商标价 | AWS 定价[^textract] |
 | Google Enterprise Document OCR | $1.50（1k–5M 页），超出部分 $0.60 | 供应商标价 | Google 定价[^gdocai] |
-| Azure Document Intelligence Read | $1.50 | 第三方报道的标价 | Azure 定价 / Microsoft Q&A[^azure-di] |
+| Azure Document Intelligence Read | $1.50（每月前 1M 页），超出部分 $0.60 | 供应商标价 | Azure 价目表，2026-12[^azure-di] |
 | Mistral OCR 3，标准 API | $2 | 供应商标价 | Mistral，2025-12[^mistral-ocr3] |
-| 使用 Gemini 3 Flash 自建 VLM 解析 | 约 $2.5 | 估算 | Google 文档；聚合网站定价[^gemini-doc][^gemini-price] |
-| LlamaParse 经济档 / 智能体档 / 智能体增强档 | $3.75 / $12.50 / $56.25 | 每页 3 / 10 / 45 积分 × 每 1,000 积分 $1.25（媒体报道） | LlamaIndex 文档；usagepricing 追踪网站，2026-08[^llamaparse] |
+| 使用 Gemini 3 Flash 自建 VLM 解析 | 约 $2.5 | 估算 | Google 文档和定价页，2026-12[^gemini-doc][^gemini-price] |
+| LlamaParse 经济档 / 智能体档 / 智能体增强档 | $3.75 / $12.50 / $31.25 | 每页 3 / 10 / 25 积分 × 每 1,000 积分 $1.25（供应商标价） | LlamaIndex 文档，2026-12[^llamaparse] |
 | Azure Layout；Google Layout Parser | $10 | 供应商标价 | Azure、Google 定价[^azure-di][^gdocai] |
-| Reducto r-1 | 约 $10（"每页 1 美分，全包"） | 公司披露 | Reducto，2026-09[^reducto-r1] |
+| Reducto r-1 / r-1 mini | $10（"每页 1 美分，全包"）/ $1 | 供应商标价 | Reducto，2026-09 及 2026-12[^reducto-r1] |
 | AWS Textract AnalyzeDocument 表格 / 表格 + 表单 + 查询 | $15 / $70 | 供应商标价（美国西部） | AWS 定价[^textract] |
 | Databricks `ai_parse_document` | 非统一费率；随页面复杂度变化 | 公司披露"成本比竞争对手低 3–5 倍" | Databricks 博客，2025-11[^dbx-parse] |
 | Snowflake `AI_PARSE_DOCUMENT` | 按模式计算每 1,000 页的 AI 积分 | 公司披露的方法；费率见消耗表 | Snowflake 文档[^sf-parse] |
@@ -195,13 +195,13 @@ xychart-beta
 | Unstructured | 开源库 + 托管平台 | 使用高分辨率版面模型和 VLM 选项进行分区 | 大量源端和目标端连接器 | $40M B 轮（2024 年 3 月）；累计融资约 $65M（媒体报道）[^unstructured-b] |
 | LlamaIndex（LlamaParse、LlamaCloud） | 框架 + 解析/索引服务 | 分档：快速、经济、智能体、智能体增强 | LlamaCloud 数据源 | $19M A 轮（2025 年 3 月，Norwest）；累计 $27.5M[^llamaindex-a] |
 | Reducto | 独立 API | 版面模型加 VLM 校正；r-1 模型 | API 优先；连接器较少 | $75M B 轮（2025 年 10 月，a16z）；累计约 $108M[^reducto-b] |
-| Docling（IBM） | 开源 | 版面和表格模型；Granite-Docling 258M VLM | 无（库） | Apache 2.0；可免费自托管[^docling] |
+| Docling（IBM；2025 年 4 月起为 LF AI & Data Foundation 项目） | 开源 | 版面和表格模型；Granite-Docling 258M VLM | 无（库） | MIT（代码）、Apache 2.0（Granite-Docling 模型）；可免费自托管[^docling] |
 | Mistral OCR 3 | 模型 API | 端到端 VLM OCR，输出 Markdown 或 JSON | 无 | 每 1,000 页 $2；批量 $1[^mistral-ocr3] |
 | AWS Textract / Azure Document Intelligence / Google Document AI | 超大规模云厂商 API | OCR、版面、表单、表格、自定义提取器 | 云存储触发器 | 按功能每 1,000 页 $1.50–$70[^textract][^azure-di][^gdocai] |
-| Databricks `ai_parse_document` / Agent Bricks | 数据平台 SQL 函数 | 自研文档智能模型 | Unity Catalog 卷及治理 | Beta / 公开预览；"成本低 3–5 倍"（公司披露）[^dbx-parse] |
+| Databricks `ai_parse_document` / Agent Bricks | 数据平台 SQL 函数 | 自研文档智能模型 | Unity Catalog 卷及治理 | 2026 年 4 月 GA；"成本低 3–5 倍"（公司披露）[^dbx-parse] |
 | Snowflake `AI_PARSE_DOCUMENT` / AI Functions；Openflow | 数据平台 SQL 函数 + 数据摄取 | OCR 和 LAYOUT 模式；每个文件最多 2,000 页 | Stage；Openflow（源自 Datavolo）连接器 | LAYOUT 模式于 2025 年 8 月 GA[^sf-parse][^datavolo] |
 | Box（Box AI、Box Extract） | 内容平台 | 用前沿模型提取到元数据模板 | 原生 Box 权限 | Box Extract 于 2026 年 1 月 GA[^box-extract] |
-| Glean | 企业搜索 / 工作 AI | 为自身索引解析已连接内容 | 100+ 连接器，权限感知 | 2025 年 2 月 ARR 达 $100M（公司披露）；$150M F 轮，估值 $7.2B（2025 年 6 月，媒体报道）[^glean-arr][^glean-f] |
+| Glean | 企业搜索 / 工作 AI | 为自身索引解析已连接内容 | 100+ 连接器，权限感知 | 2026 年 5 月 ARR 达 $300M，2025 年 2 月为 $100M（公司披露）；$150M F 轮，估值 $7.2B（2025 年 6 月，媒体报道）[^glean-arr][^glean-f] |
 | Vectara | RAG 即服务 | 内置数据摄取和解析 | 平台连接器 | $25M A 轮（2024 年 7 月）；累计 $53.5M[^vectara] |
 | NetApp AIDE / VAST InsightEngine / Everpure Data Stream | 嵌入存储的数据管道 | 在存储层借助 NVIDIA GPU 和软件进行嵌入（NIM；NetApp 和 Everpure 采用 AI Data Platform 设计） | 继承文件系统和对象权限（厂商声称） | 分别于 2025 年 10 月、2024 年 10 月和 2026 年 6 月发布[^netapp-aide][^vast][^everpure-ds] |
 
@@ -277,7 +277,7 @@ timeline
 | 版面解析标价 | 每 1,000 页 $10 | 供应商标价 | Azure、Google 定价[^azure-di][^gdocai] |
 | Mistral OCR 3 | 每 1,000 页 $2（批量 $1） | 供应商标价 | Mistral，2025-12[^mistral-ocr3] |
 | Reducto r-1 | 约每页 1 美分（此前智能体式为 3–6 美分） | 公司披露 | Reducto，2026-09[^reducto-r1] |
-| Gemini 每页 PDF 的 token 数 | 约 258（纯文本平均值） | 供应商文档 | Google AI 文档[^gemini-doc] |
+| Gemini 每页 PDF 的 token 数 | 默认分辨率下约 560（Gemini 3 和 4）；Gemini 2.5 为 258 | 供应商文档 | Google AI 文档[^gemini-doc] |
 | Snowflake `AI_PARSE_DOCUMENT` 页数上限 | 每个文件 2,000 页 | 供应商文档 | Snowflake，2026-04-30[^sf-parse] |
 | NVIDIA 分块测试中的最佳平均准确率 | 0.648（按页） | 供应商基准测试 | NVIDIA[^nvidia-chunk] |
 | Reducto 累计融资 | 约 $108M | 公司披露 | PR Newswire，2025-10-14[^reducto-b] |
@@ -356,35 +356,36 @@ timeline
 
 [^idc-box]: IDC (sponsored by Box), "Untapped Value: What Every Executive Needs to Know About Unstructured Data," IDC doc #US51128223, https://bitpipe.computerweekly.com/resource/1706846435_778 及 Box 落地页 https://www.boxenterprise.net/fr-fr/resources/unstructured-data-paper，发布 2023-08；检索 2026-11-01。厂商赞助；方法论未经审阅（页面未抓取）。
 [^grimes]: Wikipedia, "Unstructured data"（引用 C. Shilakes and J. Tylman, "Enterprise Information Portals," Merrill Lynch, 1998-11-16，以及 S. Grimes, "Unstructured Data and the 80 Percent Rule," Clarabridge Bridgepoints, 2008-08-01），https://en.wikipedia.org/wiki/Unstructured_data，持续更新文档；检索 2026-11-01。
-[^cmswire]: J. Mancini, "Deconstructing a Content Management Urban Legend," CMSWire, https://www.cmswire.com/information-management/deconstructing-a-content-management-urban-legend，无日期 [VERIFY: 发布日期]；检索 2026-11-01。
+[^cmswire]: J. Mancini, "Deconstructing a Content Management Urban Legend," CMSWire, https://www.cmswire.com/information-management/deconstructing-a-content-management-urban-legend，发布 2018-11-20；检索 2026-12-30。
 [^veritas]: Veritas Technologies, "Veritas Global Databerg Report Finds 85% of Stored Data Is Either Dark or Redundant, Obsolete, or Trivial (ROT)," 新闻稿，https://www.veritas.com/news-releases/2016-03-15-veritas-global-databerg-report-finds-85-percent-of-stored-data，发布 2016-03-15；检索 2026-11-01。
 [^hp-autonomy]: The Register, "HP buys Autonomy," https://www.theregister.com/2011/10/04/hp_buys_autonomy/，发布 2011-10-04；检索 2026-11-01。交易价值 $10.3B（媒体报道）和 $8.8B 减值（2012 年 11 月），记录于 `data/ma_deals.csv`。
 [^datavolo]: Snowflake, "Snowflake Agrees to Acquire Open Data Integration Platform Datavolo," 新闻稿，https://www.snowflake.com/news/snowflake-agrees-to-acquire-open-data-integration-platform-datavolo/，发布 2024-11-20；检索 2026-11-01。交易条款未披露；后成为 Snowflake Openflow（据 `data/ma_deals.csv`）。
-[^dbx-parse]: Databricks, "From PDFs to Production: Announcing State-of-the-Art Document Intelligence on Databricks," 博客，https://www.databricks.com/blog/pdfs-production-announcing-state-art-document-intelligence-databricks-article，发布 2025-11 [VERIFY: 具体日期]；以及 "ai_parse_document function"（Beta），https://docs.databricks.com/aws/sql/language-manual/functions/ai_parse_document，持续更新文档；检索 2026-11-01。成本比较为公司披露。
+[^dbx-parse]: Databricks, "PDFs to Production: Announcing state-of-the-art document intelligence on Databricks," 博客，https://www.databricks.com/blog/pdfs-production-announcing-state-art-document-intelligence-databricks-article，发布 2025-11-11；"ai_parse_document function," https://docs.databricks.com/aws/sql/language-manual/functions/ai_parse_document，持续更新文档；以及 "April 2026" 发布说明（自 2026-04-16 起 GA），https://docs.databricks.com/aws/en/release-notes/product/2026/april；检索 2026-12-30。成本比较为公司披露。
 [^sf-parse]: Snowflake documentation, "AI Parse Document layout mode (General availability)," https://docs.snowflake.com/release-notes/2025/other/2025-08-21-aisql-ai-parse-document-layout-ga，发布 2025-08-21；"AI_PARSE_DOCUMENT increased page limit to 2,000 pages," https://docs.snowflake.com/release-notes/2026/other/2026-04-30-ai-parse-document-2000-pages，发布 2026-04-30；"Migrate legacy SNOWFLAKE.CORTEX functions to AI Functions," https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-migrate-legacy-functions；"Snowflake AI pricing," https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing；检索 2026-11-01。
 [^box-extract]: Box, Inc., "Box Announces General Availability of Box Extract," Business Wire, https://www.businesswire.com/news/home/20260115566865/en，发布 2026-01-15；以及 TechTarget, "Box releases Box Extract, its AI metadata agent," https://www.techtarget.com/searchContentManagement/news/366637320/Box-releases-Box-Extract-its-AI-metadata-agent，2026-01；检索 2026-11-01。
 [^everpure-1touch]: Everpure, Inc., Form 10-Q（截至 2026-05-03 的季度），https://www.sec.gov/Archives/edgar/data/0001474432/000147443226000061/pstg-20260503.htm，提交于 2026-06；检索 2026-11-01。披露的现金对价为 $125.0M；于 2026-05-07 完成交割（据 `data/ma_deals.csv`）。
 [^everpure-ds]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布 2026-06-17；Computer Weekly, "Everpure aims to bridge AI data gap with Universal Data Intelligence," https://www.computerweekly.com/news/366644438/Everpure-aims-to-bridge-AI-data-gap-with-Universal-Data-Intelligence，2026-06；Techzine, "Stop vectorizing garbage: inside Everpure's smart AI data pipeline," https://www.techzine.eu/blogs/infrastructure/144105/stop-vectorizing-garbage-inside-everpures-smart-ai-data-pipeline/，2026-06；检索 2026-11-01（经由 `meta/research-briefing.md`）。
 [^glean-docs]: Glean, "Connectors power Glean"（权限感知索引），https://docs.glean.com/connectors/connectors-power-glean，持续更新文档；检索 2026-11-01。
-[^glean-arr]: Glean, "Glean Achieves $100M ARR in Three Years Delivering True AI ROI to the Enterprise," Business Wire, https://www.businesswire.com/news/home/20250205543527/en/，发布 2025-02-05；检索 2026-11-01。ARR 为公司披露。此后的数字（2025 年 12 月 $200M；2026 年 5 月约 $300M）由 Sacra 等二手来源报道（https://sacra.com/c/glean）[VERIFY: 2025 年后 ARR 的一手来源]。
+[^glean-arr]: Glean, "Glean Achieves $100M ARR in Three Years Delivering True AI ROI to the Enterprise," 新闻稿，https://www.glean.com/press/glean-achieves-100m-arr-in-three-years-delivering-true-ai-roi-to-the-enterprise，发布 2025-02-05；"Glean Surpasses $200M in ARR for Enterprise AI, Doubling Revenue in Nine Months," https://www.glean.com/press/glean-surpasses-200m-in-arr-for-enterprise-ai-doubling-revenue-in-nine-months，发布 2025-12-08；"Glean Surpasses $300M ARR," https://glean.com/press/glean-surpasses-300m-arr-unrivaled-enterprise-context-fuels-ai-adoption，发布 2026-05-28；检索 2026-12-30。ARR 均为公司披露。
 [^glean-f]: `data/private_funding.csv`（Glean F 轮，2025-06-10，$150M，投后估值 $7.2B，媒体报道，领投方 Wellington Management），来源 https://en.wikipedia.org/wiki/Glean_Technologies；检索 2026-11-01。
 [^m365]: Microsoft Learn, "Microsoft 365 Copilot deployment blueprint: address oversharing," https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing，持续更新文档；检索 2026-11-01。
 [^textract]: AWS, "Amazon Textract pricing," https://aws.amazon.com/textract/pricing/，持续更新文档；以及 AWS News Blog, "Amazon Textract updates: up to 32% price reduction in 8 AWS Regions…," https://aws.amazon.com/blogs/aws/amazon-textract-updates-up-to-32-price-reduction-in-8-aws-regions-and-up-to-50-reduction-in-asynchronous-job-processing-times，发布 2021-08；检索 2026-11-01。费率因区域而异。
-[^azure-di]: Microsoft, "Azure AI Document Intelligence pricing," https://azure.microsoft.com/pricing/details/ai-document-intelligence/，持续更新文档（搜索结果中未显示美元费率；Read 每 1,000 页 $1.50 和 Layout 每 1,000 页 $10 经 Microsoft Q&A https://learn.microsoft.com/en-us/answers/a/12439288 及第三方表格确认）；检索 2026-11-01。[VERIFY: 官方页面上当前的美元标价]
+[^azure-di]: Microsoft, "Azure AI Document Intelligence pricing," https://azure.microsoft.com/pricing/details/ai-document-intelligence/，持续更新文档；美元费率取自 Microsoft 的 Azure Retail Prices API，美国东部（每 1,000 页：Read 每月前 1M 页 $1.50，超出部分 $0.60；预构建模型和 Layout $10），https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27Azure%20Document%20Intelligence%27%20and%20armRegionName%20eq%20%27eastus%27；检索 2026-12-30。
 [^gdocai]: Google Cloud, "Document AI pricing," https://cloud.google.com/document-ai/pricing，持续更新文档；检索 2026-11-01。
-[^mistral-ocr3]: Mistral AI, "Mistral OCR 3," https://mistral.ai/news/mistral-ocr-3，发布 2025-12 [VERIFY: 具体日期]；InfoQ 报道，https://www.infoq.com/news/2026/01/mistral-ocr3，2026-01；检索 2026-11-01。
-[^llamaparse]: LlamaIndex, "LlamaParse pricing," https://developers.llamaindex.ai/llamaparse/general/pricing/，持续更新文档（各档为每页 1/3/10/45 积分）；积分价格每 1,000 积分 $1.25，据 usagepricing.com 追踪网站 https://usagepricing.com/blueprint/llamaindex，2026-08；检索 2026-11-01。[VERIFY: 官方页面上的积分价格]
-[^reducto-r1]: Reducto, "Introducing r-1"（parse r-1 模型及自 2026-09-01 起生效的定价变更），https://reducto.ai/blog/parse-r-1-model，发布 2026-09 [VERIFY: 具体日期]；旧版积分用量，https://docs.reducto.ai/reference/legacy-credit-usage.md；检索 2026-11-01。公司披露。
+[^mistral-ocr3]: Mistral AI, "Mistral OCR 3," https://mistral.ai/news/mistral-ocr-3，发布 2025-12-17（该页面现注明 OCR 4 已推出，OCR 3 仍继续提供）；InfoQ 报道，https://www.infoq.com/news/2026/01/mistral-ocr3，2026-01-15；检索 2026-12-30。
+[^llamaparse]: LlamaIndex, "LlamaParse pricing," https://developers.llamaindex.ai/llamaparse/general/pricing/，持续更新文档（各档为每页 1/3/10/25 积分；按量付费每 1,000 积分 $1.25，每月 $500 的 Pro 套餐为 $1）；检索 2026-12-30。最高的 Agentic Plus 档在 2026 年末之前为每页 45 积分。
+[^reducto-r1]: Reducto, "Introducing r-1 and our new generation of document parsing models," https://reducto.ai/blog/parse-r-1-model，发布 2026-09-01；定价页（每 1,000 页 r-1 $10、r-1 mini $1），https://reducto.ai/pricing，持续更新文档；检索 2026-12-30。公司披露。
 [^reducto-b]: Reducto, "Reducto Raises $75M Series B to Define the Future of AI Document Intelligence," PR Newswire, https://www.prnewswire.com/news-releases/reducto-raises-75m-series-b-to-define-the-future-of-ai-document-intelligence-302581462.html，发布 2025-10-14；检索 2026-11-01（据 `data/private_funding.csv`）。
 [^unstructured-b]: Pillsbury Winthrop Shaw Pittman, "Menlo Ventures' $40M Series B Funding of Unstructured," https://pillsburylaw.com/en/news-and-insights/menlo-ventures-40m-series-b-funding-unstructured.html，2024-03；Pulse 2.0, https://pulse2.com/unstructured-llm-data-preprocessing-solutions-provider-raises-40-million，2024-03；检索 2026-11-01。该轮融资据 `data/private_funding.csv`；累计 $65M 为媒体报道。
 [^llamaindex-a]: LlamaIndex, "Announcing our Series A and LlamaCloud General Availability," https://www.llamaindex.ai/blog/announcing-our-series-a-and-llamacloud-general-availability，发布 2025-03-04；TechCrunch, https://techcrunch.com/2025/03/04/llamaindex-launches-a-cloud-service-for-building-unstructed-data-agents，2025-03-04；检索 2026-11-01。
-[^docling]: IBM, "Granite-Docling: End-to-end document understanding with one tiny model," https://ibm.com/new/announcements/granite-docling-end-to-end-document-conversion，发布 2025-09-17；检索 2026-11-01。[VERIFY: Docling 捐赠给 Linux Foundation 的日期及所属基金会]
+[^docling]: IBM, "Granite-Docling: End-to-end document understanding with one tiny model," https://ibm.com/new/announcements/granite-docling-end-to-end-document-conversion，发布 2025-09-17；Linux Foundation，关于 IBM 将 Docling 贡献给 LF AI & Data Foundation 的新闻稿，https://www.linuxfoundation.org/press/ai-workflows-get-new-open-source-tools-to-advance-document-intelligence-data-quality-and-decentralized-ai-with-ibms-contribution-of-3-projects-to-linux-fou-1745937200621，发布 2025-04-29；IBM Research，Docling 博客（MIT 许可证），https://research.ibm.com/blog/docling-generative-AI；Granite-Docling 模型卡（Apache 2.0），https://huggingface.co/ibm-granite/granite-docling-258M；检索 2026-12-30。
 [^vectara]: Vectara, "Vectara Secures $25 Million Series A Funding…," Business Wire, https://www.businesswire.com/news/home/20240716489550/en/，发布 2024-07-16；检索 2026-11-01。
 [^netapp-aide]: Blocks & Files, "NetApp disaggregates ONTAP storage and provides an AI Data Engine," https://blocksandfiles.com/2025/10/14/netapp-disaggregates-ontap-storage-and-provides-an-ai-data-engine/，发布 2025-10-14；TechTarget, https://www.techtarget.com/searchstorage/news/366632757/NetApp-adds-AI-Data-Engine-expands-Nvidia-partnership，2025-10；检索 2026-11-01。
 [^vast]: VAST Data, "VAST Data Unveils VAST InsightEngine with NVIDIA," 新闻稿，https://www.vastdata.com/press-releases/vast-data-unveils-vast-insightengine-with-nvidia，发布 2024-10-01；检索 2026-11-01。"每个元素携带 ACL"的说法为厂商声称。
 [^late-chunk]: M. Günther, I. Mohr, D. J. Williams, B. Wang, H. Xiao, "Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models," arXiv:2409.04701, https://arxiv.org/abs/2409.04701，v1 发布 2024-09；检索 2026-11-01。
-[^nvidia-chunk]: NVIDIA Technical Blog, "Finding the Best Chunking Strategy for Accurate AI Responses," https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/，发布 2025 [VERIFY: 日期]；检索 2026-11-01。供应商基准测试；并非完整网格搜索。
-[^gemini-doc]: Google AI for Developers, "Document understanding"（PDF 页面按图像进行 token 化，每页约 258 个 token，最多 1,000 页），https://ai.google.dev/gemini-api/docs/document-processing，持续更新文档；检索 2026-11-01。
-[^gemini-price]: Morph, "Gemini API Pricing (2026)," https://www.morphllm.com/gemini-api-pricing，2026-09（Gemini 3 Flash 每 1M 输入 / 输出 token 为 $0.50 / $3.00），聚合网站，引用 https://ai.google.dev/gemini-api/docs/pricing；检索 2026-11-01。[VERIFY: Gemini 3 Flash 官方标价]
+[^nvidia-chunk]: NVIDIA Technical Blog, "Finding the Best Chunking Strategy for Accurate AI Responses," https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/，发布 2025-06-18；检索 2026-12-30。供应商基准测试；并非完整网格搜索。
+[^openai-embed]: OpenAI, "text-embedding-3-small" 模型页面（每 1M token 标价），https://developers.openai.com/api/docs/models/text-embedding-3-small，持续更新文档；检索 2026-12-30。
+[^gemini-doc]: Google AI for Developers, "Document understanding"（PDF 页面按图像进行 token 化：Gemini 3 和 Gemini 4 在默认分辨率下每页约 560 个 token，Gemini 2.5 固定为 258 个；每个 PDF 最多 1,000 页），https://ai.google.dev/gemini-api/docs/document-processing，持续更新文档；检索 2026-12-30。
+[^gemini-price]: Google AI for Developers, "Gemini Developer API pricing"（Gemini 3 Flash Preview 标准档：每 1M 输入 / 输出 token 为 $0.50 / $3.00；Google 现将其标为旧款模型），https://ai.google.dev/gemini-api/docs/pricing，持续更新文档；检索 2026-12-30。
 [^everpure-sep]: Everpure，"Everpure Announces New Data Management Capabilities for Production AI at Scale," 新闻稿，https://www.everpuredata.com/company/newsroom/press-releases/everpure-announces-new-data-management-capabilities-for-production-ai.html（另见 PR Newswire，https://www.prnewswire.com/news-releases/everpure-announces-new-data-management-capabilities-for-production-ai-at-scale-302893569.html），发布 2026-09-30；检索 2026-12-03。"October 2026"可用时间为公司披露。
 [^genie-2026]: Databricks，"Databricks Launches New Always-on Genie: Autonomous AI for Complex Enterprise Work," 新闻稿，https://www.databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex，发布 2026-11-11；检索 2026-12-03。Genie Search 处于预览阶段。

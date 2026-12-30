@@ -62,7 +62,7 @@ def make():
     ax2.tick_params(axis="x", labelsize=7.5)
     ax2.set_ylim(0, 52)
     source_note(ax, "Source: data/ch28_cloud_segments.csv (Amazon, Alphabet, Microsoft, Oracle releases; Q3 2026 Google Cloud from "
-                    "Alphabet 8-K; Q3 2026 AWS from Amazon 8-K; Azure Q1 FY2027 and OCI Q1 FY2027 press-reported). AWS Q2 2026 is growth only. "
-                    "Segments differ: Google Cloud includes Workspace and TPU sales; Azure growth is 'Azure and other cloud services'; "
-                    "OCI is Oracle's IaaS line. Microsoft FY ends Jun 30, Oracle FY ends May 31. Retrieved 2026-11-01.")
+                    "Alphabet 8-K; Q3 2026 AWS from Amazon 8-K; Azure Q1 FY2027 and OCI Q1 FY2027 from the companies' 10-Qs). "
+                    "Segments differ: Google Cloud includes Workspace and TPU sales; Azure growth before FY2027 is 'Azure and other cloud services'; "
+                    "OCI is Oracle's IaaS line. Microsoft FY ends Jun 30, Oracle FY ends May 31. Retrieved 2026-12-30.")
     return [save(fig, "ch28_cloud_growth")]

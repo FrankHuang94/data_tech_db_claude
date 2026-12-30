@@ -41,7 +41,7 @@ src: Snowflake 10-K FY2026 与 8-K 2026-12-02；Databricks 2024-12；GitLab 2026
 | DBU | Databricks | 标准化处理量 | 约 $0.15（作业）至 $0.70（无服务器 SQL），第三方汇编 |
 | 扫描 TiB / slot 小时 | BigQuery | 读了多少数据 / 预留算力 | $6.25 / $0.04–0.10 |
 | MAR | Fivetran | 当月有变化的行数 | 首档每百万行 $500 |
-| 每次对话、每个动作 | Salesforce Agentforce | 智能体干了多少活 | 标价多次调整，引用前核实 |
+| 每次对话、每个动作 | Salesforce Agentforce | 智能体干了多少活 | 每次对话 $2 或每个动作 $0.10，两种标价并存 |
 
 :::key
 按用量计费像**特许权使用费**：客户产量上升，你自动多收；客户减产，你无能为力。
@@ -144,7 +144,7 @@ lead: 私募估值是最后一轮优先股的价格，不是市值。少数赢�
 refs: 37、20、32
 src: `data/private_funding.csv`，截至 2026-12-03；Databricks 新闻稿 2026-08-13；WSJ 2026-11-20、Bloomberg 2026-12-02。
 
-{{chart:private_marks|除 Databricks（$190B）外估值最高的 12 家。蓝色为 2025 年以来定价，灰色为更早的标价，参考价值很低。未列入 Eon（$7B，仅见于二手报道，待核实）。}}
+{{chart:private_marks|除 Databricks（$190B）外估值最高的 12 家。蓝色为 2025 年以来定价，灰色为更早的标价，参考价值很低。未列入 Eon（$7B，公司披露，2026 年 12 月）。}}
 
 ## 三个必须做的调整
 

@@ -114,7 +114,7 @@ sequenceDiagram
 <a id="reverse-etl-closing-the-loop"></a>
 ### 反向 ETL：闭环
 
-[反向 ETL](../glossary.md#reverse-etl)（reverse ETL）把建模后的数据从数据仓库*推送出去*，送进运营工具：把流失评分推入 Salesforce、把受众推入广告平台、把产品使用情况推入 Zendesk。从机制上看，它就是对数据仓库运行的 CDC。工具计算出某个模型自上次同步以来哪些行发生了变化，然后调用目标系统的 API，并处理限流和重试。Hightouch 和 Census 在 2020 年前后定义了这一品类。Fivetran 于 2025 年 5 月同意收购 Census（金额未披露；交割日期未单独公布），[^census-deal]以便把数据摄取和数据激活作为一个产品来销售。Hightouch 转向 AI 驱动的营销，并于 2026 年 4 月以 $2.75B 估值完成 $150M 的 D 轮融资（媒体报道）。[^hightouch] 反向 ETL 也会增加副本：同一张客户表现在同时存在于数据仓库和五个 SaaS 工具中，每处都有各自的保留和访问规则。
+[反向 ETL](../glossary.md#reverse-etl)（reverse ETL）把建模后的数据从数据仓库*推送出去*，送进运营工具：把流失评分推入 Salesforce、把受众推入广告平台、把产品使用情况推入 Zendesk。从机制上看，它就是对数据仓库运行的 CDC。工具计算出某个模型自上次同步以来哪些行发生了变化，然后调用目标系统的 API，并处理限流和重试。Hightouch 和 Census 在 2020 年前后定义了这一品类。Fivetran 于 2025 年 5 月收购了 Census（金额未披露），[^census-deal]如今以 Fivetran Activations 之名销售，把数据摄取和数据激活合为一个产品。Hightouch 转向 AI 驱动的营销，并于 2026 年 4 月以 $2.75B 估值完成 $150M 的 D 轮融资（媒体报道）。[^hightouch] 反向 ETL 也会增加副本：同一张客户表现在同时存在于数据仓库和五个 SaaS 工具中，每处都有各自的保留和访问规则。
 
 <a id="zero-etl-the-pipeline-you-dont-see"></a>
 ### 零 ETL：你看不见的管道
@@ -240,7 +240,7 @@ flowchart LR
 | 企业级 CDC / 复制 | Oracle GoldenGate、Qlik Replicate（原 Attunity）、Fivetran HVR、IBM、Striim、AWS DMS | 异构、高吞吐、大型机和 Oracle 数据源 |
 | 托管 ELT 连接器 | Fivetran（已与 dbt Labs 合并）、Airbyte、Matillion、Snowflake Openflow、Databricks Lakeflow Connect | 按行或按连接器计价；数百个 SaaS API |
 | 流处理平台 | IBM-Confluent、Redpanda、AWS MSK/Kinesis、Azure Event Hubs | 位于 CDC 与下游之间的持久化日志 |
-| 反向 ETL / 数据激活 | Hightouch、Fivetran（Census，2025 年达成协议；截至 2026 年 12 月未找到交割公告）、Salesforce Data 360 | 数据仓库到 SaaS 的同步，正向 AI 营销延伸 |
+| 反向 ETL / 数据激活 | Hightouch、Fivetran Activations（前身为 Census，2025 年收购）、Salesforce Data 360 | 数据仓库到 SaaS 的同步，正向 AI 营销延伸 |
 | 零 ETL / 镜像 | AWS zero-ETL 与 S3 Tables PutRows、Fabric mirroring 与 Fabric HorizonDB、Google Datastream、Snowflake Postgres mirroring | 免费或低价复制到厂商自有平台 |
 | 共享 / 联邦查询 | Snowflake Secure Data Sharing、OpenSharing（Delta Sharing）、Lakehouse Federation、BigQuery 联邦查询 | 无需复制即可访问；由提供方负责治理 |
 
@@ -261,13 +261,13 @@ timeline
     2021 : Fivetran 收购 HVR，Delta Sharing 发布
     2022 : AWS 在 reInvent 上宣布零 ETL
     2023 : Aurora 零 ETL GA，Databricks 收购 Arcion
-    2025 : Fivetran 同意收购 Census，Debezium 3.3
+    2025 : Fivetran 收购 Census，Debezium 3.3
     2026 : IBM 完成收购 Confluent，Fivetran 与 dbt 合并，OpenSharing 进入 Linux Foundation，Snowflake Postgres mirroring GA，S3 Tables PutRows
 ```
 
 *图 9.9 — 十五年前，CDC 还是小众的复制软件。如今它是零 ETL 背后的隐形引擎，而那些销售数据管道的公司正被并入各大平台。*
 
-这条演进弧线分为三个阶段。约 2000 年至 2012 年，ETL 工具（Informatica、Talend、DataStage）与固定容量的数据仓库并行运行，CDC 是专业的复制软件（GoldenGate、Attunity、DataMirror）。2012 年至 2021 年，云数据仓库和“现代数据栈”让 ELT 成为默认方案。开源的 Debezium 和 Kafka 让基于日志的 CDC 变得触手可及，单点厂商层出不穷。2022 年起，各大平台把数据管道收归内部：AWS 首创零 ETL 概念，Microsoft 让镜像免费，Snowflake 和 Databricks 则构建了自己的连接器和 CDC。[^aws-zetl-2022][^fabric-mirror][^sf-pg-mirror] 与此同时，独立厂商不断整合：Fivetran 吸收了 HVR 和 Tobiko，同意收购 Census，随后又与 dbt Labs 合并；Salesforce 吸收了 Informatica；IBM 吸收了 Confluent。[^ma-csv]
+这条演进弧线分为三个阶段。约 2000 年至 2012 年，ETL 工具（Informatica、Talend、DataStage）与固定容量的数据仓库并行运行，CDC 是专业的复制软件（GoldenGate、Attunity、DataMirror）。2012 年至 2021 年，云数据仓库和“现代数据栈”让 ELT 成为默认方案。开源的 Debezium 和 Kafka 让基于日志的 CDC 变得触手可及，单点厂商层出不穷。2022 年起，各大平台把数据管道收归内部：AWS 首创零 ETL 概念，Microsoft 让镜像免费，Snowflake 和 Databricks 则构建了自己的连接器和 CDC。[^aws-zetl-2022][^fabric-mirror][^sf-pg-mirror] 与此同时，独立厂商不断整合：Fivetran 吸收了 HVR、Census 和 Tobiko，随后又与 dbt Labs 合并；Salesforce 吸收了 Informatica；IBM 吸收了 Confluent。[^ma-csv]
 
 下一步是更少的副本，而不是更快的副本。开放表格式（open table format）让一份副本服务于多个引擎（[第 7 章](../01-data-systems-foundations/ch07-open-table-formats.md)）。共享协议让一份副本服务于多个组织。联邦查询让部分查询完全跳过副本。可以预期，数据管道支出将从“搬运字节”转向对“谁读取哪份副本”的治理。
 
@@ -361,7 +361,7 @@ timeline
 ## 资料来源
 
 [^redshift-2012]: Computerworld, "Amazon introduces data warehouse service"（Redshift 发布；预留价格低于 $1,000/TB/年；AWS 估算自建成本为 $19,000–25,000/TB/年），https://www.computerworld.com/article/1401411/amazon-introduces-data-warehouse-service.html，发布 2012-11-28；检索 2026-11-01。自建成本数字为 AWS 估算，引自 Jeff Barr 的发布博文。
-[^ma-csv]: AI Data Atlas，`data/ma_deals.csv`（行：Qlik–Attunity 2019-02-21，Attunity 6-K；Fivetran–HVR 2021-09-20，Fivetran 新闻稿；Databricks–Arcion 2023-10-23，TechCrunch；Fivetran–Census 2025-05-01（状态：已宣布；交割未经单独核实）；Salesforce–Informatica 2025-11-18 完成，股权价值约 $8B，Business Wire；Fivetran–dbt Labs 2026-06-01 完成，Fivetran 新闻稿（合并后 ARR “接近 $600M”）；IBM–Confluent 2026-03-17 完成，IBM 新闻稿；Everpure–1touch 2026-05-07 完成，Everpure 10-Q），as_of 2026-11-01；检索 2026-11-01。
+[^ma-csv]: AI Data Atlas，`data/ma_deals.csv`（行：Qlik–Attunity 2019-02-21，Attunity 6-K；Fivetran–HVR 2021-09-20，Fivetran 新闻稿；Databricks–Arcion 2023-10-23，TechCrunch；Fivetran–Census 2025-05-01（据 Fivetran 称已于 2025 年 5 月完成；交割日未公布）；Salesforce–Informatica 2025-11-18 完成，股权价值约 $8B，Business Wire；Fivetran–dbt Labs 2026-06-01 完成，Fivetran 新闻稿（合并后 ARR “接近 $600M”）；IBM–Confluent 2026-03-17 完成，IBM 新闻稿；Everpure–1touch 2026-05-07 完成，Everpure 10-Q），as_of 2026-11-01；检索 2026-11-01。
 [^fivetran-pricing]: Fivetran documentation, "2025 Pricing Updates"（连接级 MAR 分档自 2025-03-01 起生效），https://fivetran.com/docs/core-concepts/usage-based-pricing/pricing-updates/2025-pricing-faq，发布 2025；检索 2026-11-01。对账单的影响依据第三方分析（例如 Weld，https://weld.app/blog/fivetran-pricing-2025），媒体报道。
 [^dataflow]: T. Akidau et al., "The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing," PVLDB 8(12):1792–1803, https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf，发布 2015-08；检索 2026-11-01。
 [^dataflow-rev]: T. Akidau, S. Fernández-Moctezuma, R. Lax, S. Mills, "The Dataflow Model Revisited," PVLDB 19, https://www.vldb.org/pvldb/vol19/p4953-fernandez-moctezuma.pdf，发布 2026；检索 2026-11-01（通过搜索摘要获取；未抓取全文）。
@@ -371,17 +371,17 @@ timeline
 [^dms]: AWS, "AWS Database Migration Service is Now Generally Available," https://aws.amazon.com/about-aws/whats-new/2016/03/aws-database-migration-service-is-now-generally-available/，发布 2016-03-15；检索 2026-11-01。
 [^dblog]: A. Andreakis, I. Papapanagiotou, "DBLog: A Watermark Based Change-Data-Capture Framework," arXiv:2010.12597, https://arxiv.org/abs/2010.12597，发布 2020-10-23；检索 2026-11-01。
 [^debezium-incr]: Debezium blog, "Incremental Snapshots in Debezium," https://debezium.io/blog/2021/10/07/incremental-snapshots，发布 2021-10-07；以及 Debezium documentation, "Sending signals to a Debezium connector," https://debezium.io/documentation/reference/stable/configuration/signalling.html；检索 2026-11-01。
-[^census-deal]: Fivetran press release, "Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era，发布 2025-05-01；TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/，发布 2025-05-01；检索 2026-11-01。价格未披露；交割日期未单独公布（2026-12-03 再次检索仍未找到交割公告）[VERIFY: Census 交割日期]。
+[^census-deal]: Fivetran press release, "Fivetran Signs Agreement to Acquire Census…," https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era，发布 2025-05-01；TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/，发布 2025-05-01；Fivetran 博客，"What is reverse ETL? Process and use cases," https://www.fivetran.com/blog/what-is-reverse-etl，发布 2026-03-03（称 Fivetran 于 2025 年 5 月收购 Census，现以 Fivetran Activations 之名销售）；检索 2026-12-30。价格未披露；确切交割日未公布（2026-12-30 核查）。
 [^hightouch]: Adweek, "Hightouch Raised $322 Million Across Six Rounds…," https://www.adweek.com/dealroom/hightouch-raised-322-million-across-six-rounds-heres-how-the-company-skyrocketed-to-a-275-billion-valuation/，发布 2026-04；Pulse 2.0, https://pulse2.com/hightouch-150-million-series-d-at-2-75-billion-valuation-raised-to-power-agentic-marketing-platform/amp/，发布 2026-04-29；检索 2026-11-01。媒体报道；由 Goldman Sachs Alternatives 和 Bain Capital Ventures 领投。
 [^aws-zetl-2022]: Amazon, "AWS Announces Two New Capabilities to Move Toward a Zero-ETL Future on AWS," https://press.aboutamazon.com/2022/11/aws-announces-two-new-capabilities-to-move-toward-a-zero-etl-future-on-aws，发布 2022-11-29；检索 2026-11-01。
 [^aws-zetl-ga]: AWS, "AWS announces general availability of Amazon Aurora MySQL zero-ETL integration with Amazon Redshift," https://aws.amazon.com/about-aws/whats-new/2023/11/aws-general-availability-amazon-aurora-mysql-zero-etl-integration-redshift/，发布 2023-11-07；检索 2026-11-01。
 [^aws-zetl-more]: AWS, "AWS announces general availability of Amazon DynamoDB zero-ETL integration with Amazon Redshift," https://aws.amazon.com/about-aws/whats-new/2024/10/amazon-dynamodb-zero-etl-integration-redshift/，发布 2024-10；"AWS Glue now supports zero-ETL integrations from Amazon DynamoDB and eight applications to S3 Tables," https://aws.amazon.com/about-aws/whats-new/2025/07/aws-glue-zero-etl-integrations-amazon-dynamodb-applications-s3-tables，发布 2025-07；"Announcing AWS Glue zero-ETL for self-managed Database Sources," https://aws.amazon.com/about-aws/whats-new/2025/11/glue-zero-etl-selfmanaged，发布 2025-11；检索 2026-11-01。
 [^fabric-mirror]: Microsoft Learn, "Open mirroring in Microsoft Fabric" 及 "Cost of mirroring"（每购买一个 CU 附带 1 TB 免费镜像存储；镜像算力免费），https://learn.microsoft.com/en-ie/fabric/database/mirrored-database/open-mirroring，持续更新文档；检索 2026-11-01。
 [^gcp-datastream]: Techzine, "Google Cloud makes Datastream for BigQuery generally available," https://www.techzine.eu/news/devops/104564/google-cloud-makes-datastream-for-bigquery-generally-available/，发布 2023-04；检索 2026-11-01。GA 依据 2023-04-03 的 Google Cloud 博客（二手确认）。
-[^bq-federated]: Google Cloud documentation, "Introduction to federated queries," https://cloud.google.com/bigquery/docs/federated-queries-intro，持续更新文档；检索 2026-11-01 [VERIFY: 本次会话未重新打开该页面]。
+[^bq-federated]: Google Cloud documentation, "Introduction to federated queries," https://cloud.google.com/bigquery/docs/federated-queries-intro，持续更新文档；检索 2026-12-30。
 [^sf-pg-mirror]: Snowflake engineering blog, "How we pushed CDC into Postgres, and turned replication into clockwork," https://www.snowflake.com/en/blog/engineering/postgres-to-snowflake-replication-mirroring/，发布 2026-10-20；Snowflake documentation, "Postgres-to-Snowflake mirroring performance considerations," https://docs.snowflake.com/en/user-guide/snowflake-postgres/postgres-data-mirroring-performance；检索 2026-11-01。
 [^dbx-federation]: Databricks documentation, "What is Lakehouse Federation?," https://docs.databricks.com/aws/en/query-federation/index.html，持续更新文档；检索 2026-11-01。
-[^sf-sfdc]: Snowflake blog, "Bidirectional Data Sharing Between Snowflake and Salesforce Data Cloud Is Now Generally Available," https://snowflake.com/blog/bi-directional-data-sharing-snowflake-salesforce-ga，发布 2024 [VERIFY: 确切日期]；CIO.com, "Salesforce debuts Zero Copy Partner Network," https://www.cio.com/article/2095136/salesforce-debuts-zero-copy-partner-network-to-ease-data-integration.html，发布 2024-04；检索 2026-11-01。根据 `meta/verified-facts.md` 第 11 项，Data Cloud 于 Dreamforce 2025（约 2025-10-14）更名为 Data 360。
+[^sf-sfdc]: Salesforce 新闻稿，"Salesforce Unveils Zero Copy Partner Network…," https://www.salesforce.com/news/press-releases/2024/04/25/zero-copy-partner-network/，发布 2024-04-25（与 Snowflake 的 zero copy 集成当日可用）；CIO.com, "Salesforce debuts Zero Copy Partner Network," https://www.cio.com/article/2095136/salesforce-debuts-zero-copy-partner-network-to-ease-data-integration.html，发布 2024-04-25（报道称已正式可用）；检索 2026-12-30。根据 `meta/verified-facts.md` 第 11 项，Data Cloud 于 Dreamforce 2025（约 2025-10-14）更名为 Data 360。
 [^sf-sharing]: Snowflake documentation, "About Secure Data Sharing," https://docs.snowflake.com/en/user-guide/data-sharing-intro，持续更新文档；检索 2026-11-01。
 [^sf-sharing-2017]: Snowflake, "Data Sharing" white paper, https://www.snowflake.com/wp-content/uploads/2017/06/Snowflake_DataSharing_WP_06222017.pdf，发布 2017-06-22；DBTA, "Snowflake Introduces Data Sharing," https://www.dbta.com/Editorial/News-Flashes/Snowflake-Introduces-Data-Sharing-119015.aspx，发布 2017；检索 2026-11-01。
 [^opensharing]: Linux Foundation, "Linux Foundation Announces OpenSharing Project to Standardize AI Asset and Data Exchange," https://www.linuxfoundation.org/press/linux-foundation-announces-opensharing-project-to-standardize-ai-asset-and-data-exchange，发布 2026-06-10；Databricks press release, https://www.databricks.com/company/newsroom/press-releases/databricks-announces-opensharing，发布 2026-06；检索 2026-11-01。

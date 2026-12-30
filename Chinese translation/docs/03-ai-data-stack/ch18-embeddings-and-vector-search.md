@@ -57,7 +57,7 @@ flowchart LR
 
 **[标量量化](../glossary.md#scalar-quantization)**用更少的比特存储每个坐标。从 float32 降到 int8，体积缩小 4 倍。**[二值量化](../glossary.md#binary-quantization)**每个维度只保留 1 比特（该坐标为正还是为负？），体积缩小 32 倍。Redis 在其向量集合（vector sets）文档中恰好说明了这些权衡：int8 为默认值，二值量化被描述为更快但召回率更低。[^redis] Elasticsearch 的"BBQ"索引会自动对 HNSW 应用二值量化，并称内存可减少约 32 倍。[^elastic] 实践中，系统先在压缩向量上检索出数百个候选项，再用从更便宜层级读取的全精度向量对这些候选项进行**[重新打分](../glossary.md#rescoring)**。
 
-**[Matryoshka 嵌入](../glossary.md#matryoshka-embedding)**缩小的是向量本身。Matryoshka 表示学习（MRL，2022）以俄罗斯套娃命名，它训练模型使前 256 或 512 个坐标本身就已是可用的嵌入向量。[^mrl] 客户可以存储一个短前缀用于快速初筛，并保留完整向量用于重排序。OpenAI 的 2024 年模型、[^openai-emb] Google 的 Gemini Embedding（2025 年 7 月 GA，默认 3,072 维，推荐截断为 1,536 维和 768 维）[^gemini-emb] 以及 Voyage 4（2,048 维到 256 维）[^voyage4] 都支持这一点。Cohere 的 Embed v4 提供 256 到 1,536 维，并支持 int8 和二值输出类型。[^cohere-emb]
+**[Matryoshka 嵌入](../glossary.md#matryoshka-embedding)**缩小的是向量本身。Matryoshka 表示学习（MRL，2022）以俄罗斯套娃命名，它训练模型使前 256 或 512 个坐标本身就已是可用的嵌入向量。[^mrl] 客户可以存储一个短前缀用于快速初筛，并保留完整向量用于重排序。OpenAI 的 2024 年模型、[^openai-emb] Google 的 Gemini Embedding（2025 年 7 月 GA，默认 3,072 维，推荐截断为 1,536 维和 768 维）[^gemini-emb] 以及 Voyage 4（2,048 维到 256 维）[^voyage4] 都支持这一点。Cohere 的 Embed v4（2025 年 4 月）提供 256 到 1,536 维，并支持 int8 和二值输出类型；其后继产品 Embed 5（2026 年 9 月）最高支持 2,048 维。[^cohere-emb]
 
 > **类比：半导体（量化就是 ADC 位深）。** 对嵌入向量做量化，就像为模数转换器选择位深。32 位浮点数是高分辨率采样。int8 编码是一个 8 位 ADC，每个通道保留 256 个电平，对下游任务而言几乎没有损失。二值则是一个 1 位比较器：单独使用很粗糙，但速度快，足以在精确的第二轮之前做初筛。乘积量化（见下文）更接近编解码器中的矢量量化：它依据学习得到的码本对坐标块进行编码，而不是对每个坐标单独取整。
 
@@ -221,7 +221,7 @@ xychart-beta
 | HNSW，float32，全部在 RAM 中 | 3,200 GB | — | ≈ $25,600 | 召回率最高、延迟最低；需要多台大内存节点 |
 | HNSW，int8 加重新打分 | 896 GB | 3.1 TB（完整向量） | ≈ $7,500 | 2025–26 年托管服务中常见的默认方案 |
 | DiskANN（PQ 在 RAM 中，图在 SSD 上） | 64 GB | 3.3 TB | ≈ $910 | 按 2019 年论文为单节点；低个位数毫秒 |
-| 对象存储原生（SPFresh、S3 Vectors） | 仅缓存 | 3.3 TB 在 S3 中 | 按 S3 Standard 代理价 $0.023/GB-月计，约每月 $77 | 热查询约 100 ms，冷查询亚秒级；按查询付费。S3 Vectors 有其自己的按 GB 存储和按查询费率 [VERIFY: S3 Vectors 当前的存储和查询标价] |
+| 对象存储原生（SPFresh、S3 Vectors） | 仅缓存 | 3.3 TB 在 S3 中 | 按 S3 Standard 代理价 $0.023/GB-月计，约每月 $77 | 热查询约 100 ms，冷查询亚秒级；按查询付费。S3 Vectors 有自己的标价：$0.06/GB-月（3.07 TB 原始向量约合每月 $184），每写入 1 GB $0.20，每百万次查询 $2.50，另加随索引规模增长的数据处理费[^s3-pricing] |
 
 *图 18.6 — 单副本的示意性介质成本（估算；DRAM 和 NVMe 价格为取整假设，请替换为当前报价；S3 Standard 标价来自 AWS）。[^s3-pricing] 在本例中，将完整向量从 DRAM 移到闪存，介质成本约降低 28 倍（$25,600 对约 $910）。将其移到对象存储，则把资本支出变成一笔很小的月租。*
 
@@ -255,8 +255,8 @@ xychart-beta
 | Milvus / Zilliz | 专用，开源（LF AI） | HNSW、IVF、DiskANN、GPU CAGRA、RaBitQ | 分层：RAM、SSD、对象存储 | 开源、Zilliz Cloud | Milvus 2.6（2025 年 6 月）分层存储，无需 Kafka 的 WAL[^milvus26] |
 | Chroma | 专用，开源（Apache 2.0） | 本地 HNSW；云端 SPANN + SPFresh | 对象存储 | 开源；Chroma Cloud 正在关闭 | Chroma Cloud 于 2025 年 8 月发布；公司并入 Replit（2026-10-23 宣布，条款未披露）；Cloud 写入已于 2026-11-22 停止，读取于 2026-12-22 停止；自托管版本仍采用 Apache 2.0[^chroma][^replit-chroma] |
 | LanceDB | 嵌入式 / 湖仓格式 | IVF-PQ、HNSW 变体 | 对象存储上的 Lance 文件 | 开源、云 | 2025 年 6 月 $30M A 轮（CSV）[^funding] |
-| turbopuffer | 专用，闭源 | SPFresh 质心、BM25 | 对象存储 + NVMe 缓存 | 托管 SaaS | 2025 年 12 月获 Thrive Capital 种子轮（媒体报道）[^tpuf-funding] |
-| Vespa | 搜索与排序引擎 | HNSW 加张量排序 | RAM + 磁盘 | 开源、Vespa Cloud | 2023 年 10 月从 Yahoo 分拆（2025 年前的知识，未重新抓取）[VERIFY: Vespa.ai 分拆以来的融资情况] |
+| turbopuffer | 专用，闭源 | SPFresh 质心、BM25 | 对象存储 + NVMe 缓存 | 托管 SaaS | 2025 年 12 月融资，金额未披露：Thrive Capital（新投资方）和 Lachy Groom（媒体报道）[^tpuf-funding] |
+| Vespa | 搜索与排序引擎 | HNSW 加张量排序 | RAM + 磁盘 | 开源、Vespa Cloud | 2023 年 10 月从 Yahoo 分拆；2023 年 11 月获 Blossom Capital $31M A 轮投资（公司披露）；未发现后续轮次[^vespa-a] |
 | pgvector / pgvectorscale | Postgres 扩展 | HNSW、IVFFlat；StreamingDiskANN | Postgres 页面 | 各大云的 Postgres | 0.8.0 迭代扫描（2024 年 11 月）；0.8.1 支持 PG18[^pgvector] |
 | Elasticsearch / OpenSearch | 搜索引擎功能 | HNSW（Lucene）、BBQ；OpenSearch 中的 FAISS | RAM + 磁盘 | 开源、云 | BBQ 二值量化；通过 cuVS 进行 GPU 构建[^elastic][^cuvs] |
 | MongoDB Atlas Vector Search | 文档数据库功能 | HNSW、量化 | 搜索节点 | Atlas；社区版于 2026 年 6 月 GA | 2025 年 2 月收购 Voyage AI；2026 年 1 月推出 Voyage 4[^mdb-voyage][^voyage4] |
@@ -264,7 +264,7 @@ xychart-beta
 | SQL Server 2025 / Azure SQL | 关系型数据库功能 | DiskANN | SSD 上的数据库页面 | 本地部署、Azure | VECTOR 类型于 2025 年 11 月 GA；本地部署的索引为预览版[^sqlserver] |
 | Azure Cosmos DB | NoSQL 功能 | DiskANN、量化 flat | SSD | Azure | DiskANN 于 2024 年 11 月 GA（NoSQL）[^cosmos] |
 | Redis | 内存内功能 | HNSW、FLAT、SVS-Vamana；向量集合 | RAM | 开源、云 | 带 int8/二值量化的向量集合（Redis 8）[^redis] |
-| Databricks Vector Search（文档中现称"AI Search"） | 湖仓功能 | 托管 ANN | Delta 表 + 端点 | Databricks | 存储优化型端点：10 亿+ 向量，约 250–500 ms（公司披露）[^dbx-vs] |
+| Databricks AI Search（2026 年 6 月前称 Vector Search） | 湖仓功能 | 托管 ANN | Delta 表 + 端点 | Databricks | 存储优化型端点：10 亿+ 向量，约 250–500 ms（公司披露）[^dbx-vs] |
 | Snowflake（VECTOR 类型、Cortex Search） | 数据仓库功能 | 托管混合检索 | Snowflake 存储 | Snowflake | 向量 + 关键词混合检索服务[^snow-cortex] |
 | Amazon S3 Vectors | 存储服务功能 | 托管（未披露） | S3 | AWS | 2025 年 12 月 GA；每个索引 20 亿向量[^s3v] |
 | AlloyDB AI（ScaNN） | Postgres 兼容功能 | ScaNN | RAM + 磁盘 | Google Cloud、AlloyDB Omni | ScaNN 索引于 2024 年 10 月 GA[^alloydb] |
@@ -416,12 +416,12 @@ timeline
 [^mteb]: N. Muennighoff et al., "MTEB: Massive Text Embedding Benchmark," arXiv:2210.07316, https://arxiv.org/abs/2210.07316，发布 2022-10；K. Enevoldsen et al., "MMTEB: Massive Multilingual Text Embedding Benchmark," ICLR 2025, https://proceedings.iclr.cc/paper_files/paper/2025/hash/fc0e3f908a2116ba529ad0a1530a3675-Abstract-Conference.html（arXiv:2502.13595），发布 2025；MTEB leaderboard, https://huggingface.co/spaces/mteb/leaderboard，实时更新；检索 2026-11-01。
 [^openai-emb]: OpenAI, "New embedding models and API updates," https://openai.com/index/new-embedding-models-and-api-updates/，发布 2024-01-25；检索 2026-11-01（未实时抓取）。
 [^gemini-emb]: Google Developers Blog, "Gemini Embedding now generally available in the Gemini API," https://developers.googleblog.com/en/gemini-embedding-available-gemini-api/，发布 2025-07-14；检索 2026-11-01。厂商披露。
-[^cohere-emb]: Cohere documentation, "Cohere's Embed Models"（embed-v4.0 输出维度和嵌入类型），https://docs.cohere.com/docs/cohere-embed，无日期；Microsoft Azure AI Foundry model catalog, "Cohere Embed 4," https://ai.azure.com/catalog/models/embed-v-4-0，2025-12；检索 2026-11-01。发布月份（2025 年 4 月）依据二手来源 [VERIFY: Cohere Embed v4 发布日期]。
+[^cohere-emb]: Cohere documentation, "Cohere's Embed Models"（embed-v4.0 输出维度和嵌入类型），https://docs.cohere.com/docs/cohere-embed，无日期；Microsoft Azure AI Foundry model catalog, "Cohere Embed 4," https://ai.azure.com/catalog/models/embed-v-4-0，2025-12；Cohere 发布说明，"Announcing Embed Multimodal v4," https://docs.cohere.com/changelog/embed-multimodal-v4，发布 2025-04-15；Cohere, "Embed 5: Frontier Embedding Models for Enterprise," https://cohere.com/blog/embed-5，发布 2026-09-30；检索 2026-12-30。
 [^voyage4]: IT Brief UK, "MongoDB adds Voyage 4 AI models, automates vector search," https://itbrief.co.uk/story/mongodb-adds-voyage-4-ai-models-automates-vector-search，发布 2026-01；OpenRouter 模型页面，"voyage-4"（维度 2048/1024/512/256），https://openrouter.ai/voyageai/voyage-4，无日期；检索 2026-11-01。
 [^mdb-voyage]: MongoDB, Inc., "MongoDB Announces Acquisition of Voyage AI to Enable Organizations to Build Trustworthy AI Applications," 新闻稿，https://www.mongodb.com/press/mongodb-announces-acquisition-of-voyage-ai，发布 2025-02-24；价格依据 Seeking Alpha, "MongoDB acquires Voyage AI for $220M to boost AI search," https://seekingalpha.com/news/4412466-mongodb-acquires-voyage-ai-for-220m-to-boost-ai-search，发布 2025-02-24（媒体报道；MongoDB 在新闻稿中未披露价格）；检索 2026-11-01。与 `data/ma_deals.csv` 一致。
 [^mdb-vs]: Constellation Research, "MongoDB Atlas Vector Search, Atlas Search Nodes generally available," https://www.constellationr.com/insights/news/mongodb-atlas-vector-search-atlas-search-nodes-generally-available，发布 2023-12-04；MongoDB, "Now GA: MongoDB Search and Vector Search for Community Edition," https://www.mongodb.com/products/updates/now-ga-mongodb-search-and-vector-search-for-community-edition/，发布 2026-06-30；检索 2026-11-01。
 [^s3v]: AWS News Blog, "Amazon S3 Vectors now generally available with increased scale and performance," https://aws.amazon.com/blogs/aws/amazon-s3-vectors-now-generally-available-with-increased-scale-and-performance，发布 2025-12-02；AWS What's New, "Amazon S3 Vectors is now generally available with 40 times the scale of preview," https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/，发布 2025-12-02；延迟和成本声明依据 AWS, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025，发布 2025-12；检索 2026-11-01。公司披露。
-[^s3-pricing]: AWS, "Amazon S3 pricing"（S3 Standard，每月前 50 TB，美国东部），https://aws.amazon.com/s3/pricing/，持续更新文档；检索 2026-11-01。[VERIFY: S3 Standard 标价是否仍为 $0.023/GB-月]
+[^s3-pricing]: AWS, "Amazon S3 pricing"（S3 Standard 和 S3 Vectors，美国东部），https://aws.amazon.com/s3/pricing/，持续更新文档；AWS 的 Amazon S3 价目文件，美国东部（弗吉尼亚北部），https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json，发布 2026-12-14（S3 Standard 前 50 TB 为 $0.023/GB-月；S3 Vectors 为 $0.06/GB-月）；检索 2026-12-30。S3 Vectors 的月费为我们的计算，不含键、元数据、写入和查询。
 [^pgvector]: PostgreSQL Global Development Group, "pgvector 0.8.0 Released!," https://www.postgresql.org/about/news/pgvector-080-released-2952/，发布 2024-11；EDB, "pgvector 0.8.1 release notes," https://www.enterprisedb.com/docs/pg_extensions/pgvector/rel_notes/pgvector_0.8.1_rel_notes/，发布 2025；检索 2026-11-01。
 [^pgvector-cl]: pgvector 项目，CHANGELOG（0.5.0 增加 HNSW 索引类型，2023-08），https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md，无日期；检索 2026-11-01（未实时抓取）。
 [^pgvectorscale]: Timescale (TigerData)，pgvectorscale 代码库（StreamingDiskANN 索引、统计二值量化），https://github.com/timescale/pgvectorscale，无日期；检索 2026-11-01（未实时抓取）。
@@ -436,11 +436,12 @@ timeline
 [^milvus26]: Zilliz, "Milvus 2.6: Built for Scale, Designed to Reduce Costs," https://zilliz.com/news/milvus-2-6-built-for-scale-designed-to-reduce-costs，发布 2025-06-12；BigDATAwire, "Zilliz Releases Milvus 2.6 with Tiered Storage and Int8 Compression to Cut Vector Search Costs," https://www.bigdatawire.com/this-just-in/zilliz-releases-milvus-2-6-with-tiered-storage-and-int8-compression-to-cut-vector-search-costs，发布 2025-06；检索 2026-11-01。存储合作伙伴名单（Cohesity、Pure Storage、MinIO、NetApp）依据上述报道。
 [^chroma]: Chroma, "Introducing Chroma Cloud," changelog, https://www.trychroma.com/changelog/introducing-chroma-cloud，发布 2025-08；检索 2026-11-01。公司披露。
 [^tpuf]: turbopuffer, "Architecture," https://turbopuffer.com/docs/architecture，持续更新文档；检索 2026-11-01。公司披露。
-[^tpuf-funding]: CB Insights, "turbopuffer financials," https://www.cbinsights.com/company/turbopuffer/financials，无日期（聚合网站）；Let's Data Science, "Turbopuffer Secures Funding To Scale Search," https://letsdatascience.com/news/turbopuffer-secures-funding-to-scale-search-6939db58，2025-12；检索 2026-11-01。媒体报道；融资金额未披露 [VERIFY: turbopuffer 本轮金额及领投方]。
+[^tpuf-funding]: BetaKit, "Ex-Shopify engineers raise fresh financing to scale Turbopuffer's AI search," https://betakit.com/ex-shopify-engineers-raise-fresh-financing-to-scale-turbopuffers-ai-search/，发布 2025-12-19；turbopuffer 公司页面（列出 Lachy Groom 和 Thrive 为投资方），https://turbopuffer.com/about，持续更新文档；检索 2026-12-30。媒体报道；金额未披露，也未指明领投方（核查日期 2026-12-30）。
+[^vespa-a]: Vespa.ai, "Announcing our series A funding," https://blog.vespa.ai/announcing-our-series-a-funding/，发布 2023-11-01；检索 2026-12-30。公司披露。
 [^pinecone-b]: TechCrunch, "Pinecone drops $100M investment on $750M valuation as vector database demand grows," https://techcrunch.com/2023/04/27/pinecone-drops-100m-investment-on-750m-valuation-as-vector-database-demand-grows/，发布 2023-04-27；检索 2026-11-01。媒体报道；与 `data/private_funding.csv` 一致。
 [^pinecone-sls]: Pinecone, "Introducing Pinecone Serverless," https://www.pinecone.io/blog/serverless/，发布 2024-01-16；检索 2026-11-01（未实时抓取）。
 [^pinecone-ceo]: Pinecone blog, "Moving Pinecone forward with Ash Ashutosh as CEO," https://pinecone.io/blog/growing-ai-ambitions，发布 2025-09-08；VentureBeat, https://venturebeat.com/data-management/pinecone-founder-edo-liberty-steps-aside-as-ceo-and-appoints-googler-ash，2025-09；检索 2026-11-01（经由 `meta/research-briefing.md`）。
-[^pinecone-sale]: Calcalist (CTech)，援引 The Information，"Pinecone exploring potential sale," https://www.calcalistech.com/ctechnews/article/rz31q82b5，2025 [VERIFY: 发布日期]；检索 2026-11-01。媒体报道；截至检索时尚未宣布交易。
+[^pinecone-sale]: Calcalist (CTech)，援引 The Information，"AI database startup Pinecone weighs sale amid rising competition," https://www.calcalistech.com/ctechnews/article/rz31q82b5，发布 2025-08-31；检索 2026-12-30。媒体报道；截至检索时尚未宣布交易。
 [^acorn]: L. Patel et al., "ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data," SIGMOD 2024, arXiv:2403.04871, https://arxiv.org/abs/2403.04871，发布 2024-03；Qdrant documentation, "Indexing"（可过滤 HNSW），https://qdrant.tech/documentation/concepts/indexing/，无日期；检索 2026-11-01（未实时抓取）。
 [^funding]: `data/private_funding.csv`（Zilliz 2022、Chroma 2023 年 $18M 种子轮〔依据 SiliconANGLE 2023-04-06，于 2026-12-03 加入〕、Weaviate 2023、Pinecone 2023、Qdrant 2024 与 2026、LanceDB 2025 各行），截至 2026-11-01（Chroma 一行为 2026-12-03）；Qdrant B 轮依据 TechTarget, "Qdrant raises $50M in funding to fuel vector database growth," https://techtarget.com/searchdatamanagement/news/366640132/Qdrant-raises-50M-in-funding-to-fuel-vector-database-growth，发布 2026-03；检索 2026-11-01。媒体报道。
 [^ep-ds]: Everpure via PR Newswire, "Everpure Unveils Data-Primacy Architecture for the AI Era," https://www.prnewswire.com/news-releases/everpure-unveils-data-primacy-architecture-for-the-ai-era-302803097.html，发布 2026-06-17；Techzine, "Stop vectorizing garbage: inside Everpure's smart AI data pipeline," https://www.techzine.eu/blogs/infrastructure/144105/stop-vectorizing-garbage-inside-everpures-smart-ai-data-pipeline/，2026-06；检索 2026-11-01。

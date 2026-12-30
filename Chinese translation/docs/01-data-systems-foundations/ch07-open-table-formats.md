@@ -229,7 +229,7 @@ flowchart LR
 | Databricks | 创建了 Delta；收购了 Tabular（Iceberg 的创始人团队） | 原生 Delta；Unity Catalog 同时治理 Delta 和 Iceberg；UniForm 写入 Iceberg 元数据[^ice-vendors][^delta-uniform] |
 | Snowflake | Iceberg 表（托管和外部）；创建了 Polaris | Horizon Catalog 暴露 Iceberg REST 端点；Polaris 于 2026 年初毕业成为 ASF 顶级项目（ASF 于 2026-03-05 宣布），截至 2026-09-28 已发布 1.8.0 版本[^ice-vendors][^polaris-tlp] |
 | AWS | S3 Tables、Glue、Athena、EMR、Redshift | 内置于存储的托管 Iceberg；自 2025 年 12 月起支持 v3，自 2026 年 9 月起支持全部 v3 数据类型；托管式 Hive 到 Iceberg 迁移，以及可将行直接流式写入 Iceberg 表的 PutRows API（2026 年 11 月）[^s3tables][^aws-v3][^s3t-2026] |
-| Google Cloud | BigLake metastore、BigLake tables for Apache Iceberg | 跨 BigQuery 和 Spark 的 Iceberg REST 目录；与 Unity Catalog、Horizon 和 Glue 的 Iceberg 目录联邦（2026 年 11 月）；称其管理的 Iceberg 数据量一年内增至原来的三倍以上（公司披露）[^ice-vendors][^gcp-adc] |
+| Google Cloud | Lakehouse runtime catalog（2026 年 4 月前名为 BigLake metastore）及其 Apache Iceberg 表 | 跨 BigQuery 和 Spark 的 Iceberg REST 目录；与 Unity Catalog、Horizon 和 Glue 的 Iceberg 目录联邦（2026 年 11 月）；称其管理的 Iceberg 数据量一年内增至原来的三倍以上（公司披露）[^ice-vendors][^gcp-adc] |
 | Microsoft | Fabric 中的 OneLake | 原生 Delta 存储，通过 REST 目录和 XTable 支持 Iceberg[^ice-vendors][^hudi-otf] |
 | Onehouse | 商业化 Hudi；XTable 联合创始方 | 多格式"一次写入、任意读取"叙事[^hudi-otf] |
 | DuckDB Labs / MotherDuck | DuckLake；DuckDB 读写 Iceberg 和 Delta | 中小规模数据，基于 SQL 目录的反向设计。AWS 同意收购 DuckDB Labs（约 2026-08-25），条款未披露，并于 2026-08-31 欢迎该团队加入；基于 DuckDB 的 Athena 于 2026-12-01 进入公开预览。DuckDB 和 DuckLake 在 DuckDB Foundation 下保持 MIT 许可[^ducklake-10][^duckdb-delta][^aws-ducklabs][^athena-duckdb] |
@@ -399,7 +399,7 @@ timeline
 [^s3-cond]: AWS, "Amazon S3 now supports conditional writes," https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes/，发布 2024-08-20；检索 2026-11-01。
 [^s3-list]: AWS, "ListObjectsV2 — Amazon S3 API Reference"（MaxKeys 最多 1,000），https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListObjectsV2.html，持续更新文档；检索 2026-11-01。
 [^s3-perf]: AWS, "Best practices design patterns: optimizing Amazon S3 performance," https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html，持续更新文档；检索 2026-11-01。
-[^s3-pricing]: AWS, "Amazon S3 pricing"（S3 Standard PUT/COPY/POST/LIST 请求，美国东部），https://aws.amazon.com/s3/pricing/，持续更新文档；检索 2026-11-01。[VERIFY: 当前 LIST 价格是否仍为每 1,000 次请求 $0.005]
+[^s3-pricing]: AWS, "Amazon S3 pricing"（S3 Standard PUT/COPY/POST/LIST 请求，美国东部），https://aws.amazon.com/s3/pricing/，持续更新文档；费率已在 AWS 美国东部（弗吉尼亚北部）价目文件中核实，https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.csv，发布 2026-12-14；检索 2026-12-30。标价。
 [^aws-v3]: AWS Big Data Blog, "AWS analytics at re:Invent 2025: unifying data, AI and governance at scale," https://aws.amazon.com/blogs/big-data/aws-analytics-at-reinvent-2025-unifying-data-ai-and-governance-at-scale，发布 2025-12；检索 2026-11-01（经由 `meta/research-briefing.md`）。
 [^sf-polaris]: Snowflake, "Snowflake Unveils Polaris Catalog and Emphasizes Commitment to Interoperability…," 新闻稿, https://www.snowflake.com/en/news/press-releases/snowflake-unveils-polaris-catalog-and-emphasizes-commitment-to-interoperability-with-aws-google-cloud-microsoft-azure-salesforce-and-more/，发布 2024-06-03；同一新闻稿经 Business Wire 转发，https://www.businesswire.com/news/home/20240603483144/en/（如第 8 章所引）；检索 2026-11-01。
 [^dbx-v3]: Databricks blog, "Iceberg v3: moving the ecosystem towards unification," https://www.databricks.com/en/blog/iceberg-v3-moving-ecosystem-towards-unification，发布 2025-06；检索 2026-11-01（经由 `meta/research-briefing.md`）。Snowflake 的 v3 正式发布（2026-05-07）依据二手来源：Atlan, https://atlan.com/know/snowflake/apache-iceberg-v3/，2026。

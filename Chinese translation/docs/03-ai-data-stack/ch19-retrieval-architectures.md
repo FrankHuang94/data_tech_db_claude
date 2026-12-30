@@ -13,7 +13,7 @@
 <a id="why-this-matters-business--everpure-lens"></a>
 ## 为何重要（商业 + Everpure 视角）
 
-RAG 是大多数企业在自有数据上实际使用生成式 AI 的方式。一个在公共互联网上训练的模型，对一家公司的合同、工单、零件编号或制度一无所知。在这些数据上进行微调（fine-tuning）既慢又贵，而且无法实施权限控制。检索同时解决了这两个问题。每个答案都由用户本就有权查看的文档组装而成，在提问的那一刻检索获得，每条论断都能追溯到出处。这使检索成为企业搜索和"AI 助手"预算的主战场。企业搜索初创公司 Glean 在 2025 年 6 月的 F 轮融资中估值达 $7.2B（媒体报道），随后表示其年度经常性收入（ARR）在 2026 年 5 月达到 $300M（公司披露，媒体报道）。[^glean-tc][^glean-arr] Microsoft、Google、AWS、Databricks 和 Snowflake 都将检索作为其平台的托管功能出售。
+RAG 是大多数企业在自有数据上实际使用生成式 AI 的方式。一个在公共互联网上训练的模型，对一家公司的合同、工单、零件编号或制度一无所知。在这些数据上进行微调（fine-tuning）既慢又贵，而且无法实施权限控制。检索同时解决了这两个问题。每个答案都由用户本就有权查看的文档组装而成，在提问的那一刻检索获得，每条论断都能追溯到出处。这使检索成为企业搜索和"AI 助手"预算的主战场。企业搜索初创公司 Glean 在 2025 年 6 月的 F 轮融资中估值达 $7.2B（媒体报道），随后表示其年度经常性收入（ARR）在 2026 年 5 月达到 $300M（公司披露）。[^glean-tc][^glean-arr] Microsoft、Google、AWS、Databricks 和 Snowflake 都将检索作为其平台的托管功能出售。
 
 RAG 系统的质量主要由数据而非模型决定。大多数故障可追溯到解析、切块、索引过期或权限缺失，这些都是数据工程问题（[第 17 章](ch17-unstructured-data-processing.md)、[第 13 章](../02-pipelines-and-governance/ch13-data-quality-observability-lineage.md)）。这就是为什么拥有受治理数据（目录、数据血缘、访问策略）的平台厂商主张应由它们掌控检索，也是纯向量数据库厂商受到挤压的原因（[第 18 章](ch18-embeddings-and-vector-search.md)、[第 32 章](../04-company-deep-dives/ch32-ai-native-data-companies.md)）。
 
@@ -88,7 +88,7 @@ flowchart LR
 
 *图 19.3 — RRF 奖励一致性。段落 A 是一个强关键词匹配，稠密检索只把它排在第七，但因为两个系统都找到了它，它超过了稠密检索的第一名。*
 
-[重排序器](../glossary.md#reranker)是另一类模型。检索使用[双编码器](../glossary.md#bi-encoder)（bi-encoder）：查询和文档分别嵌入，因此文档向量可以预先计算，并在毫秒级内完成检索。交叉编码器则同时读取查询和每个候选段落，输出一个相关性分数。这要准确得多，但必须在查询时逐对运行，因此只能为几十到几百个候选打分。商业选项包括 Cohere Rerank 4，经销商标价为每 1,000 次检索（每次最多 100 个文档）$2.00（Fast）到 $2.50（Pro）（媒体报道）；Voyage AI 的重排序器（MongoDB 于 2025 年以 $220M 收购 Voyage）；Jina AI 的重排序器（Elastic 于 2025 年 10 月收购 Jina）；以及 BAAI 的 BGE reranker 等开放权重模型。[^cohere-rerank][^mongodb-voyage][^elastic-jina] 重排序器通常会增加几十到几百毫秒的延迟（估算，取决于模型规模、候选数量和硬件）。
+[重排序器](../glossary.md#reranker)是另一类模型。检索使用[双编码器](../glossary.md#bi-encoder)（bi-encoder）：查询和文档分别嵌入，因此文档向量可以预先计算，并在毫秒级内完成检索。交叉编码器则同时读取查询和每个候选段落，输出一个相关性分数。这要准确得多，但必须在查询时逐对运行，因此只能为几十到几百个候选打分。商业选项包括 Cohere Rerank 5（2026 年 10 月发布，按 token 计价：Fast 每百万 token $0.02，Pro $0.05；较早的 Rerank 4 按检索次数计费，每 1,000 次 $2.00 到 $2.50）；Voyage AI 的重排序器（MongoDB 于 2025 年以 $220M 收购 Voyage）；Jina AI 的重排序器（Elastic 于 2025 年 10 月收购 Jina）；以及 BAAI 的 BGE reranker 等开放权重模型。[^cohere-rerank][^mongodb-voyage][^elastic-jina] 重排序器通常会增加几十到几百毫秒的延迟（估算，取决于模型规模、候选数量和硬件）。
 
 > **类比：半导体测试。** 重排序就是两阶段检测。晶圆厂不会把每颗裸片都放到昂贵的参数测试机上。先用快速的光学或电学筛查剔除明显的不良品，精密测量只留给入围名单。双编码器检索是低成本筛查，针对召回率调优，以免丢掉任何好的裸片。交叉编码器是精密测量，针对少数进入该环节的样本优化精确度。在第一阶段投入过多会损失吞吐量；跳过第二阶段则会出货边缘品。
 
@@ -161,9 +161,9 @@ GraphRAG 是从文本中即时构建图谱。许多企业已经拥有经过整�
 
 - *长上下文，无缓存：* 0.8M × $2 = $1.60 的输入，加 $0.005 的输出，约 **每次查询 $1.61**，即每天约 $16,000。
 - *长上下文，前缀已缓存：* 0.8M × $0.20 = $0.16 加输出，约 **每次查询 $0.17**，即每天约 $1,650。每次缓存重新填充另需约 $2.00。
-- *RAG：* 0.01M × $2 = $0.02，加输出，再加按 Rerank 4 Pro 价格计约 $0.0025 的一次重排序调用，约 **每次查询 $0.03**，即每天约 $275（未计索引成本）。[^cohere-rerank]
+- *RAG：* 0.01M × $2 = $0.02，加输出，再加约 $0.0025 的一次重排序调用（100 个候选段落、每段约 500 个 token，按 Rerank 5 Pro 每百万 token $0.05 计；按 Rerank 4 Pro 的单次检索价格计算结果相同），约 **每次查询 $0.03**，即每天约 $275（未计索引成本）。[^cohere-rerank]
 
-[提示词缓存](../glossary.md#prompt-caching)（prompt caching）将差距从约 57 倍缩小到约 6 倍。这是经济性上的巨大变化，也是为什么对于小型、稳定、共享的语料库，"直接用长上下文"如今已是合理答案。按 GPT-5.5 标价（每百万 token 输入 $5、缓存输入 $0.50、输出 $30），上述三个数字分别约为 $4.02、$0.42 和 $0.07。据媒体报道，超过 272K token 的提示词另有加价，这将使无缓存长上下文的数字大约翻倍。[^openai-gpt55][^gpt55-surcharge]
+[提示词缓存](../glossary.md#prompt-caching)（prompt caching）将差距从约 57 倍缩小到约 6 倍。这是经济性上的巨大变化，也是为什么对于小型、稳定、共享的语料库，"直接用长上下文"如今已是合理答案。按 GPT-5.5 标价（每百万 token 输入 $5、缓存输入 $0.50、输出 $30），上述三个数字分别约为 $4.02、$0.42 和 $0.07。OpenAI 对超过 272K 输入 token 的提示词加价（整个会话输入按 2 倍、输出按 1.5 倍计），这使无缓存长上下文的数字大约翻倍。[^openai-gpt55][^gpt55-surcharge]
 
 | 维度 | 长上下文（"塞满窗口"） | 检索（RAG） |
 |---|---|---|
@@ -247,7 +247,7 @@ RAG 的评估分两层。检索指标，如 recall@k、NDCG 和**上下文精确
 | Microsoft | 基于 Microsoft Graph 的 Microsoft 365 Copilot。带智能体式检索的 Azure AI Search。Foundry IQ 知识库 | Microsoft 365 用户的默认选择。权限继承自 Microsoft Graph[^foundry-iq] |
 | Google | Gemini Enterprise（原 Agentspace，2025 年 10 月更名）。Vertex AI Search 与 RAG Engine（Vertex AI 于 2026 年 4 月更名为 Gemini Enterprise Agent Platform） | 发布时 Enterprise 版 $30/用户/月，Business 版 $21（媒体报道）[^gemini-ent][^vertex-rag] |
 | AWS | Bedrock Knowledge Bases（向量、混合、基于 Neptune 的 GraphRAG）。S3 Vectors | 贴近 S3 数据的托管 RAG。S3 Vectors 于 2025 年 12 月 GA[^bedrock-graphrag][^s3vectors] |
-| Databricks | Vector Search（现称"AI Search"）、Agent Bricks 知识助手 | 由 Unity Catalog 治理的检索。面向 10 亿以上向量的存储优化层级[^databricks-aisearch][^dais25] |
+| Databricks | AI Search（2026 年 6 月前称 Vector Search）、Agent Bricks 知识助手 | 由 Unity Catalog 治理的检索。面向 10 亿以上向量的存储优化层级[^databricks-aisearch][^dais25] |
 | Snowflake | Cortex Search（托管式混合检索加重排序） | 在 Snowflake 边界内完成检索。为 CoWork 智能体提供数据[^sf-cortex] |
 | Elastic | Elasticsearch：BM25、向量、RRF、重排序器。Jina AI 模型（2025 年 10 月收购） | 为混合 RAG 重构平台的传统搜索引擎[^elastic-jina] |
 | Neo4j | 带向量索引和 GraphRAG 库的图数据库 | 图加向量领域的领导者。ARR 超过 $200M（2024 年 11 月，公司披露）[^neo4j-arr] |
@@ -290,11 +290,11 @@ timeline
 | Claude Sonnet 5.5 标价 | 每百万 token 输入 $2 / 输出 $10。缓存读取 $0.20。5 分钟缓存写入 1.25 倍 | 标价 | Anthropic 定价页，检索于 2026-11-01[^anthropic-pricing][^anthropic-caching] |
 | GPT-5.5 标价 | 每百万 token 输入 $5 / 缓存 $0.50 / 输出 $30。上下文约 1.05M | 标价 | OpenAI 模型页面，检索于 2026-11-01[^openai-gpt55] |
 | 示意性单次查询成本，80 万 token 语料库 | 无缓存长上下文约 $1.61；缓存约 $0.17；RAG 约 $0.03 | 基于标价的估算 | 本章，2026 年 11 月 |
-| 重排序器价格 | 每 1,000 次检索 $2.00–$2.50（Rerank 4 Fast / Pro） | 媒体报道（经销商标价） | 2026[^cohere-rerank] |
+| 重排序器价格 | 每百万 token $0.02 / $0.05（Rerank 5 Fast / Pro）；每 1,000 次检索 $2.00 / $2.50（Rerank 4） | 厂商标价；Rerank 4 依据经销商标价 | Cohere，2026-10-21；OpenRouter，2026-12[^cohere-rerank] |
 | LazyGraphRAG 索引成本 | 完整 GraphRAG 的 0.1% | 厂商报告 | Microsoft Research，2024-11[^lazygraphrag] |
 | Databricks 存储优化向量端点 | 超过 10 亿个 768 维向量。约增加 250 毫秒延迟 | 厂商文档 | Databricks，2026[^databricks-aisearch] |
 | 70B 级模型 1M token 的 KV 缓存（FP16，GQA） | 约 330 GB | 基于公开架构的估算 | Llama 3 70B 配置[^llama3-config] |
-| Glean | 估值 $7.2B（2025 年 6 月）。ARR $300M（2026 年 5 月） | 媒体报道 / 公司披露 | TechCrunch；媒体报道[^glean-tc][^glean-arr] |
+| Glean | 估值 $7.2B（2025 年 6 月）。ARR $300M（2026 年 5 月） | 媒体报道 / 公司披露 | TechCrunch；Glean 新闻稿[^glean-tc][^glean-arr] |
 | Neo4j | ARR 超过 $200M。估值 $2B | 公司披露 | Neo4j，2024-11-19[^neo4j-arr] |
 
 *图 19.11 — 驱动检索设计的数字：融合与重排序带来可衡量的质量提升，缓存使长上下文成本变化约 10 倍，而 KV 缓存的规模正是长上下文变成存储问题的原因。*
@@ -384,12 +384,12 @@ timeline
 [^anthropic-pricing]: Anthropic, "Pricing" and "Models overview"（Claude Opus 5.5 每百万 token $4/$20，Sonnet 5.5 $2/$10，Haiku 5.5 $0.10/$0.50；1M token 上下文；Opus 5.5 与 Sonnet 5.5 缓存读取 $0.20/M），https://platform.claude.com/docs/en/about-claude/pricing，持续更新文档（快照日期 2026-10-06）；检索于 2026-11-01。第一方 API 标价；Bedrock 与 Vertex AI 单独定价。审阅者交叉核对（2026-11-01），对照 Anthropic 于 2026-10-06 缓存的模型与定价表：上述数字一致，Opus 5.5 和 Sonnet 5.5 在 1M 窗口内未列出长上下文加价。Haiku 5.5 的 $0.10/$0.50 适用于不超过 100K token 的提示词（超出部分为 $0.50/$2.50）。
 [^anthropic-caching]: Anthropic, "Prompt caching"（5 分钟缓存写入为基础输入价格的 1.25 倍，1 小时写入为 2 倍；大多数模型的读取约为 0.1 倍），https://platform.claude.com/docs/en/build-with-claude/prompt-caching，持续更新文档；检索于 2026-11-01。
 [^openai-gpt55]: OpenAI, "GPT-5.5" model page（每百万 token 输入 $5.00、缓存输入 $0.50、输出 $30.00；1,050,000 token 上下文），https://developers.openai.com/api/docs/models/gpt-5.5，持续更新文档；检索于 2026-11-01。标价。
-[^gpt55-surcharge]: AI Pricing Guru, "OpenAI GPT-5.5 Launches: $5/$30 Pricing, 1M Context"（报道称超过 272K token 的提示词为每百万 token $10/$45），https://www.aipricing.guru/news/openai-gpt-5-5-launches-pricing-april-2026/，发布于 2026-04；检索于 2026-11-01。媒体报道；[VERIFY: 对照 OpenAI 定价页核实长提示词加价]。
+[^gpt55-surcharge]: OpenAI, "GPT-5.5" 模型页面（超过 272K 输入 token：输入 2 倍、输出 1.5 倍，即每百万 token $10/$45），https://developers.openai.com/api/docs/models/gpt-5.5，持续更新文档；检索于 2026-12-30。OpenAI 当前旗舰 GPT-6.3 Astra 采用相同的 272K 门槛（低于门槛 $8/$40，高于门槛 $16/$60），见 https://developers.openai.com/api/docs/pricing。
 [^gemini15]: Google, "Our next-generation model: Gemini 1.5," https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/，发布于 2024-02-15；检索于 2026-11-01。
-[^cohere-rerank]: Puter Developer, "Cohere API Pricing: Full Breakdown of Costs (Jun 2026)"（Rerank 4 Fast 每 1,000 次检索 $2.00，Pro $2.50；一次检索为一个查询加最多 100 个文档），https://developer.puter.com/tutorials/cohere-api-pricing/，发布于 2026-06；Pinecone docs, "cohere-rerank-4-fast," https://docs.pinecone.io/models/cohere-rerank-4-fast，检索于 2026-11-01。媒体报道的经销商价格；[VERIFY: 核实 Cohere 官方定价页上的费率；据报道 2026 年 10 月转向按 token 计价的 Rerank 5 定价]。
+[^cohere-rerank]: Cohere, "Cohere Rerank 5," https://cohere.com/blog/rerank-5，发布于 2026-10-21（每 1M token 标价：Pro $0.05，Fast $0.02）。Cohere 定价页（https://cohere.com/pricing）已不再列出 Rerank 4 费率；其价格取自 OpenRouter 上供应方为 Cohere 的标价，https://openrouter.ai/cohere/rerank-4-pro 及 https://openrouter.ai/cohere/rerank-4-fast，以及 Pinecone docs, https://docs.pinecone.io/models/cohere-rerank-4-fast；检索于 2026-12-30。
 [^glean-tc]: TechCrunch, "Enterprise AI startup Glean lands a $7.2B valuation," https://techcrunch.com/2025/06/10/enterprise-ai-startup-glean-lands-a-7-2b-valuation，发布于 2025-06-10；检索于 2026-11-01。媒体报道；与 `data/private_funding.csv` 一致（$150M F 轮，由 Wellington Management 领投）。
-[^glean-arr]: `data/private_funding.csv`（Glean 行备注：2026 年 5 月 ARR $300M，公司披露）；与 Caplight 公司页面交叉核对，https://www.caplight.com/company/glean，检索于 2026-11-01。该公司披露数字仅见于二手来源；[VERIFY: Glean 2026 年 5 月的一手新闻稿]。
-[^sf-cortex]: Snowflake, "Snowflake Cortex Search: State-of-the-Art Hybrid Search for RAG Applications," https://www.snowflake.com/en/blog/cortex-search-ai-hybrid-search/，发布于 2024；检索于 2026-11-01。内部基准测试，厂商报告。[VERIFY: 确切发布日期]
+[^glean-arr]: Glean, "Glean Surpasses $300M ARR: Unrivaled Enterprise Context Fuels AI Adoption," 新闻稿，https://glean.com/press/glean-surpasses-300m-arr-unrivaled-enterprise-context-fuels-ai-adoption，发布于 2026-05-28；检索于 2026-12-30。ARR 为公司披露。
+[^sf-cortex]: Snowflake, "Snowflake Cortex Search: State-of-the-Art Hybrid Search for RAG Applications," https://www.snowflake.com/en/blog/cortex-search-ai-hybrid-search/，发布于 2024（搜索结果显示为 2024-07-25）。配套文章："Snowflake Cortex Search: High-Quality, Performant Search and Retrieval for Enterprise AI," https://www.snowflake.com/en/engineering-blog/cortex-search-and-retrieval-enterprise-ai/（搜索结果显示为 2024-08-08）；检索于 2026-11-01。内部基准测试，厂商报告。[VERIFY: 确切日期，以及 NDCG 数字出自两篇中的哪一篇；snowflake.com 于 2026-12-30 拒绝访问，且未找到公开副本]
 [^contextual-retrieval]: Anthropic, "Introducing Contextual Retrieval," https://www.anthropic.com/news/contextual-retrieval，发布于 2024-09-19；检索于 2026-11-01。厂商基准测试；数字与 Maginative 交叉核对，https://www.maginative.com/article/anthropics-contextual-retrieval-technique-enhances-rag-accuracy-by-67，2024-09。
 [^context-rot]: K. Hong, A. Troynikov, J. Huber, "Context Rot: How Increasing Input Tokens Impacts LLM Performance," Chroma technical report, https://research.trychroma.com/context-rot，发布于 2025-07-14；代码见 https://github.com/chroma-core/context-rot；检索于 2026-11-01。
 [^ctx-eng]: Anthropic Engineering, "Effective context engineering for AI agents," https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents，发布于 2025-09-29；检索于 2026-11-01。
@@ -401,7 +401,7 @@ timeline
 [^gemini-ent]: Axios, "Google unifies its AI for business efforts with Gemini Enterprise," https://www.axios.com/2025/10/09/google-gemini-enterprise-subscription，发布于 2025-10-09；检索于 2026-11-01。媒体报道的发布定价；Agentspace 更名信息依据 `meta/research-briefing.md`。
 [^vertex-rag]: Google Cloud, "Vertex AI RAG Engine overview," https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-overview，持续更新文档（区域可用性表更新于 2025-09）；检索于 2026-11-01。
 [^s3vectors]: AWS News Blog, "Top announcements of AWS re:Invent 2025," https://aws.amazon.com/blogs/aws/top-announcements-of-aws-reinvent-2025，发布于 2025-12；Blocks & Files, https://www.blocksandfiles.com/ai-ml/2025/12/03/aws-piles-on-s3-upgrades-from-vector-search-to-50-tb-objects/1704690，2025-12-03；检索于 2026-11-01。
-[^databricks-aisearch]: Databricks documentation, "Vector Search" and "Databricks AI Search"（存储优化端点：超过 10 亿个 768 维向量，约增加 250 毫秒延迟；产品更名为 AI Search），https://docs.databricks.com/aws/en/generative-ai/vector-search.html 及 https://docs.databricks.com/aws/en/ai-search/ai-search，持续更新文档；检索于 2026-11-01。[VERIFY: Vector Search → AI Search 更名的日期]
+[^databricks-aisearch]: Databricks documentation, "Vector Search" and "Databricks AI Search"（存储优化端点：超过 10 亿个 768 维向量，约增加 250 毫秒延迟；产品更名为 AI Search），https://docs.databricks.com/aws/en/generative-ai/vector-search.html 及 https://docs.databricks.com/aws/en/ai-search/ai-search，持续更新文档；"June 2026" 发布说明（2026-06-01 更名为 AI Search），https://docs.databricks.com/aws/en/release-notes/product/2026/june；检索于 2026-12-30。
 [^dais25]: Databricks, "Data + AI Summit 2025 announcements" (Agent Bricks), https://www.databricks.com/kr/events/dataaisummit-2025-announcements，发布于 2025-06；检索于 2026-11-01。
 [^elastic-jina]: Elastic N.V., "Elastic Completes Acquisition of Jina AI," https://ir.elastic.co/News--Events/news/news-details/2025/Elastic-Completes-Acquisition-of-Jina-AI-a-Leader-in-Frontier-Models-for-Multimodal-and-Multilingual-Search/default.aspx，发布于 2025-10-09；Elastic Form 10-Q（截至 2026-07-31 的季度；收购日期 2025-10-07，收购对价 $43.4M），https://www.sec.gov/Archives/edgar/data/0001707753/000170775326000054/estc-20260731.htm；检索于 2026-11-01。GAAP 购买法会计处理。
 [^mongodb-voyage]: Seeking Alpha, "MongoDB acquires Voyage AI for $220M to boost AI search," https://seekingalpha.com/news/4412466-mongodb-acquires-voyage-ai-for-220m-to-boost-ai-search，发布于 2025-02-24；检索于 2026-11-01。按 `data/ma_deals.csv` 中的记录。

@@ -122,7 +122,7 @@ Parquet 是为扫描而设计的。获取第 7,341,002 行意味着要定位其�
 
 **[Lance](../glossary.md#lance)** 来自 LanceDB，是一种列式文件格式加上一个带版本管理的表层，专为这些工作而设计。其 2025 年的设计论文认为，随机访问的成本来自*结构编码*（即嵌套和空值的排布方式），而不是列式存储本身。Lance 2.1 会根据值的宽度在两种编码之间切换。同一篇论文还报告，经过*调优*的 Parquet 配置在随机访问上可以比 Parquet 默认配置快 60x 以上，代价是一定的扫描速度和内存。这是为 Parquet 辩护的最有力论据。[^lance-paper] LanceDB 这家公司于 2025 年 6 月完成 $30M A 轮融资（媒体报道）。[^lancedb-funding]
 
-**[Vortex](../glossary.md#vortex)** 起源于 SpiralDB，于 2025 年 8 月作为孵化项目捐赠给 LF AI & Data Foundation（Linux Foundation）。它涵盖内存、文件和 IPC 格式，并在全过程中保持数据压缩，获得了 Microsoft、Snowflake 和 Palantir 的支持。[^vortex-lf] 其项目资料声称随机访问读取比 Parquet 快 100–200x（厂商声称）。Spice AI 的"Cayenne"加速器即构建于其上。[^vortex-repo][^spice] **[Nimble](../glossary.md#nimble)** 是 Meta 面向超宽机器学习特征表（可能有数千列）的开源格式。它使用级联编码，并保持元数据轻量。第三方跟踪方仍将其描述为尚无稳定版本；一位 Iceberg 评审者最近也暂缓添加 Nimble 文件类型枚举，直到 Iceberg 规范正式接纳它。[^nimble-presto][^nimble-iceberg] `[VERIFY: 截至 2026-11 Nimble 的发布状态与许可证]`
+**[Vortex](../glossary.md#vortex)** 起源于 SpiralDB，于 2025 年 8 月作为孵化项目捐赠给 LF AI & Data Foundation（Linux Foundation）。它涵盖内存、文件和 IPC 格式，并在全过程中保持数据压缩，获得了 Microsoft、Snowflake 和 Palantir 的支持。[^vortex-lf] 其项目资料声称随机访问读取比 Parquet 快 100–200x（厂商声称）。Spice AI 的"Cayenne"加速器即构建于其上。[^vortex-repo][^spice] **[Nimble](../glossary.md#nimble)** 是 Meta 面向超宽机器学习特征表（可能有数千列）的开源格式。它使用级联编码，并保持元数据轻量。Meta 于 2024 年将其开源，其工程师在 2026 年 10 月仍在发布新的布局设计。[^nimble-meta] 一位 Iceberg 评审者最近暂缓添加 Nimble 文件类型枚举，直到 Iceberg 规范正式接纳它。[^nimble-presto][^nimble-iceberg] `[VERIFY: Nimble 的许可证名称，以及是否已标记稳定版本；2026-12-30 无法打开项目代码库，Meta 和 Velox 自己的文章也未说明]`
 
 "Parquet 已经过时"的争论目前主要停留在学术层面。一项 2023 年的 VLDB 研究（Pavlo、McKinney 等）发现 Parquet 与 ORC 之间没有明确的赢家。它还发现两种格式在机器学习和 GPU 解码上都效率不高，并建议默认使用字典编码以及解码更快的整数编码。[^empirical] 同一团队的 F3 提案走得更远：每个文件都携带 WebAssembly 解码器，这样新编码就不会破坏旧的读取方。其作者认为 Lance 和 Nimble 重复了 Parquet 的布局错误。[^f3] 反方观点是：Parquet 真正的资产是其读取器生态，而且其默认配置可以调优。
 
@@ -178,7 +178,7 @@ quadrantChart
 ## 主要参与者
 
 - **Apache Parquet / ORC 社区**：Parquet 是湖仓的默认格式，ORC 如今的覆盖面较小。
-- **Apache Arrow PMC**：Dremio（现为 SAP 旗下）与 Wes McKinney 共同发起了该项目，McKinney 后来先后供职于 Voltron Data 和 Posit；此外还有众多贡献者。[^arrow-tlp] `[VERIFY: McKinney 当前的任职机构]`
+- **Apache Arrow PMC**：Dremio（现为 SAP 旗下）与 Wes McKinney 共同发起了该项目，此外还有众多贡献者。[^arrow-tlp] McKinney 后来参与创办了 Voltron Data，现在经营自己的公司 Kenn Software，同时在 Posit 担任 Principal Architect。[^mckinney]
 - **LanceDB**：Lance 格式加一个向量/多模态数据库。
 - **SpiralDB**：创建了 Vortex，现归属 LF AI & Data。
 - **Meta**：Nimble，与 Velox 引擎配套构建。
@@ -295,6 +295,7 @@ Avro 由 Hadoop 的创造者 Doug Cutting 于 2009 年作为 Hadoop 子项目发
 [^motherduck]: MotherDuck, "CSV vs Parquet benchmark," https://motherduck.com/learn/csv-vs-parquet-benchmark/ ，无日期；检索 2026-11-01。
 [^adbc]: Apache Arrow, "Apache Arrow ADBC 0.1.0 (Libraries) Release," https://arrow.apache.org/blog/2023/01/12/adbc-0.1.0-release ，发布 2023-01-12；以及 "ADBC: Arrow Database Connectivity," https://arrow.apache.org/docs/format/ADBC.html ，无日期；检索 2026-11-01。
 [^arrow-tlp]: Dremio, "The Origin and History of Apache Arrow," https://www.dremio.com/blog/origin-and-history-of-apache-arrow ，无日期（文中称顶级项目宣布日期为 2016-02-17）；检索 2026-11-01。
+[^mckinney]: Wes McKinney 个人网站, https://wesmckinney.com ，无日期；检索 2026-12-30。
 [^arrow-1]: Apache Arrow, "Apache Arrow 1.0.0 Release," https://arrow.apache.org/blog/2020/07/24/1.0.0-release/ ，发布 2020-07-24；检索 2026-11-01。
 [^lance-paper]: W. Pace, C. She, L. Xu, W. Jones, A. Lockett, J. Wang, R. Shah (LanceDB), "Lance: Efficient Random Access in Columnar Storage through Adaptive Structural Encodings," arXiv:2504.15247, https://arxiv.org/abs/2504.15247v1 ，发布 2025-04-21；检索 2026-11-01。
 [^lancedb-funding]: AI Data Atlas，`data/private_funding.csv`（LanceDB A 轮，2025-06-24，$30M），来源为 PitchBook profile https://pitchbook.com/profiles/company/493221-61 ；`meta/research-briefing.md` 称 Theory Ventures 为领投方，而 CSV 行中领投方仍标注为未确认；检索 2026-11-01。
@@ -302,6 +303,7 @@ Avro 由 Hadoop 的创造者 Doug Cutting 于 2009 年作为 Hadoop 子项目发
 [^vortex-repo]: vortex-data, "Vortex" GitHub repository, https://github.com/vortex-data/vortex ，无日期（厂商声称的基准测试）；检索 2026-11-01。
 [^spice]: Spice AI, "Introducing Spice Cayenne: The Next-Generation Data Accelerator Built on Vortex," https://spice.ai/blog/introducing-spice-cayenne-data-accelerator ，无日期；检索 2026-11-01。
 [^nimble-presto]: Presto Foundation, "Nimble, a new file format for large datasets"（演讲）, https://prestodb.io/videos/nimble-a-new-file-format-for-large-datasets/ ，无日期；检索 2026-11-01。
+[^nimble-meta]: Meta Engineering, "Composable data management at Meta," https://engineering.fb.com/2024/05/22/data-infrastructure/composable-data-management-at-meta/ ，发布 2024-05-22；以及 Velox blog, "Hybrid FlatMap: Group-Level Feature Projection in Nimble," https://velox-lib.io/blog/nimble-hybrid-flatmap ，发布 2026-10-09；检索 2026-12-30。
 [^nimble-iceberg]: Apache Iceberg C++, "feat: add Nimble to FileFormatType," pull request #879, https://github.com/apache/iceberg-cpp/pull/879 ，无日期；检索 2026-11-01。
 [^empirical]: X. Zeng, Y. Hui, J. Shen, A. Pavlo, W. McKinney, H. Zhang, "An Empirical Evaluation of Columnar Storage Formats," PVLDB 17(2): 148–161, https://www.vldb.org/pvldb/vol17/p148-zeng.pdf ，发布 2023；检索 2026-11-01。
 [^f3]: X. Zeng et al., "F3: The Open-Source Data File Format for the Future," 代码与论文链接见 https://github.com/future-file-format/f3 ，无日期（所列会议为 SIGMOD 2026 / PACMMOD 2025）；检索 2026-11-01。

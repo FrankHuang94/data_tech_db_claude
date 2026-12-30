@@ -1,0 +1,2754 @@
+[
+ {
+  "id": "ch00-3-01",
+  "file": "docs/00-start-here/ch00-3-whats-new.md",
+  "line": 76,
+  "note": "Eon Series E terms against a company release or tier-1 report",
+  "before": "**Cyera** raised a $400M extension \"valued at over $12B\" in September, which the November edition missed. That figure is company-stated.[^cyera-gs] **Eon**, a cloud-backup company now selling backup data as an AI source, reportedly raised $250M at $7B. Only secondary outlets carry that report ",
+  "after": ".[^eon] See [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)."
+ },
+ {
+  "id": "ch00-3-02",
+  "file": "docs/00-start-here/ch00-3-whats-new.md",
+  "line": 127,
+  "note": "exact closing date",
+  "before": "- AWS–DuckLabs is treated as completed around the start of September 2026. AWS's weekly blog of 2026-08-31 welcomed DuckLabs, but no formal closing date has been published ",
+  "after": ".[^ducklabs]"
+ },
+ {
+  "id": "ch01-01",
+  "file": "docs/01-data-systems-foundations/ch01-data-stack-map.md",
+  "line": 326,
+  "note": "DOI resolves to this paper",
+  "before": " *Proceedings of the 21st International Conference on Data Engineering (ICDE 2005)*, Tokyo, pp. 2–11, IEEE, https://doi.org/10.1109/ICDE.2005.1, published 2005-04; award context: Brown University CS, \"Ugur Cetintemel Wins IEEE Data Engineering (ICDE) 2015 Influential Paper Award,\" https://cs.brown.edu/news/2015/02/27/ugur-cetintemel-wins-icde-2015-influential-paper-award/, published 2015-02-27; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch01-02",
+  "file": "docs/01-data-systems-foundations/ch01-data-stack-map.md",
+  "line": 331,
+  "note": "exact date of updated edition",
+  "before": "[^a16z]: Matt Bornstein, Jennifer Li, Martin Casado, \"Emerging Architectures for Modern Data Infrastructure,\" Andreessen Horowitz, https://a16z.com/2020/10/15/emerging-architectures-for-modern-data-infrastructure/, published 2020-10-15; updated edition at https://a16z.com/emerging-architectures-for-modern-data-infrastructure/, published 2022 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch01-03",
+  "file": "docs/01-data-systems-foundations/ch01-data-stack-map.md",
+  "line": 333,
+  "note": "exact publication date",
+  "before": "[^confluent-bench]: Confluent, \"Benchmarking Apache Kafka, Apache Pulsar, and RabbitMQ: Which is the Fastest?\", https://www.confluent.io/blog/kafka-fastest-messaging-system/, published 2020 ",
+  "after": "; retrieved 2026-11-01. Vendor-run benchmark."
+ },
+ {
+  "id": "ch01-04",
+  "file": "docs/01-data-systems-foundations/ch01-data-stack-map.md",
+  "line": 339,
+  "note": "58.2% against survey.stackoverflow.co/2025",
+  "before": "[^so2025]: Enstacked, \"Stack Overflow Developer Survey 2025 – Part 2,\" https://enstacked.com/stack-overflow-developer-survey-insights/, published 2025; retrieved 2026-11-01. Secondary summary ",
+  "after": "."
+ },
+ {
+  "id": "ch02-01",
+  "file": "docs/01-data-systems-foundations/ch02-data-models.md",
+  "line": 283,
+  "note": "typical DiskANN reads per query",
+  "before": "I/O.** Key-value lookups, graph traversals and OLTP index probes issue small random reads, a few KB each, and are bound by latency and IOPS. Analytical scans over columnar files read large sequential ranges and are bound by throughput. Vector search sits between the two. In-memory HNSW indexes avoid storage on the hot path, but flash-resident designs such as DiskANN turn each query into a few dozen random 4 KB reads ",
+  "after": ". AI workloads also expand the amount of data worth keeping: raw documents, their embeddings, and the metadata that says what each one is. That is the gap Data "
+ },
+ {
+  "id": "ch02-02",
+  "file": "docs/01-data-systems-foundations/ch02-data-models.md",
+  "line": 359,
+  "note": "exact 2025 percentages against survey.stackoverflow.co",
+  "before": "[^so25]: Stack Overflow, \"2025 Developer Survey — Technology: Databases,\" https://survey.stackoverflow.co/2025/technology#1-databases, published 2025-07; 55.6% (all respondents) and 58.2% (professional developers) as reported by Vonng, \"StackOverflow 2025 survey: PostgreSQL,\" https://blog.vonng.com/en/pg/so2025-pg/, published 2025; press-reported, not read from the survey page ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch02-03",
+  "file": "docs/01-data-systems-foundations/ch02-data-models.md",
+  "line": 360,
+  "note": "current positions on db-engines.com",
+  "before": "[^dbe-jul]: HelloGitHub, \"2026 年 7 月数据库排行榜\" (report of the DB-Engines July 2026 ranking), https://hellogithub.com/report/db-engines, published 2026-07; secondary report of https://db-engines.com/en/ranking ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch03-01",
+  "file": "docs/01-data-systems-foundations/ch03-database-internals.md",
+  "line": 108,
+  "note": "confirm 20–30x wording in RocksDB blog 2022-10-31",
+  "before": "the costs with three amplification factors. [Write amplification](../glossary.md#write-amplification) is bytes written to storage per byte the application wrote. [Read amplification](../glossary.md#read-amplification) is the I/Os per lookup. [Space amplification](../glossary.md#space-amplification) is bytes stored per byte of live data. Leveled compaction in RocksDB is commonly reported at 20–30x write amplification ",
+  "after": "; an early Facebook model put it at roughly ten times the number of levels.[^rocksdb-align][^fms14] Alternative \"tiered\" or \"universal\" compaction writes less b"
+ },
+ {
+  "id": "ch04-01",
+  "file": "docs/01-data-systems-foundations/ch04-distributed-databases.md",
+  "line": 151,
+  "note": "current default in CockroachDB 25.x/26.x",
+  "before": "- **Hybrid logical clocks (HLC).** CockroachDB and YugabyteDB combine ordinary NTP-synchronised physical time with a logical counter that moves forward whenever a node sees a message with a later timestamp.[^hlc] No special hardware is needed. Instead the system assumes a *maximum clock offset* (500 ms by default in CockroachDB, per the documentation cited ",
+  "after": "`). A read that encounters a value inside its uncertainty window may have to restart.[^crdb-clock] The price is occasional retries and a guarantee slightly weak"
+ },
+ {
+  "id": "ch04-02",
+  "file": "docs/01-data-systems-foundations/ch04-distributed-databases.md",
+  "line": 259,
+  "note": "current PG-dialect feature coverage",
+  "before": "| Google Spanner | Paxos per split | TrueTime (GPS + atomic clocks) | GoogleSQL; PostgreSQL interface ",
+  "after": "` | Proprietary | Google Cloud managed; Spanner Omni for hybrid, edge and multicloud (GA Nov 2026)[^spanner-omni] | Google's F1 advertising backend[^spanner] |"
+ },
+ {
+  "id": "ch04-03",
+  "file": "docs/01-data-systems-foundations/ch04-distributed-databases.md",
+  "line": 263,
+  "note": "AWS-documented replication protocol",
+  "before": "| Aurora DSQL (AWS) | Replicated journal; optimistic adjudication ",
+  "after": "` | AWS Time Sync Service (microsecond-class) | PostgreSQL-compatible subset | Proprietary | AWS serverless; GA May 2025[^dsql-ga] | No flagship public referenc"
+ },
+ {
+  "id": "ch04-04",
+  "file": "docs/01-data-systems-foundations/ch04-distributed-databases.md",
+  "line": 263,
+  "note": "",
+  "before": "| Aurora DSQL (AWS) | Replicated journal; optimistic adjudication `[VERIFY: AWS-documented replication protocol]` | AWS Time Sync Service (microsecond-class) | PostgreSQL-compatible subset | Proprietary | AWS serverless; GA May 2025[^dsql-ga] | No flagship public reference found ",
+  "after": "` |"
+ },
+ {
+  "id": "ch04-05",
+  "file": "docs/01-data-systems-foundations/ch04-distributed-databases.md",
+  "line": 314,
+  "note": "against official survey page",
+  "before": "| PostgreSQL usage, Stack Overflow 2025 survey | ~55.6% of respondents | Press-reported (secondary write-ups) ",
+  "after": "` | [^so2025] |"
+ },
+ {
+  "id": "ch05-01",
+  "file": "docs/01-data-systems-foundations/ch05-analytical-engines.md",
+  "line": 192,
+  "note": "current Redshift compilation model",
+  "before": "| Amazon Redshift | MPP with code-generated query segments ",
+  "after": " | RA3 managed storage: SSD cache plus S3[^ra3] | Resize, concurrency scaling, serverless | No | AWS-native warehousing |"
+ },
+ {
+  "id": "ch06-01",
+  "file": "docs/01-data-systems-foundations/ch06-file-formats.md",
+  "line": 116,
+  "note": "Nimble release status and license as of 2026-11",
+  "before": "epo][^spice] **[Nimble](../glossary.md#nimble)** is Meta's open-source format for very wide ML feature tables, which can have thousands of columns. It uses cascading encodings and keeps metadata light. Third-party trackers still describe it as without a stable release, and an Iceberg reviewer recently held off adding a Nimble file-type enum until the Iceberg spec formally accepts it.[^nimble-presto][^nimble-iceberg] ",
+  "after": "`"
+ },
+ {
+  "id": "ch06-02",
+  "file": "docs/01-data-systems-foundations/ch06-file-formats.md",
+  "line": 169,
+  "note": "McKinney's current affiliation",
+  "before": "- **Apache Arrow PMC**: Dremio (now part of SAP) co-founded the project with Wes McKinney, who later worked at Voltron Data and Posit, along with many contributors.[^arrow-tlp] ",
+  "after": "`"
+ },
+ {
+  "id": "ch07-01",
+  "file": "docs/01-data-systems-foundations/ch07-open-table-formats.md",
+  "line": 382,
+  "note": "current LIST price per 1,000 requests still $0.005",
+  "before": "[^s3-pricing]: AWS, \"Amazon S3 pricing\" (S3 Standard PUT/COPY/POST/LIST requests, US East), https://aws.amazon.com/s3/pricing/, living document; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch08-01",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 130,
+  "note": "Glue Delta engine coverage",
+  "before": "| AWS Glue Data Catalog / SageMaker Lakehouse | AWS (GA Aug 2017) | No, managed | Yes, `glue.<region>.amazonaws.com/iceberg`; Lake Formation vends credentials[^glue-irc] | Yes, registerable ",
+  "after": " | Lake Formation row/column grants | AWS-centric |"
+ },
+ {
+  "id": "ch08-02",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 132,
+  "note": "Delta via Polaris generic tables",
+  "before": "| Apache Polaris / Snowflake Open Catalog | Snowflake (Jun 2024), Apache TLP 2026 | Yes, Apache 2.0, ASF governed[^polaris-tlp] | Native (reference-grade) | Generic tables ",
+  "after": " | RBAC, credential vending | High (ASF) |"
+ },
+ {
+  "id": "ch08-03",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 133,
+  "note": "Horizon Delta support",
+  "before": "| Snowflake Horizon Catalog | Snowflake | No, managed (embeds Polaris) | Yes, read GA, writes preview[^horizon-irc] | Limited ",
+  "after": " | Deep: masking, tags, lineage, Select Star discovery | Snowflake-led |"
+ },
+ {
+  "id": "ch08-04",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 134,
+  "note": "BigLake Delta support",
+  "before": "| Google BigLake metastore / Knowledge Catalog | Google | No, managed | Yes, GA Nov 2025, admin-enabled vending[^biglake-irc] | Limited ",
+  "after": " | Knowledge Catalog lineage, quality, discovery[^gcp-kc] | GCP-centric |"
+ },
+ {
+  "id": "ch08-05",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 135,
+  "note": "OneLake catalog governance features and launch date",
+  "before": "| Microsoft OneLake catalog | Microsoft Fabric | No, managed | Preview, read-only metadata[^onelake-irc] | Native (Delta is OneLake's format) | Fabric governance, Purview ",
+  "after": " | Azure-centric |"
+ },
+ {
+  "id": "ch08-06",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 136,
+  "note": "Gravitino Delta support",
+  "before": "| Apache Gravitino | Datastrato, Apache TLP Jun 2025 | Yes, Apache 2.0[^gravitino] | Yes (REST service) | Via multi-format catalogs ",
+  "after": " | Unified metadata across sources | High (ASF) |"
+ },
+ {
+  "id": "ch08-07",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 137,
+  "note": "Nessie Delta support",
+  "before": "| Project Nessie | Dremio | Yes, Apache 2.0 | Yes | Limited ",
+  "after": " | Git-like versioning | Medium; capabilities folded into Polaris[^polaris-nessie] |"
+ },
+ {
+  "id": "ch08-08",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 179,
+  "note": "Unity Catalog OSS LF AI and Data maturity stage",
+  "before": "made BigLake metastore's Iceberg REST endpoint GA in November 2025 and renamed Dataplex Universal Catalog to Knowledge Catalog on April 10, 2026.[^biglake-irc][^gcp-kc] Snowflake's Horizon now exposes Iceberg REST to outside engines, with request billing of 0.5 credits per million calls planned for 2026.[^horizon-irc] The status of Unity Catalog OSS within LF AI & Data (sandbox vs incubation) could not be confirmed. ",
+  "after": ""
+ },
+ {
+  "id": "ch08-09",
+  "file": "docs/01-data-systems-foundations/ch08-catalogs-and-metastores.md",
+  "line": 288,
+  "note": "GA or preview",
+  "before": "[^aws-context]: Amazon, \"2026 AWS re:Invent News Briefing,\" https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, published 2026-11-30 (updated 2026-12-02); retrieved 2026-12-03. AWS Context is listed as GA with free graph creation; the briefing lists Glue Data Catalog discovery of Snowflake Horizon and Databricks Unity Catalog without a status label ",
+  "after": "."
+ },
+ {
+  "id": "ch09-01",
+  "file": "docs/02-pipelines-and-governance/ch09-pipeline-patterns.md",
+  "line": 354,
+  "note": "Census closing date",
+  "before": "m/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era, published 2025-05-01; TechCrunch, https://techcrunch.com/2025/05/01/fivetran-acquires-census-to-become-end-to-end-data-movement-platform/, published 2025-05-01; retrieved 2026-11-01. Price undisclosed; closing date not separately announced (a 2026-12-03 search again found no closing announcement) ",
+  "after": "."
+ },
+ {
+  "id": "ch09-02",
+  "file": "docs/02-pipelines-and-governance/ch09-pipeline-patterns.md",
+  "line": 361,
+  "note": "page not re-opened this session",
+  "before": "[^bq-federated]: Google Cloud documentation, \"Introduction to federated queries,\" https://cloud.google.com/bigquery/docs/federated-queries-intro, living document; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch09-03",
+  "file": "docs/02-pipelines-and-governance/ch09-pipeline-patterns.md",
+  "line": 364,
+  "note": "exact date",
+  "before": "[^sf-sfdc]: Snowflake blog, \"Bidirectional Data Sharing Between Snowflake and Salesforce Data Cloud Is Now Generally Available,\" https://snowflake.com/blog/bi-directional-data-sharing-snowflake-salesforce-ga, published 2024 ",
+  "after": "; CIO.com, \"Salesforce debuts Zero Copy Partner Network,\" https://www.cio.com/article/2095136/salesforce-debuts-zero-copy-partner-network-to-ease-data-integrati"
+ },
+ {
+  "id": "ch10-01",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 304,
+  "note": "dates",
+  "before": "ta Management Cloud,\" https://www.informatica.com/blogs/announcing-consumption-pricing-for-informatica-intelligent-data-management-cloud.html, and \"Announcing Volume Tier Pricing and Flex IPU Consumption-Based Pricing for IDMC,\" https://www.informatica.com/blogs/announcing-volume-tier-pricing-and-flex-ipu-consumption-based-pricing-for-informatica-intelligent-data-management-cloud.html, publication dates not captured ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch10-02",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 305,
+  "note": "launch date",
+  "before": "[^ab-pricing]: Airbyte, \"Pricing\" (Standard credit-based; Pro and Enterprise Flex capacity-based on Data Workers), https://www.airbyte.com/pricing, living document; retrieved 2026-11-01. Capacity-based pricing launch covered by BigDATAwire, https://bigdatawire.com/this-just-in/airbyte-introduces-capacity-based-pricing-for-predictable-data-movement-costs ",
+  "after": ". Entry-tier credit prices conflict across secondary sources and are not used here."
+ },
+ {
+  "id": "ch10-03",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 309,
+  "note": "current ratio by edition",
+  "before": "[^matillion]: Matillion, \"Pricing,\" https://matillion.com/pricing, and \"Credit Consumption Terms,\" https://www.matillion.com/legal/credit-consumption-terms, living documents; retrieved 2026-11-01. The pricing page and the legal terms give different credits-per-task-hour ratios ",
+  "after": "."
+ },
+ {
+  "id": "ch10-04",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 311,
+  "note": "rates in Azure calculator",
+  "before": "[^adf]: Microsoft Azure, \"Data Factory pipeline pricing,\" https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/, living document; retrieved 2026-11-01. Meter structure confirmed; the USD rates (about $1 per 1,000 orchestration runs on the Azure integration runtime and $0.25 per DIU-hour for cloud data movement) come from secondary summaries and are not shown in the table ",
+  "after": "."
+ },
+ {
+  "id": "ch10-05",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 314,
+  "note": "publication date",
+  "before": "[^lakeflow]: Databricks Docs, \"Managed connectors in Lakeflow Connect,\" https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/, living document; Databricks blog, \"Announcing General Availability of Lakeflow Connect\" (Salesforce and Workday), https://www.databricks.com/blog/announcing-general-availability-lakeflow-connect, 2025 ",
+  "after": "; retrieved 2026-11-01. Connector status varies by cloud."
+ },
+ {
+  "id": "ch10-06",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 323,
+  "note": "$17M vs $14M",
+  "before": "enture Capital Access Online, \"Estuary Raises $17M Series A…,\" https://www.vcaonline.com/news/2025102107/estuary-raises-17m-series-a-to-power-ai-for-enterprises-with-right-time-data-movement/, published 2025-10-21 (M13-led; 200+ systems, company-stated); retrieved 2026-11-01. SiliconANGLE headlined the round at $14M, https://siliconangle.com/2025/10/21/estuary-raises-14m-try-solve-one-hardest-problems-data-movement/ ",
+  "after": "."
+ },
+ {
+  "id": "ch10-07",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 324,
+  "note": "announcement date",
+  "before": "[^dlthub]: why.berlin / Berlin Partner, \"Python data tool dltHub lands $8M seed funding\" (Bessemer-led), https://why.berlin/n/python-data-tool-dlthub-lands-8m-seed-funding, 2025 ",
+  "after": "; retrieved 2026-11-01. Press-reported."
+ },
+ {
+  "id": "ch10-08",
+  "file": "docs/02-pipelines-and-governance/ch10-ingestion-and-integration.md",
+  "line": 325,
+  "note": "$0.192/hour still current",
+  "before": "[^ec2]: AWS, \"Amazon EC2 On-Demand Pricing\" (m6i.xlarge, US East), https://aws.amazon.com/ec2/pricing/on-demand/, living document; retrieved 2026-11-01. Rate used as a modeling assumption ",
+  "after": "."
+ },
+ {
+  "id": "ch11-01",
+  "file": "docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md",
+  "line": 232,
+  "note": "product status",
+  "before": "| WarpStream | Confluent (acquired Sept 2024), now IBM | Kafka API | Stateless agents, S3 only | ~0.2–1 s | Bring your own cloud (BYOC) | Tableflow-style table output (WarpStream Tableflow) ",
+  "after": " |"
+ },
+ {
+  "id": "ch11-02",
+  "file": "docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md",
+  "line": 233,
+  "note": "GA status",
+  "before": "| AutoMQ | Private; open-source Kafka fork | Kafka (fork) | Shared storage on S3 with a write-ahead log (S3, EBS or FSx) | Tens of ms to sub-second (vendor) | Self-managed, BYOC | Table topic ",
+  "after": " |"
+ },
+ {
+  "id": "ch11-03",
+  "file": "docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md",
+  "line": 373,
+  "note": "service GA date",
+  "before": "[^gcp-kafka]: Google Cloud, \"Managed Service for Apache Kafka release notes,\" https://cloud.google.com/managed-kafka/docs/release-notes, n.d.; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch11-04",
+  "file": "docs/02-pipelines-and-governance/ch11-streaming-and-event-platforms.md",
+  "line": 392,
+  "note": "day",
+  "before": "[^spark-rtm]: Databricks, \"Introducing Apache Spark 4.1,\" https://www.databricks.com/blog/introducing-apache-sparkr-41, published 2025-12 ",
+  "after": "; Apache Spark, \"Real-time mode\" documentation, https://apache.googlesource.com/spark/+/master/docs/streaming/real-time-mode.md, n.d.; retrieved 2026-11-01. Ven"
+ },
+ {
+  "id": "ch12-01",
+  "file": "docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md",
+  "line": 108,
+  "note": "Core v2 launch date and current maturity; Fusion GA adapters",
+  "before": "The merger changed the picture. dbt Labs has since released **dbt Core v2**: a Rust runtime under Apache 2.0, built from code previously promised under ELv2. The fuller Fusion binary remains proprietary under dbt's product licensing agreement.[^core-v2] As of this writing, Core v2 is in alpha/beta and Fusion is GA on Snowflake, with other adapters in preview.[^core-v2][^fusion-avail] ",
+  "after": "`"
+ },
+ {
+  "id": "ch12-02",
+  "file": "docs/02-pipelines-and-governance/ch12-transformation-and-orchestration.md",
+  "line": 112,
+  "note": "earliest documented use of \"analytics engineer\"",
+  "before": "2016 at the Philadelphia consultancy Fishtown Analytics, applied software engineering to SQL: Git, pull requests, CI runs on every change and tests that block a merge.[^fishtown] The job title [analytics engineer](../glossary.md#analytics-engineering) spread between about 2018 and 2020 through dbt's community writing. It describes someone between the data engineer, who moves data, and the analyst, who interprets it. ",
+  "after": "` Cloud warehouses made it work economically. Once compute was elastic and charged per use, rebuilding everything in SQL inside the warehouse beat a separate ET"
+ },
+ {
+  "id": "ch13-01",
+  "file": "docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md",
+  "line": 287,
+  "note": "confirm wording against the original Gartner document",
+  "before": "lysis of the provenance of Gartner's $12.9M figure (2020 Magic Quadrant for Data Quality Solutions, reference survey of 154 organizations), https://reliamag.com/topics/guides/cost-of-bad-manufacturing-data, published 2026; and Verato, \"Gartner DQ,\" citing Gartner, \"12 Actions Data and Analytics Leaders Can Take to Improve Data Quality\" (July 2024), https://verato.com/resources/gartner-dq, n.d.; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch13-02",
+  "file": "docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md",
+  "line": 290,
+  "note": "original publication date",
+  "before": "[^mc-pillars]: Monte Carlo, \"Introducing the 5 Pillars of Data Observability,\" https://montecarlodata.com/blog-introducing-the-5-pillars-of-data-observability, published c. 2020 ",
+  "after": "; Monte Carlo, \"What Is Data Observability?,\" https://www.montecarlodata.com/blog-what-is-data-observability/, updated 2025-07-31; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch13-03",
+  "file": "docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md",
+  "line": 292,
+  "note": "exact GX 1.0 release date",
+  "before": "[^gx-1]: Great Expectations, \"The next step for GX OSS: 1.0,\" https://greatexpectations.io/blog/the-next-step-for-gx-oss-1-0, published 2024 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch13-04",
+  "file": "docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md",
+  "line": 299,
+  "note": "confirm against official Databricks lineage documentation",
+  "before": " Databricks Community, \"Unity Catalog lineage: lineage that just works\" and \"How to enable column-level lineage in Databricks\" (community posts, secondary), https://community.databricks.com/t5/community-articles/unity-catalog-lineage-lineage-that-just-works/m-p/141855 and https://community.databricks.com/t5/data-engineering/how-to-enable-column-level-lineage-in-databricks/m-p/165923, 2025–2026; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch13-05",
+  "file": "docs/02-pipelines-and-governance/ch13-data-quality-observability-lineage.md",
+  "line": 307,
+  "note": "round label and exact date; CB Insights lists 2025-06-19",
+  "before": "[^sifflet]: Pulse 2.0, \"Sifflet: $18 Million Raised For Data Observability Platform,\" https://pulse2.com/sifflet-18-million-raised-for-data-observability-platform/amp/, published 2025-06 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch14-01",
+  "file": "docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md",
+  "line": 128,
+  "note": "query GA status in 2026",
+  "before": "| Snowflake semantic views | Snowflake | Schema-level database object | `CREATE SEMANTIC VIEW` DDL (YAML models still supported) | SQL `SEMANTIC_VIEW()` queries, Cortex Analyst, CoWork | Definition GA at Summit 2025; querying then in preview[^sf-sv] ",
+  "after": "` |"
+ },
+ {
+  "id": "ch14-02",
+  "file": "docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md",
+  "line": 129,
+  "note": "metric views GA date",
+  "before": "| Databricks metric views | Databricks | Unity Catalog object | YAML spec registered in Unity Catalog | SQL `MEASURE()`, AI/BI dashboards, Genie | Public Preview from 2025-05-29; GA status ",
+  "after": "; extended as Unity Catalog Metrics/Business Semantics at DAIS 2026 (secondary)[^dbx-mv][^dbx-uc26] |"
+ },
+ {
+  "id": "ch14-03",
+  "file": "docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md",
+  "line": 146,
+  "note": "current Sigma tiering",
+  "before": "| Sigma | Private ($3B valuation, May 2026)[^sigma-e] | Per user, with free viewers on some tiers ",
+  "after": " | Sigma AI / agentic apps | Data models on warehouse; consumes dbt/Snowflake semantics | Spreadsheet UX directly on Snowflake/Databricks |"
+ },
+ {
+  "id": "ch14-04",
+  "file": "docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md",
+  "line": 180,
+  "note": "complete 2026 ABI MQ Leaders list",
+  "before": "On the analyst view: Gartner's June 2025 Magic Quadrant for Analytics and BI Platforms named Microsoft, Salesforce (Tableau), Google (Looker), Qlik, Oracle and ThoughtSpot as Leaders, with Sigma as the only new entrant.[^gartner-2025] The 2026 edition is dated 29 June 2026. Vendor pages confirm Salesforce (its 14th year), Google and Qlik as Leaders, and the full 2026 list is ",
+  "after": ".[^gartner-2026]"
+ },
+ {
+  "id": "ch14-05",
+  "file": "docs/02-pipelines-and-governance/ch14-semantic-layers-and-bi.md",
+  "line": 307,
+  "note": "exact GA date",
+  "before": "[^looker-ca]: Google Cloud blog, \"Conversational Analytics in Looker is now GA,\" https://cloud.google.com/blog/products/business-intelligence/looker-conversational-analytics-now-ga, published 2026 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch15-01",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 116,
+  "note": "Macie per-GB tier schedule",
+  "before": " Macie charges $1.00 per GB inspected at list price, and Google's Sensitive Data Protection also bills discovery by bytes profiled or by subscription unit.[^macie][^gsdp] At a flat $1/GB, one full pass over 1 PB is roughly $1M (estimate). Macie's pre-2025 price list tiered the rate down above 50 TB a month ($0.50/GB to 500 TB, then $0.25/GB); if those tiers still apply, the same pass costs closer to $0.4M (estimate; ",
+  "after": "`). Either way, full scans at petabyte scale are a budget line, not a default. Engines therefore triage. They read metadata first (column names, file types, own"
+ },
+ {
+  "id": "ch15-02",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 270,
+  "note": "IAPP count of states with comprehensive privacy laws as of 2026-12",
+  "before": "In the US, there is still no federal privacy law. Secondary summaries of the IAPP tracker count about 20 states with comprehensive privacy laws in 2026; trackers range from about 20 to 24 depending on the definition used.[^iapp] ",
+  "after": "` More are coming into force: Louisiana and Oklahoma on 2027-01-01, Alabama on 2027-05-01 and Vermont on 2028-01-01.[^venable-states] For a multinational, the p"
+ },
+ {
+  "id": "ch15-03",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 287,
+  "note": "current tiers",
+  "before": "| Full scan of 1 PB | ~$1M at a flat $1/GB; ~$0.4M if pre-2025 volume tiers still apply | Estimate | Derived from [^macie] ",
+  "after": "` |"
+ },
+ {
+  "id": "ch15-04",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 293,
+  "note": "independent DSPM market size",
+  "before": "| DSPM market size | No verified independent figure; vendor-cited ~$415M for 2024 | Vendor-cited estimate | Palo Alto Networks Cyberpedia[^dspm-market] ",
+  "after": "` |"
+ },
+ {
+  "id": "ch15-05",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 380,
+  "note": "Rubrik–Laminar primary release",
+  "before": "Form 10-Q for the quarter ended 2024-09-30 (Eureka: $29.2M cash, net of $0.4M cash acquired), https://www.sec.gov/Archives/edgar/data/1660280/000166028024000153/tenb-20240930.htm, published 2024-11; SecurityWeek, \"CrowdStrike to acquire Flow Security,\" https://www.securityweek.com/crowdstrike-to-acquire-flow-security, published 2024-03; Rubrik–Laminar (announced 2023-08, terms undisclosed) per deal-tracker summaries ",
+  "after": "`; all retrieved 2026-11-01."
+ },
+ {
+  "id": "ch15-06",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 387,
+  "note": "exact GA date of ABAC policies; one docs page still showed Public Preview",
+  "before": ", \"ABAC row filtering and column masking policies, governed tags and data classification are now generally available,\" https://www.databricks.com/blog/abac-row-filtering-and-column-masking-policies-governed-tags-and-data-classification-are-now, published 2026; Databricks release notes, April 2026 (governed tags GA 2026-04-02), https://docs.databricks.com/gcp/en/release-notes/product/2026/april; retrieved 2026-11-01. ",
+  "after": "`"
+ },
+ {
+  "id": "ch15-07",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 394,
+  "note": "URL not re-fetched in this session",
+  "before": "[^census-dp]: US Census Bureau, \"Disclosure Avoidance and the 2020 Census\" / differential privacy, https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/disclosure-avoidance/differential-privacy.html, living document; retrieved 2026-11-01. ",
+  "after": "`"
+ },
+ {
+  "id": "ch15-08",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 400,
+  "note": "URL not re-fetched in this session",
+  "before": "[^meta-fine]: European Data Protection Board, \"1.2 billion euro fine for Facebook as a result of EDPB binding decision,\" https://www.edpb.europa.eu/news/news/2023/12-billion-euro-fine-facebook-result-edpb-binding-decision_en, published 2023-05-22; retrieved 2026-11-01. ",
+  "after": "`"
+ },
+ {
+  "id": "ch15-09",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 412,
+  "note": "URL not re-fetched in this session",
+  "before": "[^pipl]: Stanford DigiChina, \"Translation: Personal Information Protection Law of the People's Republic of China — Effective Nov. 1, 2021,\" https://digichina.stanford.edu/work/translation-personal-information-protection-law-of-the-peoples-republic-of-china-effective-nov-1-2021/, published 2021-08; retrieved 2026-11-01. ",
+  "after": "`"
+ },
+ {
+  "id": "ch15-10",
+  "file": "docs/02-pipelines-and-governance/ch15-governance-security-privacy.md",
+  "line": 419,
+  "note": "closing date",
+  "before": "sis Security for $1B…,\" https://techcrunch.com/2026/07/28/cyera-agrees-to-acquire-Oasis-Security-for-1B-to-safeguard-proliferating-ai-agents/, published 2026-07-28; SecurityWeek, \"Cyera acquiring Oasis Security in $1 billion deal,\" https://www.securityweek.com/cyera-acquiring-oasis-security-in-1-billion-deal/, 2026-07; retrieved 2026-12-03. Press-reported, value confirmed by Cyera; completion reported September 2026 ",
+  "after": "."
+ },
+ {
+  "id": "ch16-01",
+  "file": "docs/03-ai-data-stack/ch16-ai-data-lifecycle.md",
+  "line": 347,
+  "note": "current status of the Mosaic AI brand",
+  "before": "[^mosaic]: Databricks, \"Databricks Completes Acquisition of MosaicML,\" https://www.databricks.com/company/newsroom/press-releases/databricks-completes-acquisition-mosaicml, published 2023-07-19; retrieved 2026-11-01. Brand folding into Agent Bricks per `meta/research-briefing.md` ",
+  "after": "."
+ },
+ {
+  "id": "ch17-01",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 131,
+  "note": "embedding list price assumption",
+  "before": "*Figure 17.3 — For a single contract, parsing costs pennies and embedding costs less still. Prices are from the vendor list prices cited in Figure 17.4; volumes are author estimates.* ",
+  "after": ""
+ },
+ {
+  "id": "ch17-02",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 341,
+  "note": "publication date",
+  "before": "[^cmswire]: J. Mancini, \"Deconstructing a Content Management Urban Legend,\" CMSWire, https://www.cmswire.com/information-management/deconstructing-a-content-management-urban-legend, n.d. ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch17-03",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 345,
+  "note": "day",
+  "before": "[^dbx-parse]: Databricks, \"From PDFs to Production: Announcing State-of-the-Art Document Intelligence on Databricks,\" blog, https://www.databricks.com/blog/pdfs-production-announcing-state-art-document-intelligence-databricks-article, published 2025-11 ",
+  "after": "; and \"ai_parse_document function\" (Beta), https://docs.databricks.com/aws/sql/language-manual/functions/ai_parse_document, living document; retrieved 2026-11-0"
+ },
+ {
+  "id": "ch17-04",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 351,
+  "note": "primary source for post-2025 ARR",
+  "before": "[^glean-arr]: Glean, \"Glean Achieves $100M ARR in Three Years Delivering True AI ROI to the Enterprise,\" Business Wire, https://www.businesswire.com/news/home/20250205543527/en/, published 2025-02-05; retrieved 2026-11-01. Company-stated ARR. Later figures ($200M, December 2025; ~$300M, May 2026) are reported by secondary sources such as Sacra (https://sacra.com/c/glean) ",
+  "after": "."
+ },
+ {
+  "id": "ch17-05",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 355,
+  "note": "current USD list rates on the official page",
+  "before": "[^azure-di]: Microsoft, \"Azure AI Document Intelligence pricing,\" https://azure.microsoft.com/pricing/details/ai-document-intelligence/, living document (USD rates not rendered in search; Read $1.50 and Layout $10 per 1,000 pages confirmed via Microsoft Q&A https://learn.microsoft.com/en-us/answers/a/12439288 and third-party tables); retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch17-06",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 357,
+  "note": "day",
+  "before": "[^mistral-ocr3]: Mistral AI, \"Mistral OCR 3,\" https://mistral.ai/news/mistral-ocr-3, published 2025-12 ",
+  "after": "; InfoQ coverage, https://www.infoq.com/news/2026/01/mistral-ocr3, 2026-01; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch17-07",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 358,
+  "note": "credit price on official page",
+  "before": "[^llamaparse]: LlamaIndex, \"LlamaParse pricing,\" https://developers.llamaindex.ai/llamaparse/general/pricing/, living document (tiers at 1/3/10/45 credits per page); credit price of $1.25 per 1,000 credits per usagepricing.com tracker, https://usagepricing.com/blueprint/llamaindex, 2026-08; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch17-08",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 359,
+  "note": "day",
+  "before": "[^reducto-r1]: Reducto, \"Introducing r-1\" (parse r-1 model and pricing change effective 2026-09-01), https://reducto.ai/blog/parse-r-1-model, published 2026-09 ",
+  "after": "; legacy credit usage, https://docs.reducto.ai/reference/legacy-credit-usage.md; retrieved 2026-11-01. Company-stated."
+ },
+ {
+  "id": "ch17-09",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 363,
+  "note": "date and foundation of Docling's Linux Foundation donation",
+  "before": "[^docling]: IBM, \"Granite-Docling: End-to-end document understanding with one tiny model,\" https://ibm.com/new/announcements/granite-docling-end-to-end-document-conversion, published 2025-09-17; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch17-10",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 368,
+  "note": "date",
+  "before": "[^nvidia-chunk]: NVIDIA Technical Blog, \"Finding the Best Chunking Strategy for Accurate AI Responses,\" https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses/, published 2025 ",
+  "after": "; retrieved 2026-11-01. Vendor benchmark; not a full grid search."
+ },
+ {
+  "id": "ch17-11",
+  "file": "docs/03-ai-data-stack/ch17-unstructured-data-processing.md",
+  "line": 370,
+  "note": "official Gemini 3 Flash list price",
+  "before": "[^gemini-price]: Morph, \"Gemini API Pricing (2026),\" https://www.morphllm.com/gemini-api-pricing, 2026-09 (Gemini 3 Flash $0.50 / $3.00 per 1M input / output tokens), aggregator citing https://ai.google.dev/gemini-api/docs/pricing; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch18-01",
+  "file": "docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md",
+  "line": 212,
+  "note": "current S3 Vectors storage and query list prices",
+  "before": "| Object-storage native (SPFresh, S3 Vectors) | cache only | 3.3 TB in S3 | ≈ $77 per month at the S3 Standard proxy of $0.023/GB-month | ~100 ms warm to sub-second cold; pay per query. S3 Vectors bills its own per-GB storage and per-query rates ",
+  "after": " |"
+ },
+ {
+  "id": "ch18-02",
+  "file": "docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md",
+  "line": 245,
+  "note": "Vespa.ai funding since spin-out",
+  "before": "| Vespa | Search and ranking engine | HNSW plus tensor ranking | RAM + disk | OSS, Vespa Cloud | Spun out of Yahoo, October 2023 (pre-2025 knowledge, not re-fetched) ",
+  "after": " |"
+ },
+ {
+  "id": "ch18-03",
+  "file": "docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md",
+  "line": 397,
+  "note": "Cohere Embed v4 release date",
+  "before": "[^cohere-emb]: Cohere documentation, \"Cohere's Embed Models\" (embed-v4.0 output dimensions and embedding types), https://docs.cohere.com/docs/cohere-embed, n.d.; Microsoft Azure AI Foundry model catalog, \"Cohere Embed 4,\" https://ai.azure.com/catalog/models/embed-v-4-0, 2025-12; retrieved 2026-11-01. Release month (April 2025) per secondary sources ",
+  "after": "."
+ },
+ {
+  "id": "ch18-04",
+  "file": "docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md",
+  "line": 402,
+  "note": "S3 Standard list price still $0.023/GB-month",
+  "before": "[^s3-pricing]: AWS, \"Amazon S3 pricing\" (S3 Standard, first 50 TB/month, US East), https://aws.amazon.com/s3/pricing/, living document; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch18-05",
+  "file": "docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md",
+  "line": 417,
+  "note": "turbopuffer round amount and lead",
+  "before": "[^tpuf-funding]: CB Insights, \"turbopuffer financials,\" https://www.cbinsights.com/company/turbopuffer/financials, n.d. (aggregator); Let's Data Science, \"Turbopuffer Secures Funding To Scale Search,\" https://letsdatascience.com/news/turbopuffer-secures-funding-to-scale-search-6939db58, 2025-12; retrieved 2026-11-01. Press-reported; round size not disclosed ",
+  "after": "."
+ },
+ {
+  "id": "ch18-06",
+  "file": "docs/03-ai-data-stack/ch18-embeddings-and-vector-search.md",
+  "line": 421,
+  "note": "publication date",
+  "before": "[^pinecone-sale]: Calcalist (CTech), citing The Information, \"Pinecone exploring potential sale,\" https://www.calcalistech.com/ctechnews/article/rz31q82b5, 2025 ",
+  "after": "; retrieved 2026-11-01. Press-reported; no transaction announced as of retrieval."
+ },
+ {
+  "id": "ch19-01",
+  "file": "docs/03-ai-data-stack/ch19-retrieval-architectures.md",
+  "line": 367,
+  "note": "long-prompt surcharge against OpenAI's pricing page",
+  "before": "[^gpt55-surcharge]: AI Pricing Guru, \"OpenAI GPT-5.5 Launches: $5/$30 Pricing, 1M Context\" (reports $10/$45 per M tokens for prompts above 272K tokens), https://www.aipricing.guru/news/openai-gpt-5-5-launches-pricing-april-2026/, published 2026-04; retrieved 2026-11-01. Press-reported; ",
+  "after": "."
+ },
+ {
+  "id": "ch19-02",
+  "file": "docs/03-ai-data-stack/ch19-retrieval-architectures.md",
+  "line": 369,
+  "note": "rates on Cohere's own pricing page; reported Oct 2026 move to per-token Rerank 5 pricing",
+  "before": "[^cohere-rerank]: Puter Developer, \"Cohere API Pricing: Full Breakdown of Costs (Jun 2026)\" (Rerank 4 Fast $2.00, Pro $2.50 per 1,000 searches; a search is one query with up to 100 documents), https://developer.puter.com/tutorials/cohere-api-pricing/, published 2026-06; Pinecone docs, \"cohere-rerank-4-fast,\" https://docs.pinecone.io/models/cohere-rerank-4-fast, retrieved 2026-11-01. Press-reported reseller pricing; ",
+  "after": "."
+ },
+ {
+  "id": "ch19-03",
+  "file": "docs/03-ai-data-stack/ch19-retrieval-architectures.md",
+  "line": 371,
+  "note": "Glean primary press release, May 2026",
+  "before": "[^glean-arr]: `data/private_funding.csv` (Glean row notes: $300M ARR May 2026, company-stated); cross-checked with Caplight company page, https://www.caplight.com/company/glean, retrieved 2026-11-01. Company-stated figure seen only via secondary sources; ",
+  "after": "."
+ },
+ {
+  "id": "ch19-04",
+  "file": "docs/03-ai-data-stack/ch19-retrieval-architectures.md",
+  "line": 372,
+  "note": "exact publication date",
+  "before": "[^sf-cortex]: Snowflake, \"Snowflake Cortex Search: State-of-the-Art Hybrid Search for RAG Applications,\" https://www.snowflake.com/en/blog/cortex-search-ai-hybrid-search/, published 2024; retrieved 2026-11-01. Internal benchmark, vendor-reported. ",
+  "after": ""
+ },
+ {
+  "id": "ch19-05",
+  "file": "docs/03-ai-data-stack/ch19-retrieval-architectures.md",
+  "line": 384,
+  "note": "date of the Vector Search → AI Search rename",
+  "before": "[^databricks-aisearch]: Databricks documentation, \"Vector Search\" and \"Databricks AI Search\" (storage-optimised endpoints: >1B 768-dimension vectors, ~250 ms added latency; product renamed AI Search), https://docs.databricks.com/aws/en/generative-ai/vector-search.html and https://docs.databricks.com/aws/en/ai-search/ai-search, living documents; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch20-01",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 83,
+  "note": "Scale AI 2026 round at ~$20B",
+  "before": "| Financial | An equity stake marked at ~$29B | Later talks reportedly at a lower ~$20B mark; a December 2026 search found only one weak source for this, and no closed 2026 round ",
+  "after": "` |"
+ },
+ {
+  "id": "ch20-02",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 149,
+  "note": "NeMo Curator benchmark baseline behind the 20x figure",
+  "before": " against compute. NVIDIA's NeMo Curator runs MinHash, LSH and connected-components grouping on GPUs with RAPIDS. NVIDIA claims a 4.5 TB RedPajama fuzzy dedup dropped from 37 hours on CPUs to 3 hours on four DGX A100 nodes, and headlines the result as 20x faster and 5x cheaper (vendor claim). Note that 37 to 3 hours is about 12x, so the 20x headline presumably rests on a different baseline or configuration.[^curator] ",
+  "after": "` FineWeb's open-source `datatrove` library and Spark, Ray or Daft jobs do the same work on CPUs."
+ },
+ {
+  "id": "ch20-03",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 171,
+  "note": "latest valuation",
+  "before": "| Handshake AI | Expert network from a campus job network | Frontier labs (estimate)[^handshake] | ",
+  "after": "` | ~$1B run-rate, Apr 2026 (company-stated, gross)[^handshake] | Net ~40% of gross (estimate)[^handshake] | Built-in supply of students and PhDs |"
+ },
+ {
+  "id": "ch20-04",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 172,
+  "note": "",
+  "before": "| Turing | Expert coding data plus enterprise services | OpenAI and other LLM labs[^turing] | $111M Series E at $2.2B (company-stated, Mar 2025)[^turing] | Private, growing | ",
+  "after": "` | Large software-engineer pool for code and agent data |"
+ },
+ {
+  "id": "ch20-05",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 173,
+  "note": "",
+  "before": "| Invisible Technologies | Managed service plus enterprise AI ops | Labs and enterprises[^invisible] | $100M at >$2B (company-stated floor, Sep 2025)[^invisible] | Private | ",
+  "after": "` | Process-heavy managed workforce |"
+ },
+ {
+  "id": "ch20-06",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 174,
+  "note": "",
+  "before": "| Snorkel AI | Programmatic labeling software, now expert data and evals | Enterprises and frontier labs[^snorkel-e] | $350M Series E at $3.5B (company-stated, Sep 2026)[^snorkel-e] | Run-rate ~$375M (company-stated)[^snorkel-e] | Software-plus-service blend ",
+  "after": "` | Weak-supervision IP; \"data factory\" for evals and RL |"
+ },
+ {
+  "id": "ch20-07",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 175,
+  "note": "",
+  "before": "| Labelbox | Labeling software plus expert network | ",
+  "after": "` | `[VERIFY: last round and valuation]` | Private | Software margins on platform `[VERIFY]` | Tooling layer used in-house by labs and enterprises |"
+ },
+ {
+  "id": "ch20-08",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 175,
+  "note": "last round and valuation",
+  "before": "| Labelbox | Labeling software plus expert network | `[VERIFY]` | ",
+  "after": "` | Private | Software margins on platform `[VERIFY]` | Tooling layer used in-house by labs and enterprises |"
+ },
+ {
+  "id": "ch20-09",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 175,
+  "note": "",
+  "before": "| Labelbox | Labeling software plus expert network | `[VERIFY]` | `[VERIFY: last round and valuation]` | Private | Software margins on platform ",
+  "after": "` | Tooling layer used in-house by labs and enterprises |"
+ },
+ {
+  "id": "ch20-10",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 176,
+  "note": "",
+  "before": "| Toloka | Crowd plus expert marketplace | ",
+  "after": "` | $72M led by Bezos Expeditions (press-reported, May 2025)[^toloka] | Private; spun out of the Nebius group `[VERIFY]` | Marketplace take rate `[VERIFY]` | Gl"
+ },
+ {
+  "id": "ch20-11",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 176,
+  "note": "",
+  "before": "| Toloka | Crowd plus expert marketplace | `[VERIFY]` | $72M led by Bezos Expeditions (press-reported, May 2025)[^toloka] | Private; spun out of the Nebius group ",
+  "after": "` | Marketplace take rate `[VERIFY]` | Global crowd, multilingual coverage |"
+ },
+ {
+  "id": "ch20-12",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 176,
+  "note": "",
+  "before": "| Toloka | Crowd plus expert marketplace | `[VERIFY]` | $72M led by Bezos Expeditions (press-reported, May 2025)[^toloka] | Private; spun out of the Nebius group `[VERIFY]` | Marketplace take rate ",
+  "after": "` | Global crowd, multilingual coverage |"
+ },
+ {
+  "id": "ch20-13",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 281,
+  "note": "date",
+  "before": "[^scale-sacra]: Sacra, \"Scale: the $290M/year Mechanical Turk of machine learning,\" https://sacra.com/research/scale-ai-mechanical-turk/, published c. 2022 ",
+  "after": "`; retrieved 2026-11-01. Gross margins for Scale (~50%+), Appen (~24%) and TELUS International (~21%) are analyst estimates from an earlier period."
+ },
+ {
+  "id": "ch20-14",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 282,
+  "note": "original outlet and date",
+  "before": "[^surge-bb]: Ben's Bites, summary of a press report that Surge AI told staff it had $1B in 2024 revenue versus Scale's $870M, https://news.bensbites.com/posts/42121-a-look-at-scale-ai-rival-surge-ai-which-raised-no-outside-capital-told-staff-it-had-1b-in-2024-revenue-vs-scales-870m-and-has-always-been-profitable, published 2025 ",
+  "after": "`; retrieved 2026-11-01. Press-reported."
+ },
+ {
+  "id": "ch20-15",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 288,
+  "note": "date",
+  "before": "[^mercor-2026]: Crypto Briefing, \"Nvidia explores investment in AI data supplier Mercor valued at $20B\" (citing Bloomberg), https://cryptobriefing.com/nvidia-mercor-ai-data-investment/, published 2026 ",
+  "after": "`; AI Weekly, https://aiweekly.co/alerts/mercor-books-614m-in-h1-2026-leaning-on-openai-anthropic, published 2026; retrieved 2026-11-01. The >$2B run-rate was p"
+ },
+ {
+  "id": "ch20-16",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 303,
+  "note": "date",
+  "before": "[^reddit-openai]: Search Engine Land, \"OpenAI may pay Reddit $70M for licensing deal,\" https://searchengineland.com/openai-may-pay-reddit-70m-for-licensing-deal-451882, published 2025 ",
+  "after": "`; retrieved 2026-11-01. Estimate, not a disclosed term."
+ },
+ {
+  "id": "ch20-17",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 307,
+  "note": "against Wiley 10-K",
+  "before": "[^wiley]: CASRAI, \"Scholarly publisher AI licensing deals 2026,\" https://www.casrai.org/news/scholarly-publisher-ai-licensing-deals-2026, published 2026; retrieved 2026-11-01. Secondary summary of Wiley FY2026 results ",
+  "after": "`."
+ },
+ {
+  "id": "ch20-18",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 310,
+  "note": "",
+  "before": "Litigation World,\" https://www.mckoolsmith.com/newsroom-ailitigation-10, published 2025-02; Florida State University College of Law, \"First AI Copyright Appeal's Reach Hinges on Market Impact Issue,\" https://law.fsu.edu/sites/default/files/2026-06/First%20AI%20Copyright%20Appeal%E2%80%99s%20Reach%20Hinges%20on%20Market%20Impact%20Issue.pdf, published 2026-06; retrieved 2026-11-01. Third Circuit No. 25-02153; outcome ",
+  "after": "`."
+ },
+ {
+  "id": "ch20-19",
+  "file": "docs/03-ai-data-stack/ch20-training-data-supply-chain.md",
+  "line": 313,
+  "note": "date",
+  "before": "[^curator]: NVIDIA Technical Blog, \"Curating Trillion-Token Datasets: Introducing NVIDIA NeMo Data Curator,\" https://developer.nvidia.com/blog/curating-trillion-token-datasets-introducing-nemo-data-curator/, published 2023 ",
+  "after": "`; retrieved 2026-11-01. Speed and cost figures are vendor claims."
+ },
+ {
+  "id": "ch22-01",
+  "file": "docs/03-ai-data-stack/ch22-agents-and-data.md",
+  "line": 230,
+  "note": "cells marked n.v.",
+  "before": "*Figure 22.7 — Postgres for agents: the differentiators are branching, scale-to-zero and per-use pricing, all of which depend on separating compute from storage. \"n.v.\" = not verified for this edition ",
+  "after": ".[^neon-dbx][^lakebase-ga][^dbx-q2][^ma-csv][^sf-postgres][^supabase-f][^dsql][^alloydb][^horizondb][^horizondb-ga][^planetscale][^xata][^ch-xata][^prisma][^tur"
+ },
+ {
+  "id": "ch22-02",
+  "file": "docs/03-ai-data-stack/ch22-agents-and-data.md",
+  "line": 384,
+  "note": "Entra Agent ID GA date",
+  "before": "[^entra]: Microsoft Learn (Azure China mirror), \"What is Microsoft Entra Agent ID?,\" https://docs.azure.cn/en-us/entra/agent-id/what-is-microsoft-entra-agent-id, n.d.; retrieved 2026-11-01. Build 2025 announcement date per secondary coverage; GA date conflicts across sources ",
+  "after": "."
+ },
+ {
+  "id": "ch23-01",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 188,
+  "note": "latest funding",
+  "before": "| TiDB | HTAP: TiKV row store plus TiFlash Raft-learner column replicas | Ms (OLTP), seconds (OLAP) | High | Full ACID | Yes, Apache 2.0 | PingCAP ",
+  "after": " |"
+ },
+ {
+  "id": "ch23-02",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 221,
+  "note": "ClickHouse–LibreChat and –RunReveal deals",
+  "before": "db][^ch-hyperdx][^ch-langfuse] In November 2026 it bought Xata, an agent-oriented Postgres platform, and made its own Managed Postgres GA the same day. It also signed a five-year AWS framework under which it plans to invest more than $1.5B in software, services and solutions on AWS (company-stated; not committed spend).[^ch-xata][^ch-aws] Aggregators also list LibreChat (November 2025) and RunReveal (September 2026) ",
+  "after": ". Imply (Druid) and StarTree (Pinot) are smaller specialists. Tinybird sells the developer API layer. Firebolt, which built its own low-latency analytics engine"
+ },
+ {
+  "id": "ch23-03",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 329,
+  "note": "exact date",
+  "before": "[^ch-smt-blog]: ClickHouse blog, \"ClickHouse Cloud boosts performance with SharedMergeTree and lightweight updates,\" https://clickhouse.com/blog/clickhouse-cloud-boosts-performance-with-sharedmergetree-and-lightweight-updates, published 2023 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch23-04",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 338,
+  "note": "month; sources give August or December 2021",
+  "before": "[^pinot-tlp]: Apache Software Foundation, \"The Apache Software Foundation Announces Apache Pinot as a Top-Level Project,\" https://news.apache.org/?p=3676, published 2021 ",
+  "after": "; LinkedIn Engineering, \"Pinot joins Apache Incubator,\" https://engineering.linkedin.com/blog/2019/03/pinot-joins-apache-incubator, 2019-03; retrieved 2026-11-0"
+ },
+ {
+  "id": "ch23-05",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 345,
+  "note": "",
+  "before": "wire.com/news/home/20250910281594/fr (English original dated 2025-09-10), published 2025-09-10; Bloomberg, \"Google- and Dell-Backed SingleStore Nears Sale to Vector Capital,\" https://www.bloomberg.com/news/articles/2025-09-10/google-and-dell-backed-singlestore-nears-sale-to-vector-capital, 2025-09-10; retrieved 2026-11-01. ~$500M is press-reported (Bloomberg sources); close reported October 2025 by secondary sources ",
+  "after": "."
+ },
+ {
+  "id": "ch23-06",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 347,
+  "note": "exact date",
+  "before": "[^alloydb]: Google Cloud blog, \"AlloyDB for PostgreSQL under the hood: Columnar engine,\" https://cloud.google.com/blog/products/databases/alloydb-for-postgresql-columnar-engine, published 2022 ",
+  "after": "; AlloyDB Omni Installation Guide, https://cloud.google.com/alloydb/docs/omni/pdfs/AlloyDB_Omni_Installation_Guide.pdf, n.d.; retrieved 2026-11-01. Speedup is v"
+ },
+ {
+  "id": "ch23-07",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 349,
+  "note": "date via github.com/duckdb/pg_duckdb releases",
+  "before": "[^pgduckdb]: BigDATAwire, \"MotherDuck Launches Beta Extension to Enhance PostgreSQL with DuckDB Analytics,\" https://www.hpcwire.com/bigdatawire/2024/10/28/motherduck-launches-beta-extension-to-enhance-postgresql-with-duckdb-analytics/, published 2024-10-28; retrieved 2026-11-01. 1.0 release reported around September 2025 ",
+  "after": "."
+ },
+ {
+  "id": "ch23-08",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 351,
+  "note": "date",
+  "before": "on, \"How Aurora PostgreSQL analytics works,\" https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-analytics-how-it-works.html, n.d.; AWS News Blog, \"Amazon Aurora PostgreSQL now supports direct querying of Apache Iceberg and Parquet data in your data lake,\" https://aws.amazon.com/blogs/aws/amazon-aurora-postgresql-now-supports-direct-querying-of-apache-iceberg-and-parquet-data-in-your-data-lake/, 2026 ",
+  "after": "; SiliconANGLE report, https://siliconangle.com/?p=848849, 2026-09-30; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch23-09",
+  "file": "docs/03-ai-data-stack/ch23-real-time-analytics-htap.md",
+  "line": 356,
+  "note": "exact date",
+  "before": "[^md-redshift]: MotherDuck blog, \"Redshift Files: The Hunt for Big Data,\" https://motherduck.com/blog/redshift-files-hunt-for-big-data/, published 2024 ",
+  "after": "; retrieved 2026-11-01. Vendor analysis of the public Redset data; figures as summarized by search results."
+ },
+ {
+  "id": "ch24-01",
+  "file": "docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md",
+  "line": 250,
+  "note": "Voltron Data operating status in 2026",
+  "before": "| Voltron Data Theseus | Distributed GPU SQL engine | Accenture investment Feb 2025[^voltron]; ",
+  "after": " | Little public news since 2025 |"
+ },
+ {
+  "id": "ch24-02",
+  "file": "docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md",
+  "line": 251,
+  "note": "NVIDIA–HEAVY.AI deal terms and date",
+  "before": "| HEAVY.AI (HeavyDB) | GPU-native SQL database (formerly MapD/OmniSci) | Reported acquired by NVIDIA in 2025; docs now on NVIDIA's site[^heavy] ",
+  "after": " | Niche: geospatial and visual analytics |"
+ },
+ {
+  "id": "ch24-03",
+  "file": "docs/03-ai-data-stack/ch24-data-meets-compute-and-storage.md",
+  "line": 376,
+  "note": "request prices of $0.005 per 1,000 PUT/LIST and $0.0004 per 1,000 GET not re-confirmed on the live AWS page",
+  "before": "[^s3-pricing]: AWS, \"Amazon S3 pricing\" (S3 Standard storage, requests and data transfer, US East), https://aws.amazon.com/s3/pricing/, living document; retrieved 2026-11-01. Storage and egress tiers cross-checked against 2026 third-party guides (e.g., CloudForecast, https://www.cloudforecast.io/blog/amazon-s3-pricing-and-optimization-guide/, 2026). ",
+  "after": ""
+ },
+ {
+  "id": "ch25-01",
+  "file": "docs/04-company-deep-dives/ch25-databricks.md",
+  "line": 28,
+  "note": "company-stated headcount",
+  "before": "| Employees | ~10,000–12,000 in total; >2,000 in EMEA (Nov 2026) | Total is an estimate from LinkedIn/Wikipedia ",
+  "after": "; EMEA figure company-stated[^wiki][^emea] |"
+ },
+ {
+  "id": "ch25-02",
+  "file": "docs/04-company-deep-dives/ch25-databricks.md",
+  "line": 31,
+  "note": "",
+  "before": "| Notable investors | a16z, NEA, Thrive, Insight, Coatue, T. Rowe Price, Franklin Templeton, GIC, MGX, Blackstone; strategics Microsoft, AWS, CapitalG, Salesforce Ventures, NVIDIA, Meta | `data/private_funding.csv` (participant lists partly ",
+  "after": ")[^funding] |"
+ },
+ {
+  "id": "ch25-03",
+  "file": "docs/04-company-deep-dives/ch25-databricks.md",
+  "line": 250,
+  "note": "Mosaic AI brand status",
+  "before": "| Jun 2023 | MosaicML | $1.3B (incl. retention; mostly stock) | Generative-AI training platform and team | Became Mosaic AI; built DBRX model (2024); brand now folding into Agent Bricks ",
+  "after": "[^mosaic] |"
+ },
+ {
+  "id": "ch25-04",
+  "file": "docs/04-company-deep-dives/ch25-databricks.md",
+  "line": 338,
+  "note": "Azure share of revenue",
+  "before": "4. **Microsoft is partner and rival.** Azure Databricks is a major channel, yet Fabric is bundled into an installed base Databricks cannot match. A shift in Microsoft's sales-compensation emphasis could quietly redirect pipeline. No public data shows the Azure share of Databricks revenue ",
+  "after": "."
+ },
+ {
+  "id": "ch25-05",
+  "file": "docs/04-company-deep-dives/ch25-databricks.md",
+  "line": 347,
+  "note": "Everpure OpenSharing connector GA status",
+  "before": " object storage and gives Databricks gated access to Iceberg and Delta tables there.[^everpure-os] Both sides describe it as a preview. Everpure's blog says private preview, and a summary of Databricks' partner list marks MinIO as GA and Everpure as private preview.[^partner-list] The December 2026 refresh found no general-availability announcement and no new Everpure–Databricks announcement in October–November 2026 ",
+  "after": "."
+ },
+ {
+  "id": "ch25-06",
+  "file": "docs/04-company-deep-dives/ch25-databricks.md",
+  "line": 442,
+  "note": "primary Bloomberg TV clip",
+  "before": "[^ipo]: Let's Data Science (summarising Bloomberg Television interview), \"Databricks CEO Says Company Won't Go Public This Year,\" https://letsdatascience.com/news/databricks-ceo-says-company-wont-go-public-this-year-e4312233, published 2026-06; retrieved 2026-11-01. Secondary source ",
+  "after": "."
+ },
+ {
+  "id": "ch26-01",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 19,
+  "note": "exact handover dates",
+  "before": "| Prior CEOs | Mike Speiser (founding CEO, Sutter Hill, 2012–2014); Bob Muglia (2014–2019); Frank Slootman (2019–2024) | Public record[^sf-ceo] ",
+  "after": " |"
+ },
+ {
+  "id": "ch26-02",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 41,
+  "note": "Speiser's founding role at Pure Storage",
+  "before": "each node, the \"shared-nothing\" design. Snowflake would instead keep the durable copy of every table in cloud object storage (Amazon S3 first) and spin up compute clusters on demand to query it. The company was incubated at **Sutter Hill Ventures**, whose partner **Mike Speiser** served as founding CEO. Sutter Hill had used the same incubate-and-install-a-CEO model a few years earlier with Pure Storage, now Everpure ",
+  "after": ".[^funding] Sutter Hill led the ~$5M Series A in August 2012.[^funding]"
+ },
+ {
+  "id": "ch26-03",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 210,
+  "note": "current cloud purchase commitments in 10-K notes",
+  "before": "Snowflake runs every warehouse in its own accounts at AWS, Azure and Google. Cloud infrastructure is therefore its largest cost of revenue, and it negotiates multi-year committed-spend agreements with each provider ",
+  "after": ".[^sf-10k26] The newest is a multi-billion-dollar Azure spend commitment over about five years, disclosed with Q3 results (company-stated; no dollar figure).[^s"
+ },
+ {
+  "id": "ch26-04",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 214,
+  "note": "the ~$97M FY2023 figure management cited in March 2022",
+  "before": "pruning, compression gains and newer cloud instances all cut the credits each query burns. **Gen2 warehouses** (2025) are the latest example, with a vendor claim of roughly 2.1x faster core analytics.[^sf-summit25] In the short run every such gain reduces revenue from an unchanged workload. Snowflake has said as much in the past, quantifying expected revenue headwinds from performance improvements in FY2023 guidance ",
+  "after": ". During the **2022–2023 optimization cycle**, customers went further on their own. They shortened data retention, set aggressive auto-suspend, right-sized ware"
+ },
+ {
+  "id": "ch26-05",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 255,
+  "note": "2024 note principal amounts against the 10-K",
+  "before": " authorisations of $2.0B (February 2023) and a further $2.5B (August 2024), with the program extended to March 2027.[^sf-10k26] In FY2026 it bought back about 4.9M shares at an average of ~$177, roughly $0.87B (10-K; our multiplication). Buybacks then slowed: $300M in the first nine months of FY2027 and none in Q3.[^sf-fin][^sf-q3] Snowflake issued 0% convertible notes due 2027 and 2029 in 2024, about $2.3B in total ",
+  "after": ".[^sf-10k26] In September 2026 it added **$3.75B of 0% convertible notes** due 2029 ($2.0B) and 2031 ($1.75B). The initial conversion prices are about $500 and "
+ },
+ {
+  "id": "ch26-06",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 261,
+  "note": "Forbes Global 2000 revenue share and absolute total customer count",
+  "before": "enue at Q3 FY2027 (+32% YoY, with a record 78 added in the quarter), up from 828 in Q2 and 77 at FY2021 year-end (company-stated KPI).[^sf-q3][^sf-q2][^sf-10k-hist] The company also reports Forbes Global 2000 customers each quarter: 841 at Q3 FY2027, up 8 in the quarter. Total customers grew 21% YoY, but the release gave no absolute count. Snowflake has said its largest customers account for a large share of revenue ",
+  "after": ".[^sf-q3] The home buyer has historically been the **SQL analytics and finance/BI** organisation, the mirror image of Databricks' data-engineering and data-scie"
+ },
+ {
+  "id": "ch26-07",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 263,
+  "note": "timing and structure of the compensation change",
+  "before": "**Consumption-aligned selling.** Because revenue is recognised on consumption, the sales force's job does not end at signature. Snowflake shifted sales compensation toward consumption, paying reps on usage rather than bookings alone, and built a large solutions-engineering function to \"land workloads\" (migrate a data mart, stand up a pipeline, launch an agent) ",
+  "after": ". The trade-off is that bookings-based upside (multi-year mega-deals) matters less to reps, so RPO can lag revenue, as it did in 2026."
+ },
+ {
+  "id": "ch26-08",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 269,
+  "note": "SAP Snowflake GA date",
+  "before": "abricks rather than opening a lead.[^sap-sf] The zero-copy piece shipped first. Snowflake's SAP BDC Zerocopy Connector went GA on 2026-05-04 in AWS commercial regions, with Azure and Google Cloud targeted for H2 2026, and SAP listed Snowflake among five BDC Connect zero-copy partners at TechEd in October 2026.[^sap-zc][^sap-teched26] We found no dated GA announcement for the SAP-managed SAP Snowflake offering itself ",
+  "after": "."
+ },
+ {
+  "id": "ch26-09",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 271,
+  "note": "figures on Snowflake IR deck",
+  "before": "nd TAM.** The annual Summit (June, San Francisco) doubles as the product launch and the Investor Day. In November 2026 the autumn developer event BUILD was replaced by **Expedition**, a virtual event run region by region (3–6 November 2026).[^expedition] At Investor Day 2026 management reportedly sized its addressable market at ~$225B today, growing to more than $460B (company-stated, from a weak transcript summary) ",
+  "after": ".[^tam]"
+ },
+ {
+  "id": "ch26-10",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 284,
+  "note": "deal date",
+  "before": "| May 2024 | TruEra | n/d | LLM/ML evaluation and observability (TruLens) | Cortex AI observability ",
+  "after": "[^truera] |"
+ },
+ {
+  "id": "ch26-11",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 353,
+  "note": "CRO and product-leadership changes",
+  "before": "h of the re-acceleration comes from a few very large customers? RPO grew 21% in Q3 against 45% product growth: will renewals keep pace with consumption? How quickly does Observe contribute, and what do the Azure commitment and the OCI listing add? What is the leadership bench after two CFO transitions in 15 months (Scarpelli to Robins in Sep 2025, Robins to Floering in Dec 2026) and other 2025–2026 executive changes ",
+  "after": "?[^sf-cfo25][^sf-cfo26]"
+ },
+ {
+  "id": "ch26-12",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 359,
+  "note": "GA status and supported-vendor list for S3-compatible external volumes",
+  "before": "**Can Snowflake use on-prem storage?** Snowflake compute runs only in AWS, Azure and Google Cloud regions, and there is no on-prem Snowflake. It can, however, reach **S3-compatible storage** outside those clouds. Snowflake documents external stages and external tables over S3-compatible endpoints, and Snowflake's Iceberg external volumes can also point at S3-compatible storage ",
+  "after": ".[^sf-s3compat][^sf-extvol] In practice, a Snowflake warehouse in a cloud region reads Iceberg or Parquet data held on an on-prem object store over the network."
+ },
+ {
+  "id": "ch26-13",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 359,
+  "note": "FlashBlade's current status under that wording",
+  "before": "cloud analytics. Latency, bandwidth and egress economics limit it to selective queries rather than heavy scans. Pure Storage and Snowflake announced an on-prem and colocation joint solution with FlashBlade in May 2022, and Snowflake's documentation has listed PureStorage among S3-compatible vendors. Snowflake says it does not itself test those products and now asks providers to offer a \"tested and compliant\" service ",
+  "after": ".[^pure-sf][^sf-s3compat] Unlike Databricks' June 2026 Storage Ecosystem, in which Everpure is a named launch partner, neither the original sweep nor the Decemb"
+ },
+ {
+  "id": "ch26-14",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 463,
+  "note": "",
+  "before": "ke Inc., Forms 10-K for FY2020–FY2025 and Q4 FY2025 release, SEC EDGAR filing index, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001640147&type=10-K, and https://www.sec.gov/Archives/edgar/data/1640147/000164014725000016/fy2025q4earnings.htm (published 2025-02-26); retrieved 2026-11-01. FY2020–FY2024 values carried in `data/company_financials.csv` from analyst records and not re-read this session ",
+  "after": "."
+ },
+ {
+  "id": "ch26-15",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 464,
+  "note": "",
+  "before": "[^sf-ipo]: Snowflake Inc., Prospectus (Form 424B4) and Form S-1, SEC EDGAR filing index, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001640147&type=424B4, published 2020-09-16; retrieved 2026-11-01. IPO price, proceeds, concurrent private placements (Berkshire Hathaway, Salesforce) and first-day trading are from pre-2025 records; filing not re-opened this session (web fetch unavailable) ",
+  "after": "."
+ },
+ {
+  "id": "ch26-16",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 466,
+  "note": "",
+  "before": "-valuation-partners-salesforce/ (2020-02-07); SiliconANGLE, https://siliconangle.com/2018/01/25/snowflake-lands-massive-263m-funding-round-expand-cloud-data-warehouse/ (2018-01-25); Global Venturing, https://globalventuring.com/blog/2018/10/11/snowflake-packs-in-450m (2018-10-11); Fortune, https://dc.fortune.com/2017/04/05/snowflake-funding (2017-04-05); retrieved 2026-11-01. Series C amount conflicts ($45M vs $79M) ",
+  "after": "."
+ },
+ {
+  "id": "ch26-17",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 471,
+  "note": "",
+  "before": "[^streamlit]: TechCrunch, \"Snowflake acquires Streamlit for $800M to help customers build data-based apps,\" https://techcrunch.com/2022/03/02/snowflake-acquires-streamlit-for-800m-to-help-customers-build-data-based-apps/, published 2022-03-02; retrieved 2026-11-01. Product launch years for Snowpark, Native Apps and Unistore are from pre-2025 records ",
+  "after": "."
+ },
+ {
+  "id": "ch26-18",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 475,
+  "note": "",
+  "before": "[^truera]: btw.media, \"Snowflake acquires TruEra,\" https://btw.media/en/snowflake-acquires-truera, published 2024-05; retrieved 2026-11-01 (weak secondary source; date per `data/ma_deals.csv` ",
+  "after": ")."
+ },
+ {
+  "id": "ch26-19",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 488,
+  "note": "",
+  "before": "[^sf-cache]: Snowflake documentation, \"Using persisted query results,\" https://docs.snowflake.com/en/user-guide/querying-persisted-results, n.d.; cited from documentation known before this session; page not re-opened on 2026-11-01 (web fetch unavailable) ",
+  "after": "."
+ },
+ {
+  "id": "ch26-20",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 489,
+  "note": "",
+  "before": "[^sf-tt]: Snowflake documentation, \"Understanding & using Time Travel,\" https://docs.snowflake.com/en/user-guide/data-time-travel, and \"Cloning considerations,\" https://docs.snowflake.com/en/user-guide/object-clone, n.d.; cited from documentation known before this session; pages not re-opened on 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch26-21",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 514,
+  "note": "",
+  "before": "[^sf-s3compat]: Snowflake documentation, \"Working with Amazon S3-compatible storage,\" https://docs.snowflake.com/en/user-guide/data-load-s3-compatible-storage, n.d.; cited from documentation known before this session; page not re-opened on 2026-11-01 (web fetch unavailable) ",
+  "after": "."
+ },
+ {
+  "id": "ch26-22",
+  "file": "docs/04-company-deep-dives/ch26-snowflake.md",
+  "line": 515,
+  "note": "",
+  "before": "[^sf-extvol]: Snowflake documentation, \"Configure an external volume for S3-compatible storage\" (Iceberg tables), https://docs.snowflake.com/en/user-guide/tables-iceberg-configure-external-volume-s3-compatible, n.d.; URL and GA status not re-verified this session ",
+  "after": "."
+ },
+ {
+  "id": "ch27-01",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 10,
+  "note": "FlashBlade's status under that newer wording",
+  "before": "0), with an OpenSharing connector in private preview. We found no equivalent Snowflake *program* in this session's research. Snowflake reaches on-prem object stores through its S3-compatible storage support. Its documentation has listed Pure Storage among S3-compatible vendors, but Snowflake says it does not itself test or validate third-party products and now asks providers to offer a \"tested and compliant\" service ",
+  "after": "; the two companies announced a joint on-prem solution in May 2022.[^pure-sf] A dual-platform, format-neutral posture is the obvious option to evaluate.[^storag"
+ },
+ {
+  "id": "ch27-02",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 63,
+  "note": "both blog URLs; pre-2025 knowledge, not re-opened this session",
+  "before": "ide a data lake was a costly two-copy design. It proposed instead that open Parquet files in the customer's bucket, plus a transaction log, caching and a vectorised engine, could match warehouse performance on one copy.[^cidr] In November 2021 the rivalry went public in a dispute over a TPC-DS benchmark. Databricks claimed an official record, and Snowflake's founders replied with a blog on \"competing with integrity\" ",
+  "after": ".[^tpcds]"
+ },
+ {
+  "id": "ch27-03",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 120,
+  "note": "current extent of Horizon's Iceberg REST interoperability",
+  "before": "answered in two layers. **Horizon Catalog** is the governance layer inside Snowflake. **Apache Polaris** is an open Iceberg REST catalog that Snowflake donated in 2024; it became an Apache top-level project in early 2026 (ASF announced 2026-03-05).[^polaris] The tactical difference is that Databricks put its *main* catalog into open source, while Snowflake open-sourced a *second* catalog and kept Horizon proprietary ",
+  "after": ". Both catalogs are now also federated *into* the hyperscalers'. In November 2026 Databricks and Google launched two-way federation between Unity Catalog and Go"
+ },
+ {
+  "id": "ch27-04",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 176,
+  "note": "serverless share of DBUs",
+  "before": "wflake revenue always includes the cloud infrastructure it runs. Databricks revenue on classic compute does not, because the customer pays AWS, Azure or Google directly. As customers move to serverless, the same workload produces *more* Databricks revenue. So part of Databricks' growth is a change in the unit of account, not new demand. Databricks does not disclose its serverless share, so the effect cannot be sized ",
+  "after": "."
+ },
+ {
+  "id": "ch27-05",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 203,
+  "note": "analyst or survey data, e.g., ETR or Gartner Peer Insights, on the share of enterprises using both",
+  "before": "**Most large enterprises run both.** The large-account bases are now about the same size: >800 Databricks customers at a >$1M run-rate (Jan 2026, its latest disclosure) and 906 Snowflake customers above $1M of trailing product revenue (Oct 2026).[^db-54][^sf-q3] Databricks says it serves more than 60% of the Fortune 500.[^cust] We could not retrieve a primary survey that measures the overlap directly in this session ",
+  "after": ". The typical pattern is easy to describe, though. Data engineering and ML teams land on Databricks. Finance and BI teams land on Snowflake. The two are connect"
+ },
+ {
+  "id": "ch27-06",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 303,
+  "note": "FlashBlade's status under that newer wording, and whether Iceberg tables on S3-compatible external volumes are GA",
+  "before": "umentation has listed Pure Storage among the S3-compatible vendors usable for external stages and tables, alongside NetApp StorageGRID, Nutanix, Scality, Wasabi and, in the current version, Cloudian, Cohesity, Dell, Hitachi and IBM Storage Ceph. Snowflake says it does not itself test or validate those products, and it now requires the storage provider to offer a \"Snowflake S3-compatible tested and compliant\" service ",
+  "after": ".[^sf-s3compat] Pure Storage and Snowflake also announced an on-prem and colocation joint solution with FlashBlade in May 2022.[^pure-sf] Everpure's Data Intell"
+ },
+ {
+  "id": "ch27-07",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 309,
+  "note": "",
+  "before": "| Format-neutral \"both platforms\" positioning | Iceberg/Delta tables on FlashBlade readable by Databricks (OpenSharing) and Snowflake (S3-compatible / Iceberg) | Most large customers run both platforms, and storage that serves both avoids picking a winner | Snowflake path depends on S3-compatible Iceberg support maturity ",
+  "after": " |"
+ },
+ {
+  "id": "ch27-08",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 409,
+  "note": "URLs from pre-2025 knowledge, not re-opened",
+  "before": "[^tpcds]: Databricks blog, \"Databricks Sets Official Data Warehousing Performance Record,\" https://www.databricks.com/blog/2021/11/02/databricks-sets-official-data-warehousing-performance-record.html, published 2021-11-02; Snowflake blog, \"Industry Benchmarks and Competing with Integrity,\" https://www.snowflake.com/blog/industry-benchmarks-and-competing-with-integrity/, published 2021-11; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch27-09",
+  "file": "docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md",
+  "line": 420,
+  "note": "",
+  "before": "ge, NetApp StorageGRID, Nutanix, Scality, Wasabi; current version adds Cloudian, Cohesity, Dell, Hitachi, IBM Storage Ceph and others) is vendor-reported; Snowflake states it does not test or validate third-party products and now requires a \"Snowflake S3-compatible tested and compliant\" service, per `meta/verified-facts.md` #21 (live-verified by the integrator 2026-11-01). FlashBlade's status under the newer wording ",
+  "after": "."
+ },
+ {
+  "id": "ch28-01",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 33,
+  "note": "exact closing date",
+  "before": "nvent25] In August 2026 AWS agreed to acquire **DuckLabs**, the company behind DuckDB, for an undisclosed sum. DuckDB stays MIT-licensed under the independent DuckDB Foundation, and AWS positions it for agents and in-place analytics on S3.[^ducklabs] AWS welcomed the DuckLabs team in its 2026-08-31 weekly roundup, so the deal appears to have completed by early September, although no formal closing date was published ",
+  "after": ".[^ducklabs-close] Three months later AWS previewed Athena rebuilt on DuckDB.[^athena-duck]"
+ },
+ {
+  "id": "ch28-02",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 147,
+  "note": "GA or preview for the Glue discovery feature",
+  "before": "plication from Aurora PostgreSQL into S3 Tables, which is zero-ETL that lands in open Iceberg rather than in Redshift, and Aurora database branching.[^reinvent26] **AWS Context**, launched as GA, builds a free graph of how a company's data connects across Aurora, RDS, DynamoDB, Athena, Redshift and S3 Tables; the briefing also lists Glue Data Catalog discovery of Snowflake Horizon and Databricks Unity Catalog assets ",
+  "after": ".[^reinvent26] Put together, ingestion, table maintenance, migration and metadata are all moving into storage-adjacent services that AWS prices on its own meter"
+ },
+ {
+  "id": "ch28-03",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 187,
+  "note": "current Knowledge Catalog pricing",
+  "before": "- **Catalogs.** Glue Data Catalog charges small per-object and per-request fees on top of a free tier, and Microsoft folds the OneLake catalog into Fabric capacity.[^glue-pricing] Google's Knowledge Catalog metadata is billed modestly alongside BigQuery use ",
+  "after": ". AWS went a step further at re:Invent 2026: graph creation and storage for AWS Context are free (company-stated).[^reinvent26] A free catalog is a customer-acq"
+ },
+ {
+  "id": "ch28-04",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 188,
+  "note": "current zero-ETL pricing page",
+  "before": "- **[Zero-ETL](../glossary.md#zero-etl) and mirroring.** AWS has said Aurora-to-Redshift zero-ETL carries no separate replication charge, with the customer paying for source and target resources ",
+  "after": ", and Fabric mirroring compute is free.[^zetl-ga][^fabric-mirror] Removing the pipeline removes a reason to use Fivetran, Informatica or Databricks Lakeflow. It"
+ },
+ {
+  "id": "ch28-05",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 193,
+  "note": "current AWS and Google rules on what share of marketplace spend counts toward commits",
+  "before": "mmit contracts. The customer promises to spend, say, $100M over three years in exchange for a discount. Any shortfall is still billed. Purchases of eligible third-party software through the cloud's **marketplace** count toward the commitment. Microsoft documents that eligible Azure Marketplace purchases count toward MACC.[^macc] AWS and Google have comparable marketplace-drawdown rules, with contract-specific limits ",
+  "after": "."
+ },
+ {
+  "id": "ch28-06",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 222,
+  "note": "Azure dollar figure vs Microsoft IR",
+  "before": "**Microsoft.** Total revenue was $92.3B in Q1 FY2027 (press-reported), and the Microsoft Cloud reached $63.9B, up 30%.[^msft-q1] Microsoft disclosed Azure's dollar revenue for the first time that quarter, at about $33.2B (press-reported). That leaves Azure about $13B a quarter behind AWS's $46.0B, though the two are defined differently (\"Azure and other cloud services\" versus the AWS segment) ",
+  "after": ". Press summaries also report commercial RPO of **$677B (+73%)** and quarterly capex of **$39.4B**.[^msft-q1] Fabric revenue is not broken out in the financial "
+ },
+ {
+  "id": "ch28-07",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 259,
+  "note": "",
+  "before": "nnel risk (see [Ch 25](ch25-databricks.md)). The two moved closer again in November 2026, when Azure Databricks gained GA native storage of Unity Catalog managed tables in OneLake.[^onelake-adb] Snowflake has made its own Microsoft bet: its Q3 FY2027 release (2026-12-02) describes a multi-billion-dollar Azure spend commitment over about five years (company-stated; detail not yet checked against the full release text ",
+  "after": ").[^sf-q3]"
+ },
+ {
+  "id": "ch28-08",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 261,
+  "note": "company-stated AWS Marketplace sales for Snowflake and Databricks",
+  "before": "**AWS and Google run the marketplace version.** Databricks and Snowflake both sell through AWS Marketplace and Google Cloud Marketplace, and on AWS they are among the most significant sellers by volume. We could not confirm a current company-stated marketplace sales figure for either ",
+  "after": ". On the supply side, Snowflake's filings describe large multi-year capacity commitments to its cloud providers, chiefly AWS [VERIFY: the current amount and ter"
+ },
+ {
+  "id": "ch28-09",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 261,
+  "note": "the current amount and term of Snowflake's AWS purchase commitment from its latest 10-K",
+  "before": "owflake both sell through AWS Marketplace and Google Cloud Marketplace, and on AWS they are among the most significant sellers by volume. We could not confirm a current company-stated marketplace sales figure for either [VERIFY: company-stated AWS Marketplace sales for Snowflake and Databricks]. On the supply side, Snowflake's filings describe large multi-year capacity commitments to its cloud providers, chiefly AWS ",
+  "after": ". Databricks' serverless products move cloud cost into its own cost of revenue in the same way (see [Ch 25](ch25-databricks.md) and [Ch 26](ch26-snowflake.md))."
+ },
+ {
+  "id": "ch28-10",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 269,
+  "note": "2024 or 2025 vendor ranking and shares from a public Gartner summary",
+  "before": "On market share, Gartner's DBMS research puts the total market at **$119.7B in 2024** (analyst estimate, +13.4%) and has for several years ranked Microsoft, AWS, Oracle and Google as the four largest DBMS vendors by revenue, ahead of Databricks and Snowflake.[^gartner-dbms] The vendor order and shares in the latest edition sit behind Gartner's paywall ",
+  "after": ". Cloud DBMS made up a majority of the market by 2024 (estimated from Gartner abstracts; see `data/market_sizes.csv`).[^gartner-dbms]"
+ },
+ {
+  "id": "ch28-11",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 282,
+  "note": "",
+  "before": "| Aug 2026 | AWS | DuckLabs (DuckDB) | Undisclosed | In-process analytics for agents and S3 | Completed ~end-Aug 2026 (AWS \"Welcome DuckLabs\" roundup, 2026-08-31; exact date ",
+  "after": "); DuckDB stays MIT under the DuckDB Foundation; Athena on DuckDB in preview from 2026-12-01[^ducklabs][^ducklabs-close][^athena-duck] |"
+ },
+ {
+  "id": "ch28-12",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 406,
+  "note": "",
+  "before": " Systems, Worldwide\" (abstracts), https://www.gartner.com/en/documents/6494271 and https://www.gartner.com/en/documents/5441963, published 2025; The Register, \"Gartner DBMS chart,\" https://www.theregister.com/2026/04/21/gartner_bamboozling_dbms_chart_shows/, published 2026-04-21; via AI Data Atlas `data/market_sizes.csv` (2024 = $119.7B, +13.4%); retrieved 2026-11-01. Analyst estimate; vendor ranking not re-verified ",
+  "after": "."
+ },
+ {
+  "id": "ch28-13",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 408,
+  "note": "vs Microsoft IR",
+  "before": "0; 24/7 Wall St. coverage of the same release; via `data/public_comps.csv` and `meta/verified-facts.md` item 3 (revenue $92.3B +19%, Azure +48%, Microsoft Cloud $63.9B +30%, commercial RPO $677B +73%, capex $39.4B); retrieved 2026-11-01. Press-reported summary of the company release of 2026-10-28/29; FY2027 Q1 = Jul–Sep 2026 (Microsoft FY ends Jun 30). Azure dollar figure (~$33.2B) appears only in secondary coverage ",
+  "after": "."
+ },
+ {
+  "id": "ch28-14",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 413,
+  "note": "",
+  "before": "[^segments]: AI Data Atlas `data/ch28_cloud_segments.csv` (Amazon, Alphabet, Microsoft and Oracle quarterly releases; 2024–2025 rows drafter-compiled from company releases and not re-fetched this session ",
+  "after": "); retrieved 2026-11-01."
+ },
+ {
+  "id": "ch28-15",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 414,
+  "note": "URLs",
+  "before": "[^history]: Company announcements compiled by the drafter, not re-fetched this session ",
+  "after": ": AWS, \"Announcing Amazon S3,\" https://aws.amazon.com/about-aws/whats-new/2006/03/13/announcing-amazon-s3---simple-storage-service/, 2006-03-14; W. Vogels, \"Ama"
+ },
+ {
+  "id": "ch28-16",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 429,
+  "note": "page not re-fetched; product naming as of 2026",
+  "before": "[^bedrock-kb]: AWS, \"Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases,\" Amazon Bedrock User Guide, https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html, living document; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch28-17",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 439,
+  "note": "URL",
+  "before": "[^vertex-rename]: HPCwire, report on Google Cloud Next '26 renaming Vertex AI to Gemini Enterprise Agent Platform, published 2026-04-23 (via integrator note; URL not captured ",
+  "after": "); retrieved 2026-11-01."
+ },
+ {
+  "id": "ch28-18",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 442,
+  "note": "page not re-fetched this session",
+  "before": "[^alloydb]: Google Cloud documentation, \"AlloyDB for PostgreSQL overview\" (columnar engine; ScaNN vector index), https://cloud.google.com/alloydb/docs/overview, living document; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch28-19",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 443,
+  "note": "URL not re-fetched",
+  "before": "[^adb-ga]: Microsoft Azure blog, \"Azure Databricks, industry-leading analytics platform powered by Apache Spark, now generally available,\" https://azure.microsoft.com/en-us/blog/azure-databricks-industry-leading-analytics-platform-powered-by-apache-spark/, published 2018-03-22; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch28-20",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 444,
+  "note": "URLs not re-fetched",
+  "before": "[^fabric-launch]: Microsoft Azure blog, \"Introducing Microsoft Fabric: Data analytics for the era of AI,\" https://azure.microsoft.com/en-us/blog/introducing-microsoft-fabric-data-analytics-for-the-era-of-ai/, published 2023-05-23; GA announced at Ignite, 2023-11-15; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch28-21",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 452,
+  "note": "URL and terms",
+  "before": "[^openai-oracle]: The Wall Street Journal, \"OpenAI, Oracle Sign $300 Billion Computing Deal, Among Biggest in History,\" published 2025-09-10 (paywalled; URL not re-fetched this session ",
+  "after": "); retrieved 2026-11-01. Press-reported."
+ },
+ {
+  "id": "ch28-22",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 453,
+  "note": "page not re-fetched this session",
+  "before": "[^macc]: Microsoft Learn, \"Azure consumption commitment benefit\" (Microsoft commercial marketplace), https://learn.microsoft.com/en-us/marketplace/azure-consumption-commitment-benefit, living document; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch28-23",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 454,
+  "note": "participant list",
+  "before": "[^funding]: AI Data Atlas `data/private_funding.csv`, Databricks rows (Series E 2019-02-05 lists Microsoft; Series G 2021-02-01 lists AWS and CapitalG ",
+  "after": "), as of 2026-11-01."
+ },
+ {
+  "id": "ch28-24",
+  "file": "docs/04-company-deep-dives/ch28-hyperscaler-data-platforms.md",
+  "line": 468,
+  "note": "each status before external use",
+  "before": "[^reinvent26]: Amazon, \"2026 AWS re:Invent News Briefing,\" https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates, published 2026-11-30 (live-updated during the event, which ran to 2026-12-04); retrieved 2026-12-03. Several preview/GA labels were inferred by the refresh researcher from announcement URLs ",
+  "after": "; Bedrock organisation count company-stated."
+ },
+ {
+  "id": "ch29-01",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 21,
+  "note": "",
+  "before": "| Redis Inc. | Private, VC-backed | Rowan Trollope ",
+  "after": " | No revenue disclosed | n/d | >$2B (Series G, $110M led by Tiger Global, Apr 2021; company-stated)[^redis-g] |"
+ },
+ {
+  "id": "ch29-02",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 210,
+  "note": "quarterly Atlas growth, FY2025–FY2026",
+  "before": "1. **Atlas consumption recovered.** In FY2024–25, customers optimised cloud spending and new workloads ramped slowly, so Atlas growth drifted down into the mid-20s ",
+  "after": ". Atlas grew 29% in each of Q1, Q2 and Q3 FY2027 on a much larger base (company-stated), and press summaries say the full-year Atlas outlook was lifted to about"
+ },
+ {
+  "id": "ch29-03",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 211,
+  "note": "size of the FY2025 multi-year licence headwind",
+  "before": "2. **Enterprise Advanced stopped being a drag.** FY2025 carried tough comparisons from unusually large multi-year EA deals recognised upfront the year before, which management flagged as a headwind ",
+  "after": ". That is visible in Q2 FY2025's 13% growth in Figure 29.6. Once those comparisons passed, the non-Atlas quarter of the business stopped subtracting from growth"
+ },
+ {
+  "id": "ch29-04",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 220,
+  "note": "DataStax and SingleStore 2021–22 marks",
+  "before": "d. Supabase says more than 13M developers use it and that about 70% of new databases are created by agents or AI tools (company-stated).[^supabase-e][^supabase-f][^supabase-turso] Cockroach Labs' $5B mark dates from December 2021 with no later priced round found.[^crdb-f] Couchbase, SingleStore and DataStax exited through private equity or a strategic buyer, at prices that by most accounts sat below their 2021 peaks ",
+  "after": "."
+ },
+ {
+  "id": "ch29-05",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 241,
+  "note": "",
+  "before": "| Sep 2025 | Vector Capital | SingleStore | ~$500M equity (Bloomberg sources) | Control buyout | Completion not confirmed ",
+  "after": "[^singlestore] |"
+ },
+ {
+  "id": "ch29-06",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 267,
+  "note": "",
+  "before": "| EDB | Enterprise Postgres | Postgres License + proprietary tools | On-prem, cloud | Bain Capital ",
+  "after": " | n/d | n/d | EDB Postgres AI [VERIFY] |"
+ },
+ {
+  "id": "ch29-07",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 267,
+  "note": "",
+  "before": "| EDB | Enterprise Postgres | Postgres License + proprietary tools | On-prem, cloud | Bain Capital [VERIFY] | n/d | n/d | EDB Postgres AI ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-08",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 269,
+  "note": "",
+  "before": "| Valkey | In-memory key-value | BSD-3 | AWS, Google, self-host | Linux Foundation | n/a | n/a | Vector search work in progress ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-09",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 270,
+  "note": "",
+  "before": "| Couchbase | Document, memory-first | BSL (server) ",
+  "after": " | Capella cloud; self-managed; mobile | Haveli (private) | ~$1.5B take-private (Sep 2025) | $209.5M FY2025 (GAAP, last public year); n/d since delisting | Cape"
+ },
+ {
+  "id": "ch29-10",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 270,
+  "note": "",
+  "before": "| Couchbase | Document, memory-first | BSL (server) [VERIFY] | Capella cloud; self-managed; mobile | Haveli (private) | ~$1.5B take-private (Sep 2025) | $209.5M FY2025 (GAAP, last public year); n/d since delisting | Capella AI services ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-11",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 271,
+  "note": "",
+  "before": "| CockroachDB | Distributed SQL (Postgres wire) | Proprietary enterprise licence (free under $10M revenue) | Self-hosted; Cockroach Cloud | Private | $5B (Dec 2021) | n/d | Vector indexing ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-12",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 272,
+  "note": "",
+  "before": "| YugabyteDB | Distributed SQL (Postgres-compatible) | Apache 2.0 | Self-hosted; managed | Private | $1.3B (Oct 2021) ",
+  "after": " | n/d | pgvector compatibility [VERIFY] |"
+ },
+ {
+  "id": "ch29-13",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 272,
+  "note": "",
+  "before": "| YugabyteDB | Distributed SQL (Postgres-compatible) | Apache 2.0 | Self-hosted; managed | Private | $1.3B (Oct 2021) [VERIFY] | n/d | pgvector compatibility ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-14",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 273,
+  "note": "",
+  "before": "| TiDB (PingCAP) | Distributed SQL (MySQL-compatible), HTAP | Apache 2.0 | Self-hosted; TiDB Cloud | Private | n/d | n/d | Vector search in TiDB Cloud ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-15",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 275,
+  "note": "",
+  "before": "| ScyllaDB | Wide-column (Cassandra-compatible) | Source-available since Dec 2024 | Cloud; self-managed | Private | n/d | n/d | Vector search ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-16",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 277,
+  "note": "",
+  "before": "| Aerospike | Key-value / document, flash-optimised | Proprietary enterprise; community edition | Self-managed; cloud | Private | Series E $109M (Apr 2024) ",
+  "after": " | n/d | Vector search [VERIFY] |"
+ },
+ {
+  "id": "ch29-17",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 277,
+  "note": "",
+  "before": "| Aerospike | Key-value / document, flash-optimised | Proprietary enterprise; community edition | Self-managed; cloud | Private | Series E $109M (Apr 2024) [VERIFY] | n/d | Vector search ",
+  "after": " |"
+ },
+ {
+  "id": "ch29-18",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 407,
+  "note": "",
+  "before": "[^gartner-cloud]: AI Data Atlas dataset `data/market_sizes.csv`, cloud DBMS 2024 row (derived: 61% cloud share × $119.7B), Gartner abstract https://www.gartner.com/en/documents/5441963, published 2025; retrieved 2026-11-01. Derived and indicative only ",
+  "after": "."
+ },
+ {
+  "id": "ch29-19",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 409,
+  "note": "against survey page",
+  "before": "[^so25]: Stack Overflow, \"2025 Developer Survey — Technology: Databases,\" https://survey.stackoverflow.co/2025/technology#1-databases, published 2025-07; 55.6% (all respondents) as reported by Vonng, https://blog.vonng.com/en/pg/so2025-pg/, published 2025; press-reported ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch29-20",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 411,
+  "note": "current positions",
+  "before": "[^dbe-jul]: HelloGitHub, report of the DB-Engines July 2026 ranking, https://hellogithub.com/report/db-engines, published 2026-07; secondary report of https://db-engines.com/en/ranking ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch29-21",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 412,
+  "note": "",
+  "before": "ttps://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial, published 2026-09-01; retrieved 2026-11-01 (values per `data/company_financials.csv` and `meta/verified-facts.md` item 7: Atlas +29% and ~73% of revenue, EA/other +36%, net income $40.9M GAAP, non-GAAP operating margin 24% vs 15%, Q3 guide $756–761M; Atlas customer count per search summary only ",
+  "after": "). FY2027 = Feb 2026–Jan 2027."
+ },
+ {
+  "id": "ch29-22",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 414,
+  "note": "date",
+  "before": "[^mdb-ars]: MongoDB, Inc., Annual Report to Shareholders FY2026, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026036431/ars.htm, published 2026 ",
+  "after": "; retrieved 2026-11-01. Atlas share of revenue 73% (FY2026) and 70% (FY2025), company-stated."
+ },
+ {
+  "id": "ch29-23",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 416,
+  "note": "each quarter",
+  "before": "[^mdb-qtr]: AI Data Atlas dataset `data/ch29_mongodb_quarterly.csv` (MongoDB quarterly earnings releases filed as 8-K exhibits, SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001441816&type=8-K), as_of 2026-11-01. GAAP. Quarters before Q4 FY2026 were not live-fetched this session; they reconcile to the 10-K annual totals in `data/company_financials.csv` ",
+  "after": "."
+ },
+ {
+  "id": "ch29-24",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 427,
+  "note": "",
+  "before": "[^orcl-sig]: Oracle, \"Software Investment Guide\" and \"Technical Support Policies,\" https://www.oracle.com/support/policies.html, n.d.; retrieved 2026-11-01. The ~22% annual support rate is widely documented industry practice, not taken from a live-fetched Oracle page ",
+  "after": "."
+ },
+ {
+  "id": "ch29-25",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 430,
+  "note": "exact wording in the Databricks press release",
+  "before": "[^neon-deal]: TechRepublic, \"Databricks to Acquire Neon in $1 Billion Deal,\" https://www.techrepublic.com/article/news-databricks-neon-acquisition/, published 2025-05-15; retrieved 2026-11-01. ~$1B press-reported. The \">80% of databases created by AI agents\" figure is a company-stated Neon telemetry claim made at announcement ",
+  "after": "."
+ },
+ {
+  "id": "ch29-26",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 452,
+  "note": "",
+  "before": "[^scylla]: ScyllaDB, \"Why We're Moving to a Source Available License,\" https://www.scylladb.com/2024/12/18/why-were-moving-to-a-source-available-license/, published 2024-12-18; retrieved 2026-11-01 (canonical citation, not live-fetched ",
+  "after": ")."
+ },
+ {
+  "id": "ch29-27",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 456,
+  "note": "",
+  "before": "[^couchbase]: Couchbase, \"Haveli Investments Completes Acquisition of Couchbase,\" https://www.couchbase.com/press-releases/haveli-investments-completes-acquisition-of-couchbase/, published 2025-09-24; retrieved 2026-11-01. $24.50/share cash; ~$1.5B equity value (disclosed). Announcement date (2025-06-20) per `data/ma_deals.csv` ",
+  "after": "."
+ },
+ {
+  "id": "ch29-28",
+  "file": "docs/04-company-deep-dives/ch29-operational-database-vendors.md",
+  "line": 458,
+  "note": "",
+  "before": "[^singlestore]: Bloomberg, \"Google and Dell-backed SingleStore nears sale to Vector Capital,\" https://www.bloomberg.com/news/articles/2025-09-10/google-and-dell-backed-singlestore-nears-sale-to-vector-capital, published 2025-09-10; retrieved 2026-11-01. ~$500M equity per people familiar (press-reported, not company-stated); completion ",
+  "after": "."
+ },
+ {
+  "id": "ch30-01",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 22,
+  "note": "",
+  "before": "| Matillion | 2011 / Manchester, UK and Denver | Matthew Scullion (founder, CEO) ",
+  "after": " | Private | Revenue not disclosed; Maia agentic data team launched 2025-06-03 | $1.5B, $150M Series E led by General Atlantic (company-stated round; valuation "
+ },
+ {
+  "id": "ch30-02",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 23,
+  "note": "",
+  "before": "| Estuary | Not verified this sweep | Not verified this sweep | Private | 200+ systems connected (company-stated) | $17M Series A, M13-led (company-stated, 2025-10-21; $14M per SiliconANGLE) ",
+  "after": "[^estuary] |"
+ },
+ {
+  "id": "ch30-03",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 134,
+  "note": "current agent-product names",
+  "before": " three things: open source under the Elastic License (ELv2), a cloud service priced in credits or capacity (\"Data Workers\"), and self-managed enterprise licences. Its AI strategy has two halves. One is cheaper connectors, through an AI-assisted Connector Builder that drafts a connector from API documentation (2024). The other is positioning connectors as data access for agents, via PyAirbyte and agent-facing tooling ",
+  "after": ".[^ab-ai][^ab-license][^ab-pricing]"
+ },
+ {
+  "id": "ch30-04",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 144,
+  "note": "current unit names",
+  "before": "| Confluent Cloud | Consumption: cluster capacity units (eCKUs), networking per GB, storage, Flink compute units ",
+  "after": " | Recognized as consumed; volatile with customer optimization | Cloud infrastructure in COGS; cross-zone network fees |"
+ },
+ {
+  "id": "ch30-05",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 145,
+  "note": "",
+  "before": "| Confluent Platform | Subscription, per node or core ",
+  "after": " | Licence portion recognized up front under ASC 606, so revenue is lumpy | High (software licence) |"
+ },
+ {
+  "id": "ch30-06",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 148,
+  "note": "2026 pricing",
+  "before": "| dbt platform | Developer seats plus a usage meter on models built ",
+  "after": " | Subscription with a usage overlay | Software margins; warehouse compute is paid by the customer |"
+ },
+ {
+  "id": "ch30-07",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 175,
+  "note": "net debt at signing",
+  "before": "| Salesforce–Informatica (2025-05) | ~$8B equity value | FY2024 revenue $1.64B (GAAP), +2.8% | **~4.9x** equity value/trailing revenue; EV/revenue higher by net debt ",
+  "after": " | Estimate[^infa-close][^infa-fy24] |"
+ },
+ {
+  "id": "ch30-08",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 205,
+  "note": "connector count",
+  "before": "- **Confluent** sold to platform-engineering teams through a direct field force, with cloud-marketplace co-sell and a partner ecosystem of more than 120 pre-built connectors ",
+  "after": ". It cited more than 6,500 customers and about 40% of the Fortune 500 at the time of the IBM close (company-stated, press-reported).[^ibm-close] Under IBM the g"
+ },
+ {
+  "id": "ch30-09",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 265,
+  "note": "integration milestones after December 2025",
+  "before": "ghtly more than 3 points of growth (company guidance).[^crm-q3fy27] Amit Walia was still leading \"Informatica, a Salesforce company\" in December 2025, and on the product side Salesforce made a Data 360 MCP server GA (August 2026) and zero-copy federation between Data 360 and Microsoft OneLake GA (November 2026).[^walia][^ignite26] This sweep found no confirmed changes to IDMC pricing or third-party connector support ",
+  "after": ". On the market side, Salesforce's enterprise value ($192.7B) exceeded its market capitalization ($158.3B) at the 2026-12-02 close, reflecting net debt after th"
+ },
+ {
+  "id": "ch30-10",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 269,
+  "note": "any confidential S-1 report",
+  "before": "utrally across each other. The all-stock structure avoided a fresh valuation at a time when both companies' 2021–22 marks ($5.6B and $4.2B) were probably above what a priced round would show.[^funding] IPO speculation followed the announcement, but no public S-1 or timetable had been reported as of 2026-12-03; \"IPO expected\" claims appear only on aggregator sites, and a confidential draft filing would not be visible ",
+  "after": ".[^merger-ann] The open risks are licence anxiety in the dbt community (the Fusion engine is proprietary; dbt Core v2 is Apache 2.0) and a roll-up's integration"
+ },
+ {
+  "id": "ch30-11",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 291,
+  "note": "",
+  "before": "| Iceberg / lakehouse path | Tableflow | Iceberg Topics | Data-lake destinations, Unity and Polaris registration | IDMC to lakehouses | Iceberg and S3 destinations | Push-down to platforms | Qlik Open Lakehouse ",
+  "after": " | Rivery ELT | Indirect |"
+ },
+ {
+  "id": "ch30-12",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 309,
+  "note": "post-close attrition reports",
+  "before": "3. **Conglomerate gravity.** IBM's and Salesforce's histories include acquired products that slowed after integration. Engineers leaving after retention cliffs, and customers worrying about neutrality, are the usual failure modes ",
+  "after": "."
+ },
+ {
+  "id": "ch30-13",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 324,
+  "note": "each vendor's S3-compatible support",
+  "before": "| Certify FlashBlade as a backend for object-native streaming | Validated designs with WarpStream BYOC, Redpanda tiered and Cloud Topics, AutoMQ or Bufstream on S3-compatible on-prem storage ",
+  "after": " | Streaming retention moves bytes from broker disks to object storage, and on-prem regulated streaming needs a home | Latency profile, request rates and metada"
+ },
+ {
+  "id": "ch30-14",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 325,
+  "note": "S3-compatible destination support",
+  "before": "| Landing-zone reference designs for data movement | Fivetran's hybrid deployment option ",
+  "after": ", Airbyte self-managed, dlt or Openflow BYOC writing Iceberg to FlashBlade | Movement tools decide where tables land; self-hostable ones keep that decision open"
+ },
+ {
+  "id": "ch30-15",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 378,
+  "note": "",
+  "before": "nt GAAP revenue FY2019–FY2025 and Confluent Cloud revenue FY2024–FY2025), compiled from Confluent S-1 and Form 10-K filings, SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001699838&type=10-K; retrieved 2026-11-01. FY2024 ($963.6M) and FY2025 ($1,166.7M; Cloud $624M) confirmed against the FY2025 10-K and release; FY2019–FY2023 values recalled from filings and not re-opened in this session ",
+  "after": "; FY2024 Cloud revenue derived (estimate)."
+ },
+ {
+  "id": "ch30-16",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 380,
+  "note": "",
+  "before": "[^cflt-ipo]: Confluent, Inc., Form S-1 and Rule 424(b) prospectus (Nasdaq: CFLT, June 2021), SEC EDGAR, https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001699838&type=424B4, published 2021-06; retrieved 2026-11-01. IPO pricing details not re-opened in this session ",
+  "after": "."
+ },
+ {
+  "id": "ch30-17",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 389,
+  "note": "primary article URLs and dates",
+  "before": "[^infa-2024]: Press reports (Wall Street Journal, Reuters) of Salesforce–Informatica talks and their collapse, April 2024; not re-retrieved in this session ",
+  "after": ". Press-reported."
+ },
+ {
+  "id": "ch30-18",
+  "file": "docs/04-company-deep-dives/ch30-data-movement-streaming-companies.md",
+  "line": 440,
+  "note": "",
+  "before": "[^prefect-dagster]: Dagster Labs, homepage banner \"Dagster is now part of Prefect,\" https://dagster.io/, checked 2026-12-03; customer FAQ, https://dagster.io/dagster-customer-faq; via `data/ma_deals.csv` (announced 2026-07-13); retrieved 2026-12-03. Closing date not published ",
+  "after": "."
+ },
+ {
+  "id": "ch31-01",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 29,
+  "note": "any leadership change after mid-2025",
+  "before": "*Figure 31.1 — Snapshot. Cells marked † (HQ, founding year, CEO) are settled background knowledge checked by the reviewer; HQs and founding years are stable, but CEOs are confirmed only as of mid-2025 ",
+  "after": "; everything else is footnoted. The challengers disclose almost nothing audited; only ClickHouse publishes a recent ARR floor. Three of the rows (Dremio, Firebo"
+ },
+ {
+  "id": "ch31-02",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 82,
+  "note": "exact closing date",
+  "before": "d. The team stays in Amsterdam, and DuckDB, DuckLake and Quack stay MIT-licensed under the Foundation, which is adding a Technical Advisory Board.[^aws-duck][^duck-aws-blog] AWS frames DuckDB as agent-friendly and good at analyzing data in place on S3. AWS welcomed the DuckLabs team in its 2026-08-31 weekly roundup, so the deal appears to have completed by early September, though no formal closing date was published ",
+  "after": ".[^ducklabs-close] By September–October 2026 AWS had shipped DuckDB-powered analytics inside Aurora PostgreSQL (per `data/ma_deals.csv`).[^aws-duck][^aurora-duc"
+ },
+ {
+  "id": "ch31-03",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 103,
+  "note": "current product naming",
+  "before": "- **Teradata Vantage** is the shared-nothing MPP warehouse, now sold on-prem, as VantageCloud Enterprise on the hyperscalers and as VantageCloud Lake on object storage ",
+  "after": ". ClearScape Analytics provides in-database analytics and ML. Its strength is mixed workload management for thousands of concurrent queries in large banks and t"
+ },
+ {
+  "id": "ch31-04",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 104,
+  "note": "dates and terms of both",
+  "before": "- **Cloudera** sells a hybrid data platform: the old Hadoop-era stack (Spark, Hive, Impala, NiFi, Kafka) re-centred on Iceberg tables, the same software on-prem and in public clouds, plus a \"private AI\" pitch for running models next to regulated data. Since going private it has bought Verta (model management, 2024) and Octopai (lineage, 2024) ",
+  "after": ", and Taikun, a Czech Kubernetes and multi-cloud management company (announced 2025-08-04; terms undisclosed), to run its platform in any cloud or datacentre.[^"
+ },
+ {
+  "id": "ch31-05",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 105,
+  "note": "Databricks partnership commercial terms",
+  "before": "- **SAP** runs **HANA**, its in-memory column store, under S/4HANA. Datasphere is its data-warehouse service, and **Business Data Cloud** (BDC), launched in February 2025 with a Databricks partnership (\"SAP Databricks\"), is the umbrella that exposes SAP application data as governed data products ",
+  "after": ".[^sap-bdc] SAP then added Google BigQuery (October 2025) and, on 4 November 2025, Snowflake: **SAP Snowflake** (an SAP-managed Snowflake inside BDC, GA planned"
+ },
+ {
+  "id": "ch31-06",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 105,
+  "note": "GA status of SAP Snowflake and of each connector",
+  "before": "Y: Databricks partnership commercial terms].[^sap-bdc] SAP then added Google BigQuery (October 2025) and, on 4 November 2025, Snowflake: **SAP Snowflake** (an SAP-managed Snowflake inside BDC, GA planned Q1 2026) and **SAP BDC Connect for Snowflake** (zero-copy sharing, planned H1 2026).[^sap-snow] By TechEd in October 2026 SAP listed Databricks, Snowflake, Google, AWS and Microsoft as BDC Connect zero-copy partners ",
+  "after": ".[^sap-teched26] Dremio is now SAP's own engine for non-SAP data in that umbrella, alongside the partner platforms."
+ },
+ {
+  "id": "ch31-07",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 106,
+  "note": "current engine mix",
+  "before": "- **IBM** sells Db2, Netezza Performance Server (the revived appliance) and **watsonx.data**, a lakehouse that launched (2023) on Presto and Spark over Iceberg ",
+  "after": ". IBM's 2025–26 deals for DataStax and Confluent show it buying the data layer for watsonx rather than building it.[^ibm-datastax][^ibm-confluent]"
+ },
+ {
+  "id": "ch31-08",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 163,
+  "note": "",
+  "before": "| Firebolt | Cloud warehouse with sparse indexes | Managed storage | SaaS; becoming MongoDB real-time analytics | Proprietary ",
+  "after": " | High-concurrency dashboards; analytics on live operational data | Managed | Owned by MongoDB (Nov 2026) |"
+ },
+ {
+  "id": "ch31-09",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 165,
+  "note": "",
+  "before": "| Teradata Vantage | Shared-nothing MPP | Local or object storage (Lake) | On-prem, hyperscaler clouds | Proprietary | Mixed workloads at high concurrency | Native; Iceberg support ",
+  "after": " | Public, ~1.7x EV/TTM; debt repaid |"
+ },
+ {
+  "id": "ch31-10",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 170,
+  "note": "",
+  "before": "| Palantir Foundry | Ontology over integrated data | Foundry datasets plus connected sources | Cloud, on-prem, classified | Proprietary | Operational decisions, AI agents | Iceberg-compatible datasets ",
+  "after": " | Public, ~59x EV/TTM (~51x EV/NTM, FY2026 guide; 2026-12-02) |"
+ },
+ {
+  "id": "ch31-11",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 182,
+  "note": "bootcamp program details",
+  "before": "**Palantir's large-contract model.** Palantir sells enterprise and government contracts, often after short paid \"bootcamps\" that build a working use case in days ",
+  "after": ". Its GAAP gross margin was about 85% on a trailing basis (84.7% TTM at 2026-12-02).[^comps-pltr] Revenue scales with the number of use cases built on the ontol"
+ },
+ {
+  "id": "ch31-12",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 229,
+  "note": "exact date",
+  "before": "| 2026-08 | AWS | DuckLabs | Undisclosed | DuckDB core team | Completed ~end-Aug 2026 ",
+  "after": "; projects stay MIT under Foundation; Athena on DuckDB preview Dec 2026[^aws-duck][^ducklabs-close][^athena-duck] |"
+ },
+ {
+  "id": "ch31-13",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 233,
+  "note": "",
+  "before": "epeat: application and systems vendors buy engines (2010–11 and again in 2026), private equity and PE-backed consolidators buy slowing platforms (Cloudera, Vertica), an operational database vendor now buys an analytics engine (MongoDB–Firebolt), and the one well-funded challenger (ClickHouse) buys adjacent tools to become a platform. Aggregators also list ClickHouse purchases of LibreChat (2025) and RunReveal (2026) ",
+  "after": ".*"
+ },
+ {
+  "id": "ch31-14",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 294,
+  "note": "",
+  "before": "**Legacy cash flows are cheap.** At about 1.7x EV/TTM revenue with net cash and its long-term debt repaid, Teradata is priced for decline. Total ARR is still growing slightly (+1% in Q3 2026) and cloud ARR by 11%, so any stabilization of revenue makes it a classic value or take-private candidate. Vertica's sale at under 2x revenue shows where such assets clear. We found no confirmed take-private process for Teradata ",
+  "after": ".[^comps-tdc][^tdc-q3][^vertica-sale]"
+ },
+ {
+  "id": "ch31-15",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 391,
+  "note": "exact date",
+  "before": "[^md-redshift]: MotherDuck blog, \"Redshift Files: The Hunt for Big Data,\" https://motherduck.com/blog/redshift-files-hunt-for-big-data/, published 2024 ",
+  "after": "; retrieved 2026-11-01 (via Ch 23). Vendor analysis."
+ },
+ {
+  "id": "ch31-16",
+  "file": "docs/04-company-deep-dives/ch31-analytical-engine-challengers-legacy.md",
+  "line": 430,
+  "note": "partnership terms",
+  "before": "[^sap-bdc]: SAP SE announcement of SAP Business Data Cloud and the SAP Databricks partnership, February 2025 (date confirmed by SAP's November 2025 Snowflake release, which calls Snowflake the third such deal after SAP Databricks and Google BigQuery); primary February 2025 URL not re-retrieved ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch32-01",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 95,
+  "note": "turbopuffer run-rate",
+  "before": ".[^lancedb-a] turbopuffer, founded in 2023, sells an object-storage-first search engine. In December 2025 it took an undisclosed round from existing backer Lachy Groom and new investor Thrive Capital. Coverage named Anthropic, Atlassian, Cursor and Notion as customers, and the CEO said sales grew tenfold in 2025 (press-reported). Aggregator reports of a ~$100M run-rate and profitability by March 2026 are unconfirmed ",
+  "after": ".[^tk-turbopuffer][^turbopuffer-25]"
+ },
+ {
+  "id": "ch32-02",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 164,
+  "note": "Eon Series E",
+  "before": "*Figure 32.6 — Excluding Databricks, AI-native companies hold three of the four largest private marks in the data universe: VAST Data (infrastructure), Scale AI and Mercor (training data). Modal (AI compute, $15.75B shown rounded) is the fourth. Several 2021–2022 marks (Fivetran, Collibra, Cockroach Labs) are stale, and Eon's $7B (Dec 2026) rests on secondary reports only ",
+  "after": ". Source: `data/private_funding.csv`.*"
+ },
+ {
+  "id": "ch32-03",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 400,
+  "note": "",
+  "before": "Method note: live web search was unavailable while this chapter was drafted (session search budget exhausted). Figures come from the atlas datasets and Phase 0 research notes, which cite the primary URLs below. Items from the drafter's background knowledge (pre-mid-2025) that could not be re-checked are labelled \"training knowledge\" and marked ",
+  "after": ". December 2026 refresh: notes marked \"retrieved 2026-12-03\" were checked live or taken from the integrator's refresh findings (`meta/refresh-2026-12/`) and `me"
+ },
+ {
+  "id": "ch32-04",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 406,
+  "note": "publisher, date, status",
+  "before": "[^tk-pinecone-sale]: Press reports (2025) that Pinecone explored a sale, as noted in `data/private_funding.csv` and `meta/research-notes-funding.md`; original article not re-opened; retrieved 2026-11-01. Press-reported ",
+  "after": "."
+ },
+ {
+  "id": "ch32-05",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 408,
+  "note": "day",
+  "before": "[^weaviate-b]: Clay (aggregator), \"Weaviate funding,\" https://www.clay.com/dossier/weaviate-funding, n.d.; retrieved 2026-11-01. Low-priority source; Index Ventures lead per dataset ",
+  "after": "."
+ },
+ {
+  "id": "ch32-06",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 420,
+  "note": "round sizes",
+  "before": "[^tk-rag-platforms]: Vectara and Contextual AI product positioning and funding (Vectara Series A 2024; Contextual AI Series A 2024); Lewis et al., \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,\" NeurIPS 2020 (Kiela co-author); training knowledge (pre-mid-2025), not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch32-07",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 423,
+  "note": "",
+  "before": "[^tk-scale-after]: Press reports (Reuters, Bloomberg, TechCrunch, June–July 2025) that Google, OpenAI and others reduced work with Scale AI after the Meta deal, and that Scale cut ~14% of staff in July 2025; customer exits also noted in `data/private_funding.csv`; training knowledge for the layoff figure, not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch32-08",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 425,
+  "note": "",
+  "before": "[^tk-surge-rev]: Press reports (2025) that Surge AI exceeded $1B revenue in 2024 while bootstrapped; training knowledge, not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch32-09",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 427,
+  "note": "",
+  "before": "[^tk-snorkel-turing]: Turing Series E (~$111M at ~$2.2B, Mar 2025), press-reported; training knowledge, not re-verified 2026-11-01 ",
+  "after": ". Turing numbers deliberately kept out of the prose. Snorkel figures now sourced separately (see next note)."
+ },
+ {
+  "id": "ch32-10",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 429,
+  "note": "",
+  "before": "[^tk-vast-products]: VAST Data product announcements: VAST DataBase (2023), DataEngine, InsightEngine with NVIDIA (Oct 2024) and \"AI Operating System\" positioning (2025); DASE architecture white paper; training knowledge (pre-mid-2025), not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch32-11",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 430,
+  "note": "lead",
+  "before": "[^vast-e]: HPCwire (VAST Series E), https://www.hpcwire.com/?p=189419, published 2023-12; retrieved 2026-11-01. Company-stated $9.1B ",
+  "after": "."
+ },
+ {
+  "id": "ch32-12",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 432,
+  "note": "",
+  "before": "[^tk-vast-cw]: Press reports (late 2025) of a multi-year commercial agreement between VAST Data and CoreWeave (reported ~$1.17B); training knowledge, not re-verified 2026-11-01 ",
+  "after": ". Amount kept out of the prose."
+ },
+ {
+  "id": "ch32-13",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 435,
+  "note": "",
+  "before": "[^tk-weka-ddn]: WEKA Series E (May 2024, $1.6B per `data/private_funding.csv`) and NeuralMesh rebrand (2025; WEKA press release \"WEKA Introduces NeuralMesh,\" https://www.weka.io/company/weka-newsroom/press-releases/weka-introduces-neuralmesh/, retrieved 2026-12-03); DDN Infinia and Blackstone investment (Jan 2025, ~$300M at ~$5B, press-reported); training knowledge, not re-verified 2026-11-01 ",
+  "after": ". Amounts kept out of the prose."
+ },
+ {
+  "id": "ch32-14",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 436,
+  "note": "",
+  "before": "[^tk-netapp-afx]: NetApp AFX and AI Data Engine announcements (NetApp INSIGHT, Oct 2025); training knowledge, not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch32-15",
+  "file": "docs/04-company-deep-dives/ch32-ai-native-data-companies.md",
+  "line": 454,
+  "note": "primary press release for ARR",
+  "before": "[^glean]: TechCrunch, \"Enterprise AI startup Glean lands a $7.2B valuation,\" https://techcrunch.com/2025/06/10/enterprise-ai-startup-glean-lands-a-7-2b-valuation, published 2025-06-10 (Series F $150M, Wellington-led; press-reported); ~$300M ARR (May 2026, company-stated) per `data/private_funding.csv`, from secondary sources; retrieved 2026-12-03 ",
+  "after": "."
+ },
+ {
+  "id": "ch33-01",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 19,
+  "note": "closing day",
+  "before": "| data.world | Knowledge-graph catalog | 2016 / Austin, TX | n/a | ServiceNow (announced May 2025; closed Q3 2025 per ServiceNow ",
+  "after": ")[^dataworld][^now-dw-close] | Undisclosed | n/a |"
+ },
+ {
+  "id": "ch33-02",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 28,
+  "note": "CEO changes since mid-2025",
+  "before": "*Figure 33.1 — Snapshot. The independent catalog marks are three to five years old, while the security marks are from 2025–26. That gap is the chapter's thesis in one table. Founding, HQ and CEO cells are from public company profiles and settled pre-2025 knowledge (reviewer-checked), not re-fetched in this session.[^bg] ",
+  "after": "*"
+ },
+ {
+  "id": "ch33-03",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 102,
+  "note": "vendor pricing units for Collibra, Alation, Atlan, Cyera, BigID",
+  "before": "*Figure 33.4 — Business models. The pricing unit decides who signs the purchase order: catalogs sell to the data office, DSPM sells to the CISO, and the bundles sell through an existing contract. Rows marked \"author's summary\" reflect common public descriptions, not published price lists. ",
+  "after": "*"
+ },
+ {
+  "id": "ch33-04",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 141,
+  "note": "Oasis closing date",
+  "before": "a has raised more than **$2.7B**, about $1.4B of it in 2026 across three raises. That is more than Securiti's entire sale price. The capital is funding acquisitions: Trail Security ($162M, cash and stock, 2024) and **Oasis Security** (announced 2026-07-28 as a letter of intent; about $1B, a value Cyera confirmed to SecurityWeek, of which roughly $700M in cash per Calcalist). Completion was reported in September 2026 ",
+  "after": ".[^cyera-trail][^cyera-gext][^cyera-oasis] Oasis secures non-human identities: the service accounts, API keys and AI agents that touch data. Buying it makes Cye"
+ },
+ {
+  "id": "ch33-05",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 226,
+  "note": "Eon Series E",
+  "before": "I security company covering discovery, classification and access control for databases, warehouses and AI systems (terms undisclosed), and later reported the deal completed.[^commvault-satori] Private money is backing the same thesis. Eon, a cloud-backup start-up that pitches backup copies as an AI-ready data source, was reported in December 2026 to have raised $250M at $7B. Only secondary outlets carried the report ",
+  "after": ".[^eon]"
+ },
+ {
+  "id": "ch33-06",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 291,
+  "note": "Collibra and Alation headcount reductions, 2023–2026",
+  "before": "of them. Atlan has been the growth story among independents, pitching \"active metadata,\" meaning metadata that triggers actions (alerts, policy changes, agent context) rather than sitting in a portal. Its 2024 Series C at $750M was raised as Collibra's 2021 mark aged.[^atlan] We found no priced round for Collibra since 2021, and we could not verify press reports of headcount reductions at independent catalog vendors ",
+  "after": ". Both have kept buying AI capability instead: Alation bought Numbers Station (May 2025), an 18-person team building data agents, and Collibra bought trail ML ("
+ },
+ {
+  "id": "ch33-07",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 394,
+  "note": "",
+  "before": "[^dig]: Palo Alto Networks, \"A Decade of Strategic Acquisitions\" (Cyberpedia), https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions, n.d.; retrieved 2026-11-01. ~$400M originally press-reported; announcement day ",
+  "after": "."
+ },
+ {
+  "id": "ch33-08",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 396,
+  "note": "",
+  "before": "[^cyera-d]: SecurityWeek, Cyera funding coverage cited for the Series D row ($300M at $3B, Nov 2024, press-reported), https://www.securityweek.com/cyera-raises-400-million-at-9-billion-valuation/amp/, published 2026-01; retrieved 2026-11-01 (per `data/private_funding.csv`; day and lead ",
+  "after": ")."
+ },
+ {
+  "id": "ch33-09",
+  "file": "docs/04-company-deep-dives/ch33-governance-catalog-security-companies.md",
+  "line": 397,
+  "note": "",
+  "before": "[^cyera-e]: DefiLlama pre-IPO tracker, \"Cyera,\" https://defillama.com/pre-ipo/cyera, n.d.; retrieved 2026-11-01 ($540M at $6B, Jun 2025, press-reported; weak secondary source; lead ",
+  "after": ")."
+ },
+ {
+  "id": "ch34-01",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 4,
+  "note": "",
+  "before": "endent review applied to the Salesforce, SAP, Workday and ServiceNow sections. The December 2026 refresh (retrieved 2026-12-03) updated market data to the 2026-12-02 close, added the Salesforce, ServiceNow and Workday Q3 results and SAP's disclosed deal values, and live-checked the Workday, Palantir, Oracle and ServiceNow product items. Product facts dated after mid-2025 that could still not be re-checked are marked ",
+  "after": "`."
+ },
+ {
+  "id": "ch34-02",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 130,
+  "note": "data.world closing day",
+  "before": "rm), and adds zero-copy connectors to external platforms and a catalog. In May 2025 (Knowledge 2025) ServiceNow launched a \"Workflow Data Network\" of more than 100 data partners.[^now-ir][^now-wdf] The **data.world** acquisition (announced May 2025, terms undisclosed) adds a knowledge-graph catalog; it is a separate asset from RaptorDB Pro. A ServiceNow press-room page says it closed in Q3 2025 (exact day not found) ",
+  "after": ".[^dataworld][^now-dw-close] In February 2026 ServiceNow announced the purchase of **Pyramid Analytics**, an AI analytics, data-science and data-preparation pla"
+ },
+ {
+  "id": "ch34-03",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 136,
+  "note": "SAP Snowflake GA date",
+  "before": "P-managed Snowflake inside BDC, GA planned Q1 2026) and **SAP BDC Connect for Snowflake** (zero-copy sharing, planned H1 2026). Snowflake was the third such deal after SAP Databricks and BigQuery.[^sap-snow] The zero-copy half shipped on schedule: Snowflake's release notes list the SAP BDC Zerocopy Connector as generally available on 2026-05-04. We found no dated GA notice for the SAP-managed \"SAP Snowflake\" edition ",
+  "after": ".[^snow-sapzc] **Joule**, SAP's assistant, now hosts agents that act inside S/4HANA and SuccessFactors."
+ },
+ {
+  "id": "ch34-04",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 142,
+  "note": "BDC Connect for Fabric timing",
+  "before": "- **Five zero-copy partners:** BDC Connect now names Databricks, Snowflake, Google, AWS and Microsoft. A German trade report (heise, press-reported) puts the Microsoft Fabric link at the end of Q1 2027; SAP's own release gives no date ",
+  "after": "."
+ },
+ {
+  "id": "ch34-05",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 156,
+  "note": "Workday Data Cloud GA for Databricks and Salesforce",
+  "before": "ink was the first to reach general availability, on 2026-10-07. Snowflake queries Workday Data Cloud tables in place, contacting Workday on each query so that results are fresh, with curated HR objects (worker, position, payroll) first and financial data to follow. Workday had planned early-adopter access in the first half of 2026 and GA later in the year; we found no GA notice for the Databricks or Salesforce links ",
+  "after": ".[^wday-snow-ga] Q2 FY2027 (May–Jul 2026) GAAP revenue was $2.649B, with subscription revenue up 13.9%.[^wday-q2] In Q3 FY2027 (Aug–Oct 2026) revenue was **$2.7"
+ },
+ {
+  "id": "ch34-06",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 169,
+  "note": "per-partner zero-copy status",
+  "before": "| ServiceNow | Workflow Data Fabric, RaptorDB Pro | data.world knowledge graph (closed Q3 2025); CMDB | Databricks, Snowflake, BigQuery; Workflow Data Network of 100+ partners ",
+  "after": " | Now Assist agents, Moveworks, Super Intelligence Control Tower | Pro Plus premium SKUs plus assist packs [VERIFY] | Moveworks, data.world, Pyramid Analytics "
+ },
+ {
+  "id": "ch34-07",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 169,
+  "note": "",
+  "before": "| ServiceNow | Workflow Data Fabric, RaptorDB Pro | data.world knowledge graph (closed Q3 2025); CMDB | Databricks, Snowflake, BigQuery; Workflow Data Network of 100+ partners [VERIFY: per-partner zero-copy status] | Now Assist agents, Moveworks, Super Intelligence Control Tower | Pro Plus premium SKUs plus assist packs ",
+  "after": " | Moveworks, data.world, Pyramid Analytics | Q3 2026 revenue $4.11B, +20.5% (GAAP); 2026 AI ACV target $1.7B (company-stated) |"
+ },
+ {
+  "id": "ch34-08",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 170,
+  "note": "",
+  "before": "| SAP | Business Data Cloud, Datasphere | SAP data products; Polaris-based universal catalog; Reltio MDM; BDC Ontology Manager | Databricks (embedded); BDC Connect with Snowflake (GA May 2026), Google, AWS, Microsoft (announced Oct 2026) | Joule agents | Capacity units and AI units ",
+  "after": " | Sybase (2010), Reltio, Dremio, Prior Labs (2026) | Cloud revenue +26%, Q3 2026 (IFRS) |"
+ },
+ {
+  "id": "ch34-09",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 171,
+  "note": "",
+  "before": "| Workday | Prism Analytics, Workday Data Cloud | Workday business objects | Snowflake (GA Oct 2026); Databricks, Salesforce (announced Sep 2025); BigQuery (Nov 2025) | Illuminate agents, Agent System of Record, Sana agents | Subscription plus agent add-ons ",
+  "after": " | Platfora, Evisort, Paradox, Sana | Subscription revenue +12.8%, Q3 FY2027 (GAAP) |"
+ },
+ {
+  "id": "ch34-10",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 172,
+  "note": "",
+  "before": "| Palantir | Foundry | Ontology (objects plus actions) | Databricks (partnership, Mar 2025), Snowflake ",
+  "after": " | AIP | Large enterprise and government contracts | None material | Q3 2026 revenue $2.31B, +96% (GAAP) |"
+ },
+ {
+  "id": "ch34-11",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 173,
+  "note": "",
+  "before": "| Microsoft | Fabric, OneLake, Dataverse | Purview; Fabric IQ (integrations GA Nov 2026) | Mirrors Snowflake and others into OneLake; Data 360 federation | Copilot, Copilot Studio agents | Capacity units plus per-message agent meters ",
+  "after": " | Citus Data (database, 2019) | Fabric 19,000+ paying customers, 2025 (company-stated) |"
+ },
+ {
+  "id": "ch34-12",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 228,
+  "note": "",
+  "before": "| ServiceNow | Per fulfiller seat, by tier | Pro Plus and Enterprise Plus tiers bundle Now Assist at a premium; assist-pack consumption | Premium-tier upsell rather than pure metering ",
+  "after": "[^now-proplus] |"
+ },
+ {
+  "id": "ch34-13",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 229,
+  "note": "",
+  "before": "| SAP | Named users and full-use equivalents (FUE) | BDC capacity units; AI units for Joule ",
+  "after": " | RISE with SAP subscription is the main cloud contract |"
+ },
+ {
+  "id": "ch34-14",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 230,
+  "note": "",
+  "before": "| Workday | Per employee per year (HCM) | AI and agent add-ons; Flex Credits reported ",
+  "after": " | Employee-count pricing is less directly exposed to agents than service seats |"
+ },
+ {
+  "id": "ch34-15",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 348,
+  "note": "Workday and BDC infrastructure",
+  "before": "Most of this market runs on public cloud. Salesforce runs on Hyperforce (public cloud), Workday on hyperscaler infrastructure and SAP's BDC on hyperscalers ",
+  "after": ". The exceptions are where Everpure-type infrastructure can matter: SAP's sovereign-cloud offerings (including Delos Cloud in Germany), ServiceNow's own data ce"
+ },
+ {
+  "id": "ch34-16",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 348,
+  "note": "SAP sovereign-cloud scope 2026",
+  "before": "erforce (public cloud), Workday on hyperscaler infrastructure and SAP's BDC on hyperscalers [VERIFY: Workday and BDC infrastructure]. The exceptions are where Everpure-type infrastructure can matter: SAP's sovereign-cloud offerings (including Delos Cloud in Germany), ServiceNow's own data centres and self-hosted options, Palantir's on-prem and classified deployments, and Oracle's Cloud@Customer and dedicated regions ",
+  "after": "."
+ },
+ {
+  "id": "ch34-17",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 427,
+  "note": "exact date",
+  "before": "[^sf-snow]: Snowflake blog, \"Bidirectional Data Sharing Between Snowflake and Salesforce Data Cloud Is Now Generally Available,\" https://snowflake.com/blog/bi-directional-data-sharing-snowflake-salesforce-ga, published 2024 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch34-18",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 428,
+  "note": "exact URL and date",
+  "before": "[^sf-dc-hist]: Salesforce newsroom, Dreamforce 2022 announcement of the Genie customer data platform, https://www.salesforce.com/news/, published 2022-09 ",
+  "after": "; retrieved 2026-11-01. Training knowledge, not re-fetched."
+ },
+ {
+  "id": "ch34-19",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 429,
+  "note": "exact URL",
+  "before": "[^af-launch]: Salesforce newsroom, Agentforce general availability announcement, https://www.salesforce.com/news/, published 2024-09/10 ",
+  "after": "; retrieved 2026-11-01. Training knowledge, not re-fetched."
+ },
+ {
+  "id": "ch34-20",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 430,
+  "note": "exact URLs and current list prices",
+  "before": "[^af-price]: Salesforce newsroom, Agentforce pricing ($2 per conversation, 2024) and Flex Credits ($0.10 per action; $500 per 100,000 credits), https://www.salesforce.com/news/, published 2024-09 and 2025-05 ",
+  "after": "; retrieved 2026-11-01. Company-stated list prices from training knowledge."
+ },
+ {
+  "id": "ch34-21",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 431,
+  "note": "exact URL",
+  "before": "[^sf-q4fy25]: Salesforce, \"Salesforce Announces Fourth Quarter and Fiscal 2025 Results,\" https://investor.salesforce.com/, published 2025-02-26 ",
+  "after": "; retrieved 2026-11-01. Data Cloud and AI ARR ~$900M, ~120% YoY, company-stated; FY2025 = Feb 2024–Jan 2025. Training knowledge, not re-fetched."
+ },
+ {
+  "id": "ch34-22",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 436,
+  "note": "exact URL and connector list",
+  "before": "[^now-wdf]: ServiceNow newsroom, Workflow Data Fabric and RaptorDB announcements, https://www.servicenow.com/company/media/press-room.html, published 2024-10-23 (date per `meta/verified-facts.md` #18) ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch34-23",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 439,
+  "note": "current packaging and pricing",
+  "before": "[^now-proplus]: ServiceNow, Now Assist packaging in Pro Plus and Enterprise Plus tiers, https://www.servicenow.com/, published 2023–2025 ",
+  "after": "; retrieved 2026-11-01. Training knowledge."
+ },
+ {
+  "id": "ch34-24",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 441,
+  "note": "exact URL",
+  "before": "[^sap-bdc]: SAP News Center, announcement of SAP Business Data Cloud with Databricks, https://news.sap.com/, published 2025-02-13 (February 2025 date corroborated by SAP's 2025-11-04 Snowflake release) ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch34-25",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 444,
+  "note": "exact URL",
+  "before": "[^wday-agents]: Workday newsroom, announcement of the Agent System of Record (2025-02), https://newsroom.workday.com/, published 2025 ",
+  "after": "; retrieved 2026-11-01. Training knowledge, not re-fetched. Paradox and Sana are sourced in the next two notes."
+ },
+ {
+  "id": "ch34-26",
+  "file": "docs/04-company-deep-dives/ch34-application-giants-data-platforms.md",
+  "line": 447,
+  "note": "page not re-fetched",
+  "before": "[^pltr-aip]: Palantir, \"Artificial Intelligence Platform (AIP),\" https://www.palantir.com/platforms/aip/, n.d.; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch36-01",
+  "file": "docs/05-business-and-economics/ch36-unit-economics-kpis.md",
+  "line": 399,
+  "note": "date",
+  "before": "[^scale]: Scale Venture Partners, \"A History of the Magic Number,\" https://www.scalevp.com/blog/a-history-of-the-magic-number, published ",
+  "after": "; retrieved 2026-11-01 (term coined 2005 by Rory O'Driscoll; ~0.7 healthy baseline)."
+ },
+ {
+  "id": "ch37-01",
+  "file": "docs/05-business-and-economics/ch37-public-comps-valuation.md",
+  "line": 236,
+  "note": "Eon $7B Series E against a company release or tier-1 report",
+  "before": "*Figure 37.8 — The private league table mixes late-2026 marks with stale 2021–2022 marks that have never been re-priced (Fivetran, Collibra, Cockroach Labs, dbt Labs). A stale mark is an option on a future round, not a price. Three of the top four marks are now AI-labor or AI-compute companies (Scale AI, Mercor, Modal), not data stores. The Eon mark ($7B, 2026-12-01) rests on secondary press only ",
+  "after": ". Source: `data/private_funding.csv`.*"
+ },
+ {
+  "id": "ch37-02",
+  "file": "docs/05-business-and-economics/ch37-public-comps-valuation.md",
+  "line": 364,
+  "note": "date and basis of BVP figure",
+  "before": "tells the same story at a lower level. Dealroom and multiples.vc track 1,303 listed business-software companies, small caps included. Their median EV/NTM revenue was **2.9x** in September 2025, **2.1x** in March 2026 and **2.2x** in September 2026, below the October 2023 trough of 2.3x.[^dealroom] BVP's Emerging Cloud Index site currently shows an average revenue multiple of **5.8x**, undated and on a trailing basis ",
+  "after": ".[^bvp] Medians from different trackers are not interchangeable: universe, weighting and NTM source all differ."
+ },
+ {
+  "id": "ch38-01",
+  "file": "docs/05-business-and-economics/ch38-open-source-strategy.md",
+  "line": 96,
+  "note": "current Fusion licence split",
+  "before": "| dbt Labs | New Fusion engine components under ELv2 (May 2025); dbt Core stays Apache 2.0 | No fork. Rival engines such as SQLMesh compete instead | Community concern over a two-track product. Licence scope later narrowed ",
+  "after": ". | Partial (dbt Core v2 under Apache 2.0) |"
+ },
+ {
+  "id": "ch38-02",
+  "file": "docs/05-business-and-economics/ch38-open-source-strategy.md",
+  "line": 128,
+  "note": "Iceberg committers by employer",
+  "before": "**How governance shaped the format war.** Iceberg started at Netflix and entered the ASF. Its PMC and committer roster grew to 25 and 39 people respectively by 2026, drawn from Apple, Netflix, AWS, Snowflake, Databricks (via Tabular), Bloomberg and others.[^iceberg-board] A published employer-by-employer count is not available ",
+  "after": ". A 2022 Dremio analysis, from a vendor aligned with Iceberg, found that no single company accounted for a third of contributions to Iceberg or Hudi, while one "
+ },
+ {
+  "id": "ch38-03",
+  "file": "docs/05-business-and-economics/ch38-open-source-strategy.md",
+  "line": 275,
+  "note": "publication date",
+  "before": "[^valkey-two]: AWS Database Blog, \"Valkey turns two,\" https://aws.amazon.com/blogs/database/valkey-turns-two/, published 2026 (circa March) ",
+  "after": "; retrieved 2026-11-01. AWS-stated contributor, PR and Docker-pull counts."
+ },
+ {
+  "id": "ch38-04",
+  "file": "docs/05-business-and-economics/ch38-open-source-strategy.md",
+  "line": 281,
+  "note": "",
+  "before": "log/new-code-new-license-understanding-the-new-license-for-the-dbt-fusion-engine, published 2025-05-28; dbt Docs, \"About the dbt Fusion engine,\" https://docs.getdbt.com/docs/fusion/about-fusion, living document; dbt Docs blog, \"dbt Core v2 is here,\" https://docs.getdbt.com/blog/dbt-core-v2-is-here; retrieved 2026-11-01. Later reports that part of the Fusion runtime moved to Apache 2.0 are not confirmed by dbt's docs ",
+  "after": "."
+ },
+ {
+  "id": "ch38-05",
+  "file": "docs/05-business-and-economics/ch38-open-source-strategy.md",
+  "line": 287,
+  "note": "incubator entry date",
+  "before": " to top-level project,\" https://polaris.apache.org/blog/2026/02/19/apache-polaris-graduates-to-top-level-project/, published 2026-02-19; ASF, https://news.apache.org/foundation/entry/the-apache-software-foundation-graduates-two-open-source-projects-from-incubator, published 2026-03-05; retrieved 2026-11-01. Polaris announced by Snowflake June 2024; entry into the Apache Incubator in August 2024 per secondary sources ",
+  "after": "."
+ },
+ {
+  "id": "ch38-06",
+  "file": "docs/05-business-and-economics/ch38-open-source-strategy.md",
+  "line": 289,
+  "note": "exact annual-report URL",
+  "before": "[^asf-fy25]: The Apache Software Foundation, FY2025 annual report highlights (fiscal year ended 2025-04-30), released 2025-08-27, via ASF News, https://news.apache.org/foundation/entry/the-apache-software-foundation-strengthens-global-open-source-community-with-new-tools-programs-and-contributor-support; retrieved 2026-11-01 ",
+  "after": ". Foundation-stated."
+ },
+ {
+  "id": "ch40-01",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 157,
+  "note": "",
+  "before": "products, including Cloudian, Dell, MinIO, NetApp StorageGRID, Pure Storage and Scality. It is explicit that Snowflake does not itself test, validate or certify them, and the current version requires the storage provider to offer a \"Snowflake S3-compatible tested and compliant\" service; it points customers to public tests they can run on their own devices. Whether FlashBlade meets that newer wording is not confirmed ",
+  "after": ".[^sf-s3compat] In Databricks the equivalent object is an [external location](../glossary.md#external-location). Official support has historically covered cloud"
+ },
+ {
+  "id": "ch40-02",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 213,
+  "note": "current Partner Advantage tier names",
+  "before": "| Google Cloud Partner Advantage and Marketplace | Partner tiers ",
+  "after": " | Variable revenue share down to 1.5%; commit drawdown | Marketplace listing; deal size, renewal or migration attributes[^gcp-vrs] |"
+ },
+ {
+  "id": "ch40-03",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 322,
+  "note": "date and effective terms",
+  "before": "er Guide, \"Understanding listing fees for AWS Marketplace sellers,\" https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html, living document (fees effective 2024-01-05; CPPO +0.5 pt); retrieved 2026-11-01. A 2026 CRN Australia report says the professional-services listing fee fell from 2.5% to 0.5%, https://www.crn.com.au/news/2026/cloud/aws-marketplace-slashes-listing-fee-for-professional-service ",
+  "after": "."
+ },
+ {
+  "id": "ch40-04",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 326,
+  "note": "date of Microsoft's 20%→3% cut, believed 2021",
+  "before": "[^ms-fee]: Microsoft, \"Microsoft commercial marketplace for ISVs,\" https://microsoft.com/isv/marketplace, n.d.; Microsoft Partner blog, \"Reach more customers with new investments in the commercial marketplace,\" https://blogs.partner.microsoft.com/partner/reach-more-customers-with-new-investments-in-the-commercial-marketplace, n.d.; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch40-05",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 327,
+  "note": "current billed-revenue threshold for IP co-sell eligibility",
+  "before": "oft sales teams and partners overview,\" https://learn.microsoft.com/en-us/partner-center/co-sell-overview, and \"Co-sell requirements,\" https://learn.microsoft.com/partner-center/co-sell-requirements, living documents; Microsoft Partner blog, \"Capturing the marketplace opportunity, part four,\" https://partner.microsoft.com/en-US/blog/article/capturing-the-marketplace-opportunity-part-four, n.d.; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch40-06",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 354,
+  "note": "partner list against the NVIDIA newsroom original",
+  "before": "erprise-storage/, published 2025-03-18 (NVIDIA release; partner list DDN, Dell, HPE, Hitachi Vantara, IBM, NetApp, Nutanix, Pure Storage, VAST Data, WEKA); StorageNewsletter, \"NVIDIA GTC 2025: Pure Storage Integrates NVIDIA AI Data Platform into FlashBlade,\" https://www.storagenewsletter.com/2025/03/19/nvidia-gtc-2025-pure-storage-integrates-nvidia-ai-data-platform-into-flashblade/, 2025-03-19; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch40-07",
+  "file": "docs/05-business-and-economics/ch40-gtm-partnerships.md",
+  "line": 365,
+  "note": "whether current Everpure listings are MACC/EDP-eligible",
+  "before": "[^pcbs]: Blocks & Files, \"Hello Azure, Pure Cloud Block Store is here,\" https://www.blocksandfiles.com/block/2021/03/16/hello-azure-pure-cloud-block-store-is-here/1607078, published 2021-03-16; Everpure AWS partner page, https://www.everpuredata.com/kr/partners/technology-alliance-partners/aws.html, n.d.; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch41-01",
+  "file": "docs/05-business-and-economics/ch41-market-sizing.md",
+  "line": 229,
+  "note": "document IDs taken from search results",
+  "before": "[^g-da]: Gartner, \"Market Share: Data and Analytics Software, Worldwide, 2024,\" abstract ($175.17B, +13.9%), https://www.gartner.com/en/documents/6504971, published 2025-05-22; 2029 forecast ($358B, 15.4% CAGR) from a Gartner market-opportunity summary dated 2025-07-15; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch41-02",
+  "file": "docs/05-business-and-economics/ch41-market-sizing.md",
+  "line": 233,
+  "note": "document ID",
+  "before": "[^g-int]: Gartner, integration software technologies abstract (2024 $34.8B, +10.9%), https://www.gartner.com/en/documents/6739234, published 2025; retrieved 2026-11-01. ",
+  "after": ""
+ },
+ {
+  "id": "ch41-03",
+  "file": "docs/05-business-and-economics/ch41-market-sizing.md",
+  "line": 243,
+  "note": "figure against the 10-K",
+  "before": "[^cflt-fy25]: Confluent, Form 10-K for FY2025, https://www.sec.gov/Archives/edgar/data/1699838/000169983826000006/cflt-20251231.htm, published 2026-02; retrieved 2026-11-01 (via `data/ch30_confluent_financials.csv`). ",
+  "after": ""
+ },
+ {
+  "id": "ch41-04",
+  "file": "docs/05-business-and-economics/ch41-market-sizing.md",
+  "line": 245,
+  "note": "~$225B and >$460B on Snowflake's 2026 deck",
+  "before": "[^sf-id26]: Platform Aeronaut transcript summary, \"Summit and welcome to Investor Day 2026,\" https://transcripts.platformaeronaut.com/summaries/summit-and-welcome-to-investor-day-2026-06-02-SNOW, published 2026-06-02; retrieved 2026-11-01. AI-generated summary; weak source. ",
+  "after": ""
+ },
+ {
+  "id": "ch41-05",
+  "file": "docs/05-business-and-economics/ch41-market-sizing.md",
+  "line": 259,
+  "note": "exact ~$80B total",
+  "before": "[^techrep]: TechRepublic, \"New Gartner report shows massive growth in the database market, fueled by cloud,\" https://www.techrepublic.com/article/new-gartner-report-shows-massive-growth-database-market-fueled-cloud/, published 2022; retrieved 2026-11-01. Press-reported. ",
+  "after": ""
+ },
+ {
+  "id": "ch42-01",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 347,
+  "note": "URL path",
+  "before": "[^wgaca05]: M. Stonebraker and J. M. Hellerstein, \"What Goes Around Comes Around,\" in *Readings in Database Systems*, 4th ed., MIT Press, 2005, author copy https://people.csail.mit.edu/tdanford/6830papers/stonebraker-what-goes-around.pdf ",
+  "after": ", published 2005; retrieved 2026-11-01 (canonical citation, not live-fetched)."
+ },
+ {
+  "id": "ch42-02",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 350,
+  "note": "URL path",
+  "before": "[^ims]: IBM, \"Information Management System\" (IBM Heritage), https://www.ibm.com/history/information-management-system ",
+  "after": ", n.d.; retrieved 2026-11-01 (not live-fetched). Apollo/Rockwell origin, 1968 go-live at Rockwell and 1969 IMS/360 product release are settled public history (r"
+ },
+ {
+  "id": "ch42-03",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 358,
+  "note": "URL path",
+  "before": "[^oracle-hist]: Oracle Corporation, \"Oracle's history: innovation, leadership, results,\" https://www.oracle.com/corporate/history/ ",
+  "after": ", n.d.; retrieved 2026-11-01 (not live-fetched). The 1977 founding and the 1979 Oracle V2 release are also cited in Ch 28 and Ch 29 of this atlas."
+ },
+ {
+  "id": "ch42-04",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 359,
+  "note": "",
+  "before": "[^orcl-sig]: Oracle, \"Software Investment Guide\" and \"Technical Support Policies,\" https://www.oracle.com/support/policies.html, n.d.; retrieved 2026-11-01. The ~22% annual support rate is widely documented industry practice, not taken from a live-fetched Oracle page ",
+  "after": "."
+ },
+ {
+  "id": "ch42-05",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 363,
+  "note": "publisher URL",
+  "before": "[^inmon]: W. H. Inmon, *Building the Data Warehouse*, QED Technical Publishing Group / John Wiley & Sons, first edition 1992 ",
+  "after": "; retrieved 2026-11-01 (book citation; no URL verified this session)."
+ },
+ {
+  "id": "ch42-06",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 365,
+  "note": "stable URL",
+  "before": "[^olap]: E. F. Codd, S. B. Codd, C. T. Salley, \"Providing OLAP to User-Analysts: An IT Mandate,\" white paper commissioned by Arbor Software, 1993 ",
+  "after": "; retrieved 2026-11-01. Title and Arbor sponsorship are settled history (reviewer-resolved, 2026-11-01)."
+ },
+ {
+  "id": "ch42-07",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 374,
+  "note": "date",
+  "before": "[^mdb-ars]: MongoDB, Inc., Annual Report to Shareholders FY2026, SEC EDGAR, https://www.sec.gov/Archives/edgar/data/0001441816/000162828026036431/ars.htm, published 2026 ",
+  "after": "; retrieved 2026-11-01. Atlas 73% of FY2026 revenue, company-stated (via Ch 29)."
+ },
+ {
+  "id": "ch42-08",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 378,
+  "note": "URL path",
+  "before": "[^gartner-lake]: Gartner press release, \"Gartner Says Beware of the Data Lake Fallacy,\" https://www.gartner.com/en/newsroom/press-releases/2014-07-28-gartner-says-beware-of-the-data-lake-fallacy ",
+  "after": ", published 2014-07-28; retrieved 2026-11-01 (not live-fetched)."
+ },
+ {
+  "id": "ch42-09",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 383,
+  "note": "URL path",
+  "before": "[^spark-tlp]: The Apache Software Foundation, \"The Apache Software Foundation Announces Apache Spark as a Top-Level Project,\" https://blogs.apache.org/foundation/entry/the_apache_software_foundation_announces50 ",
+  "after": ", published 2014-02-27; retrieved 2026-11-01 (not live-fetched)."
+ },
+ {
+  "id": "ch42-10",
+  "file": "docs/06-history-and-future/ch42-history-of-databases.md",
+  "line": 403,
+  "note": "publication date",
+  "before": "[^pinecone-sale]: Calcalist (CTech), citing The Information, \"Pinecone exploring potential sale,\" https://www.calcalistech.com/ctechnews/article/rz31q82b5, 2025 ",
+  "after": "; retrieved 2026-11-01. Press-reported; no transaction announced as of retrieval."
+ },
+ {
+  "id": "ch43-01",
+  "file": "docs/06-history-and-future/ch43-modern-data-stack.md",
+  "line": 71,
+  "note": "named MDS-vendor layoffs and shutdowns, 2022–2024",
+  "before": "lowed were small and often defensive. ThoughtSpot bought Mode for $200M in cash and stock (2023), dbt Labs bought Transform, Qlik completed its purchase of Talend (which already owned Stitch), and Datafold shut down its open-source data-diff project (2024).[^mode][^transform][^qlik-talend][^datafold] Many companies cut staff or quietly shut down in the same period, but our datasets do not record them systematically. ",
+  "after": "`"
+ },
+ {
+  "id": "ch43-02",
+  "file": "docs/06-history-and-future/ch43-modern-data-stack.md",
+  "line": 256,
+  "note": "exact date of updated edition",
+  "before": "[^a16z]: Matt Bornstein, Jennifer Li, Martin Casado, \"Emerging Architectures for Modern Data Infrastructure,\" Andreessen Horowitz, https://a16z.com/2020/10/15/emerging-architectures-for-modern-data-infrastructure/, published 2020-10-15; updated edition https://a16z.com/emerging-architectures-for-modern-data-infrastructure/, 2022 ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch43-03",
+  "file": "docs/06-history-and-future/ch43-modern-data-stack.md",
+  "line": 257,
+  "note": "essay URL and publication dates",
+  "before": "neering Podcast*, \"Ep 56: The end of the modern data stack (w/ Benn Stancil, Mode),\" https://roundup.getdbt.com/p/ep-56-the-end-of-the-modern-data, n.d.; and \"Ep 23: The Bundling vs Unbundling Debate,\" https://roundup.getdbt.com/p/ep-26-the-bundling-vs-unbundling, n.d.; Stancil's essays at https://benn.substack.com (including one the podcast cites as \"The problem was the product: How the modern data stack got lost\") ",
+  "after": "; retrieved 2026-11-01. Characterization in our words."
+ },
+ {
+  "id": "ch43-04",
+  "file": "docs/06-history-and-future/ch43-modern-data-stack.md",
+  "line": 271,
+  "note": "",
+  "before": "[^census]: Business Wire, \"Fivetran Signs Agreement to Acquire Census,\" https://www.businesswire.com/news/home/20250501266140/en, published 2025-05-01; retrieved 2026-11-01. Closing not separately confirmed ",
+  "after": "."
+ },
+ {
+  "id": "ch44-01",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 188,
+  "note": "current list prices",
+  "before": "**Evidence today.** Salesforce moved Agentforce from $2 per conversation (2024) to Flex Credits at $0.10 per action (2025) ",
+  "after": ".[^af-price] Salesforce's market cap fell about 21% year over year and Workday's about 27% (October 2026), while Palantir traded near 70x EV/TTM revenue at the "
+ },
+ {
+  "id": "ch44-02",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 312,
+  "note": "",
+  "before": "| Agentforce unit price | $2/conversation → $0.10/action | Company list prices ",
+  "after": " | Salesforce, 2024–2025[^af-price] |"
+ },
+ {
+  "id": "ch44-03",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 402,
+  "note": "exact date",
+  "before": "[^md-redshift]: MotherDuck blog, \"Redshift Files: The Hunt for Big Data,\" https://motherduck.com/blog/redshift-files-hunt-for-big-data/, published 2024 ",
+  "after": "; retrieved 2026-11-01. Vendor analysis of public data."
+ },
+ {
+  "id": "ch44-04",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 409,
+  "note": "day",
+  "before": "[^reducto-r1]: Reducto, \"Introducing r-1,\" https://reducto.ai/blog/parse-r-1-model, published 2026-09 ",
+  "after": "; retrieved 2026-11-01. Company-stated."
+ },
+ {
+  "id": "ch44-05",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 433,
+  "note": "primary Bloomberg clip",
+  "before": "[^ipo]: Let's Data Science (summarising a Bloomberg Television interview), \"Databricks CEO Says Company Won't Go Public This Year,\" https://letsdatascience.com/news/databricks-ceo-says-company-wont-go-public-this-year-e4312233, published 2026-06; retrieved 2026-11-01. Secondary source ",
+  "after": "."
+ },
+ {
+  "id": "ch44-06",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 437,
+  "note": "exact URLs and current list prices",
+  "before": "[^af-price]: Salesforce newsroom, Agentforce pricing ($2 per conversation, 2024) and Flex Credits ($0.10 per action), https://www.salesforce.com/news/, published 2024-09 and 2025-05 ",
+  "after": "; retrieved 2026-11-01 (as cited in Ch 34)."
+ },
+ {
+  "id": "ch44-07",
+  "file": "docs/06-history-and-future/ch44-future-trends.md",
+  "line": 443,
+  "note": "TechCrunch URL slug",
+  "before": "[^warpstream]: AI Data Atlas dataset `data/ma_deals.csv`, Confluent–WarpStream row ($135.1M preliminary consideration per Confluent 10-Q; TechCrunch, https://techcrunch.com/2024/09/09/confluent-acquires-streaming-data-startup-warpstream/, published 2024-09-09) ",
+  "after": "; retrieved 2026-11-01."
+ },
+ {
+  "id": "ch45-01",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 53,
+  "note": "primary release",
+  "before": "Backup vendors reached the same layer from the other side. A backup holds an indexed, versioned copy of everything, so classifying it is cheap. Rubrik bought Laminar (DSPM) in August 2023, terms undisclosed ",
+  "after": ". Veeam announced its Securiti deal in October 2025 and closed it in December 2025 for $1.725B, and Securiti's founder became Veeam's President of Security and "
+ },
+ {
+  "id": "ch45-02",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 166,
+  "note": "VAST, WEKA, DDN, Hammerspace and backup-vendor AI feature details",
+  "before": "*Figure 45.5 — Comparables. Three routes emerge: build a platform (VAST), embed partners (Dell), or buy data-security software (Veeam, Rubrik). NetApp and Everpure mix building with small acquisitions. Rows marked in the sources as training knowledge need re-verification ",
+  "after": ".*"
+ },
+ {
+  "id": "ch45-03",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 336,
+  "note": "Rubrik–Laminar primary release",
+  "before": "[^dspm-tuckins]: Rubrik–Laminar (announced 2023-08, terms undisclosed) per deal-tracker summary https://www.privsource.com/acquisitions/deal/3ASll0 (weak source) and `data/ma_deals.csv`; retrieved 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch45-04",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 339,
+  "note": "primary announcements for each",
+  "before": "[^tk-bridge]: Samsung HBM-PIM (announced 2021), SK hynix GDDR6-AiM (2022), Arm Neoverse Compute Subsystems (2023) and press reports (2025) that Arm is designing its own chips; training knowledge (pre-mid-2025), not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch45-05",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 342,
+  "note": "",
+  "before": "[^tk-vast]: VAST Data product announcements: VAST DataBase (2023), DataEngine and \"AI operating system\" positioning (2025); training knowledge (pre-mid-2025), not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch45-06",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 347,
+  "note": "",
+  "before": "[^tk-weka-ddn]: WEKA NeuralMesh rebrand (2025) and DDN Infinia object store; training knowledge, not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch45-07",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 349,
+  "note": "",
+  "before": "[^tk-hammerspace]: Hammerspace technical materials (global data platform, metadata-driven placement over existing storage using the standard Linux pNFS client); training knowledge (pre-mid-2025), not re-verified 2026-11-01 ",
+  "after": "."
+ },
+ {
+  "id": "ch45-08",
+  "file": "docs/06-history-and-future/ch45-storage-moving-up-the-stack.md",
+  "line": 351,
+  "note": "current product names and status",
+  "before": "[^tk-backup-ai]: Cohesity Gaia (AI search over backup data, 2024) and Rubrik's AI data-access features on backup copies (2024–2025); training knowledge, not re-verified 2026-11-01 ",
+  "after": "."
+ }
+]

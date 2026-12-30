@@ -77,11 +77,11 @@ timeline
 
 **Databricks** 尚未完成新一轮融资。WSJ 于 2026-11-20 报道了约 $225B 估值的早期谈判。Bloomberg 随后报道，Databricks 正洽谈以约 $232B 估值融资 $2–3B，TPG 正在商谈领投（2026-12-02）。两者均为媒体报道。[^db-wsj][^db-bbg] 以 8 月份超过 $7B 的年化运行率（公司披露的年化运行率）计算，$232B 约为 33x，而已完成交割的 $190B 一轮约为 27x（估算）。截至 2026-12-03，尚未披露 Q3 年化运行率（[第 25 章](../04-company-deep-dives/ch25-databricks.md)）。
 
-**Cyera** 于 9 月完成一笔 $400M 的扩展融资，"估值超过 $12B"，11 月版遗漏了这一轮。该数字为公司披露。[^cyera-gs] **Eon** 是一家云备份公司，目前将备份数据作为 AI 数据源进行销售，据报道以 $7B 估值融资 $250M。只有二手渠道刊载了这一报道 [VERIFY: 依据公司公告或一线媒体报道核实 Eon E 轮融资条款]。[^eon] 参见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
+**Cyera** 于 9 月完成一笔 $400M 的扩展融资，"估值超过 $12B"，11 月版遗漏了这一轮。该数字为公司披露。[^cyera-gs] **Eon** 是一家云备份公司，目前将备份数据作为 AI 数据源进行销售，以 $7B 估值融资 $250M，由 Georgian 领投，一年前的估值为 $4B。两项数字均见于 Eon 自己的公告（公司披露）。[^eon] 参见[第 33 章](../04-company-deep-dives/ch33-governance-catalog-security-companies.md)。
 
 ![不含 Databricks 的数据与 AI 数据公司最新私募估值水平条形图，位居前列的是 VAST Data（$30B）、Scale AI（$29B）、Mercor（$20B）、Modal Labs（$15.8B）和 ClickHouse（$15B）](../../../docs/assets/charts/private_marks_latest.png)
 
-*图 0.3.4 — 本次更新后的最新私募估值。Mercor、Modal 和 LangChain 为新增或上调。Eon 的条形仅基于一则未经证实的报道。若干 2021–22 年的估值（Fivetran、Collibra、Cockroach Labs、dbt Labs、Starburst）此后从未重新定价。资料来源：`data/private_funding.csv`。*
+*图 0.3.4 — 本次更新后的最新私募估值。Mercor、Modal 和 LangChain 为新增或上调。Eon 的条形为公司披露的 2026 年 12 月数字。若干 2021–22 年的估值（Fivetran、Collibra、Cockroach Labs、dbt Labs、Starburst）此后从未重新定价。资料来源：`data/private_funding.csv`。*
 
 <a id="ma-and-deal-status"></a>
 ## 并购与交易状态
@@ -129,7 +129,7 @@ flowchart LR
 
 状态变化如下：
 
-- AWS–DuckLabs 被视为在 2026 年 9 月初前后完成。AWS 2026-08-31 的每周博客对 DuckLabs 表示欢迎，但尚未公布正式的交割日期 [VERIFY: 确切交割日期]。[^ducklabs]
+- 据 DuckLabs 官网，AWS–DuckLabs 交易已于 2026 年 9 月完成交割。2026-08-31 时 AWS 仍称其为已签署的协议。双方均未公布具体日期（2026-12-30 核查）。[^ducklabs]
 - Prefect–Dagster 已完成；日期未公布。[^dagster]
 - Snowflake–Natoma 于 2026-06-03 完成交割，初步收购对价为 $128.3M（已披露，10-Q）。[^natoma]
 - Dynatrace–Arize 于 2026-10-01 完成交割，金额 $915M（已披露）。[^dt-arize]
@@ -225,7 +225,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 [^langchain]: LangChain blog, "Series C," https://www.langchain.com/blog/series-c，发布 2026-11-13；检索 2026-12-03。公司披露。
 [^modal]: The Next Web, "Modal raises $750M at $15.75bn valuation as run rate tops $1bn," https://thenextweb.com/news/modal-750m-series-d-15-75bn-valuation，发布 2026-10-14；检索 2026-12-03。估值为媒体报道；年化运行率为公司披露。
 [^cyera-gs]: Goldman Sachs Asset Management，关于其对 Cyera 投资 $400M 的新闻稿，https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise，发布 2026-09-22；检索 2026-12-03。公司披露（原文为"over $12 billion"）。
-[^eon]: Beinsure, "Eon raises $250 mn at $7 bn valuation as enterprise AI business expands," https://beinsure.com/news/eon-raises-250-mn-at-7-bn-valuation-as-enterprise-ai-business-expands/，发布 2026-12-02；检索 2026-12-03。媒体报道，仅有二手来源。
+[^eon]: Eon (Ofir Ehrlich), "Eon Raises $250M to Expand the Autonomous Data Foundation for the AI Era," https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era，页面更新于 2026-12-11；检索 2026-12-30。公司披露。该文未说明 $7B 是否为投后估值；2026-12-02 的媒体报道称该轮为 E 轮、估值为投后。
 [^supabase]: SiliconANGLE, "Database startup Supabase raises $150M, acquires Turso," https://siliconangle.com/2026/10/02/database-startup-supabase-raises-150m-acquires-turso/，发布 2026-10-02；Verdict，https://www.verdict.co.uk/supabase-150m-funding-turso-acquisition/，发布 2026-10-05；检索 2026-12-03。
 [^crwd-zs]: CrowdStrike Holdings 与 Zscaler 联合公告，Form 8-K Exhibit 99.1，https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm，发布 2026-11-23；Zscaler Form 8-K exhibit，https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm，发布 2026-11-23；检索 2026-12-03。已披露；CrowdStrike FY2028 = 2027 年 2 月–2028 年 1 月。
 [^panw-ac]: Palo Alto Networks, Form 8-K Exhibit 99.2, https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm，发布 2026-11-18；检索 2026-12-03。已披露，全股票支付，以后续调整为准。
@@ -238,7 +238,7 @@ Everpure 的 Q3 FY2027（截至 2026-11-01 的季度）季度收入和非 GAAP �
 [^apple-ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/，发布 2026-10-30；检索 2026-12-03。媒体依据一份欧盟委员会通知所作的报道；未披露价格。
 [^elastic]: Elastic N.V. 公告（Business Wire，经由 Finviz），"Elastic Reports Second Quarter Fiscal 2027 Financial Results," https://finviz.com/news/425525/elastic-reports-second-quarter-fiscal-2027-financial-results，发布 2026-11-19；检索 2026-12-03。HoneyHive 交易条款未披露。
 [^ntap-peak]: HPCwire/BigDATAwire, "NetApp Completes Acquisition of PEAK:AIO," https://www.hpcwire.com/bigdatawire/this-just-in/netapp-completes-acquisition-of-peakaio/，发布 2026-11-02；检索 2026-12-03。条款未披露。
-[^ducklabs]: AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/，发布 2026-08-31；检索 2026-12-03。
+[^ducklabs]: AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/，发布 2026-08-31；以及 DuckLabs 主页，https://ducklabs.com，日期不详；检索 2026-12-30。
 [^dagster]: Dagster Labs 首页横幅，"Dagster is now part of Prefect," https://dagster.io/，检索 2026-12-03。
 [^natoma]: Snowflake Inc., Form 10-Q for the quarter ended 2026-07-31, https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm，提交于 2026-09；Snowflake 投资者关系公告，https://investors.snowflake.com/news/news-details/2026/Snowflake-Announces-Intent-to-Acquire-Natoma-Providing-Secure-Connectivity-For-The-Agentic-Enterprise/default.aspx，发布 2026-05-27；检索 2026-12-03。已披露的初步收购对价。
 [^dt-arize]: Dynatrace 新闻稿，"Dynatrace completes acquisition of Arize," https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize，发布 2026-10-01；检索 2026-12-03。已披露，以后续调整为准。

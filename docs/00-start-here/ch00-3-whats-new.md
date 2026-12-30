@@ -73,11 +73,11 @@ The private marks moved more than the public ones. **Mercor** raised $750M at $2
 
 **Databricks** has not closed a new round. The WSJ reported early talks at about $225B on 2026-11-20. Bloomberg then reported talks to raise $2–3B at about $232B, with TPG in discussions to lead (2026-12-02). Both are press-reported.[^db-wsj][^db-bbg] On the August run-rate of more than $7B (company-stated), $232B would be about 33x, against about 27x for the closed $190B round (estimates). No Q3 run-rate had been disclosed by 2026-12-03 ([Ch 25](../04-company-deep-dives/ch25-databricks.md)).
 
-**Cyera** raised a $400M extension "valued at over $12B" in September, which the November edition missed. That figure is company-stated.[^cyera-gs] **Eon**, a cloud-backup company now selling backup data as an AI source, reportedly raised $250M at $7B. Only secondary outlets carry that report [VERIFY: Eon Series E terms against a company release or tier-1 report].[^eon] See [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md).
+**Cyera** raised a $400M extension "valued at over $12B" in September, which the November edition missed. That figure is company-stated.[^cyera-gs] **Eon**, a cloud-backup company now selling backup data as an AI source, raised $250M at a $7B valuation in a round led by Georgian, up from $4B a year earlier. Eon's own announcement gives both figures (company-stated).[^eon] See [Ch 33](../04-company-deep-dives/ch33-governance-catalog-security-companies.md).
 
 ![Horizontal bar chart of the latest private valuation marks for data and AI-data companies excluding Databricks, led by VAST Data at 30 billion dollars, Scale AI at 29 billion, Mercor at 20 billion, Modal Labs at 15.8 billion and ClickHouse at 15 billion](../assets/charts/private_marks_latest.png)
 
-*Figure 0.3.4 — Latest private marks after the refresh. Mercor, Modal and LangChain are new or higher. The Eon bar rests on a single unconfirmed report. Several marks from 2021–22 (Fivetran, Collibra, Cockroach Labs, dbt Labs, Starburst) have never been re-priced. Source: `data/private_funding.csv`.*
+*Figure 0.3.4 — Latest private marks after the refresh. Mercor, Modal and LangChain are new or higher. The Eon bar is a company-stated December 2026 figure. Several marks from 2021–22 (Fivetran, Collibra, Cockroach Labs, dbt Labs, Starburst) have never been re-priced. Source: `data/private_funding.csv`.*
 
 ## M&A and deal status
 
@@ -124,7 +124,7 @@ flowchart LR
 
 The status changes are as follows:
 
-- AWS–DuckLabs is treated as completed around the start of September 2026. AWS's weekly blog of 2026-08-31 welcomed DuckLabs, but no formal closing date has been published [VERIFY: exact closing date].[^ducklabs]
+- AWS–DuckLabs closed in September 2026, according to DuckLabs' own site. On 2026-08-31 AWS still described it as a signed agreement. Neither company has published the exact day (checked 2026-12-30).[^ducklabs]
 - Prefect–Dagster has completed; the date is not published.[^dagster]
 - Snowflake–Natoma closed on 2026-06-03 at $128.3M of preliminary purchase consideration (disclosed, 10-Q).[^natoma]
 - Dynatrace–Arize closed on 2026-10-01 at $915M (disclosed).[^dt-arize]
@@ -215,7 +215,7 @@ The thesis did not change either, and the month's evidence supports it. Value is
 [^langchain]: LangChain blog, "Series C," https://www.langchain.com/blog/series-c, published 2026-11-13; retrieved 2026-12-03. Company-stated.
 [^modal]: The Next Web, "Modal raises $750M at $15.75bn valuation as run rate tops $1bn," https://thenextweb.com/news/modal-750m-series-d-15-75bn-valuation, published 2026-10-14; retrieved 2026-12-03. Valuation press-reported; run-rate company-stated.
 [^cyera-gs]: Goldman Sachs Asset Management, press release on its $400M investment in Cyera, https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise, published 2026-09-22; retrieved 2026-12-03. Company-stated ("over $12 billion").
-[^eon]: Beinsure, "Eon raises $250 mn at $7 bn valuation as enterprise AI business expands," https://beinsure.com/news/eon-raises-250-mn-at-7-bn-valuation-as-enterprise-ai-business-expands/, published 2026-12-02; retrieved 2026-12-03. Press-reported, secondary source only.
+[^eon]: Eon (Ofir Ehrlich), "Eon Raises $250M to Expand the Autonomous Data Foundation for the AI Era," https://www.eon.io/blog/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era, page updated 2026-12-11; retrieved 2026-12-30. Company-stated. The post does not say whether $7B is post-money; press reports dated 2026-12-02 call the round a Series E and the valuation post-money.
 [^supabase]: SiliconANGLE, "Database startup Supabase raises $150M, acquires Turso," https://siliconangle.com/2026/10/02/database-startup-supabase-raises-150m-acquires-turso/, published 2026-10-02; Verdict, https://www.verdict.co.uk/supabase-150m-funding-turso-acquisition/, published 2026-10-05; retrieved 2026-12-03.
 [^crwd-zs]: CrowdStrike Holdings and Zscaler, joint release, Form 8-K Exhibit 99.1, https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm, published 2026-11-23; Zscaler Form 8-K exhibit, https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm, published 2026-11-23; retrieved 2026-12-03. Disclosed; CrowdStrike FY2028 = Feb 2027–Jan 2028.
 [^panw-ac]: Palo Alto Networks, Form 8-K Exhibit 99.2, https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm, published 2026-11-18; retrieved 2026-12-03. Disclosed, all-stock, subject to adjustments.
@@ -228,7 +228,7 @@ The thesis did not change either, and the month's evidence supports it. Value is
 [^apple-ascend]: MacRumors, "Apple Acquires Ascend.io," https://macrumors.com/2026/10/30/apple-acquires-ascend-io/, published 2026-10-30; retrieved 2026-12-03. Press-reported from a European Commission notice; no price.
 [^elastic]: Elastic N.V. release (Business Wire via Finviz), "Elastic Reports Second Quarter Fiscal 2027 Financial Results," https://finviz.com/news/425525/elastic-reports-second-quarter-fiscal-2027-financial-results, published 2026-11-19; retrieved 2026-12-03. HoneyHive terms undisclosed.
 [^ntap-peak]: HPCwire/BigDATAwire, "NetApp Completes Acquisition of PEAK:AIO," https://www.hpcwire.com/bigdatawire/this-just-in/netapp-completes-acquisition-of-peakaio/, published 2026-11-02; retrieved 2026-12-03. Terms undisclosed.
-[^ducklabs]: AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/, published 2026-08-31; retrieved 2026-12-03.
+[^ducklabs]: AWS News Blog, "AWS Weekly Roundup: Welcome DuckLabs to the team…," https://aws.amazon.com/blogs/aws/aws-weekly-roundup-welcome-ducklabs-to-the-team-agentic-resource-discovery-ard-and-more-august-31-2026/, published 2026-08-31; and DuckLabs home page, https://ducklabs.com, n.d.; retrieved 2026-12-30.
 [^dagster]: Dagster Labs homepage banner, "Dagster is now part of Prefect," https://dagster.io/, retrieved 2026-12-03.
 [^natoma]: Snowflake Inc., Form 10-Q for the quarter ended 2026-07-31, https://www.sec.gov/Archives/edgar/data/0001640147/000164014726000037/snow-20260731.htm, filed 2026-09; Snowflake IR release, https://investors.snowflake.com/news/news-details/2026/Snowflake-Announces-Intent-to-Acquire-Natoma-Providing-Secure-Connectivity-For-The-Agentic-Enterprise/default.aspx, published 2026-05-27; retrieved 2026-12-03. Disclosed preliminary purchase consideration.
 [^dt-arize]: Dynatrace press release, "Dynatrace completes acquisition of Arize," https://dynatrace.com/news/press-release/dynatrace-completes-acquisition-of-arize, published 2026-10-01; retrieved 2026-12-03. Disclosed, subject to adjustments.

@@ -65,7 +65,7 @@ AI 智能体存放在上下文窗口之外、并可在后续步骤或会话中�
 <a id="agentforce"></a>
 ### Agentforce
 
-Salesforce 的 AI 智能体平台，于 2024 年推出，起初按对话次数计费，后来改为按操作次数计费。*参见 [第 34 章](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md)。*
+Salesforce 的 AI 智能体平台，于 2024 年推出，按对话次数计费，2025 年起也可按操作次数计费。*参见 [第 34 章](docs/04-company-deep-dives/ch34-application-giants-data-platforms.md)。*
 
 <a id="agentic-ai-foundation"></a>
 ### Agentic AI Foundation
@@ -3231,7 +3231,7 @@ Snowflake 的计算消耗单位，按虚拟仓库规格每小时消耗，其美�
 <a id="snowflake-postgres"></a>
 ### Snowflake Postgres
 
-Snowflake 的托管 PostgreSQL 服务，基于 2025 年对 Crunchy Data 的收购构建，自 2026 年 6 月起正式可用（GA）。*参见 [第 27 章](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md)。*
+Snowflake 的托管 PostgreSQL 服务，基于 2025 年对 Crunchy Data 的收购构建，自 2026 年 2 月起正式可用（GA）。*参见 [第 27 章](docs/04-company-deep-dives/ch27-databricks-vs-snowflake.md)。*
 
 <a id="snowpark"></a>
 ### Snowpark

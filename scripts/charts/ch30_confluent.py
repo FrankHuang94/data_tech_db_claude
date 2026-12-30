@@ -17,7 +17,7 @@ def make():
     cl_x = [i for i, v in zip(x, cl) if v == v and v is not None]
     cl_v = [v for v in cl if v == v and v is not None]
     ax.bar(cl_x, cl_v, color=PALETTE["blue"], width=0.62,
-           label="of which Confluent Cloud (FY2024 derived from FY2025 growth)")
+           label="of which Confluent Cloud (shown for FY2024 and FY2025)")
     for i, r in tot.iterrows():
         ax.annotate(f"${r['v']:,.0f}M", (i, r["v"]), xytext=(0, 4), textcoords="offset points",
                     ha="center", fontsize=8.5)
@@ -45,6 +45,6 @@ def make():
     ax.legend(h1 + h2, l1 + l2, fontsize=8, frameon=False, loc="upper left")
     ax.set_title("Confluent revenue and growth, FY2019–FY2025 (GAAP; acquired by IBM 2026-03-17)")
     source_note(ax, "Source: data/ch30_confluent_financials.csv (Confluent S-1/10-K filings, SEC EDGAR CIK 1699838). "
-                    "FY2019–FY2024 totals recalled from filings and flagged [VERIFY]; FY2025 per Confluent FY2025 10-K (total $1,166.7M GAAP; Cloud $624M); "
-                    "FY2024 Cloud revenue derived from stated FY2025 Cloud growth of 27%. Retrieved 2026-11-01.")
+                    "Totals as reported in the FY2021, FY2023 and FY2025 10-Ks; "
+                    "Cloud revenue as reported in the FY2024 and FY2025 results releases. Retrieved 2026-12-30.")
     return [save(fig, "ch30_confluent")]

@@ -52,7 +52,7 @@ an open protocol (A2A), launched by Google in 2025 and now at the Linux Foundati
 
 ### Agentforce
 
-Salesforce's AI agent platform, launched in 2024 and priced per conversation and later per action. *See [Ch 34](04-company-deep-dives/ch34-application-giants-data-platforms.md).*
+Salesforce's AI agent platform, launched in 2024 and priced per conversation or, since 2025, per action. *See [Ch 34](04-company-deep-dives/ch34-application-giants-data-platforms.md).*
 
 ### Agentic AI Foundation
 
@@ -560,7 +560,7 @@ natural-language question answering over governed data inside a BI tool or data 
 
 ### Convertible senior notes
 
-debt that the holder can convert into the issuer's shares above a set conversion price; Snowflake issued 0% notes in 2024 and $3.75B more in Sept 2026. *See [Ch 26](04-company-deep-dives/ch26-snowflake.md).*
+debt that the holder can convert into the issuer's shares above a set conversion price; Snowflake issued $2.3B of 0% notes in Sept 2024 and $4.3B more in Oct 2026. *See [Ch 26](04-company-deep-dives/ch26-snowflake.md).*
 
 ### Coopetition
 
@@ -2592,7 +2592,7 @@ Snowflake's unit of compute consumption, burned per hour by warehouse size and p
 
 ### Snowflake Postgres
 
-Snowflake's managed PostgreSQL service, built on the 2025 Crunchy Data acquisition and generally available from June 2026. *See [Ch 27](04-company-deep-dives/ch27-databricks-vs-snowflake.md).*
+Snowflake's managed PostgreSQL service, built on the 2025 Crunchy Data acquisition and generally available since February 2026. *See [Ch 27](04-company-deep-dives/ch27-databricks-vs-snowflake.md).*
 
 ### Snowpark
 

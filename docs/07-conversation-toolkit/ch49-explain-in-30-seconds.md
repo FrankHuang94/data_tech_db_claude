@@ -205,7 +205,7 @@ pie title "One-liners by category (71 total)"
 
 **25. Orchestration.** An orchestrator (Airflow, Dagster, Prefect) schedules, runs, retries and records pipeline tasks in dependency order as a directed acyclic graph. It is the fab's manufacturing execution system for data: rarely glamorous, always blamed when the 6 a.m. dashboard is late. ([Ch 12](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md))
 
-**26. Reverse ETL.** Syncing modelled warehouse data back into operational tools such as a CRM or ad platform so front-line teams act on it. It makes the warehouse a source as well as a sink, a refinery that also runs the delivery trucks; Fivetran agreed to buy Census for this in 2025. ([Ch 9](../02-pipelines-and-governance/ch09-pipeline-patterns.md), [Ch 30](../04-company-deep-dives/ch30-data-movement-streaming-companies.md))
+**26. Reverse ETL.** Syncing modelled warehouse data back into operational tools such as a CRM or ad platform so front-line teams act on it. It makes the warehouse a source as well as a sink, a refinery that also runs the delivery trucks; Fivetran bought Census for this in 2025. ([Ch 9](../02-pipelines-and-governance/ch09-pipeline-patterns.md), [Ch 30](../04-company-deep-dives/ch30-data-movement-streaming-companies.md))
 
 **27. Zero-ETL.** Vendor-managed replication from an operational database into an analytics service (Aurora to Redshift, Fabric mirroring), so the customer builds no pipeline. "Zero" means zero pipelines for you, not zero copies, like an automatic bank sweep: the money still moves. ([Ch 9](../02-pipelines-and-governance/ch09-pipeline-patterns.md))
 

@@ -2,7 +2,7 @@
 from chartlib import load, num, save, source_note, PALETTE, plt
 
 
-ORDER = [f"Q{q} FY{y}" for y in (2024, 2025, 2026, 2027) for q in (1, 2, 3, 4)][:14]  # through Q2 FY2027
+ORDER = [f"Q{q} FY{y}" for y in (2024, 2025, 2026, 2027) for q in (1, 2, 3, 4)][:15]  # through Q3 FY2027
 
 
 def make():
@@ -42,9 +42,9 @@ def make():
     ax2.set_ylabel("YoY growth, %")
     ax2.set_xticks(xs)
     ax2.set_xticklabels([p.replace(" ", "\n") for p in ORDER], fontsize=8)
-    ax.set_title("MongoDB quarterly revenue (top) and YoY growth (bottom), Q1 FY2024 to Q2 FY2027 (FY ends Jan 31)")
+    ax.set_title("MongoDB quarterly revenue (top) and YoY growth (bottom), Q1 FY2024 to Q3 FY2027 (FY ends Jan 31)")
     source_note(ax, "Source: data/ch29_mongodb_quarterly.csv (MongoDB quarterly earnings releases, 8-K; GAAP). "
-                    "Q2 FY2027 = May-Jul 2026. Q1 FY2027 (Feb-Apr 2026) not yet in the dataset. Growth computed vs the "
-                    "same quarter a year earlier. Quarters before Q4 FY2026 were not live-fetched; they reconcile to 10-K annual totals. "
-                    "Retrieved 2026-11-01.")
+                    "Q3 FY2027 = Aug-Oct 2026. Growth computed vs the "
+                    "same quarter a year earlier. "
+                    "Retrieved 2026-12-30.")
     return [save(fig, "ch29_mongodb_atlas")]

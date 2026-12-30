@@ -211,7 +211,7 @@ pie title "按类别划分的一句话解释（共 71 条）"
 
 **25. Orchestration（编排）.** 编排器（Airflow、Dagster、Prefect）以有向无环图的形式，按依赖顺序调度、运行、重试并记录数据管道任务。它是数据领域的晶圆厂制造执行系统（MES）：很少光鲜亮丽，但早上 6 点的仪表盘一迟到，挨骂的总是它。（[第 12 章](../02-pipelines-and-governance/ch12-transformation-and-orchestration.md)）
 
-**26. Reverse ETL（反向 ETL）.** 把数据仓库中建模好的数据同步回 CRM 或广告平台等运营工具，让一线团队据此采取行动。它让数据仓库既是数据的汇集地，也是数据的来源，就像一座同时经营配送车队的炼油厂；Fivetran 于 2025 年同意为此收购 Census。（[第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)、[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)）
+**26. Reverse ETL（反向 ETL）.** 把数据仓库中建模好的数据同步回 CRM 或广告平台等运营工具，让一线团队据此采取行动。它让数据仓库既是数据的汇集地，也是数据的来源，就像一座同时经营配送车队的炼油厂；Fivetran 于 2025 年为此收购了 Census。（[第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)、[第 30 章](../04-company-deep-dives/ch30-data-movement-streaming-companies.md)）
 
 **27. Zero-ETL（零 ETL）.** 由厂商管理的、从运营数据库到分析服务的复制（Aurora 到 Redshift、Fabric 镜像），客户无需自建任何数据管道。"零"指的是你不需要建管道，而不是零副本，就像银行的自动资金归集：钱仍然在移动。（[第 9 章](../02-pipelines-and-governance/ch09-pipeline-patterns.md)）
 

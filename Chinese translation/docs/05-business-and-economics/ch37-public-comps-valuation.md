@@ -226,7 +226,7 @@ flowchart LR
 | 公司 | 最新估值 | 日期 | 口径 | 收入参照（口径） | 隐含倍数 |
 |---|---|---|---|---|---|
 | Databricks | 投后 $190B（最新已完成）。媒体报道的谈判估值约为 $225B（WSJ，2026-11-20）和投前约 $232B，TPG 正在洽谈领投（Bloomberg，2026-12-02）；尚未完成 | 2026-08-13 | 公司披露（谈判为媒体报道） | 年化运行率 >$7B，增速 >80%（公司披露，Q2 FY2027；截至 2026-12-03 未公布 Q3 数据） | 按 $190B 约为年化运行率的 27x；按谈判估值约 32–34x；按 $190B 约为未来 12 个月收入的 22x（估算，见[第 25 章](../04-company-deep-dives/ch25-databricks.md)） |
-| VAST Data | $30B | 2026-04-21 | 公司披露 | FY2026 末承诺 ARR >$500M（公司披露） | 承诺 ARR 的 ≤约 60x |
+| VAST Data | $30B | 2026-04-22 | 公司披露 | FY2026 末承诺 ARR >$500M（公司披露） | 承诺 ARR 的 ≤约 60x |
 | Mercor | $20B（$750M D 轮） | 2026-11-10 | 公司披露，经由 Reuters | 本轮未披露收入 | n/d；较 2025 年 10 月 $10B 的 C 轮翻倍 |
 | Modal Labs | 投后 $15.75B（$750M D 轮） | 2026-10-14 | 估值为媒体报道；年化运行率为公司披露 | 年化运行率 >$1B，2026 年 5 月约为 $300M | 年化运行率的 ≤约 16x |
 | ClickHouse | $15B | 2026-01-16 | 媒体报道 | 2026 年 5 月年化收入约 $250M（媒体报道；为本轮之后四个月的数据，因此定价时的倍数更高） | 约 60x |
@@ -242,7 +242,7 @@ flowchart LR
 
 ![数据与 AI 数据公司（不含 Databricks）最新私募估值水平条形图。VAST Data 以 $30B 居首，其后为 Scale AI $29B、Mercor $20B、Modal Labs $15.8B、ClickHouse $15B、Temporal $12.6B、Cyera $12B 和 Supabase $10.5B。Glean $7.2B 和 Eon $7B 紧随其后，Fivetran、Collibra、Cockroach Labs 和 dbt Labs 等 2021–2022 年估值位于更靠后位置，LangChain 以 $3B 接近末尾](../../../docs/assets/charts/private_marks_latest.png)
 
-*图 37.8 — 私募排行榜把 2026 年末的估值与 2021–2022 年从未重新定价的陈旧估值（Fivetran、Collibra、Cockroach Labs、dbt Labs）混在一起。陈旧估值是对未来一轮融资的期权，而不是价格。排名前四的估值中有三家如今是 AI 劳动力或 AI 算力公司（Scale AI、Mercor、Modal），而不是数据存储公司。Eon 的估值（$7B，2026-12-01）仅有二手媒体来源 [VERIFY: 将 Eon $7B E 轮与公司新闻稿或一线媒体报道核对]。资料来源：`data/private_funding.csv`。*
+*图 37.8 — 私募排行榜把 2026 年末的估值与 2021–2022 年从未重新定价的陈旧估值（Fivetran、Collibra、Cockroach Labs、dbt Labs）混在一起。陈旧估值是对未来一轮融资的期权，而不是价格。排名前四的估值中有三家如今是 AI 劳动力或 AI 算力公司（Scale AI、Mercor、Modal），而不是数据存储公司。Eon 的估值（$7B，2026-12-01）为公司披露。资料来源：`data/private_funding.csv`。*
 
 ![Databricks 各轮投后估值折线图，2021 年至 2023 年持平于约 $38–43B，随后在 2024 年末升至 $62B，2025 年 12 月升至 $134B，2026 年 8 月升至 $190B](../../../docs/assets/charts/databricks_valuation_timeline.png)
 
@@ -269,7 +269,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | 2023-07-31 | Francisco Partners / TPG → New Relic | $6.5B（已披露） | ~6.7x | 年化运行率收入 $970.4M（媒体报道）；本书测算 | ~12% |
 | 2023-09-21 | Cisco → Splunk | 股权价值 $28B（已披露） | ~7.1x / ~5.7x | FY2024（2023 年 2 月–2024 年 1 月）收入指引中值 $3.94B（公司指引，2023 年 8 月）；前瞻收入基于分析师估算 | 14%（Q2 FY2024，截至 2023-07-31 的季度） |
-| 2025-05-27 | Salesforce → Informatica | 股权价值约 $8B，扣除既有持股（已披露） | ~5x | 未来 12 个月收入（Breakingviews / LSEG）；约为 FY2024 收入 $1.64B 的 4.9x（股权价值口径；EV 还需加上 Informatica 的净债务） | ~3% |
+| 2025-05-27 | Salesforce → Informatica | 股权价值约 $8B，扣除既有持股（已披露） | ~5x | 未来 12 个月收入（Breakingviews / LSEG）；约为 FY2024 收入 $1.64B 的 4.9x（股权价值口径；计入 2025-03-31 的 $567M 净债务后，按 EV 约为 5.2x，我们的计算） | ~3% |
 | 2025-06-20 | Haveli → Couchbase | $1.5B（已披露） | ~7.2x | FY2025（2024 年 2 月–2025 年 1 月）收入 $209.5M（GAAP，10-K）；股权价值；本书测算 | 16%（FY2025） |
 | 2025-10-21 | Veeam → Securiti AI | $1.725B（已披露；2025-12-11 完成） | n/d | 收入未披露 | n/d |
 | 2025-12-08 | IBM → Confluent | EV 约 $11B（已披露） | ~9.4x | FY2025（日历年）GAAP 收入 $1,166.7M；公告时已接近完结，于 2026-02 报告 | 21% |
@@ -374,7 +374,7 @@ Clouded Judgement（Altimeter 数据）追踪的云软件 EV/未来 12 个月收
 - 2025 年 3 月约为 **5.6 倍**。
 - 2026 年 1 月底为 **4.1 倍**，低于 2022 年的低谷。[^cj25][^cj26]
 
-更大范围的样本在更低的水平上讲述了同样的故事。Dealroom 和 multiples.vc 追踪 1,303 家上市企业软件公司（包括小盘股）。它们的 EV/未来 12 个月收入中位数在 2025 年 9 月为 **2.9 倍**，2026 年 3 月为 **2.1 倍**，2026 年 9 月为 **2.2 倍**，低于 2023 年 10 月 2.3 倍的低谷。[^dealroom] BVP Emerging Cloud Index 网站当前显示的平均收入倍数为 **5.8 倍**，未注明日期，且为过去口径 [VERIFY: BVP 数据的日期与口径]。[^bvp] 不同追踪者的中位数不可互换：样本范围、加权方式和未来 12 个月收入的数据来源都不同。
+更大范围的样本在更低的水平上讲述了同样的故事。Dealroom 和 multiples.vc 追踪 1,303 家上市企业软件公司（包括小盘股）。它们的 EV/未来 12 个月收入中位数在 2025 年 9 月为 **2.9 倍**，2026 年 3 月为 **2.1 倍**，2026 年 9 月为 **2.2 倍**，低于 2023 年 10 月 2.3 倍的低谷。[^dealroom] BVP Emerging Cloud Index 网站在 2026-12-30 显示的平均收入倍数为 **8.4 倍**。这是 64 家公司企业价值与年化收入之比的简单平均，被少数极高的倍数拉高：根据该网站自己的公司列表，我们算出的中位数为 **5.0 倍**；按前瞻收入计算，平均为 6.9 倍，中位数为 4.3 倍（我们的计算）。[^bvp] 不同追踪者的中位数不可互换：样本范围、加权方式和未来 12 个月收入的数据来源都不同。
 
 2026 年初出现了一个新的驱动因素：担心 AI 智能体会侵蚀按席位计费的软件。报道将 2 月初的一轮急剧抛售与 AI 实验室推出的新智能体式产品联系起来，据报道软件与服务板块市值蒸发近 $1 万亿（媒体报道）。[^saas] 同一时期，具有 AI 敞口的数据与基础设施公司获得了重估：
 
@@ -549,7 +549,7 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 [^temporal]: The Next Web, "Temporal raises $550M Series E at $12.55B valuation," https://thenextweb.com/news/temporal-550m-series-e-12-55bn-valuation-lightspeed，发布 2026-09-14；检索 2026-11-01。
 [^cyera]: Cyera, "Cyera raises $600 million at $12 billion valuation…," https://www.cyera.com/press-releases/cyera-raises-600-million-at-12-billion-valuation-to-continue-building-the-trust-layer-for-the-ai-era，发布 2026-06；Goldman Sachs Asset Management，关于向 Cyera 投资 $400M 的新闻稿（"valued at over $12 billion"）, https://am.gs.com/en-au/advisors/news/press-release/2026/cyera-goldman-sachs-400m-investment-agentic-enterprise，发布 2026-09-22；SecurityWeek, "Cyera Raises $600 Million at $12 Billion Valuation," https://www.securityweek.com/cyera-raises-600-million-at-12-billion-valuation/amp/，发布 2026-06-10（约 80 倍 ARR，媒体报道）；检索 2026-12-03。
 [^supa]: Orrick, "Supabase Raises $500 Million at $10.5 Billion Valuation…," https://www.orrick.com/en/News/2026/06/Supabase-Raises-500-Million-at-10-5-Billion-Valuation-to-Accelerate-Lead-in-Agentic-Infrastructure，发布 2026-06；SiliconANGLE, "Database startup Supabase raises $150M, acquires Turso," https://siliconangle.com/2026/10/02/database-startup-supabase-raises-150m-acquires-turso/，发布 2026-10-02；Verdict, https://www.verdict.co.uk/supabase-150m-funding-turso-acquisition/，发布 2026-10-05（GIC 领投；未披露估值）；Sacra, Supabase 公司档案（ARR 估算约 $170M，2026 年 5 月）, https://sacra.com/c/supabase/，访问 2026-11-01；检索 2026-12-03。
-[^vast]: VAST Data, "VAST Series F Financing at $30 Billion Valuation," https://www.vastdata.com/press-releases/vast-series-f-financing-at-30-billion-valuation，发布 2026-04-21（FY2026 末承诺 ARR >$500M；累计订单 >$4B；公司披露）；Quartz, https://qz.com/nvidia-vast-data-series-f-billion-valuation-042226，发布 2026-04-22；检索 2026-11-01。
+[^vast]: VAST Data, "VAST Series F Financing at $30 Billion Valuation," https://www.vastdata.com/press-releases/vast-series-f-financing-at-30-billion-valuation，发布 2026-04-22（FY2026 末承诺 ARR >$500M；累计订单 >$4B；公司披露）；Quartz, https://qz.com/nvidia-vast-data-series-f-billion-valuation-042226，发布 2026-04-22；检索 2026-11-01。
 [^snorkel]: Snorkel AI, "Snorkel AI raises $350M to scale the data factory for frontier AI," https://snorkel.ai/press/snorkel-ai-raises-350m-to-scale-the-data-factory-for-frontier-ai/，发布 2026-09-22；检索 2026-11-01。
 [^fivetran]: Fivetran, "Fivetran and dbt Labs complete merger…," https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents，发布 2026-06-01；Sacra, Fivetran 和 dbt 公司档案（2021 年和 2022 年估值）, https://sacra.com/c/fivetran/ 和 https://sacra.com/c/dbt/；检索 2026-11-01。
 [^cooley]: Cooley LLP, "Q1 2026 Venture Financing Report," https://cooley.com/news/insight/2026/2026-04-29-q1-2026-venture-financing-report，发布 2026-04-29；检索 2026-11-01。百分比依据 JD Supra 的摘要，https://www.jdsupra.com/legalnews/q1-2026-venture-financing-report-39-9b-4833136/。
@@ -570,5 +570,5 @@ Everpure 51% 的增长（GAAP 总收入，Q3 FY2027，截至 2026-11-01 的季�
 [^cj22]: Jamin Ball, "Clouded Judgement 10.21.22," https://cloudedjudgement.substack.com/p/clouded-judgement-102122，发布 2022-10-21；检索 2026-11-01。
 [^cj25]: Jamin Ball, "Clouded Judgement 3.7.25," https://cloudedjudgement.substack.com/p/clouded-judgement-3725，发布 2025-03-07；检索 2026-11-01。
 [^cj26]: Jamin Ball, "Clouded Judgement 1.30.26," https://cloudedjudgement.substack.com/p/clouded-judgement-13026-software，发布 2026-01-30；检索 2026-11-01。
-[^bvp]: Bessemer Venture Partners, "The BVP Nasdaq Emerging Cloud Index," https://cloudindex.bvp.com/，页面未注明日期；检索 2026-11-01。
+[^bvp]: Bessemer Venture Partners, "The BVP Nasdaq Emerging Cloud Index," https://cloudindex.bvp.com/（平均收入倍数）和 https://cloudindex.bvp.com/companies（各公司的 EV/年化收入与 EV/前瞻收入），动态页面，未注明日期；检索 2026-12-30。中位数和前瞻平均值为我们根据公司列表的计算。
 [^saas]: Axios, "The AI disruption in software is here," https://www.axios.com/2026/02/03/ai-software-anthropic-stock-market，发布 2026-02-03；Bloomberg, "What's Behind the 'SaaSpocalypse' Plunge in Software Stocks," https://www.bloomberg.com/news/articles/2026-02-04/what-s-behind-the-saaspocalypse-plunge-in-software-stocks，发布 2026-02-04；检索 2026-11-01。市值损失数字为媒体报道。

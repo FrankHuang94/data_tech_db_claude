@@ -156,7 +156,7 @@ sequenceDiagram
 第二个问题是**时间上的排序**。为了支持快照读取和可串行化，每个事务都需要一个符合真实世界顺序的时间戳。然而各台机器的时钟并不一致，主要系统采取了四种方法：
 
 - **Spanner 的 TrueTime。** 每个 Google 数据中心都有配备 GPS 接收器和原子钟的时间主服务器。TrueTime API 返回的是一个*区间*（最早，最晚），而非单一时刻。在 2012 年的论文中，不确定度 ε 以锯齿状在约 1 到 7 ms 之间摆动，平均约 4 ms。[^spanner] 事务取区间上限作为其提交时间戳，然后等待不确定度过去（"提交等待/commit wait"），再释放锁。结果是**[外部一致性（external consistency）](../glossary.md#external-consistency)**：如果在真实时间中 T1 在 T2 开始之前提交，那么在全球范围内 T1 的时间戳都更小。代价是每个写事务需要等待几毫秒，外加专用硬件。
-- **混合逻辑时钟（HLC）。** CockroachDB 和 YugabyteDB 把普通的 NTP 同步物理时间与一个逻辑计数器结合起来；每当节点看到带有更晚时间戳的消息时，计数器就向前推进。[^hlc] 这不需要专用硬件。取而代之的是，系统假设一个*最大时钟偏移*（根据所引文档，CockroachDB 默认为 500 ms `[VERIFY: CockroachDB 25.x/26.x 中的当前默认值]`）。如果一次读取在其不确定性窗口内遇到某个值，它可能需要重启。[^crdb-clock] 代价是偶尔的重试，以及对不共享数据的事务而言比 Spanner 略弱的保证。好处是它可以在任何云上运行。
+- **混合逻辑时钟（HLC）。** CockroachDB 和 YugabyteDB 把普通的 NTP 同步物理时间与一个逻辑计数器结合起来；每当节点看到带有更晚时间戳的消息时，计数器就向前推进。[^hlc] 这不需要专用硬件。取而代之的是，系统假设一个*最大时钟偏移*（CockroachDB 默认为 500 ms，截至 v26.4 未变）。如果一次读取在其不确定性窗口内遇到某个值，它可能需要重启。[^crdb-clock] 代价是偶尔的重试，以及对不共享数据的事务而言比 Spanner 略弱的保证。好处是它可以在任何云上运行。
 - **中心化时间戳授时器（timestamp oracle）。** Google 为增量网页索引构建的 Percolator 在 Bigtable 之上运行 2PC，时间戳来自一个授时服务。[^percolator] TiDB 采用了这一模型。其 Placement Driver（PD）本身通过 Raft 复制，以批量方式分发严格递增的时间戳。[^tikv-tso] 这种方法简单且正确，但在多区域部署中，每个事务都要往返一次授时器领导者所在的位置。
 - **确定性排序（Calvin）。** Calvin（耶鲁大学，2012）先就*事务输入的顺序*达成一致，每批次只需一轮共识。随后每个副本以确定性方式执行该批次，无需 2PC。[^calvin] 这消除了提交时的协调，但要求事先知道每个事务的读写集合。其最知名的商业后继者 Fauna 已于 2025 年 5 月关闭服务。[^fauna]
 
@@ -269,11 +269,11 @@ flowchart LR
 
 | 系统（所有者） | 共识 | 时钟方法 | SQL 方言 | 许可证 | 部署方式 | 知名用户（公开） |
 |---|---|---|---|---|---|---|
-| Google Spanner | 每个 split 一个 Paxos 组 | TrueTime（GPS + 原子钟） | GoogleSQL；PostgreSQL 接口 `[VERIFY: 当前 PG 方言功能覆盖范围]` | 专有 | Google Cloud 托管；Spanner Omni 面向混合云、边缘和多云部署（2026 年 11 月 GA）[^spanner-omni] | Google 的 F1 广告后端[^spanner] |
+| Google Spanner | 每个 split 一个 Paxos 组 | TrueTime（GPS + 原子钟） | GoogleSQL；PostgreSQL 方言（子集：不支持触发器、扩展、保存点、部分索引和用户自定义函数）[^spanner-pg] | 专有 | Google Cloud 托管；Spanner Omni 面向混合云、边缘和多云部署（2026 年 11 月 GA）[^spanner-omni] | Google 的 F1 广告后端[^spanner] |
 | CockroachDB（Cockroach Labs） | 每个 range 一个 Raft 组 | HLC，最大偏移界限 | 兼容 PostgreSQL 线协议 | CockroachDB Enterprise（源码可得）；自 2024 年 11 月起对收入低于 $10M 的公司提供免费层[^crdb-license] | 自托管；CockroachDB Cloud | Netflix（380+ 个集群，厂商披露）、Hard Rock Digital[^crdb-netflix] |
 | YugabyteDB（Yugabyte） | 每个 tablet 一个 Raft 组 | HLC | 兼容 PostgreSQL（YSQL），另有类 Cassandra 的 YCQL | 数据库自 2019 年起采用 Apache 2.0；管理工具采用 Polyform[^yb-license] | 自托管；托管云 | Kroger、Paramount+（厂商案例研究）[^yb-customers] |
 | TiDB（PingCAP） | 每个 region 一个 Raft 组（TiKV） | PD 中的中心化时间戳授时器（Percolator 模型） | 兼容 MySQL | Apache 2.0[^tikv-tso] | 自托管；TiDB Cloud | Pinterest（HBase 迁移，厂商案例研究）[^tidb-pinterest] |
-| Aurora DSQL（AWS） | 复制日志；乐观裁决 `[VERIFY: AWS 文档所述的复制协议]` | AWS Time Sync Service（微秒级） | 兼容 PostgreSQL 的子集 | 专有 | AWS 无服务器；2025 年 5 月 GA[^dsql-ga] | 未找到旗舰级公开参考客户 `[VERIFY]` |
+| Aurora DSQL（AWS） | 分布式事务日志（journal），同步复制到三个可用区的存储；提交时进行乐观裁决；所引 AWS 文档未提及 Paxos 或 Raft[^dsql-arch] | AWS Time Sync Service（微秒级） | 兼容 PostgreSQL 的子集 | 专有 | AWS 无服务器；2025 年 5 月 GA[^dsql-ga] | Samsung Account（授权服务）、Okta、Global Payments（AWS 客户证言）[^dsql-ga] |
 | Vitess / PlanetScale | 无全局共识；每个分片使用 MySQL 复制 | 无全局时钟（每分片 MySQL） | MySQL | Vitess 采用 Apache 2.0，已从 CNCF 毕业；PlanetScale 是商业服务[^vitess] | 自托管 Vitess；PlanetScale 云（自 2025 年起也支持 Postgres）[^planetscale] | YouTube（Vitess 的发源地）[^vitess] |
 
 *图 4.8 — NewSQL 领域沿两条轴线分化：用谁的时钟，上谁的云。Spanner 和 DSQL 起初只在超大规模云厂商上提供（Spanner Omni 自 2026 年 11 月 GA 起已可在 Google Cloud 之外运行），而 CockroachDB、YugabyteDB 和 TiDB 可以在任何地方运行；与 Postgres 或 MySQL 的兼容性决定了大多数迁移。*
@@ -288,7 +288,7 @@ flowchart LR
 - **Vitess 和 PlanetScale** 是对 MySQL 做分片，而非取代它。PlanetScale 此后又推出了运行在本地 NVMe"Metal"节点上的 Postgres 服务，押注许多团队更想要一个快速的单写入者 Postgres，而不是分布式事务。[^planetscale]
 - **Neon 和 Aurora** 代表着解耦式单写入者这一替代路线。Neon 被 Databricks 以约 $1B 收购（媒体报道，2025 年 5 月宣布），现以 Lakebase 的名义提供。[^neon-deal] Microsoft 的 Azure HorizonDB 是一项基于解耦存储、兼容 Postgres 的服务，于 2026 年 11 月的 Ignite 大会上从预览版转为正式发布（GA）。[^horizondb-ga] [Postgres 复兴](../03-ai-data-stack/ch22-agents-and-data.md)主要沿着这一分支展开，而不是通过分布式 SQL。
 
-**采用现实。** 开发者压倒性地选择普通的 Postgres。对 2025 年 Stack Overflow 开发者调查的二手解读显示，约 55.6% 的受访者使用 PostgreSQL，在所有数据库中最高。[^so2025] 分布式 SQL 在单一写入者确实无法应付、或区域性宕机不可接受的场景中胜出：支付、游戏、电信、超大型 SaaS。在其他场景中，团队会纵向扩展、增加只读副本，并尽量推迟分片。融资记录显示了这种压力。Cockroach Labs 最后一次确认定价的融资是以 $5B 估值融资 $278M（媒体报道，2021 年 12 月），此后未发现新的融资轮次。[^crdb-series-f] Fauna 的管理层表示，全球数据库服务的资本密集度太高，难以继续独立融资（媒体报道）。[^fauna]
+**采用现实。** 开发者压倒性地选择普通的 Postgres。2025 年 Stack Overflow 开发者调查显示，全体受访者中有 55.6% 使用 PostgreSQL，在所有数据库中最高。[^so2025] 分布式 SQL 在单一写入者确实无法应付、或区域性宕机不可接受的场景中胜出：支付、游戏、电信、超大型 SaaS。在其他场景中，团队会纵向扩展、增加只读副本，并尽量推迟分片。融资记录显示了这种压力。Cockroach Labs 最后一次确认定价的融资是以 $5B 估值融资 $278M（媒体报道，2021 年 12 月），此后未发现新的融资轮次。[^crdb-series-f] Fauna 的管理层表示，全球数据库服务的资本密集度太高，难以继续独立融资（媒体报道）。[^fauna]
 
 <a id="history-and-trajectory"></a>
 ## 历史与发展轨迹
@@ -326,7 +326,7 @@ timeline
 | Cockroach Labs 最后一次确认的融资 | $278M F 轮，投后估值 $5B（2021 年 12 月） | 媒体报道 | CNBC 2021-12-16[^crdb-series-f] |
 | Databricks–Neon | 约 $1B（2025 年 5 月宣布） | 媒体报道 | TechRepublic[^neon-deal] |
 | Netflix 的 CockroachDB 规模 | 380+ 个集群 | 厂商披露 | Cockroach Labs，RoachFest 2024[^crdb-netflix] |
-| PostgreSQL 使用率，Stack Overflow 2025 调查 | 约 55.6% 的受访者 | 媒体报道（二手解读） `[VERIFY: 对照官方调查页面]` | [^so2025] |
+| PostgreSQL 使用率，Stack Overflow 2025 调查 | 全体受访者 55.6%；专业开发者 58.2% | 调查 | [^so2025] |
 
 *图 4.10 — 决定系统行为的数字是往返次数、仲裁规模和时钟界限，而不是节点数量。*
 
@@ -402,15 +402,16 @@ timeline
 [^vitess]: Cloud Native Computing Foundation, "CNCF announces Vitess graduation," https://www.cncf.io/announcements/2019/11/05/cloud-native-computing-foundation-announces-vitess-graduation/, 2019-11-05 发布；2026-11-01 检索。（Vitess 起源于 YouTube；Apache 2.0。）
 [^paxos]: L. Lamport, "Paxos Made Simple," ACM SIGACT News 32(4), https://lamport.azurewebsites.net/pubs/paxos-simple.pdf, 2001-12 发布；2026-11-01 检索。
 [^spanner]: J. C. Corbett et al., "Spanner: Google's Globally-Distributed Database," OSDI 2012, https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett (论文副本: https://courses.cs.duke.edu/spring15/cps210/readings/spanner-osdi2012.pdf ), 2012-10 发布；2026-11-01 检索。
+[^spanner-pg]: Google Cloud documentation, "The PostgreSQL language in Spanner," https://docs.cloud.google.com/spanner/docs/reference/postgresql/overview, 以及 "PostgreSQL interface," https://docs.cloud.google.com/spanner/docs/postgresql-interface, 日期不详；2026-12-30 检索。
 [^raft]: D. Ongaro and J. Ousterhout, "In Search of an Understandable Consensus Algorithm," USENIX ATC 2014, https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro, 2014-06 发布；2026-11-01 检索。
 [^hlc]: S. Kulkarni et al., "Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases," University at Buffalo tech report / OPODIS 2014, https://cse.buffalo.edu/tech-reports/2014-04.pdf, 2014 年发布；2026-11-01 检索。
-[^crdb-clock]: Cockroach Labs, "Clock management in CockroachDB" (blog), https://www.cockroachlabs.com/blog/clock-management-cockroachdb/, 发布日期不详；以及 CockroachDB v20.1 docs, "Common errors," https://www.cockroachlabs.com/docs/v20.1/common-errors, 日期不详；2026-11-01 检索。
+[^crdb-clock]: Cockroach Labs, "Clock management in CockroachDB" (blog), https://www.cockroachlabs.com/blog/clock-management-cockroachdb/, 发布日期不详；以及 CockroachDB v26.4 docs, "cockroach start"（`--max-offset` 参数）, https://www.cockroachlabs.com/docs/stable/cockroach-start, 日期不详；2026-12-30 检索。
 [^percolator]: D. Peng and F. Dabek, "Large-scale Incremental Processing Using Distributed Transactions and Notifications," OSDI 2010, https://www.usenix.org/conference/osdi10/large-scale-incremental-processing-using-distributed-transactions-and-notifications, 2010-10 发布；2026-11-01 检索。
 [^tikv-tso]: TiKV project, "Timestamp Oracle" (deep dive), https://tikv.org/deep-dive/distributed-transaction/timestamp-oracle/, 日期不详；PingCAP docs, "TimeStamp Oracle (TSO) in TiDB," https://docs.pingcap.com/tidb/dev/tso/, 日期不详；许可证信息依据 dbdb.io, https://dbdb.io/db/tidb/revisions/9 ；2026-11-01 检索。
 [^calvin]: A. Thomson et al., "Calvin: Fast Distributed Transactions for Partitioned Database Systems," SIGMOD 2012, https://cs.yale.edu/homes/thomson/publications/calvin-sigmod12.pdf, 2012-05 发布；2026-11-01 检索。
 [^fauna]: InfoWorld, "Fauna to shut down FaunaDB service in May," https://www.infoworld.com/article/3853569/fauna-to-shut-down-faunadb-service-in-may.html, 2025-03 发布；Fauna, "Fauna Service End of Life FAQ," https://docs.fauna.com/fauna/current/eol-faq, 2025 年发布；2026-11-01 检索。
-[^dsql-arch]: AWS Database Blog, "Everything you don't need to know about Amazon Aurora DSQL: Part 2 – Shallow view," https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-2-shallow-view, 2025 年发布；2026-11-01 检索。
-[^dsql-ga]: AWS, "Amazon Aurora DSQL is now generally available" (What's New), https://aws.amazon.com/about-aws/whats-new/2025/05/amazon-aurora-dsql-generally-available, 2025-05-27 发布；AWS press release via Business Wire, https://www.businesswire.com/news/home/20250527678337/en, 2025-05-27 发布；2026-11-01 检索。
+[^dsql-arch]: AWS Database Blog, "Everything you don't need to know about Amazon Aurora DSQL: Part 2 – Shallow view," https://aws.amazon.com/blogs/database/everything-you-dont-need-to-know-about-amazon-aurora-dsql-part-2-shallow-view, 2025 年发布；以及 Aurora DSQL User Guide, "Resilience in Amazon Aurora DSQL," https://docs.aws.amazon.com/aurora-dsql/latest/userguide/disaster-recovery-resiliency.html, 和 "Concurrency control in Aurora DSQL," https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-concurrency-control.html, 日期不详；2026-12-30 检索。
+[^dsql-ga]: AWS, "Amazon Aurora DSQL is now generally available" (What's New), https://aws.amazon.com/about-aws/whats-new/2025/05/amazon-aurora-dsql-generally-available, 2025-05-27 发布；AWS press release via Business Wire, https://www.businesswire.com/news/home/20250527678337/en, 2025-05-27 发布；客户证言见 Aurora DSQL 产品页, https://aws.amazon.com/rds/aurora/dsql/, 日期不详；2026-12-30 检索。
 [^gilbert-lynch]: S. Gilbert and N. Lynch, "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services," ACM SIGACT News 33(2), https://dl.acm.org/doi/10.1145/564585.564601, 2002-06 发布；2026-11-01 检索。
 [^brewer12]: E. Brewer, "CAP Twelve Years Later: How the 'Rules' Have Changed," IEEE Computer (republished by InfoQ), https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/, 2012-05 发布；2026-11-01 检索。
 [^abadi]: D. Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design," IEEE Computer 45(2), https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf, 2012-02 发布；2026-11-01 检索。
@@ -423,7 +424,7 @@ timeline
 [^tidb-pinterest]: PingCAP, "Pinterest lowers infrastructure costs 80% with TiDB" (case study), https://www.pingcap.com/case-study/pinterest-lowers-infrastructure-costs-80-with-tidb/, 日期不详；PingCAP event page, https://www.pingcap.com/event/how-pinterest-used-tidb-to-modernize-their-hbase-workloads/, 日期不详；2026-11-01 检索。厂商披露。
 [^planetscale]: PlanetScale, "PlanetScale for Postgres is now GA," https://planetscale.com/blog/planetscale-for-postgres-is-generally-available, 2025 年发布；InfoQ, "PlanetScale Metal Postgres," https://infoq.com/news/2025/10/planetscale-metal-postgres, 2025-10 发布；2026-11-01 检索。
 [^neon-deal]: TechRepublic, "Databricks to Acquire Neon in $1 Billion Deal," https://www.techrepublic.com/article/news-databricks-neon-acquisition/, 2025-05-15 发布；2026-11-01 检索（与 `data/ma_deals.csv` 一致）。
-[^so2025]: Stack Overflow 2025 开发者调查的二手解读：data-bene.io, "Most Desired Database Three Years Running," https://www.data-bene.io/en/blog/most-desired-database-three-years-running-postgresqls-developer-appeal/, 2025 年发布；Vonng, "PostgreSQL in the 2025 SO survey," https://blog.vonng.com/en/pg/so2025-pg/, 2025 年发布；2026-11-01 检索。未检索官方调查页面；各来源对 55.6% 指的是全部受访者还是专业开发者说法不一。
+[^so2025]: Stack Overflow, "2025 Developer Survey — Technology: Databases," https://survey.stackoverflow.co/2025/technology#1-databases, 2025-07 发布；2026-12-30 检索。数字读取自"All Respondents"与"Professional Developers"两张图。
 [^crdb-series-f]: CNBC, "Software start-up Cockroach Labs doubles valuation in latest funding," https://www.cnbc.com/2021/12/16/software-start-up-cockroach-labs-doubles-valuation-in-latest-funding.html, 2021-12-16 发布；2026-11-01 检索（与 `data/private_funding.csv` 一致）。
 [^jepsen-tidb]: Jepsen (K. Kingsbury), "TiDB 2.1.7," https://jepsen.io/analyses/tidb-2.1.7, 2019 年发布；2026-11-01 检索。
 [^spanner-omni]: Google Cloud, "What's new across Google's Agentic Data Cloud," Google Cloud blog, https://cloud.google.com/blog/products/databases/whats-new-across-googles-agentic-data-cloud, 2026-11-04 发布；2026-12-03 检索。GA 为公司披露。
