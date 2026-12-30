@@ -1,0 +1,55 @@
+<svg class="dia pic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 412" role="img" aria-label="Timeline: the report sees the old version, five hundred dollars, from start to finish; the payment writes a new version, three hundred and eighty, midway; a query that starts later sees the new version; the old version is cleaned up only when nobody is reading it." font-family="'Source Sans 3',sans-serif"><title>At the same moment, both answers are right</title><defs><pattern id="mvcc-h1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F4F6F8"/><path d="M0 0V7" stroke="#6B7580" stroke-width="1.2"/></pattern></defs><rect width="1000" height="412" fill="#fff"/><polyline points="176.0,352.0 984.0,352.0" fill="none" stroke="#20262D" stroke-width="1.4"  stroke-linejoin="round" />
+<polyline points="176.0,352.0 176.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="176" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">0</text>
+<polyline points="256.0,352.0 256.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="256" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">1</text>
+<polyline points="336.0,352.0 336.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="336" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">2</text>
+<polyline points="416.0,352.0 416.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="416" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">3</text>
+<polyline points="496.0,352.0 496.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="496" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">4</text>
+<polyline points="576.0,352.0 576.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="576" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">5</text>
+<polyline points="656.0,352.0 656.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="656" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">6</text>
+<polyline points="736.0,352.0 736.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="736" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">7</text>
+<polyline points="816.0,352.0 816.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="816" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">8</text>
+<polyline points="896.0,352.0 896.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="896" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">9</text>
+<polyline points="976.0,352.0 976.0,358.0" fill="none" stroke="#20262D" stroke-width="1.3"  stroke-linejoin="round" />
+<text x="976" y="375" font-size="14" font-weight="400" text-anchor="middle" fill="#46505B">10</text>
+<text x="20" y="375" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">Time (minutes)</text>
+<text x="20" y="44" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">Rows in the table</text>
+<rect x="176.0" y="24.0" width="320.0" height="30.0" rx="3" fill="#B4CFFA" stroke="#1F4F9E" stroke-width="1.3" />
+<rect x="496.0" y="24.0" width="400.0" height="30.0" rx="3" fill="url(#mvcc-h1)" stroke="#6B7580" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="336" y="45" font-size="16" font-weight="700" text-anchor="middle" fill="#20262D">Version A: balance $500 (current)</text>
+<text x="704" y="45" font-size="16" font-weight="400" text-anchor="middle" fill="#20262D" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">Version A: out of date, but still being read</text>
+<rect x="496.0" y="62.0" width="488.0" height="30.0" rx="3" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.3" />
+<text x="736" y="83" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">Version B: balance $380 (current)</text>
+<circle cx="514" cy="39" r="12" fill="#1F57B8" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="6" x="514" y="44" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<path d="M616.0 112V262" stroke="#D55E00" stroke-width="2.2"/>
+<text x="20" y="142" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">Month-end report</text>
+<rect x="256.0" y="122.0" width="560.0" height="28.0" rx="14" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.3" />
+<text x="272" y="142" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">sees version A from start to finish: $500</text>
+<circle cx="616.0" cy="136" r="6" fill="#D55E00" stroke="#fff" stroke-width="1.6"/>
+<text x="20" y="192" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">Payment</text>
+<rect x="416.0" y="172.0" width="80.0" height="28.0" rx="14" fill="#B3E6C6" stroke="#1B7040" stroke-width="1.3" />
+<text x="427" y="192" font-size="14.5" font-weight="700" text-anchor="start" fill="#20262D">writes B</text>
+<text x="504" y="192" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">no waiting</text>
+<text x="20" y="242" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">New query</text>
+<rect x="576.0" y="222.0" width="80.0" height="28.0" rx="14" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.3" />
+<circle cx="616.0" cy="236" r="6" fill="#D55E00" stroke="#fff" stroke-width="1.6"/>
+<text x="666" y="242" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">sees version B: $380</text>
+<text x="616" y="282" font-size="16" font-weight="700" text-anchor="middle" fill="#D55E00">same moment, both answers right</text>
+<text x="20" y="320" font-size="16" font-weight="700" text-anchor="start" fill="#46505B">With locks instead</text>
+<rect x="416.0" y="302.0" width="400.0" height="28.0" rx="14" fill="#fff" stroke="#6B7580" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="616" y="322" font-size="15" font-weight="400" text-anchor="middle" fill="#46505B">payment blocked by the report, 5 minutes of waiting</text>
+<rect x="816.0" y="302.0" width="80.0" height="28.0" rx="14" fill="#B3E6C6" stroke="#1B7040" stroke-width="1.3" />
+<text x="856" y="322" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">writes</text>
+<path d="M896 18V100" stroke="#6B7580" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="902" y="114" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">old version</text>
+<text x="902" y="132.6" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">cleaned up</text>
+<text x="20" y="402" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Rule: a query sees only versions committed before it began. Times are illustrative. PostgreSQL keeps old versions in the table and reclaims them with VACUUM.</text></svg>

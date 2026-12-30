@@ -1,4 +1,4 @@
-"""Chinese-language SVG charts for the executive overview, drawn from data/*.csv.
+"""SVG charts for the executive overview, drawn from data/*.csv. Labels are Chinese; exec_overview_en.py supplies the English ones.
 
 Charts are plain inline SVG so they stay vector-sharp in print and use the page's web fonts.
 Palette: Okabe-Ito subset, validated for colour-blind separation on white.
@@ -27,12 +27,23 @@ def f(x) -> float | None:
         return None
 
 
+LANG = None              # None = Chinese; exec_overview_en.Charts swaps the words and leaves the drawing code alone
+
+
 def t(x, y, s, size=11, anchor="start", color=INK, weight=400, extra="") -> str:
+    if LANG:
+        return "".join(_t(*a[:4], a[5], color, a[4], extra) for a in LANG.labels(x, y, str(s), size, weight, anchor))
+    return _t(x, y, s, size, anchor, color, weight, extra)
+
+
+def _t(x, y, s, size, anchor, color, weight, extra) -> str:
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{color}" '
             f'font-weight="{weight}" {extra}>{html.escape(str(s))}</text>')
 
 
 def svg(w, h, body, label) -> str:
+    if LANG:
+        label = LANG.aria(label)
     return (f'<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}" '
             f'xmlns="http://www.w3.org/2000/svg">{body}</svg>')
 

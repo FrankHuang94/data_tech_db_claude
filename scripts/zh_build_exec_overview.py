@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build the ~50-page Chinese executive overview PDF.
+"""Build the executive overview PDF. This file holds the machinery and the Chinese edition's strings;
+build_exec_overview.py reuses all of it for the English edition.
 
 Source   : Chinese translation/executive-overview/*.md  (one file per part, one `=== id` block per printed page)
 Charts   : scripts/zh_exec_overview_charts.py (vector SVG drawn from data/*.csv)
-Diagrams : inline SVG below, plus the {{flow}}, {{stack}} and {{kpi}} macros
+Diagrams : scripts/zh_exec_overview_diagrams.py, plus the {{flow}}, {{stack}} and {{kpi}} macros
+Pictures : scripts/zh_exec_overview_pictures.py (run it first if a drawing changes)
 Output   : Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf
 
 Every block is exactly one A4 page, so contents page numbers are exact. The renderer measures each page and the
@@ -32,11 +34,20 @@ from zh_exec_overview_pictures import OUT as PIC_DIR, PARTS as PIC_PARTS, ROWS a
 from svgkit import C as PIC_COLORS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "Chinese translation" / "executive-overview"
-OUT = ROOT / "Chinese translation" / "AI-Data-Atlas-zh-executive-overview.pdf"
-PARTS = {
-    "0": "先看这里", "A": "全局图景", "B": "技术基础", "C": "AI 数据栈", "D": "关键公司",
-    "E": "商业、估值与并购", "F": "历史与未来", "G": "对 Everpure 的启示", "H": "会议工具箱",
+# Everything that differs between languages. build_exec_overview.py has the English counterpart.
+ZH = {
+    "html": "zh-CN", "src": ROOT / "Chinese translation" / "executive-overview",
+    "out": ROOT / "Chinese translation" / "AI-Data-Atlas-zh-executive-overview.pdf",
+    "pictures": PIC_DIR, "pic_parts": {n: nm for n, (nm, _) in PIC_PARTS.items()}, "pic_rows": PIC_ROWS,
+    "fonts": ("noto-serif-sc", "noto-sans-sc"), "css": lambda css: css,
+    "nowrap": 11, "zoom": 1.12,                     # a first table column no longer than this never wraps; largest page scale
+    "parts": {"0": "先看这里", "A": "全局图景", "B": "技术基础", "C": "AI 数据栈", "D": "关键公司",
+              "E": "商业、估值与并购", "F": "历史与未来", "G": "对 Everpure 的启示", "H": "会议工具箱"},
+    "gap": "　", "finish": lambda h: h, "fig": "图 {}", "page": "第 {} 页", "picture": "图解", "table": ("部件", "它做什么", "怎么做到"),
+    "refs": "<b>深入阅读</b>：第 {} 章。", "sources": "<b>资料</b>：{}", "see": "<b>看原件</b>：{}。", "see_sep": "；",
+    "running": "AI 数据图谱 · 高管速览　|　数据截至 2026-12-03，12-30 核对", "title": "AI 数据图谱 · 高管速览", "cover": "封面",
+    "subject": "AI Data Atlas executive overview (Simplified Chinese), data as of 2026-12-03",
+    "count": lambda text: f"{len(re.findall(r'[\u4e00-\u9fff]', text)):,} Chinese characters",
 }
 
 CSS = """
@@ -109,7 +120,7 @@ sup { font-size: 70%; line-height: 0; }
 """
 
 
-# Keep each heading with the block below it, then nudge each page's scale (0.94-1.12) so it fills the sheet evenly.
+# Keep each heading with the block below it, then nudge each page's scale (0.94 to L['zoom']) so it fills the sheet evenly.
 FIT_JS = """
 window.fitPages = () => document.querySelectorAll('.bd').forEach((b) => {
   const wrap = (els) => { const g = document.createElement('div'); g.className = 'grp'; els[0].before(g); els.forEach((e) => g.append(e)); };
@@ -120,8 +131,8 @@ window.fitPages = () => document.querySelectorAll('.bd').forEach((b) => {
   const pg = b.parentElement, H = (e) => e.getBoundingClientRect().height;
   const room = pg.querySelector('.ft').getBoundingClientRect().top - pg.querySelector('.hd').getBoundingClientRect().bottom - 9;
   b.querySelectorAll('table').forEach((tb) => { const c = [...tb.querySelectorAll('tbody td:first-child')];
-    if (c.length && Math.max(...c.map((x) => x.textContent.length)) <= 11) c.forEach((x) => { x.style.whiteSpace = 'nowrap'; }); });
-  for (let z = 1.12; z >= 0.94; z -= 0.01) {
+    if (c.length && Math.max(...c.map((x) => x.textContent.length)) <= NOWRAP) c.forEach((x) => { x.style.whiteSpace = 'nowrap'; }); });
+  for (let z = ZMAX; z >= 0.94; z -= 0.01) {
     b.style.zoom = z.toFixed(2);
     const k = [...b.children];
     if (k.reduce((s, e) => s + H(e), 0) + (8 * (k.length - 1) + 12) * z <= room) break;
@@ -130,7 +141,7 @@ window.fitPages = () => document.querySelectorAll('.bd').forEach((b) => {
 """
 
 
-def macro(text: str, store: dict[str, str]) -> str:
+def macro(text: str, store: dict[str, str], L: dict) -> str:
     def hold(h: str) -> str:
         k = f"HOLD{len(store)}HOLD"
         store[k] = h
@@ -168,7 +179,7 @@ def macro(text: str, store: dict[str, str]) -> str:
         kind, name, cap = m.group(1), m.group(2), m.group(3).strip()
         h = (CHARTS[name]() if kind == "chart" else DIAGRAMS[name]())
         store["n"] = str(int(store.get("n", "0")) + 1)
-        return hold(f'<div class="fig">{h}<div class="cap"><b>图 {store["n"]}</b>　{cap}</div></div>')
+        return hold(f'<div class="fig">{h}<div class="cap"><b>{L["fig"].format(store["n"])}</b>{L["gap"]}{cap}</div></div>')
 
     # no gap between a bold run ending in full-width punctuation and the Chinese text after it
     text = re.sub(r"(\*\*[^*\n]+[。：？！]\*\*) (?=\S)", r"\1", text)
@@ -178,17 +189,17 @@ def macro(text: str, store: dict[str, str]) -> str:
     def picture(m):
         """A 图解 drawing with its caption; the parts table is printed separately by {{rows:...}}."""
         name, cap = m.group(1), m.group(2).strip()
-        h = (PIC_DIR / f"{name}.svg").read_text(encoding="utf-8")
+        h = (L["pictures"] / f"{name}.svg").read_text(encoding="utf-8")
         store["n"] = str(int(store.get("n", "0")) + 1)
-        return hold(f'<div class="fig pic">{h}<div class="cap"><b>图 {store["n"]}</b>　{cap}</div></div>')
+        return hold(f'<div class="fig pic">{h}<div class="cap"><b>{L["fig"].format(store["n"])}</b>{L["gap"]}{cap}</div></div>')
 
     def rows(m):
         out = []
         for name in m.group(1).split(","):
-            for n, what, how in PIC_ROWS[name.strip()]:
-                nm, role = PIC_PARTS[n]
+            for n, what, how in L["pic_rows"][name.strip()]:
+                nm, role = L["pic_parts"][n], PIC_PARTS[n][1]
                 out.append(f'<tr><td><span class="ball" style="background:{PIC_COLORS[role][3]}">{n}</span></td><td><b>{nm}</b></td><td>{what}</td><td>{how}</td></tr>')
-        return hold(f'<table class="parts"><thead><tr><th></th><th>部件</th><th>它做什么</th><th>怎么做到</th></tr></thead><tbody>{"".join(out)}</tbody></table>')
+        return hold(f'<table class="parts"><thead><tr><th></th>{"".join(f"<th>{h}</th>" for h in L["table"])}</tr></thead><tbody>{"".join(out)}</tbody></table>')
 
     text = re.sub(r"\{\{pic:(\w+)\|(.*?)\}\}", picture, text, flags=re.S)
     text = re.sub(r"\{\{rows:([\w, ]+)\}\}", rows, text)
@@ -202,9 +213,9 @@ def macro(text: str, store: dict[str, str]) -> str:
     return text
 
 
-def load_pages() -> list[dict]:
+def load_pages(src: Path = ZH["src"]) -> list[dict]:
     pages = []
-    for fp in sorted(SRC.glob("[0-9]*.md")):
+    for fp in sorted(src.glob("[0-9]*.md")):
         for block in re.split(r"^=== ", fp.read_text(encoding="utf-8"), flags=re.M)[1:]:
             head, _, body = block.partition("\n")
             pid, part = head.split()
@@ -216,9 +227,9 @@ def load_pages() -> list[dict]:
     return pages
 
 
-def render(pages: list[dict], fonts: Path | None) -> str:
+def render(pages: list[dict], fonts: Path | None, L: dict = ZH) -> str:
     links = []
-    for fam in ("noto-serif-sc", "noto-sans-sc"):
+    for fam in L["fonts"]:
         for w in ("400", "700"):
             p = fonts / fam / f"{w}.css" if fonts else None
             if p and p.exists():
@@ -230,7 +241,7 @@ def render(pages: list[dict], fonts: Path | None) -> str:
         if p["id"] == "cover":
             out.append(f'<section class="pg cover" id="p-cover">{p["body"]}</section>')
             continue
-        body = re.sub(r"\[\[p:([\w-]+)\]\]", lambda m: f'<a href="#p-{m.group(1)}">第 {number[m.group(1)]} 页</a>', p["body"])
+        body = re.sub(r"\[\[p:([\w-]+)\]\]", lambda m: f'<a href="#p-{m.group(1)}">{L["page"].format(number[m.group(1)])}</a>', p["body"])
         if "[[TOC]]" in body:
             rows, cur = [], None
             for j, q in enumerate(pages, 1):
@@ -238,45 +249,46 @@ def render(pages: list[dict], fonts: Path | None) -> str:
                     continue
                 if q["part"] != cur:
                     cur = q["part"]
-                    rows.append(f'<div class="tp">{cur + "　" if cur != "0" else ""}{PARTS[cur]}</div>')
+                    rows.append(f'<div class="tp">{cur + L["gap"] if cur != "0" else ""}{L["parts"][cur]}</div>')
                 sub = ' class="sub"' if q["id"].startswith("pic-") else ""
                 rows.append(f'<a href="#p-{q["id"]}"{sub}>{html.escape(q.get("toc", q["title"]))}<i></i><span>{j}</span></a>')
             store["TOCHOLD"] = f'<div class="toc">{"".join(rows)}</div>'
             body = body.replace("[[TOC]]", "\n\nTOCHOLD\n\n")
-        h = markdown.markdown(macro(body, store), extensions=["extra", "sane_lists"])
+        h = markdown.markdown(macro(body, store, L), extensions=["extra", "sane_lists"])
         for k, v in store.items():
             if k != "n":
                 h = h.replace(f"<p>{k}</p>", v)
         assert "HOLD" not in h, f"unexpanded placeholder on page {p['id']}"
         for bad in (":::", "{{", "|||"):
             assert bad not in h, f"unexpanded macro {bad!r} on page {p['id']}"
+        h = L["finish"](h)
         lead = f'<div class="lead">{p["lead"]}</div>' if p.get("lead") else ""
-        refs = f'<b>深入阅读</b>：第 {p["refs"]} 章。' if p.get("refs") else ""
-        src = f'<b>资料</b>：{p["src"].replace("`", "")}' if p.get("src") else ""
+        refs = L["refs"].format(p["refs"]) if p.get("refs") else ""
+        src = L["finish"](L["sources"].format(p["src"].replace("`", ""))) if p.get("src") else ""
         see = ""
         if p.get("see"):
-            refs_out = [x.strip().rsplit(" ", 1) for x in p["see"].split("；")]
-            see = "　<b>看原件</b>：" + "；".join(f'<a href="{u}">{html.escape(n)}</a>' for n, u in refs_out) + "。"
+            found = re.findall(r"\s*(.+?) (https?://[^\s；;]+)[；;]?", p["see"])
+            see = L["gap"] + L["see"].format(L["see_sep"].join(f'<a href="{u}">{html.escape(n)}</a>' for n, u in found))
         is_pic = p["id"].startswith("pic-")
-        tag = (f'{p["part"]} · {PARTS[p["part"]]}' if p["part"] != "0" else PARTS["0"]) + (" · 图解" if is_pic else "")
-        out.append(f'<section class="pg{" pic" if is_pic else ""}" id="p-{p["id"]}"><div class="hd"><b>{tag}</b><span>AI 数据图谱 · 高管速览　|　数据截至 2026-12-03，12-30 核对</span></div>'
-                   f'<div class="bd"><h1>{'<span class="pt">图解</span>' if is_pic else ""}{p["title"]}</h1>{lead}{h}</div>'
-                   f'<div class="ft"><span class="s">{refs}{"　" if refs and src else ""}{src}{see}</span><span class="n">{i}</span></div></section>')
-    return (f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 数据图谱 · 高管速览</title>{"".join(links)}'
-            f"<style>{CSS}</style></head><body>{''.join(out)}<script>{FIT_JS}</script></body></html>")
+        tag = (f'{p["part"]} · ' if p["part"] != "0" else "") + L["parts"][p["part"]] + (f' · {L["picture"]}' if is_pic else "")
+        out.append(f'<section class="pg{" pic" if is_pic else ""}" id="p-{p["id"]}"><div class="hd"><b>{tag}</b><span>{L["running"]}</span></div>'
+                   f'<div class="bd"><h1>{f'<span class="pt">{L["picture"]}</span>' if is_pic else ""}{p["title"]}</h1>{lead}{h}</div>'
+                   f'<div class="ft"><span class="s">{refs}{L["gap"] if refs and src else ""}{src}{see}</span><span class="n">{i}</span></div></section>')
+    return (f'<!DOCTYPE html><html lang="{L["html"]}"><head><meta charset="utf-8"><title>{L["title"]}</title>{"".join(links)}'
+            f"<style>{L['css'](CSS)}</style></head><body>{''.join(out)}<script>{FIT_JS.replace('NOWRAP', str(L['nowrap'])).replace('ZMAX', str(L['zoom']))}</script></body></html>")
 
 
-def main() -> int:
+def main(L: dict = ZH) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fonts", type=Path, default=None)
-    ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--out", type=Path, default=L["out"])
     ap.add_argument("--keep", type=Path, default=None)
     a = ap.parse_args()
     build = a.keep or Path(tempfile.mkdtemp(prefix="zhexec-"))
     build.mkdir(parents=True, exist_ok=True)
-    pages = load_pages()
+    pages = load_pages(L["src"])
     page_html = build / "overview.html"
-    page_html.write_text(render(pages, a.fonts), encoding="utf-8")
+    page_html.write_text(render(pages, a.fonts, L), encoding="utf-8")
     r = subprocess.run(["node", str(ROOT / "scripts" / "zh_exec_overview_render.js"), str(page_html), str(a.out)],
                        check=True, capture_output=True, text=True)
     fit = json.loads(r.stdout)
@@ -290,23 +302,22 @@ def main() -> int:
     parent, cur = None, None
     for i, p in enumerate(pages):
         if p["id"] == "cover":
-            w.add_outline_item("封面", 0)
+            w.add_outline_item(L["cover"], 0)
             continue
         if p["part"] != cur:
             cur = p["part"]
-            parent = w.add_outline_item(PARTS[cur] if cur == "0" else f"{cur}　{PARTS[cur]}", i)
+            parent = w.add_outline_item(("" if cur == "0" else cur + L["gap"]) + L["parts"][cur], i)
         w.add_outline_item(p.get("toc", p["title"]), i, parent=parent)
     w.page_mode = "/UseOutlines"
-    w.add_metadata({"/Title": "AI 数据图谱 · 高管速览", "/Subject": "AI Data Atlas executive overview (Simplified Chinese), data as of 2026-12-03"})
+    w.add_metadata({"/Title": L["title"], "/Subject": L["subject"]})
     w.compress_identical_objects()
     with open(a.out, "wb") as fh:
         w.write(fh)
-    drawn = {n: set(re.findall(r'data-n="(\d+)"', (PIC_DIR / f"{n}.svg").read_text(encoding="utf-8"))) for n in PIC_ROWS}
-    for n, r_ in PIC_ROWS.items():      # every number drawn is explained, and the reverse
+    drawn = {n: set(re.findall(r'data-n="(\d+)"', (L["pictures"] / f"{n}.svg").read_text(encoding="utf-8"))) for n in L["pic_rows"]}
+    for n, r_ in L["pic_rows"].items():      # every number drawn is explained, and the reverse
         assert drawn[n] == {str(x[0]) for x in r_} or (n == "mvcc" and drawn[n] == {"6"}), f"{n}: drawn {drawn[n]} vs table {[x[0] for x in r_]}"
         assert any(f"{{{{pic:{n}|" in q["body"] for q in pages), f"picture {n} is not used"
-    chars = sum(len(re.findall(r"[\u4e00-\u9fff]", p["body"])) for p in pages)
-    print(f"{a.out.name}: {len(pages)} pages, {a.out.stat().st_size / 1e6:.1f} MB, {chars:,} Chinese characters, {len(bad)} overflowing pages")
+    print(f"{a.out.name}: {len(pages)} pages, {a.out.stat().st_size / 1e6:.1f} MB, {L['count'](' '.join(p['body'] for p in pages))}, {len(bad)} overflowing pages")
     return 1 if bad else 0
 
 

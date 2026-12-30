@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explanatory drawings for the Chinese executive overview (the 图解 pages).
+"""Explanatory drawings for the executive overview (the 图解 / Picture pages), in Chinese; exec_overview_en.py supplies the English labels.
 
 Every position, count and timing that matters comes from a small model in this file, not from hand placement, so the
 numbers printed on a picture are the numbers that produced it. Run it to regenerate the SVG files:
@@ -43,6 +43,7 @@ PARTS = {
 ROWS: dict[str, list[tuple[int, str, str]]] = {}
 PICS: dict = {}
 S: Svg = None  # type: ignore
+LANG = None              # None = Chinese; exec_overview_en.Pictures swaps the words and leaves the drawing code alone
 
 
 def pic(name: str, h: int, title: str, desc: str, rows):
@@ -50,11 +51,15 @@ def pic(name: str, h: int, title: str, desc: str, rows):
     def deco(fn):
         def make() -> str:
             global S
-            S = Svg(W, h, name, title, desc)
+            S = Svg(W, h, name, *(LANG.title(name) if LANG else (title, desc)))
             S.ts, S.br = 16.5, 14
             S.view(1, 0, 0)
+            if LANG:
+                S.tr = LANG.labels(name)
             fn()
-            return S.out().replace("Inter, Helvetica, Arial, sans-serif", "'Noto Sans SC','WenQuanYi Zen Hei',sans-serif").replace(
+            if LANG:
+                S.h = LANG.height(name, S.h)
+            return S.out().replace("Inter, Helvetica, Arial, sans-serif", LANG.font if LANG else "'Noto Sans SC','WenQuanYi Zen Hei',sans-serif").replace(
                 "<svg ", '<svg class="dia pic" ', 1)
         PICS[name], ROWS[name] = make, rows
         return make
@@ -1311,12 +1316,13 @@ def journey():
     foot(616, "橙色为同一笔订单。到达时间为典型量级，逐步累加；副本数未计备份和存储系统内部的冗余。姓名与金额为虚构。")
 
 
-def build(names=None):
-    OUT.mkdir(parents=True, exist_ok=True)
+def build(names=None, out=None):
+    out = out or OUT
+    out.mkdir(parents=True, exist_ok=True)
     for n in names or PICS:
         svg = PICS[n]()
         svg = re.sub(r'viewBox="0 0 (\d+) \d+"', lambda m: f'viewBox="0 0 {m.group(1)} {S.h}"', svg, count=1)
-        (OUT / f"{n}.svg").write_text(svg, encoding="utf-8")
+        (out / f"{n}.svg").write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":

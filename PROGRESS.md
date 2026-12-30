@@ -23,6 +23,15 @@
 - **Deal file:** four closed deals added (178 rows); medians recomputed.
 - **Not covered:** 89 rows in `data/*.csv` still carry a marker (list in `meta/open-questions.md`).
 
+## 📗 English executive overview (2026-12-30)
+
+`AI-Data-Atlas-executive-overview.pdf`: the Chinese overview in English, 68 A4 pages with the same page ids, page numbers, 15 pictures, 12 charts and 10 diagrams.
+
+- **Source:** `executive-overview/*.md` (same nine files and `=== id` blocks as the Chinese source); pictures in `executive-overview/pictures/`, redrawn on every build.
+- **One drawing code, two languages:** `scripts/exec_overview_en.py` maps every Chinese label in the pictures, charts and diagrams to English; a label without an entry stops the build. Shapes and computed numbers are identical in both editions.
+- **Build:** `python3 scripts/build_exec_overview.py --fonts <@fontsource folder>` (Source Serif 4, Source Sans 3). It fails if page ids or order differ from the Chinese edition or if any page overflows.
+- **Checks:** every number compared with the Chinese edition page by page; tables, lists, boxes, figures and links counted per page.
+
 ## 📘 Chinese executive overview (2026-12-29)
 
 `Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf`: 68 A4 pages (55 text pages plus 13 illustrated 图解 pages added 2026-12-30), one topic per page, written for fast learning (not an excerpt of the 1,021-page book). Text facts are the atlas's own, as of 2026-12-03; the 图解 pages were drawn from primary sources opened on 2026-12-30.

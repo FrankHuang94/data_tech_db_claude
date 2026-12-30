@@ -1,4 +1,4 @@
-"""Original Chinese-label SVG diagrams for the executive overview."""
+"""Original SVG diagrams for the executive overview. Labels are Chinese; exec_overview_en.py supplies the English ones."""
 from __future__ import annotations
 
 from zh_exec_overview_charts import BLUE, GREEN, GREY, GRID, INK, MUTED, ORANGE, VERM, svg, t

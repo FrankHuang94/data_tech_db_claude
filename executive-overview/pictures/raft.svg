@@ -1,0 +1,191 @@
+<svg class="dia pic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 596" role="img" aria-label="Three space-time diagrams with US West, US East and Europe across and time running down. The leader sends the write to the other two sites and commits when the nearest one replies. If the user is far from the leader, one more round trip is added." font-family="'Source Sans 3',sans-serif"><title>How long a cross-ocean write waits</title><defs><linearGradient id="raft-g1" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g2" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g3" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g4" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g5" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g6" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g7" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g8" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g9" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g10" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g11" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g12" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g13" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g14" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g15" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g16" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g17" gradientUnits="userSpaceOnUse" x1="0" y1="94" x2="0" y2="112"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="raft-g18" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="130"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient></defs><rect width="1000" height="596" fill="#fff"/><circle cx="29" cy="26" r="13" fill="#20262D"/>
+<text x="29" y="32" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">a</text>
+<text x="50" y="32" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">User and leader both in US East</text>
+<text x="16" y="57" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">One round trip, to the nearest follower</text>
+<text x="16" y="75" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">(US West)</text>
+<polyline points="40.0,152.0 40.0,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="16.0" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g1)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="23.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="28.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="33.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="38.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="55.0" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="16.0" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g2)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="23.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="28.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="33.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="38.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="55.0" cy="119.5" r="3" fill="#1B7040"/>
+<text x="40" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">US West</text>
+<polyline points="150.2,152.0 150.2,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="126.2" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g3)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="133.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="138.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="143.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="148.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="165.16000000000003" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="126.2" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g4)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="133.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="138.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="143.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="148.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="165.16000000000003" cy="119.5" r="3" fill="#1B7040"/>
+<text x="150.2" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">US East</text>
+<polyline points="286.2,152.0 286.2,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="262.2" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g5)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="269.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="274.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="279.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="284.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="301.24" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="262.2" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g6)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="269.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="274.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="279.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="284.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="301.24" cy="119.5" r="3" fill="#1B7040"/>
+<text x="286.2" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">Europe</text>
+<rect x="121.16000000000003" y="89" width="58" height="44" rx="6" fill="none" stroke="#1B7040" stroke-width="2.6"/>
+<circle cx="150.16000000000003" cy="158.0" r="5" fill="#20262D"/>
+<path d="M150.2 158L48.9 208.6" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M46.3 203.2L40 213.1L51.6 214Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M150.2 158L48.9 208.6" fill="none" stroke="#1D7A41" stroke-width="3.4"/><path d="M46.3 203.2L40 213.1L51.6 214Z" fill="#1D7A41"/>
+<path d="M40 213.1L141.2 263.7" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M138.5 269.1L150.2 268.2L143.9 258.3Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M40 213.1L141.2 263.7" fill="none" stroke="#1D7A41" stroke-width="3.4"/><path d="M138.5 269.1L150.2 268.2L143.9 258.3Z" fill="#1D7A41"/>
+<path d="M150.2 158L277.3 221.6" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M274.6 226.9L286.2 226L280 216.2Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M150.2 158L277.3 221.6" fill="none" stroke="#B9C1CA" stroke-width="2.4"/><path d="M274.6 226.9L286.2 226L280 216.2Z" fill="#B9C1CA"/>
+<path d="M286.2 226L159.1 289.6" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M156.4 284.2L150.2 294.1L161.8 295Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M286.2 226L159.1 289.6" fill="none" stroke="#B9C1CA" stroke-width="2.4"/><path d="M156.4 284.2L150.2 294.1L161.8 295Z" fill="#B9C1CA"/>
+<circle cx="150.16000000000003" cy="268.16" r="7" fill="#D55E00" stroke="#fff" stroke-width="1.6"/>
+<text x="142.2" y="295.2" font-size="15" font-weight="700" text-anchor="end" fill="#D55E00" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2 of 3: commit</text>
+<rect x="16.0" y="438.0" width="302.0" height="40.0" rx="4" fill="#F1F5F9"  />
+<text x="28" y="464" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">User waits</text>
+<text x="108" y="465" font-size="19" font-weight="700" text-anchor="start" fill="#D55E00">≈ 68 ms</text>
+<text x="306" y="464" font-size="14" font-weight="400" text-anchor="end" fill="#46505B">= 68</text>
+<polyline points="334.0,12.0 334.0,484.0" fill="none" stroke="#CBD2D9" stroke-width="1.4"  stroke-linejoin="round" />
+<circle cx="363" cy="26" r="13" fill="#20262D"/>
+<text x="363" y="32" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">b</text>
+<text x="384" y="32" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">User in Europe, leader in US East</text>
+<text x="350" y="57" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">Go to US East, wait for the majority,</text>
+<text x="350" y="75" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">then come back</text>
+<polyline points="374.0,152.0 374.0,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="350.0" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g7)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="357.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="362.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="367.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="372.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="389.0" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="350.0" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g8)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="357.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="362.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="367.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="372.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="389.0" cy="119.5" r="3" fill="#1B7040"/>
+<text x="374" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">US West</text>
+<polyline points="484.2,152.0 484.2,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="460.2" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g9)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="467.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="472.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="477.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="482.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="499.16" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="460.2" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g10)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="467.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="472.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="477.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="482.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="499.16" cy="119.5" r="3" fill="#1B7040"/>
+<text x="484.2" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">US East</text>
+<polyline points="620.2,152.0 620.2,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="596.2" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g11)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="603.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="608.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="613.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="618.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="635.24" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="596.2" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g12)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="603.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="608.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="613.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="618.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="635.24" cy="119.5" r="3" fill="#1B7040"/>
+<text x="620.2" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">Europe</text>
+<rect x="455.16" y="89" width="58" height="44" rx="6" fill="none" stroke="#1B7040" stroke-width="2.6"/>
+<path d="M620.2 158L493.1 221.6" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M490.4 216.2L484.2 226L495.8 226.9Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M620.2 158L493.1 221.6" fill="none" stroke="#B5875A" stroke-width="3.4"/><path d="M490.4 216.2L484.2 226L495.8 226.9Z" fill="#B5875A"/>
+<circle cx="484.16" cy="226.04000000000002" r="5" fill="#20262D"/>
+<path d="M484.2 226L382.9 276.6" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M380.3 271.3L374 281.1L385.6 282Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M484.2 226L382.9 276.6" fill="none" stroke="#1D7A41" stroke-width="3.4"/><path d="M380.3 271.3L374 281.1L385.6 282Z" fill="#1D7A41"/>
+<path d="M374 281.1L475.2 331.7" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M472.5 337.1L484.2 336.2L477.9 326.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M374 281.1L475.2 331.7" fill="none" stroke="#1D7A41" stroke-width="3.4"/><path d="M472.5 337.1L484.2 336.2L477.9 326.4Z" fill="#1D7A41"/>
+<path d="M484.2 226L611.3 289.6" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M608.6 295L620.2 294.1L614 284.2Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M484.2 226L611.3 289.6" fill="none" stroke="#B9C1CA" stroke-width="2.4"/><path d="M608.6 295L620.2 294.1L614 284.2Z" fill="#B9C1CA"/>
+<path d="M620.2 294.1L493.1 357.6" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M490.4 352.3L484.2 362.1L495.8 363Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M620.2 294.1L493.1 357.6" fill="none" stroke="#B9C1CA" stroke-width="2.4"/><path d="M490.4 352.3L484.2 362.1L495.8 363Z" fill="#B9C1CA"/>
+<path d="M484.2 336.2L611.3 399.8" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M608.6 405.1L620.2 404.2L614 394.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M484.2 336.2L611.3 399.8" fill="none" stroke="#B5875A" stroke-width="3.4"/><path d="M608.6 405.1L620.2 404.2L614 394.4Z" fill="#B5875A"/>
+<circle cx="484.16" cy="336.20000000000005" r="7" fill="#D55E00" stroke="#fff" stroke-width="1.6"/>
+<text x="476.2" y="363.2" font-size="15" font-weight="700" text-anchor="end" fill="#D55E00" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2 of 3: commit</text>
+<rect x="350.0" y="438.0" width="302.0" height="40.0" rx="4" fill="#F1F5F9"  />
+<text x="362" y="464" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">User waits</text>
+<text x="442" y="465" font-size="19" font-weight="700" text-anchor="start" fill="#D55E00">≈ 152 ms</text>
+<text x="640" y="464" font-size="14" font-weight="400" text-anchor="end" fill="#46505B">= 42 + 68 + 42</text>
+<polyline points="668.0,12.0 668.0,484.0" fill="none" stroke="#CBD2D9" stroke-width="1.4"  stroke-linejoin="round" />
+<circle cx="697" cy="26" r="13" fill="#20262D"/>
+<text x="697" y="32" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">c</text>
+<text x="718" y="32" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">Leader moved next to the user</text>
+<text x="684" y="57" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">Only one round trip left, but US users</text>
+<text x="684" y="75" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">now wait longer</text>
+<polyline points="708.0,152.0 708.0,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="684.0" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g13)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="691.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="696.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="701.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="706.0" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="723.0" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="684.0" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g14)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="691.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="696.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="701.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="706.0" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="723.0" cy="119.5" r="3" fill="#1B7040"/>
+<text x="708" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">US West</text>
+<polyline points="818.2,152.0 818.2,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="794.2" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g15)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="801.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="806.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="811.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="816.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="833.16" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="794.2" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g16)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="801.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="806.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="811.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="816.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="833.16" cy="119.5" r="3" fill="#1B7040"/>
+<text x="818.2" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">US East</text>
+<polyline points="954.2,152.0 954.2,410.7" fill="none" stroke="#9AA4AE" stroke-width="1.3"  stroke-linejoin="round" />
+<rect x="930.2" y="94.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g17)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="937.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="942.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="947.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="952.2" y="99.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="969.24" cy="101.5" r="3" fill="#1B7040"/>
+<rect x="930.2" y="112.0" width="48.0" height="15.0" rx="3" fill="url(#raft-g18)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="937.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="942.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="947.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<rect x="952.2" y="117.0" width="2.0" height="5.0" rx="1" fill="#3BAE69"  />
+<circle cx="969.24" cy="119.5" r="3" fill="#1B7040"/>
+<text x="954.2" y="148" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">Europe</text>
+<rect x="925.24" y="89" width="58" height="44" rx="6" fill="none" stroke="#1B7040" stroke-width="2.6"/>
+<circle cx="954.24" cy="158.0" r="5" fill="#20262D"/>
+<path d="M954.2 158L717 271.5" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M714.4 266.1L708 275.9L719.6 276.9Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M954.2 158L717 271.5" fill="none" stroke="#B9C1CA" stroke-width="2.4"/><path d="M714.4 266.1L708 275.9L719.6 276.9Z" fill="#B9C1CA"/>
+<path d="M708 275.9L945.2 389.4" fill="none" stroke="#fff" stroke-width="6.4"/><path d="M942.6 394.8L954.2 393.7L947.8 384Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M708 275.9L945.2 389.4" fill="none" stroke="#B9C1CA" stroke-width="2.4"/><path d="M942.6 394.8L954.2 393.7L947.8 384Z" fill="#B9C1CA"/>
+<path d="M954.2 158L827.1 221.6" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M824.4 216.2L818.2 226L829.8 226.9Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M954.2 158L827.1 221.6" fill="none" stroke="#1D7A41" stroke-width="3.4"/><path d="M824.4 216.2L818.2 226L829.8 226.9Z" fill="#1D7A41"/>
+<path d="M818.2 226L945.3 289.6" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M942.6 295L954.2 294.1L948 284.2Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M818.2 226L945.3 289.6" fill="none" stroke="#1D7A41" stroke-width="3.4"/><path d="M942.6 295L954.2 294.1L948 284.2Z" fill="#1D7A41"/>
+<circle cx="954.24" cy="294.08000000000004" r="7" fill="#D55E00" stroke="#fff" stroke-width="1.6"/>
+<text x="946.2" y="321.1" font-size="15" font-weight="700" text-anchor="end" fill="#D55E00" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2 of 3: commit</text>
+<rect x="684.0" y="438.0" width="302.0" height="40.0" rx="4" fill="#F1F5F9"  />
+<text x="696" y="464" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">User waits</text>
+<text x="776" y="465" font-size="19" font-weight="700" text-anchor="start" fill="#D55E00">≈ 84 ms</text>
+<text x="974" y="464" font-size="14" font-weight="400" text-anchor="end" fill="#46505B">= 84</text>
+<circle cx="120.16000000000003" cy="92" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="22" x="120.16000000000003" y="97" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">22</text>
+<circle cx="14" cy="94" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="23" x="14" y="99" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">23</text>
+<path d="M186.26000000000002 126.6c0 -14.0 5.6 -16.799999999999997 11.899999999999999 -16.799999999999997s11.899999999999999 2.8 11.899999999999999 16.799999999999997z" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.3"/><circle cx="198.16000000000003" cy="100" r="7.35" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.3"/>
+<path d="M560.34 126.6c0 -14.0 5.6 -16.799999999999997 11.899999999999999 -16.799999999999997s11.899999999999999 2.8 11.899999999999999 16.799999999999997z" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.3"/><circle cx="572.24" cy="100" r="7.35" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.3"/>
+<path d="M894.34 126.6c0 -14.0 5.6 -16.799999999999997 11.899999999999999 -16.799999999999997s11.899999999999999 2.8 11.899999999999999 16.799999999999997z" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.3"/><circle cx="906.24" cy="100" r="7.35" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.3"/>
+<circle cx="554.24" cy="96" r="12" fill="#8A5A2B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="40" x="554.24" y="101" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">40</text>
+<text x="20" y="508" font-size="14" font-weight="400" text-anchor="start" fill="#46505B">Time runs downward; sites are spaced in proportion to round-trip time. Slanted lines are messages in flight; gray ones arrive later and need no waiting.</text>
+<text x="20" y="534" font-size="16.4" font-weight="700" text-anchor="start" fill="#20262D">With three copies, a commit waits only for the follower nearest the leader; the farthest copy cannot slow it down.</text>
+<text x="20" y="566" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Round trips are Azure’s published inter-region medians: US East–US West about 68 ms, US East–West Europe 84 ms, US West–West Europe 146 ms. No disk or queueing time.</text>
+<text x="20" y="588" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Three copies, one per site. Spanner adds a clock wait; a transaction across shards needs one more round trip.</text></svg>

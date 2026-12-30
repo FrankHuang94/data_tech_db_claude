@@ -1,0 +1,172 @@
+<svg class="dia pic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 672" role="img" aria-label="Top, eight orders; middle, how sales, operations and finance each count them, with three different totals; bottom, the single definition in the semantic layer, which gives every tool the same number." font-family="'Source Sans 3',sans-serif"><title>Eight orders, three “net revenues”, none of them wrong</title><defs></defs><rect width="1000" height="672" fill="#fff"/><text x="20" y="32" font-size="19" font-weight="700" text-anchor="start" fill="#20262D">Question: what was net revenue for the East region in Q3?</text>
+<path d="M176 52H241L252 63V148H176Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M241 52V63H252" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="177.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="188" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 1</text>
+<text x="184" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$1,320</text>
+<text x="184" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="184" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">shipped Q3</text>
+<path d="M260 52H325L336 63V148H260Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M325 52V63H336" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="261.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="272" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 2</text>
+<text x="268" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$880</text>
+<text x="268" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="268" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">shipped Q3</text>
+<text x="264" y="141" font-size="12.6" font-weight="700" text-anchor="start" fill="#D55E00">refund $880</text>
+<path d="M344 52H409L420 63V148H344Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M409 52V63H420" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="345.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="356" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 3</text>
+<text x="352" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$1,650</text>
+<text x="352" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#D55E00">ordered Q2</text>
+<text x="352" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">shipped Q3</text>
+<path d="M428 52H493L504 63V148H428Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M493 52V63H504" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="429.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="440" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 4</text>
+<text x="436" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$660</text>
+<text x="436" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="436" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">shipped Q3</text>
+<text x="432" y="141" font-size="12.6" font-weight="700" text-anchor="start" fill="#D55E00">refund $110</text>
+<path d="M512 52H577L588 63V148H512Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M577 52V63H588" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="513.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="524" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 5</text>
+<text x="520" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$2,200</text>
+<text x="520" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="520" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#D55E00">shipped Q4</text>
+<path d="M596 52H661L672 63V148H596Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M661 52V63H672" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="597.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="608" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 6</text>
+<text x="604" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$990</text>
+<text x="604" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="604" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">shipped Q3</text>
+<path d="M680 52H745L756 63V148H680Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M745 52V63H756" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="681.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="692" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 7</text>
+<text x="688" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$440</text>
+<text x="688" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="688" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">shipped Q3</text>
+<path d="M764 52H829L840 63V148H764Z" fill="#fff" stroke="#1F4F9E" stroke-width="1.2"  stroke-linejoin="round"/><path d="M829 52V63H840" fill="none" stroke="#1F4F9E" stroke-width="1.2"/>
+<rect x="765.0" y="53.0" width="62.0" height="19.0" rx="0" fill="#B4CFFA"  />
+<text x="776" y="67" font-size="14" font-weight="700" text-anchor="start" fill="#20262D">Order 8</text>
+<text x="772" y="90" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">$1,210</text>
+<text x="772" y="109" font-size="13" font-weight="400" text-anchor="start" fill="#46505B">ordered Q3</text>
+<text x="772" y="125" font-size="13" font-weight="400" text-anchor="start" fill="#D55E00">shipped Q4</text>
+<text x="20" y="96" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">Eight orders</text>
+<text x="20" y="118" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">(amounts with tax)</text>
+<circle cx="174" cy="56" r="12" fill="#1F57B8" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="1" x="174" y="61" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<polyline points="20.0,164.0 980.0,164.0" fill="none" stroke="#CBD2D9" stroke-width="1.2"  stroke-linejoin="round" />
+<text x="20" y="204" font-size="18" font-weight="700" text-anchor="start" fill="#20262D">Sales</text>
+<text x="20" y="226" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">by order date,</text>
+<text x="20" y="244.6" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">with tax</text>
+<rect x="184.0" y="208.8" width="60.0" height="37.2" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="184.0" y="208.8" width="60.0" height="37.2" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="214" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$1,320</text>
+<rect x="268.0" y="221.2" width="60.0" height="24.8" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="268.0" y="221.2" width="60.0" height="24.8" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="298" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$880</text>
+<rect x="352.0" y="199.5" width="60.0" height="46.5" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="382" y="263" font-size="14" font-weight="400" text-anchor="middle" fill="#D55E00">excluded</text>
+<rect x="436.0" y="227.4" width="60.0" height="18.6" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="436.0" y="227.4" width="60.0" height="18.6" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="466" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$660</text>
+<rect x="520.0" y="184.0" width="60.0" height="62.0" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="520.0" y="184.0" width="60.0" height="62.0" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="550" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$2,200</text>
+<rect x="604.0" y="218.1" width="60.0" height="27.9" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="604.0" y="218.1" width="60.0" height="27.9" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="634" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$990</text>
+<rect x="688.0" y="233.6" width="60.0" height="12.4" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="688.0" y="233.6" width="60.0" height="12.4" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="718" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$440</text>
+<rect x="772.0" y="211.9" width="60.0" height="34.1" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="772.0" y="211.9" width="60.0" height="34.1" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="802" y="263" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$1,210</text>
+<text x="980" y="216" font-size="26" font-weight="700" text-anchor="end" fill="#20262D">$7,700</text>
+<text x="980" y="240" font-size="15" font-weight="400" text-anchor="end" fill="#46505B">Sales’ answer</text>
+<polyline points="20.0,270.0 980.0,270.0" fill="none" stroke="#CBD2D9" stroke-width="1.2"  stroke-linejoin="round" />
+<text x="20" y="310" font-size="18" font-weight="700" text-anchor="start" fill="#20262D">Operations</text>
+<text x="20" y="332" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">by shipping date,</text>
+<text x="20" y="350.6" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">with tax</text>
+<rect x="184.0" y="314.8" width="60.0" height="37.2" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="184.0" y="314.8" width="60.0" height="37.2" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="214" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$1,320</text>
+<rect x="268.0" y="327.2" width="60.0" height="24.8" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="268.0" y="327.2" width="60.0" height="24.8" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="298" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$880</text>
+<rect x="352.0" y="305.5" width="60.0" height="46.5" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="352.0" y="305.5" width="60.0" height="46.5" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="382" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$1,650</text>
+<rect x="436.0" y="333.4" width="60.0" height="18.6" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="436.0" y="333.4" width="60.0" height="18.6" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="466" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$660</text>
+<rect x="520.0" y="290.0" width="60.0" height="62.0" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="550" y="369" font-size="14" font-weight="400" text-anchor="middle" fill="#D55E00">excluded</text>
+<rect x="604.0" y="324.1" width="60.0" height="27.9" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="604.0" y="324.1" width="60.0" height="27.9" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="634" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$990</text>
+<rect x="688.0" y="339.6" width="60.0" height="12.4" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="688.0" y="339.6" width="60.0" height="12.4" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="718" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$440</text>
+<rect x="772.0" y="317.9" width="60.0" height="34.1" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="802" y="369" font-size="14" font-weight="400" text-anchor="middle" fill="#D55E00">excluded</text>
+<text x="980" y="322" font-size="26" font-weight="700" text-anchor="end" fill="#20262D">$5,940</text>
+<text x="980" y="346" font-size="15" font-weight="400" text-anchor="end" fill="#46505B">Operations’ answer</text>
+<polyline points="20.0,376.0 980.0,376.0" fill="none" stroke="#CBD2D9" stroke-width="1.2"  stroke-linejoin="round" />
+<text x="20" y="416" font-size="18" font-weight="700" text-anchor="start" fill="#20262D">Finance</text>
+<text x="20" y="438" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">by shipping date,</text>
+<text x="20" y="458.7" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">less tax and refunds</text>
+<rect x="184.0" y="420.8" width="60.0" height="37.2" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="184.0" y="424.2" width="60.0" height="33.8" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="214" y="475" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$1,200</text>
+<rect x="268.0" y="433.2" width="60.0" height="24.8" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="298" y="475" font-size="14" font-weight="400" text-anchor="middle" fill="#D55E00">refunded</text>
+<rect x="352.0" y="411.5" width="60.0" height="46.5" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="352.0" y="415.7" width="60.0" height="42.3" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="382" y="475" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$1,500</text>
+<rect x="436.0" y="439.4" width="60.0" height="18.6" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="436.0" y="443.9" width="60.0" height="14.1" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="466" y="475" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$500</text>
+<rect x="520.0" y="396.0" width="60.0" height="62.0" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="550" y="475" font-size="14" font-weight="400" text-anchor="middle" fill="#D55E00">excluded</text>
+<rect x="604.0" y="430.1" width="60.0" height="27.9" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="604.0" y="432.6" width="60.0" height="25.4" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="634" y="475" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$900</text>
+<rect x="688.0" y="445.6" width="60.0" height="12.4" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="688.0" y="446.7" width="60.0" height="11.3" rx="0" fill="#4A86E8" stroke="#1F4F9E" stroke-width="1.1" />
+<text x="718" y="475" font-size="14" font-weight="700" text-anchor="middle" fill="#20262D">$400</text>
+<rect x="772.0" y="423.9" width="60.0" height="34.1" rx="0" fill="#fff" stroke="#9AA4AE" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="802" y="475" font-size="14" font-weight="400" text-anchor="middle" fill="#D55E00">excluded</text>
+<text x="980" y="428" font-size="26" font-weight="700" text-anchor="end" fill="#20262D">$4,500</text>
+<text x="980" y="452" font-size="15" font-weight="400" text-anchor="end" fill="#46505B">Finance’s answer</text>
+<polyline points="20.0,482.0 980.0,482.0" fill="none" stroke="#CBD2D9" stroke-width="1.2"  stroke-linejoin="round" />
+<rect x="20.0" y="500.0" width="960.0" height="104.0" rx="6" fill="#ece5fa" stroke="#4E2F99" stroke-width="1.6" />
+<circle cx="24" cy="504" r="12" fill="#5E3AA8" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="16" x="24" y="509" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">16</text>
+<text x="46" y="530" font-size="18" font-weight="700" text-anchor="start" fill="#20262D">The semantic layer has one definition</text>
+<text x="46" y="558" font-size="16" font-weight="400" text-anchor="start" fill="#20262D">net revenue = shipped amount − tax − refunds</text>
+<text x="46" y="584" font-size="14.5" font-weight="400" text-anchor="start" fill="#46505B">used whoever asks; permissions are checked here</text>
+<rect x="470.0" y="516.0" width="62.0" height="42.0" rx="4" fill="#fff" stroke="#1B7040" stroke-width="1.6" />
+<rect x="481.0" y="538.0" width="7.0" height="12.0" rx="0" fill="#3BAE69"  />
+<rect x="492.0" y="530.0" width="7.0" height="20.0" rx="0" fill="#3BAE69"  />
+<rect x="503.0" y="535.0" width="7.0" height="15.0" rx="0" fill="#3BAE69"  />
+<rect x="514.0" y="524.0" width="7.0" height="26.0" rx="0" fill="#3BAE69"  />
+<text x="501" y="580" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">report</text>
+<path d="M414 538L454 538" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M454 544L464 538L454 532Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M414 538L454 538" fill="none" stroke="#4E2F99" stroke-width="3.4"/><path d="M454 544L464 538L454 532Z" fill="#4E2F99"/>
+<rect x="610.0" y="516.0" width="62.0" height="42.0" rx="4" fill="#fff" stroke="#1B7040" stroke-width="1.6" />
+<polyline points="614.0,526.5 668.0,526.5" fill="none" stroke="#3BAE69" stroke-width="1.2"  stroke-linejoin="round" />
+<polyline points="614.0,537.0 668.0,537.0" fill="none" stroke="#3BAE69" stroke-width="1.2"  stroke-linejoin="round" />
+<polyline points="614.0,547.5 668.0,547.5" fill="none" stroke="#3BAE69" stroke-width="1.2"  stroke-linejoin="round" />
+<polyline points="630.6,520.0 630.6,554.0" fill="none" stroke="#3BAE69" stroke-width="1.2"  stroke-linejoin="round" />
+<polyline points="651.2,520.0 651.2,554.0" fill="none" stroke="#3BAE69" stroke-width="1.2"  stroke-linejoin="round" />
+<text x="641" y="580" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">spreadsheet</text>
+<path d="M554 538L594 538" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M594 544L604 538L594 532Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M554 538L594 538" fill="none" stroke="#4E2F99" stroke-width="3.4"/><path d="M594 544L604 538L594 532Z" fill="#4E2F99"/>
+<rect x="750.0" y="516.0" width="62.0" height="42.0" rx="4" fill="#fff" stroke="#1B7040" stroke-width="1.6" />
+<circle cx="771" cy="534" r="5" fill="#1B7040"/><circle cx="791" cy="534" r="5" fill="#1B7040"/>
+<polyline points="770.0,548.0 792.0,548.0" fill="none" stroke="#1B7040" stroke-width="2.4"  stroke-linejoin="round" />
+<polyline points="781.0,516.0 781.0,508.0" fill="none" stroke="#1B7040" stroke-width="2"  stroke-linejoin="round" />
+<circle cx="781" cy="506" r="3.6" fill="#1B7040"/>
+<text x="781" y="580" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">agent</text>
+<path d="M694 538L734 538" fill="none" stroke="#fff" stroke-width="7.4"/><path d="M734 544L744 538L734 532Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M694 538L734 538" fill="none" stroke="#4E2F99" stroke-width="3.4"/><path d="M734 544L744 538L734 532Z" fill="#4E2F99"/>
+<circle cx="812" cy="516" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="28" x="812" y="521" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">28</text>
+<text x="966" y="548" font-size="28" font-weight="700" text-anchor="end" fill="#D55E00">$4,500</text>
+<text x="966" y="574" font-size="15" font-weight="400" text-anchor="end" fill="#46505B">the same for all three</text>
+<text x="20" y="626" font-size="15.5" font-weight="700" text-anchor="start" fill="#20262D">The highest is 1.7 times the lowest ($7,700 against $4,500), yet none of the three SQL queries contains an error.</text>
+<text x="20" y="645.4" font-size="15.5" font-weight="700" text-anchor="start" fill="#20262D">However strong the model, it cannot guess which one your company uses.</text>
+<text x="20" y="665" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Invented orders, 10% tax. Orange marks the facts behind the disagreement: orders or shipments in another quarter, and refunds.</text></svg>

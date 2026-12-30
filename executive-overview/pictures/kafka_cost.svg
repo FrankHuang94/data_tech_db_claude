@@ -1,0 +1,190 @@
+<svg class="dia pic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" role="img" aria-label="Left, three availability zones where producers, replication and consumers cross zones many times; right, everything reads and writes within its zone and data goes straight to object storage. Below, monthly cost on one scale." font-family="'Source Sans 3',sans-serif"><title>The same 1 GB/s: the network bill of classic and diskless Kafka</title><defs><linearGradient id="kafka_cost-g1" gradientUnits="userSpaceOnUse" x1="0" y1="222" x2="0" y2="245"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g2" gradientUnits="userSpaceOnUse" x1="0" y1="245" x2="0" y2="268"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g3" gradientUnits="userSpaceOnUse" x1="63" y1="0" x2="123" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset="0.35" stop-color="#E3E8EC"/><stop offset="1" stop-color="#B9C1CA"/></linearGradient><linearGradient id="kafka_cost-g4" gradientUnits="userSpaceOnUse" x1="0" y1="222" x2="0" y2="245"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g5" gradientUnits="userSpaceOnUse" x1="0" y1="245" x2="0" y2="268"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g6" gradientUnits="userSpaceOnUse" x1="219" y1="0" x2="279" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset="0.35" stop-color="#E3E8EC"/><stop offset="1" stop-color="#B9C1CA"/></linearGradient><linearGradient id="kafka_cost-g7" gradientUnits="userSpaceOnUse" x1="0" y1="222" x2="0" y2="245"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g8" gradientUnits="userSpaceOnUse" x1="0" y1="245" x2="0" y2="268"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g9" gradientUnits="userSpaceOnUse" x1="375" y1="0" x2="435" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset="0.35" stop-color="#E3E8EC"/><stop offset="1" stop-color="#B9C1CA"/></linearGradient><linearGradient id="kafka_cost-g10" gradientUnits="userSpaceOnUse" x1="536" y1="0" x2="962" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset="0.4" stop-color="#E3E8EC"/><stop offset="1" stop-color="#AEB7C0"/></linearGradient><linearGradient id="kafka_cost-g11" gradientUnits="userSpaceOnUse" x1="0" y1="206" x2="0" y2="229"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g12" gradientUnits="userSpaceOnUse" x1="0" y1="229" x2="0" y2="252"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g13" gradientUnits="userSpaceOnUse" x1="0" y1="206" x2="0" y2="229"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g14" gradientUnits="userSpaceOnUse" x1="0" y1="229" x2="0" y2="252"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g15" gradientUnits="userSpaceOnUse" x1="0" y1="206" x2="0" y2="229"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient><linearGradient id="kafka_cost-g16" gradientUnits="userSpaceOnUse" x1="0" y1="229" x2="0" y2="252"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#B3E6C6"/></linearGradient></defs><rect width="1000" height="670" fill="#fff"/><text x="20" y="32" font-size="17.5" font-weight="700" text-anchor="start" fill="#20262D">Classic Kafka: 3.3 zone crossings per byte (average)</text>
+<text x="20" y="57" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">Orange: cross-zone traffic, billed per byte; width shows volume</text>
+<rect x="20.0" y="88.0" width="146.0" height="336.0" rx="8" fill="#F7F9FA" stroke="#9AA4AE" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="93" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#46505B">Zone A</text>
+<rect x="176.0" y="88.0" width="146.0" height="336.0" rx="8" fill="#F7F9FA" stroke="#9AA4AE" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="249" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#46505B">Zone B</text>
+<rect x="332.0" y="88.0" width="146.0" height="336.0" rx="8" fill="#F7F9FA" stroke="#9AA4AE" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="405" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#46505B">Zone C</text>
+<rect x="74.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="74.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="81.0,138.0 105.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="81.0,144.0 98.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="74.0" y="360.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="74.0" y="360.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="81.0,376.0 105.0,376.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="81.0,382.0 98.0,382.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="59.0" y="222.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g1)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="66.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="76.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="86.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="96.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="118" cy="232.0" r="3" fill="#1B7040"/>
+<rect x="59.0" y="245.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g2)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="66.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="76.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="86.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="96.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="118" cy="255.0" r="3" fill="#1B7040"/>
+<path d="M63 280V302A30.0 6 0 0 0 123 302V280" fill="url(#kafka_cost-g3)" stroke="#6B7580" stroke-width="1.4"/><ellipse cx="93.0" cy="280" rx="30.0" ry="6" fill="#F4F6F8" stroke="#6B7580" stroke-width="1.4"/>
+<rect x="230.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="230.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="237.0,138.0 261.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="237.0,144.0 254.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="230.0" y="360.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="230.0" y="360.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="237.0,376.0 261.0,376.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="237.0,382.0 254.0,382.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="215.0" y="222.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g4)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="222.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="232.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="242.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="252.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="274" cy="232.0" r="3" fill="#1B7040"/>
+<rect x="215.0" y="245.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g5)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="222.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="232.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="242.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="252.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="274" cy="255.0" r="3" fill="#1B7040"/>
+<path d="M219 280V302A30.0 6 0 0 0 279 302V280" fill="url(#kafka_cost-g6)" stroke="#6B7580" stroke-width="1.4"/><ellipse cx="249.0" cy="280" rx="30.0" ry="6" fill="#F4F6F8" stroke="#6B7580" stroke-width="1.4"/>
+<rect x="386.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="386.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="393.0,138.0 417.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="393.0,144.0 410.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="386.0" y="360.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="386.0" y="360.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="393.0,376.0 417.0,376.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="393.0,382.0 410.0,382.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="371.0" y="222.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g7)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="378.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="388.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="398.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="408.0" y="227.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="430" cy="232.0" r="3" fill="#1B7040"/>
+<rect x="371.0" y="245.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g8)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="378.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="388.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="398.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="408.0" y="250.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="430" cy="255.0" r="3" fill="#1B7040"/>
+<path d="M375 280V302A30.0 6 0 0 0 435 302V280" fill="url(#kafka_cost-g9)" stroke="#6B7580" stroke-width="1.4"/><ellipse cx="405.0" cy="280" rx="30.0" ry="6" fill="#F4F6F8" stroke="#6B7580" stroke-width="1.4"/>
+<rect x="54.0" y="216.0" width="78.0" height="57.0" rx="6" fill="none" stroke="#1B7040" stroke-width="2.4" />
+<path d="M93 156L93 205" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M87.6 205L93 214L98.4 205Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M93 156L93 205" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M87.6 205L93 214L98.4 205Z" fill="#8a939c"/>
+<path d="M249 156L249 188L111 188L111 205" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M105.6 205L111 214L116.4 205Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M249 156L249 188L111 188L111 205" fill="none" stroke="#D55E00" stroke-width="4.0"/><path d="M105.6 205L111 214L116.4 205Z" fill="#D55E00"/>
+<path d="M405 156L405 177L121 177L121 205" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M115.6 205L121 214L126.4 205Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M405 156L405 177L121 177L121 205" fill="none" stroke="#D55E00" stroke-width="4.0"/><path d="M115.6 205L121 214L126.4 205Z" fill="#D55E00"/>
+<path d="M124 288L203 288" fill="none" stroke="#fff" stroke-width="13"/><path d="M203 297.6L219 288L203 278.4Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M124 288L203 288" fill="none" stroke="#D55E00" stroke-width="9"/><path d="M203 297.6L219 288L203 278.4Z" fill="#D55E00"/>
+<path d="M107 309L107 340L405 340L405 324" fill="none" stroke="#fff" stroke-width="13"/><path d="M414 324L405 309L396 324Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M107 309L107 340L405 340L405 324" fill="none" stroke="#D55E00" stroke-width="9"/><path d="M414 324L405 309L396 324Z" fill="#D55E00"/>
+<path d="M85 310L85 347" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M79.6 347L85 356L90.4 347Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M85 310L85 347" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M79.6 347L85 356L90.4 347Z" fill="#8a939c"/>
+<text x="327" y="170" font-size="15" font-weight="700" text-anchor="middle" fill="#D55E00" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">write</text>
+<text x="327" y="292" font-size="15" font-weight="700" text-anchor="middle" fill="#D55E00" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">2 copies</text>
+<path d="M69 309L69 414L405 414L405 401" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M410.4 401L405 392L399.6 401Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M69 309L69 414L405 414L405 401" fill="none" stroke="#D55E00" stroke-width="4.0"/><path d="M410.4 401L405 392L399.6 401Z" fill="#D55E00"/>
+<path d="M69 309L69 414L249 414L249 401" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M254.4 401L249 392L243.6 401Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M69 309L69 414L249 414L249 401" fill="none" stroke="#D55E00" stroke-width="4.0"/><path d="M254.4 401L249 392L243.6 401Z" fill="#D55E00"/>
+<text x="327" y="403" font-size="15" font-weight="700" text-anchor="middle" fill="#D55E00" stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">read</text>
+<text x="520" y="32" font-size="19" font-weight="700" text-anchor="start" fill="#20262D">Diskless Kafka: write locally, store as objects</text>
+<text x="520" y="57" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">Producers and consumers use only servers in their own zone</text>
+<rect x="520.0" y="88.0" width="146.0" height="336.0" rx="8" fill="#F7F9FA" stroke="#9AA4AE" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="593" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#46505B">Zone A</text>
+<rect x="676.0" y="88.0" width="146.0" height="336.0" rx="8" fill="#F7F9FA" stroke="#9AA4AE" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="749" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#46505B">Zone B</text>
+<rect x="832.0" y="88.0" width="146.0" height="336.0" rx="8" fill="#F7F9FA" stroke="#9AA4AE" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="905" y="108" font-size="15" font-weight="700" text-anchor="middle" fill="#46505B">Zone C</text>
+<path d="M536 329L570.08 397.6A178.92000000000002 10.4 0 0 0 927.92 397.6L962 329" fill="url(#kafka_cost-g10)" stroke="#6B7580" stroke-width="1.4"/><ellipse cx="749.0" cy="329" rx="213.0" ry="13" fill="#CBD2D9" stroke="#6B7580" stroke-width="1.4"/>
+<text x="749" y="374" font-size="16" font-weight="700" text-anchor="middle" fill="#20262D">Object storage: one logical copy for all three</text>
+<rect x="540.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="540.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="547.0,138.0 571.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="547.0,144.0 564.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="608.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="608.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="615.0,138.0 639.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="615.0,144.0 632.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="559.0" y="206.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g11)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="566.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="576.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="586.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="596.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="618" cy="216.0" r="3" fill="#1B7040"/>
+<rect x="559.0" y="229.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g12)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="566.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="576.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="586.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="596.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="618" cy="239.0" r="3" fill="#1B7040"/>
+<path d="M559 156L570.5 195.4" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M565.3 196.9L573 204L575.7 193.8Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M559 156L570.5 195.4" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M565.3 196.9L573 204L575.7 193.8Z" fill="#8a939c"/>
+<path d="M613 204L624.5 164.6" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M629.7 166.2L627 156L619.3 163.1Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M613 204L624.5 164.6" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M629.7 166.2L627 156L619.3 163.1Z" fill="#8a939c"/>
+<path d="M583 254L583 319" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M577.6 319L583 328L588.4 319Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M583 254L583 319" fill="none" stroke="#6B7580" stroke-width="4.0"/><path d="M577.6 319L583 328L588.4 319Z" fill="#6B7580"/>
+<path d="M603 328L603 263" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M608.4 263L603 254L597.6 263Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M603 328L603 263" fill="none" stroke="#6B7580" stroke-width="4.0"/><path d="M608.4 263L603 254L597.6 263Z" fill="#6B7580"/>
+<rect x="696.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="696.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="703.0,138.0 727.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="703.0,144.0 720.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="764.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="764.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="771.0,138.0 795.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="771.0,144.0 788.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="715.0" y="206.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g13)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="722.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="732.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="742.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="752.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="774" cy="216.0" r="3" fill="#1B7040"/>
+<rect x="715.0" y="229.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g14)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="722.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="732.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="742.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="752.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="774" cy="239.0" r="3" fill="#1B7040"/>
+<path d="M715 156L726.5 195.4" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M721.3 196.9L729 204L731.7 193.8Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M715 156L726.5 195.4" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M721.3 196.9L729 204L731.7 193.8Z" fill="#8a939c"/>
+<path d="M769 204L780.5 164.6" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M785.7 166.2L783 156L775.3 163.1Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M769 204L780.5 164.6" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M785.7 166.2L783 156L775.3 163.1Z" fill="#8a939c"/>
+<path d="M739 254L739 319" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M733.6 319L739 328L744.4 319Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M739 254L739 319" fill="none" stroke="#6B7580" stroke-width="4.0"/><path d="M733.6 319L739 328L744.4 319Z" fill="#6B7580"/>
+<path d="M759 328L759 263" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M764.4 263L759 254L753.6 263Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M759 328L759 263" fill="none" stroke="#6B7580" stroke-width="4.0"/><path d="M764.4 263L759 254L753.6 263Z" fill="#6B7580"/>
+<rect x="852.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="852.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="859.0,138.0 883.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="859.0,144.0 876.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="920.0" y="122.0" width="38.0" height="30.0" rx="3" fill="#FAEAD6" stroke="#B5875A" stroke-width="1.4" />
+<rect x="920.0" y="122.0" width="38.0" height="8.0" rx="2" fill="#EBCBA6" stroke="#B5875A" stroke-width="1.2" />
+<polyline points="927.0,138.0 951.0,138.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<polyline points="927.0,144.0 944.0,144.0" fill="none" stroke="#B5875A" stroke-width="1.6"  stroke-linejoin="round" />
+<rect x="871.0" y="206.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g15)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="878.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="888.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="898.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="908.0" y="211.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="930" cy="216.0" r="3" fill="#1B7040"/>
+<rect x="871.0" y="229.0" width="68.0" height="20.0" rx="3" fill="url(#kafka_cost-g16)" stroke="#1B7040" stroke-width="1.3" />
+<rect x="878.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="888.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="898.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<rect x="908.0" y="234.0" width="7.0" height="10.0" rx="1" fill="#3BAE69"  />
+<circle cx="930" cy="239.0" r="3" fill="#1B7040"/>
+<path d="M871 156L882.5 195.4" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M877.3 196.9L885 204L887.7 193.8Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M871 156L882.5 195.4" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M877.3 196.9L885 204L887.7 193.8Z" fill="#8a939c"/>
+<path d="M925 204L936.5 164.6" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M941.7 166.2L939 156L931.3 163.1Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M925 204L936.5 164.6" fill="none" stroke="#8a939c" stroke-width="4.0"/><path d="M941.7 166.2L939 156L931.3 163.1Z" fill="#8a939c"/>
+<path d="M895 254L895 319" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M889.6 319L895 328L900.4 319Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M895 254L895 319" fill="none" stroke="#6B7580" stroke-width="4.0"/><path d="M889.6 319L895 328L900.4 319Z" fill="#6B7580"/>
+<path d="M915 328L915 263" fill="none" stroke="#fff" stroke-width="8.0"/><path d="M920.4 263L915 254L909.6 263Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M915 328L915 263" fill="none" stroke="#6B7580" stroke-width="4.0"/><path d="M920.4 263L915 254L909.6 263Z" fill="#6B7580"/>
+<circle cx="63" cy="132" r="12" fill="#8A5A2B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="41" x="63" y="137" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">41</text>
+<circle cx="53" cy="218" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="22" x="53" y="223" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">22</text>
+<circle cx="59" cy="300" r="12" fill="#56606B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="30" x="59" y="305" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">30</text>
+<circle cx="123" cy="364" r="12" fill="#8A5A2B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="42" x="123" y="369" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">42</text>
+<circle cx="466" cy="100" r="12" fill="#56606B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="33" x="466" y="105" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">33</text>
+<circle cx="546" cy="336" r="12" fill="#56606B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="31" x="546" y="341" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">31</text>
+<circle cx="533" cy="128" r="12" fill="#8A5A2B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="41" x="533" y="133" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">41</text>
+<circle cx="653" cy="128" r="12" fill="#8A5A2B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="42" x="653" y="133" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">42</text>
+<polyline points="0.0,444.0 1000.0,444.0" fill="none" stroke="#CBD2D9" stroke-width="1.4"  stroke-linejoin="round" />
+<text x="20" y="473" font-size="18" font-weight="700" text-anchor="start" fill="#20262D">Monthly network and request fees (illustrative, a steady 1 GB/s)</text>
+<text x="96" y="515" font-size="16" font-weight="700" text-anchor="end" fill="#20262D">Classic</text>
+<rect x="106.0" y="490.0" width="382.0" height="38.0" rx="2" fill="#d55e00"  />
+<text x="298" y="515" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">copies $103,680</text>
+<rect x="490.0" y="490.0" width="126.0" height="38.0" rx="2" fill="#dd7b2e"  />
+<text x="554" y="515" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">writes $34,560</text>
+<rect x="618.0" y="490.0" width="126.0" height="38.0" rx="2" fill="#e4985c"  />
+<text x="682" y="515" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">reads $34,560</text>
+<text x="754" y="516" font-size="18" font-weight="700" text-anchor="start" fill="#D55E00">≈ $172,800 in all</text>
+<text x="96" y="567" font-size="16" font-weight="700" text-anchor="end" fill="#20262D">Diskless</text>
+<rect x="106.0" y="542.0" width="2.4" height="38.0" rx="0" fill="#6B7580"  />
+<text x="120" y="568" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">about $579, all of it request fees</text>
+<text x="20" y="600" font-size="14.6" font-weight="400" text-anchor="start" fill="#20262D">The price is latency: about 0.25 seconds of data is gathered before an object is written, so confirmation goes from milliseconds to</text>
+<text x="20" y="617.5" font-size="14.6" font-weight="400" text-anchor="start" fill="#20262D">hundreds of milliseconds. Logs and clickstreams can wait that long; trade matching cannot.</text>
+<text x="20" y="640" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Three copies, one consumer group, 30 days. Diskless: 9 servers, one object every 250 ms, each read once per zone; S3 list price of $0.005 per 1,000 PUTs.</text>
+<text x="20" y="659" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Servers, storage and licenses not counted. Reading from the nearest replica removes the classic design’s read fee; managed services may bill differently.</text></svg>

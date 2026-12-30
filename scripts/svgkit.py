@@ -189,7 +189,13 @@ class Svg:
         self.text(x, y+66, note, 17, 400, fill=SOFT)
 
     # ---------- text
+    tr = None       # other languages: (x, y, s, size, weight, anchor) -> list of the same tuples to print instead
+
     def text(self, x, y, s, size=17, weight=500, anchor="start", fill=INK, halo=False, track=True):
+        for a in self.tr(x, y, str(s), size, weight, anchor) if self.tr else [(x, y, s, size, weight, anchor)]:
+            self._text(*a, fill, halo, track)
+
+    def _text(self, x, y, s, size, weight, anchor, fill, halo, track):
         h = ' stroke="#fff" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round"' if halo else ""
         s = str(s).replace('&', '&amp;').replace('<', '&lt;')
         self.b.append(f'<text x="{f(x)}" y="{f(y)}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{fill}"{h}>{s}</text>')
