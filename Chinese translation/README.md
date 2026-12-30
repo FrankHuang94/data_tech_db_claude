@@ -4,7 +4,7 @@
 
 > **打印版 PDF：** [`AI-Data-Atlas-zh.pdf`](AI-Data-Atlas-zh.pdf)（A4，1006 页，2026-12-03 更新，含封面、带页码的目录、书签、全部章节与术语表；由 `scripts/zh_build_pdf.py` 生成）。
 
-> **时间有限？先读高管速览：** [`AI-Data-Atlas-zh-executive-overview.pdf`](AI-Data-Atlas-zh-executive-overview.pdf)（A4，55 页，数据截至 2026-12-03）。每页一个主题、一句结论，涵盖技术、公司、估值与并购、趋势、对 Everpure 的启示和会议工具，并附自测题与七天学习计划。文字源文件在 [`executive-overview/`](executive-overview/)，由 `scripts/zh_build_exec_overview.py` 生成。
+> **时间有限？先读高管速览：** [`AI-Data-Atlas-zh-executive-overview.pdf`](AI-Data-Atlas-zh-executive-overview.pdf)（A4，68 页，数据截至 2026-12-03）。每页一个主题、一句结论，另有 13 页“图解”（全册共 15 幅机制图），涵盖技术、公司、估值与并购、趋势、对 Everpure 的启示和会议工具，并附自测题与七天学习计划。文字源文件在 [`executive-overview/`](executive-overview/)，由 `scripts/zh_build_exec_overview.py` 生成。
 
 
 **数据库、数据管道、数据平台与 AI 数据栈：技术如何运作、企业如何赚钱，以及这一切如何与存储交汇。**

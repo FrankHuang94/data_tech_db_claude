@@ -28,6 +28,8 @@ from pypdf import PdfReader, PdfWriter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from zh_exec_overview_charts import CHARTS  # noqa: E402
 from zh_exec_overview_diagrams import DIAGRAMS  # noqa: E402
+from zh_exec_overview_pictures import OUT as PIC_DIR, PARTS as PIC_PARTS, ROWS as PIC_ROWS  # noqa: E402
+from svgkit import C as PIC_COLORS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "Chinese translation" / "executive-overview"
@@ -87,12 +89,19 @@ svg.chart, svg.dia { width: 100%; height: auto; display: block; font-family: 'No
 .sr.hot > b { background: #D55E00; } .sr.hot { background: #fff3e8; }
 .toc { font-family: 'Noto Sans SC',sans-serif; columns: 2; column-gap: 10mm; font-size: 9.6pt; line-height: 1.6; }
 .toc .tp { font-weight: 700; color: #0b3c66; border-bottom: .8pt solid #0b3c66; margin: 7px 0 2px; break-after: avoid; } .toc .tp:first-child { margin-top: 0; }
-.toc a { display: flex; color: #1f2a35; text-decoration: none; padding: .8px 0; } .toc a i { flex: 1; border-bottom: .5pt dotted #9aa5af; margin: 0 4px 4px; } .toc a span { font-variant-numeric: tabular-nums; }
+.toc a { display: flex; color: #1f2a35 !important; text-decoration: none; padding: .8px 0; } .toc a i { flex: 1; border-bottom: .5pt dotted #9aa5af; margin: 0 4px 4px; } .toc a span { font-variant-numeric: tabular-nums; }
 .cover { padding: 0; background: #fff; } .cover .top { background: #0b3c66; color: #fff; padding: 46mm 22mm 20mm; font-family: 'Noto Sans SC',sans-serif; }
 .cover .top .a { font-size: 12pt; color: #bcd6ea; } .cover .top .b { font-size: 34pt; font-weight: 700; line-height: 1.3; margin: 6mm 0 4mm; } .cover .top .c { font-size: 13pt; line-height: 1.7; }
 .cover .low { padding: 16mm 22mm; font-family: 'Noto Sans SC',sans-serif; font-size: 10pt; line-height: 1.9; } .cover .low b { color: #0b3c66; }
 .qa { columns: 2; column-gap: 8mm; font-size: 9.3pt; line-height: 1.5; } .qa p { break-inside: avoid; margin: 0 0 4.5px; } .qa em { font-style: normal; color: #005a8d; }
 .terms { columns: 2; column-gap: 8mm; font-size: 9.3pt; line-height: 1.5; } .terms p { break-inside: avoid; margin: 0 0 4px; }
+h1 .pt { display: inline-block; font-size: 11.5pt; line-height: 1; vertical-align: 4px; background: #0b3c66; color: #fff; padding: 4px 7px 5px; border-radius: 3px; margin-right: 9px; }
+.pic .bd { gap: 5px; } .pic .lead { font-size: 10.8pt; }
+table.parts td { padding: 2.2px 5px; font-size: 8.7pt; line-height: 1.38; } table.parts td:first-child { width: 24px; } table.parts td:nth-child(2) { white-space: nowrap; color: #12202c; } table.parts b { font-weight: 700; }
+.ball { display: inline-block; min-width: 17px; height: 17px; border-radius: 9px; color: #fff; font-size: 8pt; line-height: 17px; text-align: center; padding: 0 3px; font-weight: 700; }
+.status { background: none; border-top: .6pt solid #c8d1d9; border-radius: 0; padding: 4px 0 0; font: 400 8.5pt/1.45 'Noto Sans SC',sans-serif; color: #46505b; }
+.ft a, .bd a { color: #0b5cad; text-decoration: none; }
+.toc a.sub { color: #5b6670 !important; padding-left: 10px; font-size: 92%; }
 .small { font-size: 9.6pt; line-height: 1.52; }
 .grp > * + * { margin-top: 5px; }
 code { font-family: 'Noto Sans SC',sans-serif; font-size: 92%; }
@@ -166,11 +175,28 @@ def macro(text: str, store: dict[str, str]) -> str:
     text = re.sub(r"\{\{flow:(.*?)\}\}", flow, text, flags=re.S)
     text = re.sub(r"\{\{stack:(.*?)\}\}", stack, text, flags=re.S)
     text = re.sub(r"\{\{kpi(\d):(.*?)\}\}", kpi, text, flags=re.S)
+    def picture(m):
+        """A 图解 drawing with its caption; the parts table is printed separately by {{rows:...}}."""
+        name, cap = m.group(1), m.group(2).strip()
+        h = (PIC_DIR / f"{name}.svg").read_text(encoding="utf-8")
+        store["n"] = str(int(store.get("n", "0")) + 1)
+        return hold(f'<div class="fig pic">{h}<div class="cap"><b>图 {store["n"]}</b>　{cap}</div></div>')
+
+    def rows(m):
+        out = []
+        for name in m.group(1).split(","):
+            for n, what, how in PIC_ROWS[name.strip()]:
+                nm, role = PIC_PARTS[n]
+                out.append(f'<tr><td><span class="ball" style="background:{PIC_COLORS[role][3]}">{n}</span></td><td><b>{nm}</b></td><td>{what}</td><td>{how}</td></tr>')
+        return hold(f'<table class="parts"><thead><tr><th></th><th>部件</th><th>它做什么</th><th>怎么做到</th></tr></thead><tbody>{"".join(out)}</tbody></table>')
+
+    text = re.sub(r"\{\{pic:(\w+)\|(.*?)\}\}", picture, text, flags=re.S)
+    text = re.sub(r"\{\{rows:([\w, ]+)\}\}", rows, text)
     text = re.sub(r"\{\{(chart|dia):(\w+)\|(.*?)\}\}", figure, text, flags=re.S)
     text = re.sub(r"^:::cols (\w+)$", r'\n<div class="cols \1" markdown="1">\n<div markdown="1">\n', text, flags=re.M)
     text = re.sub(r"^\|\|\|$", '\n</div>\n<div markdown="1">\n', text, flags=re.M)
     text = re.sub(r"^:::/cols$", "\n</div>\n</div>\n", text, flags=re.M)
-    text = re.sub(r"^:::(ev|key|warn|note)$", r'\n<div class="box \1" markdown="1">\n', text, flags=re.M)
+    text = re.sub(r"^:::(ev|key|warn|note|status)$", r'\n<div class="box \1" markdown="1">\n', text, flags=re.M)
     text = re.sub(r"^:::(toc|qa|terms|small)$", r'\n<div class="\1" markdown="1">\n', text, flags=re.M)
     text = re.sub(r"^:::$", "\n</div>\n", text, flags=re.M)
     return text
@@ -183,7 +209,7 @@ def load_pages() -> list[dict]:
             head, _, body = block.partition("\n")
             pid, part = head.split()
             meta = {}
-            while (m := re.match(r"(title|lead|src|refs|toc): (.*)\n", body)):
+            while (m := re.match(r"(title|lead|src|refs|toc|see): (.*)\n", body)):
                 meta[m.group(1)] = m.group(2)
                 body = body[m.end():]
             pages.append({"id": pid, "part": part, "body": body.strip(), "file": fp.name, **meta})
@@ -198,12 +224,13 @@ def render(pages: list[dict], fonts: Path | None) -> str:
             if p and p.exists():
                 links.append(f'<link rel="stylesheet" href="{p.as_uri()}">')
     store: dict[str, str] = {}
+    number = {q["id"]: j for j, q in enumerate(pages, 1)}
     out = []
     for i, p in enumerate(pages, 1):
         if p["id"] == "cover":
             out.append(f'<section class="pg cover" id="p-cover">{p["body"]}</section>')
             continue
-        body = p["body"]
+        body = re.sub(r"\[\[p:([\w-]+)\]\]", lambda m: f'<a href="#p-{m.group(1)}">第 {number[m.group(1)]} 页</a>', p["body"])
         if "[[TOC]]" in body:
             rows, cur = [], None
             for j, q in enumerate(pages, 1):
@@ -212,7 +239,8 @@ def render(pages: list[dict], fonts: Path | None) -> str:
                 if q["part"] != cur:
                     cur = q["part"]
                     rows.append(f'<div class="tp">{cur + "　" if cur != "0" else ""}{PARTS[cur]}</div>')
-                rows.append(f'<a href="#p-{q["id"]}">{html.escape(q.get("toc", q["title"]))}<i></i><span>{j}</span></a>')
+                sub = ' class="sub"' if q["id"].startswith("pic-") else ""
+                rows.append(f'<a href="#p-{q["id"]}"{sub}>{html.escape(q.get("toc", q["title"]))}<i></i><span>{j}</span></a>')
             store["TOCHOLD"] = f'<div class="toc">{"".join(rows)}</div>'
             body = body.replace("[[TOC]]", "\n\nTOCHOLD\n\n")
         h = markdown.markdown(macro(body, store), extensions=["extra", "sane_lists"])
@@ -225,10 +253,15 @@ def render(pages: list[dict], fonts: Path | None) -> str:
         lead = f'<div class="lead">{p["lead"]}</div>' if p.get("lead") else ""
         refs = f'<b>深入阅读</b>：第 {p["refs"]} 章。' if p.get("refs") else ""
         src = f'<b>资料</b>：{p["src"].replace("`", "")}' if p.get("src") else ""
-        tag = f'{p["part"]} · {PARTS[p["part"]]}' if p["part"] != "0" else PARTS["0"]
-        out.append(f'<section class="pg" id="p-{p["id"]}"><div class="hd"><b>{tag}</b><span>AI 数据图谱 · 高管速览　|　数据截至 2026-12-03</span></div>'
-                   f'<div class="bd"><h1>{p["title"]}</h1>{lead}{h}</div>'
-                   f'<div class="ft"><span class="s">{refs}{"　" if refs and src else ""}{src}</span><span class="n">{i}</span></div></section>')
+        see = ""
+        if p.get("see"):
+            refs_out = [x.strip().rsplit(" ", 1) for x in p["see"].split("；")]
+            see = "　<b>看原件</b>：" + "；".join(f'<a href="{u}">{html.escape(n)}</a>' for n, u in refs_out) + "。"
+        is_pic = p["id"].startswith("pic-")
+        tag = (f'{p["part"]} · {PARTS[p["part"]]}' if p["part"] != "0" else PARTS["0"]) + (" · 图解" if is_pic else "")
+        out.append(f'<section class="pg{" pic" if is_pic else ""}" id="p-{p["id"]}"><div class="hd"><b>{tag}</b><span>AI 数据图谱 · 高管速览　|　数据截至 2026-12-03</span></div>'
+                   f'<div class="bd"><h1>{'<span class="pt">图解</span>' if is_pic else ""}{p["title"]}</h1>{lead}{h}</div>'
+                   f'<div class="ft"><span class="s">{refs}{"　" if refs and src else ""}{src}{see}</span><span class="n">{i}</span></div></section>')
     return (f'<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>AI 数据图谱 · 高管速览</title>{"".join(links)}'
             f"<style>{CSS}</style></head><body>{''.join(out)}<script>{FIT_JS}</script></body></html>")
 
@@ -268,6 +301,10 @@ def main() -> int:
     w.compress_identical_objects()
     with open(a.out, "wb") as fh:
         w.write(fh)
+    drawn = {n: set(re.findall(r'data-n="(\d+)"', (PIC_DIR / f"{n}.svg").read_text(encoding="utf-8"))) for n in PIC_ROWS}
+    for n, r_ in PIC_ROWS.items():      # every number drawn is explained, and the reverse
+        assert drawn[n] == {str(x[0]) for x in r_} or (n == "mvcc" and drawn[n] == {"6"}), f"{n}: drawn {drawn[n]} vs table {[x[0] for x in r_]}"
+        assert any(f"{{{{pic:{n}|" in q["body"] for q in pages), f"picture {n} is not used"
     chars = sum(len(re.findall(r"[\u4e00-\u9fff]", p["body"])) for p in pages)
     print(f"{a.out.name}: {len(pages)} pages, {a.out.stat().st_size / 1e6:.1f} MB, {chars:,} Chinese characters, {len(bad)} overflowing pages")
     return 1 if bad else 0

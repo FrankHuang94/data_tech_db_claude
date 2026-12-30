@@ -6,7 +6,7 @@ This atlas is a GitHub-hosted knowledge base of 50 chapters plus a three-chapter
 
 **简体中文参考译本 (Simplified Chinese reference translation):** [`Chinese translation/`](Chinese%20translation/README.md), same structure as this repo, plus a print-ready PDF: [`AI-Data-Atlas-zh.pdf`](Chinese%20translation/AI-Data-Atlas-zh.pdf) (A4, 1,006 pages; refreshed 2026-12-03).
 
-**Short on time? 高管速览 (Chinese executive overview):** [`AI-Data-Atlas-zh-executive-overview.pdf`](Chinese%20translation/AI-Data-Atlas-zh-executive-overview.pdf) condenses the whole atlas into 55 one-topic pages (A4, data as of 2026-12-03).
+**Short on time? 高管速览 (Chinese executive overview):** [`AI-Data-Atlas-zh-executive-overview.pdf`](Chinese%20translation/AI-Data-Atlas-zh-executive-overview.pdf) condenses the whole atlas into 68 one-topic pages (A4, data as of 2026-12-03), including 13 illustrated pages (图解) that draw the ideas words alone do not explain well.
 
 It reads on github.com (Mermaid renders natively) and as an MkDocs Material site (`mkdocs serve`, or the GitHub Pages workflow in `.github/workflows/deploy.yml`).
 

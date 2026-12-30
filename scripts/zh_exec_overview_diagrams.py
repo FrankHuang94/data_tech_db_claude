@@ -120,8 +120,8 @@ def kafka() -> str:
         y = 16 + p * 32
         o.append(arrow(84, 55, 112, y + 11) + t(392, y + 15, f"分区 {p}", 9.3, color=MUTED))
         for i in range(10):
-            o.append(f'<rect x="{116 + i * 27}" y="{y + 2}" width="25" height="18" fill="{PALE if i < 8 else WARM}" stroke="{BLUE if i < 8 else VERM}" stroke-width=".8"/>' + t(128.5 + i * 27, y + 15, i, 9.3, "middle"))
-    o.append(box(464, 6, 232, 40, "消费组 A：实时风控", "已读到偏移量 9，几乎无延迟", size=10.5) + box(464, 58, 232, 40, "消费组 B：写入湖仓", "已读到偏移量 6，按自己的节奏", size=10.5) + arrow(430, 44, 463, 28) + arrow(430, 66, 463, 78))
+            o.append(f'<rect x="{116 + i * 27}" y="{y + 2}" width="25" height="18" fill="{PALE if i < 7 else WARM}" stroke="{BLUE if i < 7 else VERM}" stroke-width=".8"/>' + t(128.5 + i * 27, y + 15, i, 9.3, "middle"))
+    o.append(box(464, 6, 232, 40, "消费组 A：实时风控", "每个分区都读到 9，几乎无延迟", size=10.5) + box(464, 58, 232, 40, "消费组 B：写入湖仓", "每个分区读到 6，橙色三格还没读", size=10.5) + arrow(430, 44, 463, 28) + arrow(430, 66, 463, 78))
     
     o.append(t(250, 122, "日志只追加、可重放；消费者各自记住读到哪里（偏移量），互不影响", 10, "middle", MUTED))
     return dia(700, 128, "".join(o), "Kafka 分区日志与消费组")

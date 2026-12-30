@@ -335,7 +335,7 @@ def everpure_rev() -> str:
 
 def vector_cost() -> str:
     return hbars([("HNSW，全部放内存", 25600, "$25,600", VERM, "DRAM 3,200 GB"), ("HNSW，int8 压缩＋重打分", 7500, "$7,500", BLUE, "DRAM 896 GB ＋ NVMe 3.1 TB"),
-                  ("DiskANN，图在闪存上", 910, "$910", GREEN, "DRAM 64 GB ＋ NVMe 3.3 TB")], lab=160, row=23, note_w=170, label="十亿向量三种索引设计的介质成本")
+                  ("DiskANN，图在闪存上", 1004, "$1,004", GREEN, "DRAM 64 GB ＋ NVMe 4.1 TB")], lab=160, row=23, note_w=170, label="十亿向量三种索引设计的介质成本")
 
 
 def market() -> str:

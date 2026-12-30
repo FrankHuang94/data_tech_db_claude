@@ -1,0 +1,163 @@
+<svg class="dia pic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-label="上半部把一段上下文画成八十层乘以词元数的方块，标出每个词元占约零点三三兆字节，并与一块 GPU 的显存比较。下半部比较第二次提问时重算与从闪存读回的时间。" font-family="'Noto Sans SC','WenQuanYi Zen Hei',sans-serif"><title>KV 缓存里装的是什么，为什么值得放到闪存</title><defs><pattern id="kv_cache-h1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#DDF3E5"/><path d="M0 0V8" stroke="#1B7040" stroke-width="1.2"/></pattern></defs><rect width="1000" height="640" fill="#fff"/><text x="20" y="32" font-size="19" font-weight="700" text-anchor="start" fill="#20262D">每个词元，在每一层都留下一份笔记</text>
+<text x="20" y="57" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">横向是上下文里的词元，纵向是模型的 80 层</text>
+<rect x="20.0" y="78.0" width="470.0" height="200.0" rx="0" fill="#B3E6C6" stroke="#1B7040" stroke-width="1.4" />
+<polyline points="20.0,80.5 490.0,80.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,83.0 490.0,83.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,85.5 490.0,85.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,88.0 490.0,88.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,90.5 490.0,90.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,93.0 490.0,93.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,95.5 490.0,95.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,98.0 490.0,98.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,100.5 490.0,100.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,103.0 490.0,103.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,105.5 490.0,105.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,108.0 490.0,108.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,110.5 490.0,110.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,113.0 490.0,113.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,115.5 490.0,115.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,118.0 490.0,118.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,120.5 490.0,120.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,123.0 490.0,123.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,125.5 490.0,125.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,128.0 490.0,128.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,130.5 490.0,130.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,133.0 490.0,133.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,135.5 490.0,135.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,138.0 490.0,138.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,140.5 490.0,140.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,143.0 490.0,143.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,145.5 490.0,145.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,148.0 490.0,148.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,150.5 490.0,150.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,153.0 490.0,153.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,155.5 490.0,155.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,158.0 490.0,158.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,160.5 490.0,160.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,163.0 490.0,163.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,165.5 490.0,165.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,168.0 490.0,168.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,170.5 490.0,170.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,173.0 490.0,173.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,175.5 490.0,175.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,178.0 490.0,178.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,180.5 490.0,180.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,183.0 490.0,183.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,185.5 490.0,185.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,188.0 490.0,188.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,190.5 490.0,190.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,193.0 490.0,193.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,195.5 490.0,195.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,198.0 490.0,198.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,200.5 490.0,200.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,203.0 490.0,203.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,205.5 490.0,205.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,208.0 490.0,208.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,210.5 490.0,210.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,213.0 490.0,213.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,215.5 490.0,215.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,218.0 490.0,218.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,220.5 490.0,220.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,223.0 490.0,223.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,225.5 490.0,225.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,228.0 490.0,228.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,230.5 490.0,230.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,233.0 490.0,233.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,235.5 490.0,235.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,238.0 490.0,238.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,240.5 490.0,240.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,243.0 490.0,243.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,245.5 490.0,245.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,248.0 490.0,248.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,250.5 490.0,250.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,253.0 490.0,253.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,255.5 490.0,255.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,258.0 490.0,258.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,260.5 490.0,260.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,263.0 490.0,263.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,265.5 490.0,265.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,268.0 490.0,268.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,270.5 490.0,270.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,273.0 490.0,273.0" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="20.0,275.5 490.0,275.5" fill="none" stroke="#93d2ac" stroke-width="0.6"  stroke-linejoin="round" />
+<polyline points="30.0,78.0 30.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="40.0,78.0 40.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="50.0,78.0 50.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="60.0,78.0 60.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="70.0,78.0 70.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="80.0,78.0 80.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="90.0,78.0 90.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="100.0,78.0 100.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="110.0,78.0 110.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="120.0,78.0 120.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="130.0,78.0 130.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="140.0,78.0 140.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="150.0,78.0 150.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="160.0,78.0 160.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="170.0,78.0 170.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="180.0,78.0 180.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="190.0,78.0 190.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="200.0,78.0 200.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="210.0,78.0 210.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="220.0,78.0 220.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="230.0,78.0 230.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="240.0,78.0 240.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="250.0,78.0 250.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="260.0,78.0 260.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="270.0,78.0 270.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="280.0,78.0 280.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="290.0,78.0 290.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="300.0,78.0 300.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="310.0,78.0 310.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="320.0,78.0 320.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="330.0,78.0 330.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="340.0,78.0 340.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="350.0,78.0 350.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="360.0,78.0 360.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="370.0,78.0 370.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="380.0,78.0 380.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="390.0,78.0 390.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="400.0,78.0 400.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="410.0,78.0 410.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="420.0,78.0 420.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="430.0,78.0 430.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="440.0,78.0 440.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="450.0,78.0 450.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="460.0,78.0 460.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="470.0,78.0 470.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<polyline points="480.0,78.0 480.0,278.0" fill="none" stroke="#ffffff" stroke-width="0.8"  stroke-linejoin="round" />
+<rect x="320.0" y="73.0" width="10.0" height="210.0" rx="0" fill="#D55E00" stroke="#fff" stroke-width="1.4" />
+<circle cx="22" cy="82" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="29" x="22" y="87" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">29</text>
+<text x="325" y="304" font-size="15" font-weight="700" text-anchor="middle" fill="#D55E00">一个词元</text>
+<text x="20" y="304" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">10 万个词元 →</text>
+<text x="20" y="334" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">80 层 × 8 组 × 128 个数 × 2（键和值）× 2 字节 = 327,680 字节</text>
+<text x="20" y="358" font-size="16" font-weight="400" text-anchor="start" fill="#46505B">约 0.33 MB，只为记住一个词元。</text>
+<text x="540" y="32" font-size="19" font-weight="700" text-anchor="start" fill="#20262D">一块 GPU 装不下长上下文</text>
+<text x="540" y="57" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">方块面积与容量成比例</text>
+<rect x="540.0" y="86.0" width="230.0" height="230.0" rx="3" fill="#B3E6C6" stroke="#1B7040" stroke-width="1.5" />
+<text x="552" y="114" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">100 万词元：328 GB</text>
+<rect x="794.0" y="202.4" width="113.6" height="113.6" rx="3" fill="url(#kv_cache-h1)" stroke="#1B7040" stroke-width="2.4" />
+<text x="850.8" y="170.4" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">一块 H100</text>
+<text x="850.8" y="190.4" font-size="15" font-weight="700" text-anchor="middle" fill="#20262D">显存 80 GB</text>
+<circle cx="907.6443534123011" cy="202.35564658769886" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="27" x="907.6443534123011" y="207.35564658769886" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">27</text>
+<rect x="554.0" y="229.3" width="72.7" height="72.7" rx="3" fill="#3BAE69" stroke="#1B7040" stroke-width="1.4" />
+<text x="634.7" y="292" font-size="15" font-weight="700" text-anchor="start" fill="#20262D">10 万词元：33 GB</text>
+<text x="540" y="342" font-size="15" font-weight="400" text-anchor="start" fill="#46505B">显存还要先放模型本身，留给缓存的更少。</text>
+<polyline points="0.0,368.0 1000.0,368.0" fill="none" stroke="#CBD2D9" stroke-width="1.4"  stroke-linejoin="round" />
+<text x="20" y="396" font-size="18" font-weight="700" text-anchor="start" fill="#20262D">对同一份 10 万词元的合同，再问第二个问题</text>
+<text x="20" y="440" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">没有保存</text>
+<rect x="110.0" y="414.0" width="620.0" height="38.0" rx="2" fill="#D55E00"  />
+<rect x="732.0" y="414.0" width="74.4" height="38.0" rx="2" fill="#3BAE69"  />
+<text x="420" y="439" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">把合同从头再读一遍：10 秒</text>
+<text x="769.2" y="439" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">作答</text>
+<text x="20" y="494" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">存在闪存</text>
+<rect x="110.0" y="468.0" width="101.6" height="38.0" rx="2" fill="#6B7580"  />
+<rect x="213.6" y="468.0" width="74.4" height="38.0" rx="2" fill="#3BAE69"  />
+<text x="250.8" y="493" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">作答</text>
+<text x="300" y="493" font-size="16" font-weight="700" text-anchor="start" fill="#20262D">读回 33 GB 只要约 1.6 秒，然后立刻作答</text>
+<circle cx="110" cy="468" r="12" fill="#56606B" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="32" x="110" y="473" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">32</text>
+<rect x="20.0" y="532.0" width="960.0" height="58.0" rx="4" fill="#F1F5F9"  />
+<text x="34" y="556" font-size="15.5" font-weight="700" text-anchor="start" fill="#20262D">划算的门槛：只要读回速度超过 3.3 GB/s，就比重算快（每词元 0.33 MB × 每秒重算 1 万词元）。</text>
+<text x="34" y="580" font-size="15.5" font-weight="400" text-anchor="start" fill="#20262D">限制：开头必须逐字相同才能复用；换一个模型，笔记就作废。</text>
+<text x="20" y="614" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">缓存大小按 Llama 3.1 70B 公布的配置计算。重算速度（每秒 1 万词元）与读回带宽（20 GB/s）为示意假设，差异会很大。</text>
+<text x="20" y="633" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">GPU 显存以 NVIDIA H100 的 80 GB 为例。左上图的橙色列只示意位置，未按 10 万分之一的宽度绘制。</text></svg>

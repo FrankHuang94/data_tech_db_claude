@@ -4,10 +4,11 @@
 
 ## 📘 Chinese executive overview (2026-12-29)
 
-`Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf`: 55 A4 pages, one topic per page, written for fast learning (not an excerpt of the 1,006-page book). Facts are the atlas's own, as of 2026-12-03; no new research was added.
+`Chinese translation/AI-Data-Atlas-zh-executive-overview.pdf`: 68 A4 pages (55 text pages plus 13 illustrated 图解 pages added 2026-12-30), one topic per page, written for fast learning (not an excerpt of the 1,006-page book). Text facts are the atlas's own, as of 2026-12-03; the 图解 pages were drawn from primary sources opened on 2026-12-30.
 
 - **Source:** `Chinese translation/executive-overview/*.md` (one `=== id` block per printed page).
 - **Charts and diagrams:** `scripts/zh_exec_overview_charts.py` (drawn from `data/*.csv`) and `scripts/zh_exec_overview_diagrams.py`, both with Chinese labels.
+- **Illustrated pages:** 15 drawings from `scripts/zh_exec_overview_pictures.py` (needs `shapely`; run it first if a drawing changes). Positions and numbers come from small models in that file. Findings: `meta/reviews/exec-overview-pictures.md`.
 - **Rebuild:** `python3 scripts/zh_build_exec_overview.py --fonts <node_modules/@fontsource>` (needs `@fontsource/noto-serif-sc` and `noto-sans-sc`). The build fails if any page overflows.
 - **After a data refresh:** charts follow the CSVs, but figures in the page text must be edited by hand.
 
