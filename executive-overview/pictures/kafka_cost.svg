@@ -186,5 +186,5 @@
 <text x="120" y="568" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">about $579, all of it request fees</text>
 <text x="20" y="600" font-size="14.6" font-weight="400" text-anchor="start" fill="#20262D">The price is latency: about 0.25 seconds of data is gathered before an object is written, so confirmation goes from milliseconds to</text>
 <text x="20" y="617.5" font-size="14.6" font-weight="400" text-anchor="start" fill="#20262D">hundreds of milliseconds. Logs and clickstreams can wait that long; trade matching cannot.</text>
-<text x="20" y="640" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Three copies, one consumer group, 30 days. Diskless: 9 servers, one object every 250 ms, each read once per zone; S3 list price of $0.005 per 1,000 PUTs.</text>
+<text x="20" y="640" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Three copies, one consumer group, 30 days. Diskless: 9 servers, each writing an object every 250 ms, read once per zone; S3 list price of $0.005 per 1,000 PUTs.</text>
 <text x="20" y="659" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Servers, storage and licenses not counted. Reading from the nearest replica removes the classic design’s read fee; managed services may bill differently.</text></svg>

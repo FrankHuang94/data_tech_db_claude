@@ -185,5 +185,5 @@
 <rect x="106.0" y="542.0" width="2.4" height="38.0" rx="0" fill="#6B7580"  />
 <text x="120" y="568" font-size="17" font-weight="700" text-anchor="start" fill="#20262D">约 $579，全是请求费</text>
 <text x="20" y="608" font-size="15.5" font-weight="400" text-anchor="start" fill="#20262D">换来的代价是延迟：先攒够约 0.25 秒的数据再写一个对象，所以确认从毫秒级变成数百毫秒。日志、点击流等得起，交易撮合等不起。</text>
-<text x="20" y="632" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">三副本、一个消费组、每月 30 天。无盘一侧按 9 台服务器、每 250 毫秒写一个对象、每个对象被三个区各读一次计；S3 标价 PUT 每千次 $0.005。</text>
+<text x="20" y="632" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">三副本、一个消费组、每月 30 天。无盘一侧按 9 台服务器、每台每 250 毫秒写一个对象、每个对象被三个区各读一次计；S3 标价 PUT 每千次 $0.005。</text>
 <text x="20" y="651" font-size="14" font-weight="400" text-anchor="start" fill="#6B7580">未计服务器、存储与软件许可。开启“就近读取”可省掉经典方案的读取部分；托管服务的计费方式也可能不同。</text></svg>

@@ -7,13 +7,13 @@ src: Stack Overflow Developer Survey 2024 and 2025 (via Ch 2 of the full atlas);
 
 | Model | Think of | Good at | Bad at | Examples |
 |---|---|---|---|---|
-| Relational | Tables that refer to one another | Transactions, any combination of queries | Scaling out at extreme size | Oracle, PostgreSQL |
+| Relational | Tables that refer to one another | Transactions, queries that combine data in any way | Scaling out at extreme size | Oracle, PostgreSQL |
 | Document | A stack of JSON files | Application objects whose structure varies | Complex joins across documents | MongoDB |
 | Key-value | Lockers: give a number, get the item | Very fast single reads and writes | Anything but “fetch by number” | Redis, DynamoDB |
 | Wide-column | A big table that can always add columns | Massive writes, reads by primary key | Ad hoc analysis | Cassandra, Bigtable |
 | Graph | Dots and lines | Many-hop links: fraud rings, ownership chains | Totals over a whole table | Neo4j |
 | Time series | A journal with timestamps | Monitoring, IoT, market data | Frequent changes to history | InfluxDB, Timescale |
-| Search | The index at the back of a book | Keywords, ranking by relevance | Strictly consistent transactions | Elasticsearch |
+| Search | The index at the back of a book | Keywords, ranking by relevance | Strongly consistent transactions | Elasticsearch |
 | Vector | Coordinates of meaning | Finding similar meaning | Exact matches and totals | Pinecone, pgvector |
 
 :::cols c2
@@ -27,13 +27,13 @@ A brand-new data model is rarely a lasting moat. More reliable are a way of deli
 
 ## Why use many machines: too big for one, must not stop, must be in several places
 
-**Sharding** cuts the data up, for capacity. **Replication** keeps several copies, for availability. **Consensus** (Paxos, Raft) gets a majority of the copies to agree on the order of writes. Its price is that every write waits for the nearest copy to confirm: about 70 ms for a round trip between the US coasts, about 85 ms across the Atlantic. If the user is far from the leader, add another round trip, for about 150 ms in all.
+**Sharding** cuts the data up, for capacity. **Replication** keeps several copies, for availability. **Consensus** (Paxos, Raft) gets a majority of the copies to agree on the order of writes. Its price is that every write waits for a majority to confirm. With three copies that means the nearest one: about 70 ms for a round trip between the US coasts, about 85 ms across the Atlantic. If the user is far from the leader, add another round trip, for about 150 ms in all.
 
 | Choice | When the network splits | Normally | Examples | Suits |
 |---|---|---|---|---|
 | Consistency first | The minority side refuses service | One more round trip | Spanner, CockroachDB, TiDB, Aurora DSQL | Ledgers, inventory, identity |
 | Availability first | Both sides keep writing, reconcile later | Low latency first | Dynamo-style, Cassandra | Shopping carts, likes, logs |
-| One primary, asynchronous copy | A switchover may lose the last few seconds | Simplest and fastest | Traditional Postgres, MySQL | Most enterprise applications |
+| One primary, asynchronous copy | A failover may lose the last few seconds | Simplest and fastest | Traditional Postgres, MySQL | The great majority of enterprise applications |
 
 :::note
 **The technology is mature; the business is still a niche.** For most applications a single Postgres node is enough. The route that really took share is a different one: Aurora and Neon keep one writer and hand the log and data pages to distributed storage, which allows clones in seconds and scaling to zero when idle.
@@ -46,7 +46,7 @@ The data model sets the I/O pattern: key-value and graph mean small random reads
 === pic-raft B
 title: How long a cross-ocean write really waits
 toc: Picture · How long a cross-ocean write waits
-lead: The wait is set by the copy nearest the leader, not by the farthest one. Whom you put the leader next to matters more than buying more machines.
+lead: With three copies, the wait is set by the one nearest the leader, not by the farthest. Whom you put the leader next to matters more than buying more machines.
 refs: 4
 src: Round trips are the inter-region medians published by Azure, averaged over both directions; the commit rule is in the Raft paper.
 see: Raft animation https://raft.github.io/; Azure latency table https://learn.microsoft.com/en-us/azure/networking/azure-network-latency
@@ -58,7 +58,7 @@ see: Raft animation https://raft.github.io/; Azure latency table https://learn.m
 **Worked example.** A wallet service with 5,000 payments a second puts each customer’s leader on that customer’s continent. European customers’ wait falls from about 152 ms to about 84 ms without buying a single machine. The price is slower transfers between continents, because the leaders of the two accounts are in different places.
 
 :::key
-Like a board of directors spread over several countries: two of three votes are enough, so you wait only for the colleague in the nearest time zone. Where the comparison fails: directors can delegate, copies cannot. Every single write really has to be asked.
+Like a board of directors spread over several countries: two of three votes are enough, so you wait only for the colleague in the nearest time zone. Where the comparison fails: directors can delegate, copies cannot. They really have to be asked about every single write.
 :::
 
 :::status
@@ -125,7 +125,7 @@ see: Write-ahead logging https://www.postgresql.org/docs/current/wal-intro.html;
 {{rows:wal,mvcc}}
 
 :::status
-**Documented**: log before data pages; reads and writes do not block each other; VACUUM reclaims old versions. **Simplified**: three rows per page, one log entry. **Comparison**: first the day book, then the ledger at month end. It falls short in one way: after a power cut a database really does work through its day book again.
+**Documented**: log before data pages; reads and writes do not block each other; VACUUM reclaims old versions. **Simplified**: three rows per page, one log entry. **Comparison**: first the journal, then the general ledger at month end. It falls short in one way: after a power cut a database really does work through its journal again.
 :::
 
 === columnar B
@@ -253,7 +253,7 @@ src: TechCrunch 2024-08-14 (the Tabular price is press-reported; the WSJ gave a 
 ### Three hard problems, one mechanism
 - **No one may see half of a multi-file write**: new files stay invisible until the commit.
 - **Readers need a stable snapshot**: they read one version, untouched by later writes.
-- **Changing a field must not break old data**: metadata records the structure by column number.
+- **Changing a field must not break old data**: metadata tracks each column by a permanent ID.
 
 When two writers collide, the later one finds that the pointer has moved, re-reads and tries again. This is called optimistic concurrency control.
 
@@ -280,7 +280,7 @@ The principle is that of an array snapshot: only the changed part is new.
 
 :::cols c2
 ### The unglamorous part that costs money
-Streaming writes keep producing small files and old snapshots, so someone has to **merge files, expire snapshots and remove orphan files** regularly. It resembles garbage collection in an SSD, is a large part of the cost of running a lakehouse, and is where the managed services differ.
+Streaming writes keep producing small files and old snapshots, so someone has to **merge files, expire snapshots and remove orphan files** regularly. It resembles garbage collection in an SSD, is the bulk of the cost of operating a lakehouse’s tables, and is where the managed services differ.
 
 |||
 ### What to ask a customer
@@ -294,7 +294,7 @@ Delta commits, and designs that commit directly on storage without a catalog, de
 === pic-commit B
 title: Two engines race to commit, and why old snapshots take up space
 toc: Picture · Racing commits and old snapshots
-lead: Whoever swaps the catalog pointer first wins; the loser only has to rewrite a little metadata. Snapshots share files, so deleted data is not gone until the old snapshots expire.
+lead: Whoever swaps the catalog pointer first wins. Unless both changed the same files, the loser only has to rewrite a little metadata. Snapshots share files, so deleted data is not gone until the old snapshots expire.
 refs: 7, 8, 15
 src: Apache Iceberg specification, “Optimistic Concurrency” and snapshot expiration; Delta Lake protocol (retrieved 2026-12-30).
 see: Iceberg specification https://iceberg.apache.org/spec/; Expiring snapshots https://iceberg.apache.org/docs/latest/maintenance/
@@ -410,7 +410,7 @@ Fivetran and Airbyte both claim more than 700 connectors (company-stated). The d
 |---|---|
 | Platform bundling | Databricks Lakeflow Connect, Snowflake Openflow and each cloud’s own tools are already “good enough” |
 | Prices are hard to compare | Fivetran bills by monthly active rows, Informatica by processing units, Airbyte by volume; customers can hardly predict the bill |
-| AI lowers the threshold | With AI helping to write long-tail connectors, their cost falls |
+| AI lowers the barrier to entry | With AI helping to write long-tail connectors, their cost falls |
 | Consolidation | Fivetran and dbt Labs completed their merger on 2026-06-01, with ARR “approaching $600M” (company-stated); Informatica belongs to Salesforce |
 
 :::key
@@ -428,11 +428,11 @@ lead: Kafka turned the log inside a database into a log the whole company shares
 refs: 11, 30
 src: IBM announcement 2026-03-17; Confluent FY2025 10-K; AWS list prices for cross-zone traffic; AWS 2026-11-29 (S3 Tables PutRows).
 
-{{dia:kafka|Written once, read by many, each on their own. The producer does not need to know who is consuming.}}
+{{dia:kafka|Written once, read by many, each on their own. The producer does not need to know who is consuming. P0–P2 are partitions.}}
 
 :::cols c2
 ### Why it is needed
-Without an event stream, ten systems that talk to each other need dozens of private lines. With a shared log, each system only writes once or reads once. A consumer that goes down resumes where it left off; nothing is lost as long as it is within the retention period.
+Without an event stream, ten systems that talk to each other need dozens of point-to-point connections. With a shared log, each system only writes once or reads once. A consumer that goes down resumes where it left off; nothing is lost as long as it is within the retention period.
 
 |||
 ### Do not mix up the two roles
@@ -456,7 +456,7 @@ IBM bought Confluent at an enterprise value of about $11B (closed 2026-03-17), a
 
 |||
 ### Why AI needs streams
-When an agent acts on out-of-date data, the error is magnified. Blocking fraud, promising stock and talking to customers all need context that is only seconds old. That was exactly IBM’s reason: real-time data for enterprise agents.
+When an agent acts on out-of-date data, the error is magnified. Blocking fraud, committing inventory and talking to customers all need context that is only seconds old. That was exactly IBM’s reason: real-time data for enterprise agents.
 :::/cols
 
 :::warn
@@ -470,12 +470,12 @@ Diskless designs make object storage the primary store for streaming data, which
 === pic-kafka B
 title: Which bill diskless Kafka makes disappear
 toc: Picture · Which bill diskless Kafka removes
-lead: At high volume the largest item on a classic Kafka bill is often not the machines but data going back and forth between sites. Writing straight to object storage cuts that almost to zero, at the price of a few hundred milliseconds.
+lead: At high volume the largest item on a classic Kafka bill is often not the machines but data going back and forth between availability zones. Writing straight to object storage cuts that almost to zero, at the price of a few hundred milliseconds.
 refs: 11
 src: AWS EC2 and S3 list prices (retrieved 2026-12-30); KIP-1150 has the status “Accepted”; the example matches Ch 11 of the full atlas.
 see: How Kafka replicates https://docs.confluent.io/kafka/design/replication.html; KIP-1150 https://cwiki.apache.org/confluence/display/KAFKA/KIP-1150%3A+Diskless+Topics
 
-{{pic:kafka_cost|Top: how the same 1 GB/s of data crosses the boundaries between sites. Bottom: monthly network and request fees of the two designs, on one scale.}}
+{{pic:kafka_cost|Top: how the same 1 GB/s of data crosses the boundaries between availability zones. Bottom: monthly network and request fees of the two designs, on one scale.}}
 
 {{rows:kafka_cost}}
 
@@ -484,7 +484,7 @@ Like three warehouses that back each other up. The old way: truck every item thr
 :::
 
 :::status
-**Documented**: the prices of cross-zone traffic and requests, replication by the leader. **Simplified**: one partition is drawn; machines and storage are not counted. **Inferred**: both monthly totals are our arithmetic on list prices, not any customer’s real bill.
+**Documented**: the prices of cross-zone traffic and requests, leader–follower replication. **Simplified**: one partition is drawn; machines and storage are not counted. **Inferred**: both monthly totals are our arithmetic on list prices, not any customer’s real bill.
 :::
 
 === transform B
@@ -530,7 +530,7 @@ The team that produces the data commits to its fields, meaning and quality, and 
 |---|---|
 | Fivetran bought Tobiko (SQLMesh) and merged with dbt Labs in an all-stock deal; combined ARR “approaching $600M” | Closed 2026-06-01; company-stated |
 | Prefect bought Dagster | Announced 2026-07, since merged; terms not disclosed |
-| Snowflake bought Observe (IT telemetry) for an initial $596.2M; the press had reported ≈$1B | Closed 2026-02; 10-K |
+| Snowflake bought Observe (IT telemetry) for $596.2M (preliminary consideration); the press had reported ≈$1B | Closed 2026-02; 10-K |
 | Temporal, “durable execution” for long-running processes, is valued at $12.55B | Company-stated, 2026-09 |
 | Monte Carlo is still independent; last priced at $1.6B | Company-stated, 2022-05 |
 
@@ -591,7 +591,7 @@ Palantir’s “ontology” is in essence a semantic layer that can write back: 
 :::
 
 :::ev
-Data classification (“this column holds customer ID numbers”) is where semantics begins; business definition (“this is an active customer”) is where it ends. 1touch’s ability lies in the first half; the second half is currently held by the platforms and application vendors.
+Data classification (“this column holds customers’ national ID numbers”) is where semantics begins; business definition (“this is an active customer”) is where it ends. 1touch’s ability lies in the first half; the second half is currently held by the platforms and application vendors.
 :::
 
 === pic-semantic B

@@ -32,7 +32,7 @@ Open tables|Delta, Iceberg
 | AI products | >$1.4B | 2026-01 | Began with the 2023 purchase of MosaicML, but the figure covers all AI products |
 | Lakebase (Postgres) | >$100M | 2026-07 | Reached little more than a year after buying Neon in 2025 |
 
-Net revenue retention is above 140%, and more than 1,000 customers spend over $1M a year (company-stated, 2026-08). The last full-year revenue to be reported was about $2.6B (fiscal year ended January 2025, press-reported).
+Net revenue retention is above 140%, and more than 1,000 customers spend at an annualized rate above $1M (company-stated, 2026-08). The last full-year revenue to be reported was about $2.6B (fiscal year ended January 2025, press-reported).
 
 {{chart:dbx_valuation|Valuation by round (company-stated): from $62B to $236B in 24 months. The latest round was announced on 2026-12-16, with TPG leading $4B; whether it is pre-money or post-money was not said.}}
 
@@ -133,7 +133,7 @@ This explains the lesson of 2022–2023: customers all saved at once and NRR sli
 
 :::cols c2
 ### Remaining performance obligations (RPO)
-$9.57B, up 21%, with about 55% expected to be recognized within 12 months (GAAP). For two quarters customers **consumed** faster than they **renewed**, and RPO fell from $9.77B to about $9.0B; it recovered in Q3 as renewals caught up. The part due within 12 months rose all along, so the dip looks seasonal (picture on [[p:pic-rpo]]). But RPO still grows more slowly than revenue; the Q4 renewal season will show whether the recovery lasts.
+$9.57B, up 21% year on year, with about 55% expected to be recognized within 12 months (GAAP). For two quarters customers **consumed** faster than they **renewed**, and RPO fell from $9.77B to about $9.0B; it recovered in Q3 as renewals caught up. The part due within 12 months rose all along. One dip after January is normal, two in a row are not; the January balance held a record contract (picture on [[p:pic-rpo]]). Year on year RPO still grows more slowly than revenue, so watch the Q4 renewal season.
 
 |||
 ### A change of strategy
@@ -149,7 +149,7 @@ title: Why a falling contract backlog is not always bad news
 toc: Picture · RPO as a water tank
 lead: RPO is a water level, not a flow. The total fell for two quarters, yet the part to be recognized within the next 12 months kept rising.
 refs: 26, 36
-src: Snowflake 10-K (2026-03-20) and 10-Qs (2025-12-05, 2026-05-29, 2026-09-04, 2026-12-04), retrieved 2026-12-30; new contracts are derived by us.
+src: Snowflake 10-K (2026-03-20) and 10-Qs (2025-12-05, 2026-05-29, 2026-09-04, 2026-12-04), and SEC XBRL data for earlier quarter ends, retrieved 2026-12-30; bookings are derived by us.
 see: The latest 10-Q https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm
 
 {{pic:rpo_tank|The water level at four quarter ends. Arrow widths are proportional to the amounts; dark purple is the part expected to become revenue within 12 months.}}
@@ -158,12 +158,12 @@ see: The latest 10-Q https://www.sec.gov/Archives/edgar/data/1640147/00016401472
 
 ## Three things to read from the picture
 
-1. **Inflow has seasons.** Big contracts are mostly renewed in the fiscal fourth quarter, so the level naturally falls in the next two. Comparing the second quarter with the fourth means little; compare with the same quarter a year earlier.
-2. **Contracts are getting shorter.** The weighted average remaining term fell from 2.7 to 2.4 years, and the share due within 12 months rose from 46% to 55%. Customers spend faster, and need to renew sooner.
-3. **Signed contracts alone are not enough.** About $5.3B falls due within 12 months, while revenue at the latest quarter’s pace is about $6.9B a year. New contracts and early renewals must fill the gap, which is why the fourth quarter matters so much.
+1. **Inflow has seasons.** Big contracts are mostly renewed in the fiscal fourth quarter, so the level usually dips in the quarter after. In each of the past two years it fell once and then recovered; this year it fell twice, from a January balance that held the largest contract in company history. Compare with the same quarter a year earlier.
+2. **More of the backlog is due soon.** Against a year earlier, the weighted average remaining term slipped from 2.5 to 2.4 years and the share due within 12 months rose from 48% to 55%. Customers spend faster, and need to renew sooner.
+3. **Signed contracts alone are not enough.** About $5.3B falls due within 12 months, while revenue at the latest quarter’s pace is about $6.9B a year. New bookings and early renewals must fill the gap, which is why the fourth quarter matters so much.
 
 :::status
-**Documented**: RPO, the 12-month share, the weighted average term and revenue (GAAP), all from filings. **Inferred**: new contracts = closing balance − opening balance + revenue. The company does not disclose them directly; because the balances are rounded, the error is about ±$0.1B.
+**Documented**: RPO, the 12-month share, the weighted average term and revenue (GAAP), all from filings. **Inferred**: bookings (new and renewed contracts) = closing balance − opening balance + revenue. The company does not disclose them directly; because the balances are rounded, the error is about ±$0.1B.
 :::
 
 === snow2 D
@@ -176,8 +176,8 @@ src: Snowflake 8-K 2026-12-02 (reconciliation tables), 10-K FY2026; `data/ma_dea
 {{chart:snow_bridge|Operating margin in Q3 FY2027, from GAAP to non-GAAP (percent of revenue, calculated from the company’s reconciliation table).}}
 
 :::cols c2
-### Stock-based compensation is a real cost
-In FY2026 it was $1,599.5M, or 34% of revenue, more than that year’s adjusted free cash flow of about $1.19B. The good news is that the share is falling: 41% in FY2025, about 26% in the latest quarter (our calculation).
+### Stock-based compensation (SBC) is a real cost
+In FY2026 it was $1,599.5M, or 34% of revenue, more than that year’s adjusted free cash flow of about $1.19B. The good news is that the share is falling: 41% in FY2025, about 25% in the latest quarter (10-Q).
 
 |||
 ### AI is pushing gross margin down
@@ -209,14 +209,14 @@ Product gross margin (non-GAAP) fell from about 76% a year ago to 72.6%, and ful
 | 2022-03 | Streamlit | $800M (disclosed) | Data applications in Python |
 | 2023-05 | Neeva | $185.4M (10-Q) | AI search team; brought in the current CEO |
 | 2025-06 | Crunchy Data | $164.5M (10-Q; press had reported ≈$250M) | Snowflake Postgres |
-| Closed 2026-02 | Observe | $596.2M initial consideration (10-K; press had reported ≈$1B) | Observability |
+| Closed 2026-02 | Observe | $596.2M preliminary consideration (10-K; press had reported ≈$1B) | Observability |
 | Closed 2026-06 | Natoma | $128.3M (10-Q) | Gateway for agents and MCP |
 
 **A reminder for dealmakers:** twice, the price reported in the press was well above the one in the filings. When pricing from precedents, prefer the figures in the 10-Q and 10-K.
 
 :::cols c2
 ### Commitments in both directions are becoming normal
-Snowflake has committed to spend $6B on AWS over five years and “billions of dollars” on Azure over about five; in return the cloud providers’ sales teams help sell it. Oracle also announced that it will offer Snowflake as a first-party service on OCI (announced 2026-10, no launch date). All company-stated.
+Snowflake has committed to spend $6B on AWS over five years and a “multi-billion dollar” sum on Azure over about five; in return the cloud providers’ sales teams help sell it. Oracle also announced that it will offer Snowflake as a first-party service on OCI (announced 2026-10, no launch date). All company-stated.
 
 |||
 ### What to watch next
@@ -245,13 +245,13 @@ src: Disclosures by both companies, Aug–Dec 2026; market data 2026-12-02; thir
 | Multiple | ≈29.5x run-rate | 16.6x revenue for the next 12 months |
 | Default home of the data | The **customer’s own** object storage | Storage **managed by Snowflake**; Iceberg also supported |
 | Catalog | Unity Catalog, down to files, models and agents | Horizon, plus Polaris, donated to Apache |
-| Unit of price | DBU, priced by workload | Credit, priced by edition |
+| Pricing unit | DBU, priced by workload | Credit, priced by edition |
 | Cloud infrastructure cost | Extra in classic mode, paid by the customer; included in serverless | Always included |
 | Operational database | Lakebase (Neon) | Snowflake Postgres (Crunchy Data) |
 | On-premises storage | Storage Ecosystem, a formal program | S3-compatible support, no formal program |
 
 :::note
-**Are the prices really so different?** At list price, both companies’ smallest serverless SQL unit costs about $3 an hour ($3.00 against about $2.80). The real difference comes from how long it runs, how quickly it shuts itself off, and what discount was negotiated.
+**Are the prices really so different?** At list price, the smallest SQL warehouse of each costs about $3 an hour (Snowflake $3.00, Databricks about $2.80). The real difference comes from how long it runs, how quickly it shuts itself off, and what discount was negotiated.
 :::
 
 ## Who wins which workload (our judgment)
@@ -303,7 +303,7 @@ Catalogs and zero-ETL copies are cheap or even free because they draw workloads 
 
 |||
 ### How they compete
-**Bundling**: everything in one contract. **First-party position**: the default in the console. **Committed spend**: counts against what the customer has already promised to spend.
+**Bundling**: everything in one contract. **First-party position**: the default in the console. **Committed spend**: purchases draw down what the customer has already promised to spend.
 
 |||
 ### How they cooperate
@@ -315,10 +315,10 @@ Databricks and Snowflake are among their large customers and are sold in their m
 - **AWS**: preview of Athena on DuckDB; applications can use PutRows to write rows straight into Iceberg tables on S3.
 - **Microsoft**: Azure HorizonDB (scale-out Postgres) generally available; Azure Databricks can use OneLake storage natively.
 - **Google**: the semantic model of Knowledge Catalog generally available; it understands definitions held in Databricks, Snowflake and dbt.
-- **Oracle**: its lakehouse supports full reads and writes on Iceberg; it announced Snowflake as a first-party service.
+- **Oracle**: its lakehouse supports full reads and writes on Iceberg; it announced that it will offer Snowflake as a first-party service.
 
 :::warn
-Do not take fast cloud growth for growth in data products. None of the four reports database or analytics revenue separately (Microsoft has only said on calls that Fabric’s run-rate is above $2B), and the 2026 acceleration comes mainly from AI compute. Oracle’s $638B of RPO (2026-11-30) is also mostly AI infrastructure contracts, along with free cash flow of −$28.7B over the past 12 months (non-GAAP).
+Do not take fast cloud growth for growth in data products. None of the four reports database or analytics revenue separately (Microsoft has only said on calls that Fabric’s run-rate is above $2B), and the 2026 acceleration comes mainly from AI compute. Oracle’s $638B of RPO (2026-11-30) is also mostly AI infrastructure contracts, and it comes with free cash flow of −$28.7B over the past 12 months (non-GAAP).
 :::
 
 :::ev
@@ -417,7 +417,7 @@ In Q3 FY2027 (Aug–Oct 2026) Salesforce disclosed that Informatica contributed 
 | Matillion | $1.5B (press-reported, 2021-09) | Visual ELT, turning to agents |
 | Astronomer | $775M (press-reported, 2025-05) | Managed Airflow |
 
-Most of these valuations date from 2021. They can be seen as potential targets, but the sellers’ expectations have often stayed in that year as well.
+Two of these four valuations date from 2021. Such companies can be seen as potential targets, but the sellers’ expectations have often stayed in that year as well.
 
 :::warn
 Calling the “approaching $600M” of Fivetran and dbt revenue is wrong. It is a company-stated combined ARR, not GAAP revenue, and the two have never published audited combined accounts.
@@ -446,7 +446,7 @@ src: Company disclosures; SAP half-year report 2026-07; MongoDB 10-Q; MotherDuck
 | Company | What it is | Status and price (label) | The one thing to remember |
 |---|---|---|---|
 | **ClickHouse** | Open-source real-time analytics engine | $15B (press-reported, 2026-01); ARR >$250M (company-stated) | Observability and AI telemetry drive growth; has itself bought Xata |
-| **DuckDB** | In-process analytics engine | DuckLabs belongs to AWS (not disclosed) | A foundation holds the open-source project; still MIT-licensed |
+| **DuckDB** | In-process analytics engine | DuckLabs belongs to AWS (price not disclosed) | A foundation holds the open-source project; still MIT-licensed |
 | **Starburst** | Commercial Trino, federated queries | $3.35B (press-reported, 2022-02) | The largest independent Trino vendor; embedded by Dell |
 | **Dremio** | Iceberg lakehouse engine | Owned by SAP, ≈€0.5B in cash (SAP half-year report) | About 0.3 times its $2B valuation of 2022 |
 | **Firebolt** | High-concurrency cloud warehouse | Owned by MongoDB, ≈$164M (10-Q) | About 0.18 times its $1.4B valuation of 2022 (on an equity value of ≈$249M) |
@@ -510,7 +510,7 @@ Revenue is concentrated in a handful of frontier labs. When one large customer t
 In April 2026 it raised $1B at a $30B valuation, about half of it a sale of existing shares; at that time it had committed ARR above $500M (all company-stated, unaudited), or about 60 times. It is taking the **build the full stack** route, at the price of possibly competing with Databricks, Snowflake and engine companies of every kind.
 
 :::note
-**The shape of the money.** The large rounds of 2025–26 were at the two ends: infrastructure at the bottom (VAST; Modal, $15.75B, press-reported) and expert data at the top (Mercor). Pure vector databases mostly raised between $18M and $100M in the same period.
+**The shape of the money.** The large rounds of 2025–26 were at the two ends: infrastructure at the bottom (VAST; Modal, $15.75B, press-reported) and expert data at the top (Mercor). For the same period our data has only two rounds by pure vector databases: LanceDB, $30M, and Qdrant, $50M.
 :::
 
 :::key
@@ -555,11 +555,11 @@ Cyera went from $3B (company-stated, 2024-11) to $12B (company-stated, 2026-06) 
 | Security platforms | Data context for threat and identity products | Proofpoint, Palo Alto, CrowdStrike |
 | Backup vendors | Telling customers “what is in your copies” | Veeam, Rubrik |
 | Application vendors | Governed data for their own agents | Salesforce, ServiceNow, SAP |
-| Storage vendors | Recognizing data where it lands on disk | Everpure |
+| Storage vendors | Discovering and classifying data where it lands | Everpure |
 
 :::cols c2
 ### Why 1touch was so much cheaper
-Everpure bought the core ability to recognize and classify, not a sales force that calls on chief information security officers. The price was about one fourteenth of Securiti’s. The benefit is a small integration risk; the cost is having to sell it through its own channel, and storage sales teams are not used to calling on security departments.
+Everpure bought the core ability to discover and classify data, not a sales force that calls on chief information security officers. The price was about one fourteenth of Securiti’s. The benefit is a small integration risk; the cost is having to sell it through its own channel, and storage sales teams are not used to calling on security departments.
 
 |||
 ### The security platforms are merging too
@@ -577,7 +577,7 @@ The 1touch deal was announced on 2026-02-23. The product was relaunched in June 
 === appgiants D
 title: Application giants: why they all want a data layer of their own
 toc: The application giants’ data platforms
-lead: When agents start doing people’s work, charging by the seat becomes dangerous. Application vendors use a data layer to defend business meaning and write access, then charge again by usage.
+lead: When agents start doing people’s work, charging by the seat becomes dangerous. Application vendors use a data layer to defend business meaning and write access, then switch to charging by usage.
 refs: 34
 src: Salesforce 8-K 2026-12-02 and 2026-08-26; SAP 6-K 2026-07-23; ServiceNow 8-K 2026-10; `data/public_comps.csv` 2026-12-02.
 

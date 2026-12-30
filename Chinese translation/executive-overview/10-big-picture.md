@@ -81,7 +81,7 @@ src: `data/public_comps.csv`（2026-12-02）、`data/private_funding.csv`、`dat
 6　管道与流处理|Fivetran + dbt Labs、Airbyte、Redpanda、Astronomer；Confluent（IBM）、Informatica（Salesforce）|整合最彻底的一层
 5　分析平台与引擎|Databricks、Snowflake、ClickHouse、Starburst、Teradata；BigQuery、Redshift、Fabric|独立平台与云厂商正面竞争
 4　运营型数据库|Oracle、MongoDB、Supabase、Redis、Cockroach Labs；Aurora、Spanner、HorizonDB|Postgres 成为新应用的默认选择
-!3　目录与治理|Unity Catalog、Horizon / Polaris、Glue、Purview；Collibra、Atlan；Cyera、BigID、Varonis|当前的控制点。Everpure 借 1touch 进入
+!3　目录与治理|Unity Catalog、Horizon / Polaris、Glue、Purview；Collibra、Atlan；Cyera、BigID、Varonis（Proofpoint）|当前的控制点。Everpure 借 1touch 进入
 2　表格式与文件格式|Iceberg、Delta Lake、Hudi；Parquet、Arrow、Lance|开放标准，本身难以收费
 !1　基础设施与对象存储|AWS、Azure、Google Cloud；Everpure、NetApp、Dell、VAST Data、MinIO|一切的底座；VAST $30B（公司披露，2026-04）
 }}

@@ -1,6 +1,6 @@
 === models-biz E
 title: Four business models: how they charge decides how they swing
-toc: Business models and units of price
+toc: Business models and pricing units
 lead: Data companies look more and more like utilities: they bill by the meter. The swing is striking when customers grow, and just as striking when they save.
 refs: 35, 38
 src: Snowflake 10-K FY2026 and 8-K 2026-12-02; Databricks 2024-12; GitLab 2026-09; list prices as of late 2026.
@@ -16,7 +16,7 @@ In reality most large contracts are hybrids: the customer commits to an amount f
 
 :::cols c2
 ### A commitment is not revenue
-When a customer prepays $10M, Snowflake cannot recognize the revenue at once; it has to wait until the credits are consumed. So although pure pay-as-you-go is only about 1% (FY2026), almost all revenue still moves with usage. **The contract sets the ceiling, the meter sets the pace.**
+When a customer prepays $10M, Snowflake cannot recognize the revenue at once; it has to wait until the credits are consumed. So although pure pay-as-you-go is only about 1% (FY2026), almost all revenue still moves with usage. **The contract sets cash and RPO; the meter sets revenue.**
 
 |||
 ### An efficiency upgrade cuts both ways
@@ -33,12 +33,12 @@ Make the engine twice as fast and the customer’s bill may be cut in half. The 
 
 When the same workload moves from classic mode to serverless, the vendor’s revenue rises and its gross profit in dollars usually rises too, but its **gross margin falls**. Before comparing two companies, check whether revenue includes the cloud infrastructure.
 
-## Units of price at a glance
+## Pricing units at a glance
 
 | Unit | Who uses it | What it measures | List price example |
 |---|---|---|---|
 | Credit | Snowflake | How long a compute cluster runs | ≈$2 / $3 / $4, by edition (US East) |
-| DBU | Databricks | Standardized processing volume | ≈$0.15 (jobs) to $0.70 (serverless SQL), third-party compilation |
+| DBU | Databricks | Normalized processing capacity used | ≈$0.15 (jobs) to $0.70 (serverless SQL), third-party compilation |
 | TiB scanned / slot-hour | BigQuery | How much was read / reserved compute | $6.25 / $0.04–0.10 |
 | MAR | Fivetran | Rows that changed during the month | First tier $500 per million rows |
 | Per conversation, per action | Salesforce Agentforce | How much work the agent did | $2 per conversation or $0.10 per action; both list prices are in use |
@@ -65,8 +65,8 @@ src: Snowflake 8-K 2026-12-02; MongoDB 8-K and 10-Q 2026-12-01; Everpure press r
 | NRR | What existing customers spend this year against last year | Same customers, this year ÷ last year | Lags; hides churn; each company uses its own window |
 | RPO | Signed but not yet recognized as revenue | Contract balance | Not a revenue forecast; high in the fiscal fourth quarter |
 | Product gross margin | Gross profit of the core business | (revenue − cost) ÷ revenue | Is the cloud bill in there or not? |
-| Magic number | New revenue per dollar of selling expense | Quarterly revenue increase × 4 ÷ last quarter’s selling expense | Noisy in a single quarter; about 0.7 or more is healthy |
-| SBC share | How much of the pay was in stock | Stock-based compensation ÷ revenue | Non-GAAP leaves it out |
+| Magic number | New revenue per dollar of sales and marketing | Quarterly revenue increase × 4 ÷ last quarter’s S&M expense | Noisy in a single quarter; about 0.7 or more is healthy |
+| SBC share | Pay given in stock, relative to revenue | Stock-based compensation ÷ revenue | Non-GAAP leaves it out |
 | Rule of 40 | The balance of growth and cash | Growth % + free cash flow margin % | Another definition of profit can move the score by 40 points |
 
 ## The same quarter, three companies side by side (Aug–Oct 2026)
@@ -80,7 +80,7 @@ src: Snowflake 8-K 2026-12-02; MongoDB 8-K and 10-Q 2026-12-01; Everpure press r
 | Gap between the two | ≈29.5 points | ≈16 | ≈13 |
 | Recurring metric (company-stated, not comparable) | NRR 129% | Net ARR expansion rate 121% | NRR not disclosed; subscription ARR +20% |
 | RPO | $9.57B, +21% | Not a main metric | $4.2B, +44% |
-| Rule of 40 (our calculation) | ≈54 (quarter) / 66 (full-year guidance) | ≈46 | ≈64 |
+| Rule of 40 (our calculation) | ≈54 (quarter) / 66 (full-year guidance) | ≈46 (quarter) | ≈64 (full-year guidance) |
 
 :::cols c2
 ### Worked example: Snowflake’s sales efficiency
@@ -114,7 +114,7 @@ src: `data/public_comps.csv`, close of 2026-12-02; next-12-month revenue is most
 
 |||
 ### The repricing of about two months
-From October to December 2 the median multiple of 24 companies fell from 6.7x to 5.6x, and 18 went down: Datadog from 21.5x to 14.1x, MongoDB from 9.0x to 6.4x, Everpure from 8.5x to about 7.0x although it raised guidance. The regression slope fell from 0.19 to 0.12, but one outlier drives that: without C3.ai it is still 0.19, with an R² of 0.43.
+From October to December 2 the median multiple of 24 companies fell from 6.7x to 5.6x, and 18 went down: Datadog from 21.5x to 14.1x, MongoDB from 9.0x to 6.4x, Everpure from 8.5x to about 7.0x although it raised guidance. The regression slope fell from 0.19 to 0.12. The outlier C3.ai flattens the line at both dates; without it the slope fell from 0.33 to 0.19 (R² now 0.43).
 :::/cols
 
 | Company | Market cap | Multiple | Growth | Company | Market cap | Multiple | Growth |
@@ -158,13 +158,13 @@ src: `data/private_funding.csv`, as of 2026-12-16; Databricks press releases 202
 ### A valuation bridge between Databricks and Snowflake
 - Snowflake priced at Databricks’ 29.5x: about $205B.
 - Databricks priced at Snowflake’s run-rate multiple of about 15.4x: about $123B.
-- Priced at Snowflake’s “per point of growth”: about $216B.
+- Databricks priced at Snowflake’s multiple per point of growth: about $216B.
 
 Conclusion: **the reasonable range is as wide as $123B–$216B, depending on whether you believe in multiples or in growth.** The $236B announced in December is about 9% above the top.
 
 |||
 ### What high multiples look like
-ClickHouse and VAST Data are at about 60 times ARR; Modal is at about 16 times its run-rate of more than $1B; Palo Alto paid about 45 times run-rate for Applied Compute. All are estimates, mostly on company-stated denominators. The higher the multiple, the more it depends on several more years of fast growth.
+ClickHouse and VAST Data are at about 60 times ARR; Modal is at about 16 times its run-rate of more than $1B; Palo Alto’s pending purchase of Applied Compute is at about 45 times run-rate. All are estimates, mostly on company-stated denominators. The higher the multiple, the more it depends on several more years of fast growth.
 :::/cols
 
 ## Do the price tags of 2021 still count?
@@ -192,7 +192,7 @@ src: `data/ma_deals.csv`, 178 selected deals (2007 to 2026-11), not a complete c
 |---|---|---|---|
 | 2010–14 | Analytics appliances | SAP–Sybase $5.8B; EMC–Greenplum; HP–Autonomy ≈$10.3B | $8.8B written off on Autonomy; most appliances replaced by the cloud |
 | 2015–19 | BI and buyouts | Salesforce–Tableau $15.7B; Google–Looker $2.6B; Informatica taken private for $5.3B | BI became an accessory of the big platforms |
-| 2020–22 | Add-ons for the cloud era | Snowflake–Streamlit $800M; Pure–Portworx ≈$370M | Small and precise; most were integrated smoothly |
+| 2020–22 | Cloud-era tuck-ins | Snowflake–Streamlit $800M; Pure–Portworx ≈$370M | Small and precise; most were integrated smoothly |
 | 2023–24 | AI talent and formats | Databricks–MosaicML $1.3B and –Tabular ≈$2B (press-reported); Cisco–Splunk ≈$28B | The control point moved from files to catalogs |
 | 2025–26 | Context for agents | Salesforce–Informatica; IBM–Confluent; CrowdStrike–Zscaler | Platform, application and security vendors all moved in |
 
@@ -224,7 +224,7 @@ Control deals for data assets of scale cluster at 5–9.5 times revenue. Zscaler
 
 |||
 ### Deal structures are changing as well
-Meta bought 49% of Scale AI in non-voting shares and took its CEO along; Apple used “license plus hiring” for Ascend.io. Structures like these avoid a merger control review, but they weaken the company that is left behind.
+Meta bought 49% of Scale AI in non-voting shares and took its CEO along; Apple used a “license-and-hire” for Ascend.io. Structures like these avoid a merger control review, but they weaken the company that is left behind.
 :::/cols
 
 :::key
@@ -268,7 +268,7 @@ The pattern: the precedents for buying a whole engine are mostly poor (Greenplum
 - **Palo Alto–Applied Compute**: $4.5B, all stock, expected Feb–Apr 2027.
 - **Nscale–Anyscale**: $1.65B in equity, tied to Nscale’s IPO.
 
-The data here is as of December 3, with Varonis updated to December 28. Please check any other later developments separately.
+This page is as of December 3, with Varonis updated to December 28. Please check any other later developments separately.
 :::/cols
 
 :::ev
@@ -309,7 +309,7 @@ Large companies have multi-year committed-spend contracts with AWS, Azure or Goo
 | Question | Answer |
 |---|---|
 | What does the cloud provider take? | About 1.5–3% on private offers, not the 20% of legend |
-| What does the vendor get? | The provider’s salespeople earn quota on it and are glad to help sell |
+| What does the vendor get? | The provider’s salespeople earn quota credit for it and are glad to help sell |
 | How big is it? | Snowflake sells more than $3B a year through AWS Marketplace (company-stated, 2026-12) |
 | What does it cost? | A commitment in return: Snowflake will spend $6B on AWS in five years (company-stated, 2026-05) |
 | What role do integrators play? | The way into migrations and AI projects; Accenture has a dedicated business group for each of the two platforms |
@@ -329,7 +329,7 @@ Compatibility test|the S3 interface passes
 
 {{chart:market|The markets overlap and must not be added up. The same AI spending may appear in several of these figures.}}
 
-The most reliable anchor is Gartner’s database market: $119.7B in 2024, up 13.4%, with 64% of it in the cloud, and a forecast of $161B for 2026. Discount the addressable markets that companies claim for themselves: Snowflake’s figure of about $225B (second-hand source) is larger than the entire database market.
+The most reliable anchor is Gartner’s database market: $119.7B in 2024, up 13.4%, with 64% of it in the cloud, and a forecast of $161B for 2026. Discount the addressable markets that companies claim for themselves: Snowflake’s figure of about $225B (company estimate, Investor Day 2026) is larger than the entire database market.
 
 :::ev
 Everpure estimates that its “modern data software” market will grow from $9B in 2026 to $22B in 2030, against $79B for core enterprise storage (2030, company estimate). The data layer is a faster but much smaller pool; its value lies more in **differentiation and the valuation multiple** than in the revenue itself.

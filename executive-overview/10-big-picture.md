@@ -66,7 +66,7 @@ $125.0M|Cash paid for 1touch, about 0.3% of market cap|GAAP (10-Q); closed 2026-
 }}
 
 :::note
-**Three traps in reading these.** First, the cloud providers’ fast growth comes mainly from AI compute; none of the four reports data-product revenue separately. Second, Snowflake’s multiple is a listed company’s enterprise value over revenue derived from guidance, while Databricks’ is the equity value of a private round over a self-reported run-rate: both numerator and denominator differ. Third, valuations have come down across the board: between October and December, 18 of the 24 multiples fell.
+**Three traps in reading these.** First, the cloud providers’ fast growth comes mainly from AI compute; none of the four reports data-product revenue separately. Second, Snowflake’s multiple is a listed company’s enterprise value over revenue derived from guidance, while Databricks’ is the equity value of a private round over a self-reported run-rate: both numerator and denominator differ. Third, most valuations have come down: between October and December, 18 of the 24 multiples fell.
 :::
 
 === map A
@@ -81,9 +81,9 @@ src: `data/public_comps.csv` (2026-12-02), `data/private_funding.csv`, `data/ma_
 8&ensp;AI data|Pinecone, Weaviate, Qdrant, Zilliz; Unstructured, Reducto; Scale AI, Mercor, Snorkel|Mercor $20B (company-stated, 2026-11); Scale AI ≈$29B implied (press-reported, 2025-06)
 7&ensp;Semantic layer, BI|Power BI, Tableau, Looker; Sigma, Omni, ThoughtSpot, Cube, AtScale|Front ends are becoming commodities; business definitions gain value
 6&ensp;Pipelines, streaming|Fivetran + dbt Labs, Airbyte, Redpanda, Astronomer; Confluent (IBM), Informatica (Salesforce)|The most thoroughly consolidated layer
-5&ensp;Analytics engines|Databricks, Snowflake, ClickHouse, Starburst, Teradata; BigQuery, Redshift, Fabric|Independents against cloud providers, head on
+5&ensp;Analytics platforms, engines|Databricks, Snowflake, ClickHouse, Starburst, Teradata; BigQuery, Redshift, Fabric|Independents against cloud providers, head on
 4&ensp;Operational databases|Oracle, MongoDB, Supabase, Redis, Cockroach Labs; Aurora, Spanner, HorizonDB|Postgres is the default for new applications
-!3&ensp;Catalog, governance|Unity Catalog, Horizon / Polaris, Glue, Purview; Collibra, Atlan; Cyera, BigID, Varonis|Today’s control point. Everpure entered through 1touch
+!3&ensp;Catalog, governance|Unity Catalog, Horizon / Polaris, Glue, Purview; Collibra, Atlan; Cyera, BigID, Varonis (Proofpoint)|Today’s control point. Everpure entered through 1touch
 2&ensp;Table, file formats|Iceberg, Delta Lake, Hudi; Parquet, Arrow, Lance|Open standards, hard to charge for by themselves
 !1&ensp;Infrastructure and object storage|AWS, Azure, Google Cloud; Everpure, NetApp, Dell, VAST Data, MinIO|The base of everything; VAST $30B (company-stated, 2026-04)
 }}
@@ -98,7 +98,7 @@ Companies that do one thing and sit in the path of a platform’s expansion: sta
 
 |||
 ### Who can hold out
-Those that sit on a path everyone must take (catalog, identity), are ten times faster (ClickHouse), or own the right to write to business systems (SAP, Salesforce).
+Those that sit on a path everyone must take (catalog, identity), are an order of magnitude faster (ClickHouse), or own the right to write to business systems (SAP, Salesforce).
 :::/cols
 
 :::ev

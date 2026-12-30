@@ -54,7 +54,7 @@ src: Everpure Q3 FY2027 press release 2026-11-18; analyst day press release and 
 - Q3 FY2027 revenue $1,459.8M, +51%; operating margin 23.6% non-GAAP, 10.3% GAAP.
 - FY2027 guidance raised to $5.20–5.21B, the third time this fiscal year.
 - Subscription ARR $2.2B, +20%; RPO $4.2B, +44%.
-- Gross margin (non-GAAP) 69.2%, down from 74.1% a year ago, mainly because both businesses fell: product 72.9%→67.3%, subscription services 75.5%→72.6%. The larger share of hardware explains only about 0.3 points (our calculation).
+- Gross margin (non-GAAP) 69.2%, down from 74.1% a year ago, mainly because the margin of each business fell: product 72.9%→67.3%, subscription services 75.5%→72.6%. The larger share of hardware explains only about 0.3 points (our calculation).
 
 |||
 ### A first look ahead (not formal guidance)
@@ -69,7 +69,7 @@ src: Everpure Q3 FY2027 press release 2026-11-18; analyst day press release and 
 |---|---|---|---|
 | Core & Core AI | FlashArray, FlashBlade, Evergreen//One | No, this is the main business | Product revenue +77% |
 | **Modern Data Software** | Data Intelligence, Data Stream, Portworx, Resilience, Cloud | **Yes** | Features released one by one; no segment revenue disclosed |
-| Scale AI | FlashBlade//EXA for the new AI clouds | No, new buyers | MLPerf Storage results; PureKVA |
+| Scale AI | FlashBlade//EXA for neoclouds | No, new buyers | MLPerf Storage results; PureKVA |
 | Hyperscale Solutions | DirectFlash technology for the cloud giants | No, new buyers | Design win at a second top-five cloud provider, shipments expected around mid-2027 (press-reported) |
 
 ## What investors will use to keep score
@@ -78,7 +78,7 @@ src: Everpure Q3 FY2027 press release 2026-11-18; analyst day press release and 
 |---|---|---|
 | Subscription services as a share of revenue | ≈35% (estimate), ≈42% last quarter | Falls when product jumps; look at the trend over several quarters |
 | Attach rate of data software | **Not disclosed** | A first disclosure would itself be an important signal |
-| Share that covers third-party storage | **Not disclosed** | Tells a “neutral product” from an “accessory of the array” |
+| Share of data software used on third-party storage | **Not disclosed** | Tells a “neutral product” from an “array feature” |
 | OpenSharing connector | Private preview | When it becomes generally available, and whether there is co-selling |
 | Valuation multiple | ≈7.0x; NetApp ≈3.5x, Rubrik ≈12.1x | Whether it moves toward the software companies |
 
@@ -127,8 +127,8 @@ src: Our analysis, public information only; peers’ moves from announcements by
 
 |||
 ### Reasons against, or for caution
-1. Lessons of history: the data acquisitions of EMC and Hitachi achieved little.
-2. Opportunity cost: the core business is growing 51%.
+1. Lessons of history: EMC’s and Hitachi’s purchases of data companies achieved little.
+2. Opportunity cost: total revenue is growing 51%.
 3. Sales mismatch: storage sales teams may not be able to sell to data and security teams.
 4. The platforms’ free versions: Purview and Unity are both adding classification.
 :::/cols
@@ -138,7 +138,7 @@ src: Our analysis, public information only; peers’ moves from announcements by
 1. Does it make partners’ platforms **more useful**, or compete with them?
 2. Without our arrays, **is it still worth something**? Software that works well only on one’s own storage has a low ceiling.
 3. How likely is it that a platform **gives away** the same feature within 12 months?
-4. Does its **unit of price** fit into the existing contracts?
+4. Does its **pricing unit** fit into the existing contracts?
 5. Will the key people **stay**? Code can be bought; a community and good judgment cannot.
 
 :::key
@@ -146,5 +146,5 @@ The soundest position is that of a **neutral supplier of metadata**: tell every 
 :::
 
 :::note
-**Signals that could overturn this judgment:** the two big platforms launch on-premises versions of their own; policies become fully interchangeable between catalogs; or the demand for sovereignty goes almost entirely to the cloud providers. If any one of them happens, reassess the stance for every layer.
+**Signals that could overturn this judgment:** the two big platforms launch on-premises versions of their own; policies become fully portable between catalogs; or the demand for sovereignty goes almost entirely to the cloud providers. If any one of them happens, reassess the stance for every layer.
 :::

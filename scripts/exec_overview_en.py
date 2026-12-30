@@ -93,7 +93,7 @@ ABOUT = {
                  (11, "The file's table of contents", "Records where each column chunk sits and its minimum and maximum; engines always read it first")]),
     "commit": ("Two engines commit at once and only one can win",
                "Top, three frames: both engines start from version twelve; X swaps the catalog pointer to thirteen; Y finds the pointer changed, fails, re-reads, rewrites only metadata and commits fourteen. Bottom, a matrix of which data files each snapshot points to, and why the old file remains after a customer is deleted.",
-               [(3, "Holds the data; never changed once written", "A failed commit does not rewrite it, so retrying is cheap"),
+               [(3, "Holds the data; never changed once written", "Retrying does not rewrite it, so a retry is cheap"),
                 (12, "Lists the files that make up this version", "Every commit creates a new one; old ones are kept"),
                 (13, "Remembers which version is current", "Swapped only if the old value has not changed: compare, then swap"),
                 (14, "The complete file list of one version", "Versions share unchanged files; a file still pointed to cannot be deleted"),
@@ -128,7 +128,7 @@ ABOUT = {
     "diskann": ("The graph on flash: one 4 KB read returns exactly one point",
                 "Left, a memory module with the compressed vectors; right, an NVMe drive where each 4 KB sector holds one point's full vector and neighbor IDs. Below, what one sector contains, to scale, with about a fifth of it empty.",
                 [(25, "Decides where to go next", "Each vector is squeezed to 64 bytes: imprecise but good enough to steer by; must stay in memory"),
-                 (32, "Holds the complete graph", "Reads 4 sectors in parallel, almost as fast as 1; takes a few hundred microseconds"),
+                 (32, "Holds the whole graph", "Reads 4 sectors in parallel, almost as fast as 1; takes a few hundred microseconds"),
                  (8, "Settles the true distance at the end", "Sits in the same sector as the neighbor IDs, so it arrives with the same read"),
                  (15, "Tell the engine whom to look at next", "At most 64, at 4 bytes per ID")]),
     "rag_perm": ("Where the permission filter sits changes the answer",
@@ -148,8 +148,8 @@ ABOUT = {
                    (19, "What the company does not want outside", "The agent may read it, because users normally need it to"),
                    (44, "Any action that carries content outside", "Sending mail, opening a web address or posting a comment all count, not only a “send” button")]),
     "rpo_tank": ("Snowflake's contract backlog as a water tank",
-                 "Four tanks stand for remaining performance obligations at four quarter ends. The arrow above is new contracts, the arrow below is revenue recognized, both drawn in proportion. The dark part will be recognized within twelve months.",
-                 [(18, "Contracted revenue not yet recognized (RPO)", "Level = last level + new contracts − consumption; the company does not publish new contracts, so they are derived from the other two")]),
+                 "Four tanks stand for remaining performance obligations at four quarter ends. The arrow above is bookings, the arrow below is revenue recognized, both drawn in proportion. The dark part will be recognized within twelve months.",
+                 [(18, "Contracted revenue not yet recognized (RPO)", "Level = last level + bookings (new and renewed contracts) − consumption; bookings are not published, so we derive them from the other two")]),
     "journey": ("One order, eight shapes",
                 "Eight frames show the same order as a database page, a log entry, a Kafka partition, Parquet columns, a summary table, the semantic layer, a vector index and an agent's answer, with the running number of copies.", []),
 }
@@ -251,8 +251,8 @@ PICTURES = {
         "经典": "Classic", "无盘": "Diskless", "复制 {}": "copies {}", "写入 {}": "writes {}", "读取 {}": "reads {}", "共约 {}": "≈ {} in all", "约 {}，全是请求费": "about {}, all of it request fees",
         "换来的代价是延迟：先攒够约 0.25 秒的数据再写一个对象，所以确认从毫秒级变成数百毫秒。日志、点击流等得起，交易撮合等不起。":
             T("The price is latency: about 0.25 seconds of data is gathered before an object is written, so confirmation goes from milliseconds to\nhundreds of milliseconds. Logs and clickstreams can wait that long; trade matching cannot.", 14.6, dy=-8, lh=1.2),
-        "三副本、一个消费组、每月 30 天。无盘一侧按 9 台服务器、每 250 毫秒写一个对象、每个对象被三个区各读一次计；S3 标价 PUT 每千次 $0.005。":
-            T("Three copies, one consumer group, 30 days. Diskless: 9 servers, one object every 250 ms, each read once per zone; S3 list price of $0.005 per 1,000 PUTs.", FOOT, dy=8),
+        "三副本、一个消费组、每月 30 天。无盘一侧按 9 台服务器、每台每 250 毫秒写一个对象、每个对象被三个区各读一次计；S3 标价 PUT 每千次 $0.005。":
+            T("Three copies, one consumer group, 30 days. Diskless: 9 servers, each writing an object every 250 ms, read once per zone; S3 list price of $0.005 per 1,000 PUTs.", FOOT, dy=8),
         "未计服务器、存储与软件许可。开启“就近读取”可省掉经典方案的读取部分；托管服务的计费方式也可能不同。":
             T("Servers, storage and licenses not counted. Reading from the nearest replica removes the classic design's read fee; managed services may bill differently.", FOOT, dy=8),
     },
@@ -265,7 +265,7 @@ PICTURES = {
         "语义层里只有一条定义": "The semantic layer has one definition", "净收入 = 已发货金额 − 税 − 退款": T("net revenue = shipped amount − tax − refunds", 16),
         "谁来问都用它，权限也在这里检查": T("used whoever asks; permissions are checked here", 14.5), "报表": "report", "电子表格": "spreadsheet", "智能体": "agent", "三处都一样": "the same for all three",
         "最高与最低相差 {} 倍（{} 对 {}），而三段 SQL 都没有语法错误。模型再强，也猜不出你们公司用哪一种。":
-            T("The highest is {} times the lowest ({} against {}), yet none of the three SQL queries contains an error.\nHowever strong the model, it cannot guess which one your company uses.", 15.5, dy=-4, lh=1.25),
+            T("The highest is {} times the lowest ({} against {}), yet none of the three SQL queries contains a syntax error.\nHowever strong the model, it cannot guess which one your company uses.", 15.5, dy=-4, lh=1.25),
         "订单为虚构示例，税率按 10%。橙色为导致分歧的事实：跨季度的下单或发货，以及退款。":
             T("Invented orders, 10% tax. Orange marks the facts behind the disagreement: orders or shipments in another quarter, and refunds.", FOOT, dy=11),
     },
@@ -338,28 +338,28 @@ PICTURES = {
     "rpo_tank": {
         **_MONTHS,
         "水位降了，不等于生意变差：要看进水和出水": "A lower level does not mean worse business: look at what flows in and out",
-        "12 个月内 {}": "within 12 months: {}", "约 ${}B": "about ${}B", "新签": "new contracts", "确认收入": "revenue",
+        "12 个月内 {}": "within 12 months: {}", "约 ${}B": "about ${}B", "新签": "bookings", "确认收入": "revenue",
         "出水稳步变大，进水却忽大忽小：大合同集中在财年第四季度续签，那一季新签约 ${}B，下一季只有约 ${}B。":
-            T("Outflow grows steadily while inflow comes in surges: big contracts renew in the fiscal fourth quarter, when new contracts were\nabout ${}B, against only about ${}B in the next quarter.", 15.3, lh=1.28),
+            T("Outflow grows steadily while inflow comes in surges: big contracts renew in the fiscal fourth quarter, when bookings\nwere about ${}B, against only about ${}B in the next quarter.", 15.3, lh=1.28),
         "总水位从 $9.77B 降到约 $9.0B 时，未来 12 个月要确认的部分仍从约 ${}B 升到 ${}B，再到 ${}B。":
             T("While the total fell from $9.77B to about $9.0B, the part due within the next 12 months still rose from about ${}B to ${}B, then ${}B.", 15.3, dy=18),
         "所以单看 RPO 总额会误判。更该看的是同比变化，以及 12 个月内的那一段。":
             T("So total RPO alone misleads. Watch the year-on-year change and the part due within 12 months.", 15.3, dy=16),
         "RPO、12 个月内占比与收入（GAAP）取自 Snowflake 10-K 与 10-Q；新签额为反推的估算，因 RPO 四舍五入，误差约 ±$0.1B。虚线为上季末水位。":
-            T("RPO, 12-month share and revenue (GAAP) from Snowflake's 10-K and 10-Qs; new contracts are derived estimates, accurate to about ±$0.1B because RPO is\nrounded. Dashed line: level at the previous quarter end.", FOOT, dy=16),
+            T("RPO, 12-month share and revenue (GAAP) from Snowflake's 10-K and 10-Qs; bookings are derived estimates, accurate to about ±$0.1B because RPO is\nrounded. Dashed line: level at the previous quarter end.", FOOT, dy=16),
         "约 1% 的收入来自按需付费，不经过合同余额，此处忽略。": T("About 1% of revenue is pay-as-you-go and never enters the backlog; it is ignored here.", FOOT, dy=30),
     },
     "journey": {
         "数据库的一页": "A database page", "一行紧挨一行": "one row after another", "毫秒": T("milliseconds", dx=18),
         "日志里的一条": "A log entry", "记下“新增了什么”": "notes what was added", "约 1 秒": T("about 1 second", dx=18),
-        "事件流的一格": "A slot in the stream", "按客户分区，存三副本": "split by customer, three copies", "再加毫秒": T("plus milliseconds", dx=18),
+        "事件流的一格": "A slot in the stream", "按客户分区，存三副本": T("partitioned by customer, 3 copies", 14.4), "再加毫秒": T("plus milliseconds", dx=18),
         "文件里的四小块": "Four pieces of a file", "一行被拆进四列": "one row split into four columns", "数秒到数分钟": T("seconds to minutes", dx=18),
         "汇总表的一部分": "Part of a summary", "和 25 笔订单合成一个数": "added up with 25 other orders", "数分钟到 1 小时": T("minutes to 1 hour", dx=18),
         "定义与权限": "Meaning and access", "不复制，只解释和把关": "no copy: explains and guards", "即时": T("instant", dx=18),
         "空间里的一个点": "A point in space", "工单文字变成坐标": "ticket text becomes coordinates", "数分钟到 1 天": T("minutes to 1 day", dx=18),
         "一句回答": "An answer", "临时取用，不留副本": "fetched for the moment, no copy", "数秒": T("seconds", dx=18),
         "赵蕾": "Zhao", "李强": "Li", "王敏": "Wang", "陈晨": "Chen", "华北": "North", "华南": "South", "华东": "East",
-        "日志 {}": "log {}", "新增 {}": "add {}", "只在末尾追加": "appended at the end only", "分区 {}": "part. {}",
+        "日志 {}": "log {}", "新增 {}": "add {}", "只在末尾追加": "appended at the end only", "分区 {}": "P{}",
         "编号": "ID", "客户": T("cust.", 14), "地区": T("region", 14), "金额": T("amount", 13.4), "月份": "Month", "净收入": "Net revenue", "7 月": "July",
         "净收入 =": "net revenue =", "已发货 − 税 − 退款": "shipped − tax − refunds", "华东经理可看华东，": T("East manager sees East;", 14.5), "客户姓名一律脱敏": T("customer names masked", 14.5),
         "“袋子破了，要退货”": T("“bag torn, I want to return it”", 13, dx=-20), "催发货": "late order", "开发票": "invoice",
@@ -395,7 +395,7 @@ CHARTS = {
     "Databricks 历轮估值柱状图": "Bar chart: Databricks valuation by round",
     "产品收入同比增速（GAAP，%）": "Product revenue growth, year on year (GAAP, %)", "净收入留存率 NRR（公司披露，%）": "Net revenue retention, NRR (company-stated, %)",
     "Snowflake 产品收入增速与净收入留存率双联柱状图": "Two bar charts: Snowflake product revenue growth and net revenue retention",
-    "GAAP 营业利润率": "GAAP operating margin", "＋ 股权激励相关费用": "+ stock-based compensation", "{} 点": "{} pts", "＋ 收购无形资产摊销": "+ amortized intangibles", "非 GAAP 营业利润率": "Non-GAAP operating margin",
+    "GAAP 营业利润率": "GAAP operating margin", "＋ 股权激励相关费用": "+ SBC and related charges", "{} 点": "{} pts", "＋ 收购无形资产摊销": T("+ amortization of\nacquired intangibles", 9.8, dy=-5.5, lh=1.12), "非 GAAP 营业利润率": "Non-GAAP operating margin",
     "Snowflake Q3 FY2027 从 GAAP 到非 GAAP 营业利润率的桥": "Bridge from GAAP to non-GAAP operating margin, Snowflake Q3 FY2027",
     "季度收入（$B）": "Quarterly revenue ($B)", "同比增速（%）": "Growth, year on year (%)", "四大云厂商最新季度云收入与增速": "Latest quarterly cloud revenue and growth of the four large providers",
     "最近一个季度收入同比增速": "Revenue growth in the latest quarter, year on year",
@@ -421,7 +421,7 @@ CHARTS = {
     "老一代：无共享 MPP（Teradata、早期 Redshift）": "Older: shared-nothing MPP (Teradata, early Redshift)", "云数仓：存算分离（Snowflake 2016 论文）": "Cloud: storage and compute separated (Snowflake 2016 paper)",
     "计算节点 {}": "Compute node {}", "数据分片 {}": "Data shard {}", "数据焊在节点上：扩容要重新分布数据，": "Data is welded to the nodes: scaling means redistributing it,", "算力和容量只能一起买": "and compute and capacity must be bought together",
     "云服务层：元数据、优化器、权限": "Cloud services: metadata, optimizer, permissions", "BI 仓库": "BI warehouse", "ETL 仓库": "ETL warehouse", "AI 仓库": "AI warehouse", "共享对象存储：唯一一份持久数据": "Shared object storage: the one durable copy",
-    "各团队按需开关自己的计算集群，互不排队，按秒付费": "Each team switches its own cluster on and off, never queues, pays by the second", "无共享架构与存算分离架构对比": "Shared-nothing and separated architectures compared",
+    "各团队按需开关自己的计算集群，互不排队，按秒付费": "Each team starts its own cluster, waits for no other, pays by the second", "无共享架构与存算分离架构对比": "Shared-nothing and separated architectures compared",
     "Iceberg：一棵元数据树": "Iceberg: a tree of metadata", "Delta Lake：一本有序流水账": "Delta Lake: an ordered journal", "目录：当前指针": "Catalog: current pointer", "元数据文件（模式、快照）": T("Metadata file (schema, snapshots)", 9.4),
     "清单列表（每快照一份）": T("Manifest list (one per snapshot)", 9.4), "清单（文件＋统计）": T("Manifest (files + stats)", 9.6), "提交 = 原子地替换最上面那个指针": "Commit = atomically swap the pointer at the top",
     "000…00.json　建表": "000…00.json  create table", "000…01.json　＋文件 A、B": "000…01.json  + files A, B", "000…02.json　−文件 A，＋文件 C": "000…02.json  − file A, + file C",
@@ -429,7 +429,7 @@ CHARTS = {
     "AI 智能体（MCP）": "AI agents (MCP)", "目录：每个引擎都必须先敲的那扇门": "The catalog: the door every engine must knock on first", "名字 → 指针": "Name → pointer", "表在哪里、当前版本": "where it is, which version",
     "提交仲裁": "Commit referee", "谁的写入算数": "whose write counts", "权限与策略": "Permissions, policy", "谁能看哪一行哪一列": "who sees which rows, columns", "短期凭证": "Short-lived credentials", "临时发放存储钥匙": "temporary keys to storage",
     "血缘与语义": "Lineage and meaning", "数据从哪来、什么意思": "where from, what it means", "对象存储中的 Iceberg / Delta 表（文件开放、可移植）": "Iceberg / Delta tables in object storage (open, portable files)", "目录作为控制点": "The catalog as control point",
-    "生产者": "Producers", "订单、点击": "orders, clicks", "分区 {}": "part. {}", "消费组 A：实时风控": "Consumer group A: live fraud checks", "每个分区都读到 9，几乎无延迟": "has read every partition to 9, almost no lag",
+    "生产者": "Producers", "订单、点击": "orders, clicks", "分区 {}": "P{}", "消费组 A：实时风控": "Consumer group A: live fraud checks", "每个分区都读到 9，几乎无延迟": "has read every partition to 9, almost no lag",
     "消费组 B：写入湖仓": "Consumer group B: loads the lakehouse", "每个分区读到 6，橙色三格还没读": "has read to 6; the three orange slots are unread",
     "日志只追加、可重放；消费者各自记住读到哪里（偏移量），互不影响": "Append-only, replayable; each consumer keeps its own position (offset) and never affects the others", "Kafka 分区日志与消费组": "Kafka partitioned log and consumer groups",
     "顶层：少量“高速公路”节点": "Top: a few “highway” nodes", "中层：主干道": "Middle: main roads", "底层：全部向量": "Bottom: every vector", "橙色：从远处快速逼近最近邻": "Orange: closing in fast on the nearest neighbor", "HNSW 分层图检索示意": "HNSW layered search",
@@ -450,7 +450,7 @@ CHARTS = {
     "Agentforce、Genie、CoWork、Palantir AIP": "Agentforce, Genie, CoWork, Palantir AIP", "语义层、向量、检索、KV 缓存": "semantic layer, vectors, retrieval, KV cache", "Spark、Snowflake、Trino、ClickHouse": "Spark, Snowflake, Trino, ClickHouse",
     "Unity、Horizon/Polaris、Iceberg、Delta": "Unity, Horizon/Polaris, Iceberg, Delta", "发现、分类、敏感度标签": "discovery, classification, sensitivity labels", "复制、快照、Kubernetes 数据": "replication, snapshots, Kubernetes data",
     "湖仓一体的底座": "the base of the lakehouse", "合作伙伴的领地": "partners' territory", "部分：Data Stream、PureKVA、MCP 接口": "Partly: Data Stream, PureKVA, MCP interface",
-    "集成：OpenSharing 连接器（私有预览）": T("Integrated: OpenSharing connector (private preview)", 10), "Data Intelligence（原 1touch）": "Data Intelligence (formerly 1touch)", "Enterprise Data Cloud、Portworx": "Enterprise Data Cloud, Portworx",
+    "集成：OpenSharing 连接器（私有预览）": T("Integration: OpenSharing connector (private preview)", 10), "Data Intelligence（原 1touch）": "Data Intelligence (formerly 1touch)", "Enterprise Data Cloud、Portworx": "Enterprise Data Cloud, Portworx",
     "FlashBlade、FlashArray": "FlashBlade, FlashArray", "核心位置": "core position", "部分触及或通过集成": "partly, or through integration", "Everpure 在数据栈中的公开位置": "Everpure's public position in the data stack",
     "{}（{}）": "{} ({})",
 }

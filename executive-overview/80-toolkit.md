@@ -7,7 +7,7 @@ src: The questions and sample answers were written for this overview and are not
 
 | The other person | What they are measured on | Always ask | Detail that builds trust |
 |---|---|---|---|
-| **Product manager, data platform** | Adoption, consumption | “What on your roadmap would our integration speed up, and what would it clash with?” | Use the current product names and units of price |
+| **Product manager, data platform** | Adoption, consumption | “What on your roadmap would our integration speed up, and what would it clash with?” | Use the current product names and pricing units |
 | **Engineer** | Correctness, tail latency, on-call load | “If the data grows tenfold, what breaks first?” | Ask about conditional writes, small files and metadata latency |
 | **Partner manager** | The sales pipeline a partnership brings | “What would make your front-line sales want to bring us along?” | Know the difference between “sourced” and “influenced” pipeline |
 | **Founder** | ARR, retention, the next round | “If a platform gives away your core feature, what do you still sell?” | Keep ARR and run-rate strictly apart; understand licenses |
@@ -176,7 +176,7 @@ src: The complete glossary has 747 terms; see docs/glossary.md.
 :::terms
 **OLTP / OLAP**&ensp;Keeping the books and examining them. One changes a few rows at a time, the other scans hundreds of millions.
 
-**WAL, write-ahead log**&ensp;Write the log before changing the data, so the database can recover from a power cut. First the day book, then the ledger.
+**WAL, write-ahead log**&ensp;Write the log before changing the data, so the database can recover from a power cut. First the journal, then the general ledger.
 
 **MVCC**&ensp;Keeps several versions, so reads and writes do not block each other.
 
@@ -220,7 +220,7 @@ src: The complete glossary has 747 terms; see docs/glossary.md.
 
 **Semantic layer**&ensp;The one source of business definitions, like a chart of accounts.
 
-**RBAC / ABAC**&ensp;Granting access by role, and by label.
+**RBAC / ABAC**&ensp;Granting access by role, and by attribute (tag).
 
 **DSPM**&ensp;A continuous inventory of where sensitive data is and who can touch it.
 
@@ -262,7 +262,7 @@ src: The complete glossary has 747 terms; see docs/glossary.md.
 
 **Sharding and replication**&ensp;Cut the data up for capacity; keep several copies for availability.
 
-**Data contract**&ensp;The producer commits to fields and quality; changes are checked automatically.
+**Data contract**&ensp;The producer commits to fields and quality; every change is checked before release.
 
 **Feature store**&ensp;Training and production use one definition of each feature, which avoids skew.
 
@@ -313,7 +313,7 @@ src: Ch 50 of the full atlas has 253 flashcards and Ch 48 has 154 meeting questi
 
 **15. How far apart are Snowflake’s GAAP and non-GAAP margins, and mainly why?** <em>About 29.5 points; stock-based compensation.</em>
 
-**16. The three most fundamental differences between the two?** <em>Where data sits by default, how far the catalog reaches, whether the numbers are audited.</em>
+**16. The three most fundamental differences between Databricks and Snowflake?** <em>Where data sits by default, how far the catalog reaches, whether the numbers are audited.</em>
 
 **17. What did IBM pay for Confluent, and what multiple was that?** <em>About $11B enterprise value, about 9.4 times FY2025 revenue.</em>
 
@@ -329,7 +329,7 @@ src: Ch 50 of the full atlas has 253 flashcards and Ch 48 has 154 meeting questi
 
 **23. Which of Everpure’s public vectors counts as “moving up”?** <em>Modern Data Software.</em>
 
-**24. Which two data software metrics has the company not yet disclosed?** <em>The attach rate, and the share on third-party storage.</em>
+**24. Which two data software metrics has the company not yet disclosed?** <em>The attach rate, and the share of use on third-party storage.</em>
 :::
 
 ## One level deeper: three open questions
@@ -376,7 +376,7 @@ src: Event dates come from company announcements; those marked “about” are i
 :::cols c2
 1. Snowflake’s product revenue growth and NRR
 2. Snowflake’s product gross margin (dilution by AI)
-3. Databricks’ run-rate and latest pricing
+3. Databricks’ run-rate and latest round valuation
 4. Growth of MongoDB Atlas
 5. Growth of AWS, Azure, Google Cloud and OCI
 
@@ -385,7 +385,7 @@ src: Event dates come from company announcements; those marked “about” are i
 7. Everpure’s product and subscription services revenue
 8. Everpure’s subscription ARR and any attach-rate disclosure
 9. The multiples of NetApp and Rubrik
-10. Data acquisitions newly announced in the quarter
+10. Purchases of data companies announced in the quarter
 :::/cols
 
 ## How reliable is this overview?

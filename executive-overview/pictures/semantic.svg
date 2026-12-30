@@ -167,6 +167,6 @@
 <circle cx="812" cy="516" r="12" fill="#1D7A41" stroke="#fff" stroke-width="1.6"/><text class="num" data-n="28" x="812" y="521" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">28</text>
 <text x="966" y="548" font-size="28" font-weight="700" text-anchor="end" fill="#D55E00">$4,500</text>
 <text x="966" y="574" font-size="15" font-weight="400" text-anchor="end" fill="#46505B">the same for all three</text>
-<text x="20" y="626" font-size="15.5" font-weight="700" text-anchor="start" fill="#20262D">The highest is 1.7 times the lowest ($7,700 against $4,500), yet none of the three SQL queries contains an error.</text>
+<text x="20" y="626" font-size="15.5" font-weight="700" text-anchor="start" fill="#20262D">The highest is 1.7 times the lowest ($7,700 against $4,500), yet none of the three SQL queries contains a syntax error.</text>
 <text x="20" y="645.4" font-size="15.5" font-weight="700" text-anchor="start" fill="#20262D">However strong the model, it cannot guess which one your company uses.</text>
 <text x="20" y="665" font-size="13" font-weight="400" text-anchor="start" fill="#6B7580">Invented orders, 10% tax. Orange marks the facts behind the disagreement: orders or shipments in another quarter, and refunds.</text></svg>

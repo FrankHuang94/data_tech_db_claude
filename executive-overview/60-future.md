@@ -25,7 +25,7 @@ src: Codd 1970; Stonebraker 2005, and with Pavlo 2024; `data/private_funding.csv
 
 |||
 ### The most expensive lesson
-Teradata pioneered the massively parallel warehouse; today its market cap is $3.24B. Snowflake came more than thirty years later and is worth $105.30B. The technical goal was the same. The difference is that Teradata’s customers, sales force and accounts were all tied to selling equipment, so it **could not disrupt itself**.
+Teradata pioneered the massively parallel warehouse; today its market cap is $3.24B. Snowflake came more than thirty years later and is worth $105.30B. The technical goal was the same. The difference is that Teradata’s customers, sales force and income statement were all tied to selling equipment, so it **could not disrupt itself**.
 :::/cols
 
 ## The modern data stack: a full circle in ten years
@@ -61,11 +61,11 @@ src: Likelihood and timing are our judgment (estimate); the reasoning is in Ch 4
 | T1 Agents become the main users | Governed platforms, ClickHouse, Postgres | BI charged by the seat | Agents’ share of queries is still stagnant in 2028 |
 | T2 Engines converge | Databricks, Snowflake, the cloud providers’ Postgres | Single-purpose engines | Best-of-breed products linked by CDC prove cheaper |
 | T3 Catalogs capture value | Unity, Horizon, the cloud providers’ catalogs | Proprietary formats | Changing catalogs becomes commonplace |
-| T4 GPU data processing | NVIDIA, GPU clouds, high-bandwidth storage | Very large CPU-only jobs | GPUs become the default even for mid-sized jobs |
-| T5 Unstructured data queryable | Platforms with AI functions built in | Standalone parsing APIs | Accuracy or cost gets stuck |
+| T4 GPU data processing | NVIDIA, GPU clouds, high-bandwidth storage | Very large CPU-only jobs | By the end of 2028 no major platform ships a generally available GPU SQL engine |
+| T5 Unstructured data queryable | Platforms with AI functions built in | Standalone parsing APIs | Permission leaks keep files out of AI, or long-context models bypass the platforms |
 | T6 Sovereign data | Sovereign clouds, on-premises lakehouses | Platforms that are public-cloud only | On-premises AI clusters stay confined to labs |
 | T7 Semantics as control point | Platforms’ semantic layers, Palantir | BI that is only dashboards | Models understand company databases without any context |
-| T8 Consolidation and IPOs | Strategic buyers, security platforms | Independents without scale | Merger review tightens, or the IPO window closes |
+| T8 Consolidation and IPOs | Strategic buyers, security platforms | Independents without scale | Independents go public in a wave at high multiples, or antitrust blocks platform deals |
 | T9 Usage pricing for agents | Vendors that always charged by usage | Applications built on seats | “Seat plus AI” bundles win out in renewals |
 | T10 Object storage as the base | S3 and fully compatible storage | Local-disk architectures | The need for low latency pulls data back to local disks |
 

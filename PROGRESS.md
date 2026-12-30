@@ -30,7 +30,8 @@
 - **Source:** `executive-overview/*.md` (same nine files and `=== id` blocks as the Chinese source); pictures in `executive-overview/pictures/`, redrawn on every build.
 - **One drawing code, two languages:** `scripts/exec_overview_en.py` maps every Chinese label in the pictures, charts and diagrams to English; a label without an entry stops the build. Shapes and computed numbers are identical in both editions.
 - **Build:** `python3 scripts/build_exec_overview.py --fonts <@fontsource folder>` (Source Serif 4, Source Sans 3). It fails if page ids or order differ from the Chinese edition or if any page overflows.
-- **Checks:** every number compared with the Chinese edition page by page; tables, lists, boxes, figures and links counted per page.
+- **Checks:** every number compared with the Chinese edition page by page; tables, lists, boxes, figures and links counted per page; all pages viewed; three independent bilingual reads against the Chinese text.
+- **Errors in the original found on the way, fixed in both editions:** Snowflake's two-quarter RPO dip was called seasonal, but in each of the two prior years it fell for one quarter only (SEC XBRL data); its remaining contract term is now compared year on year (2.5 to 2.4 years, 48% to 55% due within 12 months); SBC is 25% of Q3 FY2027 revenue, not 26%; the tests for trends T4, T5 and T8 now match Ch 44; the C3.ai effect on the comps regression; the 2025-26 vector database rounds; several statements that hold only under a condition (three copies, no overlapping files, vector plus neighbor IDs over 4 KB). The chapters of the full atlas already had these right.
 
 ## 📘 Chinese executive overview (2026-12-29)
 
